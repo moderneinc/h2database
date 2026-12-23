@@ -177,7 +177,7 @@ public final class ValueTimestamp extends Value {
     public Value add(Value v) {
         ValueTimestamp t = (ValueTimestamp) v;
         long absoluteDay = DateTimeUtils.absoluteDayFromDateValue(dateValue)
-                + DateTimeUtils.absoluteDayFromDateValue(t.dateValue);
+        + DateTimeUtils.absoluteDayFromDateValue(t.dateValue);
         long nanos = timeNanos + t.timeNanos;
         if (nanos >= DateTimeUtils.NANOS_PER_DAY) {
             nanos -= DateTimeUtils.NANOS_PER_DAY;
@@ -190,7 +190,7 @@ public final class ValueTimestamp extends Value {
     public Value subtract(Value v) {
         ValueTimestamp t = (ValueTimestamp) v;
         long absoluteDay = DateTimeUtils.absoluteDayFromDateValue(dateValue)
-                - DateTimeUtils.absoluteDayFromDateValue(t.dateValue);
+        - DateTimeUtils.absoluteDayFromDateValue(t.dateValue);
         long nanos = timeNanos - t.timeNanos;
         if (nanos < 0) {
             nanos += DateTimeUtils.NANOS_PER_DAY;

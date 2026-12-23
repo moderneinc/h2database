@@ -48,7 +48,7 @@ public class Player {
     // TODO support SQLXML
 
     private static final String[] IMPORTED_PACKAGES = {
-        "", "java.lang.", "java.sql.", "javax.sql." };
+    "", "java.lang.", "java.sql.", "javax.sql." };
     private boolean trace;
     private final HashMap<String, Object> objects = new HashMap<>();
 
@@ -93,7 +93,7 @@ public class Player {
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Usage: java " + getClass().getName()
-                    + " [-trace] <fileName>");
+            + " [-trace] <fileName>");
             return;
         }
         runFile(fileName);
@@ -101,7 +101,7 @@ public class Player {
 
     private void runFile(String fileName) throws IOException {
         LineNumberReader reader = new LineNumberReader(new BufferedReader(
-                new InputStreamReader(FileUtils.newInputStream(fileName))));
+        new InputStreamReader(FileUtils.newInputStream(fileName))));
         while (true) {
             String line = reader.readLine();
             if (line == null) {

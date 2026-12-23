@@ -72,10 +72,10 @@ public class TestViewAlterTable extends TestDb {
     private void testAlterTableDropColumnInView() throws SQLException {
         // simple
         stat.execute("create table test(id identity, name varchar) " +
-                "as select 1, 'Hello' from dual");
+        "as select 1, 'Hello' from dual");
         stat.execute("create view test_view as select * from test");
         assertThrows(ErrorCode.COLUMN_IS_REFERENCED_1, stat).
-                execute("alter table test drop name");
+        execute("alter table test drop name");
         ResultSet rs = stat.executeQuery("select * from test_view");
         assertTrue(rs.next());
         stat.execute("drop view test_view");
@@ -85,7 +85,7 @@ public class TestViewAlterTable extends TestDb {
         createTestData();
         // should throw exception because V1 uses column A
         assertThrows(ErrorCode.COLUMN_IS_REFERENCED_1, stat).
-                execute("alter table test drop column a");
+        execute("alter table test drop column a");
         stat.execute("drop table test cascade");
     }
 
@@ -96,7 +96,7 @@ public class TestViewAlterTable extends TestDb {
     }
 
     private void testAlterTableAlterColumnDataTypeWithView()
-            throws SQLException {
+    throws SQLException {
         createTestData();
         stat.execute("alter table test alter b char(1)");
         checkViewRemainsValid();
@@ -110,14 +110,14 @@ public class TestViewAlterTable extends TestDb {
         // each individual column that was in 'test' when the view was
         // originally created. This is consistent with PostgreSQL.
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).
-            executeQuery("select d from v4");
+        executeQuery("select d from v4");
         checkViewRemainsValid();
     }
 
     private void testJoinAndAlias() throws SQLException {
         createTestData();
         stat.execute("create view v4 as select v1.a dog, v3.a cat " +
-                "from v1 join v3 on v1.b = v3.a");
+        "from v1 join v3 on v1.b = v3.a");
         // should make no difference
         stat.execute("alter table test add d int default 6");
         ResultSet rs = stat.executeQuery("select cat, dog from v4");
@@ -131,7 +131,7 @@ public class TestViewAlterTable extends TestDb {
     private void testSubSelect() throws SQLException {
         createTestData();
         stat.execute("create view v4 as select * from v3 " +
-                "where a in (select b from v2)");
+        "where a in (select b from v2)");
         // should make no difference
         stat.execute("alter table test add d int default 6");
         ResultSet rs = stat.executeQuery("select a from v4");
@@ -144,7 +144,7 @@ public class TestViewAlterTable extends TestDb {
     private void testForeignKey() throws SQLException {
         createTestData();
         stat.execute("create table test2(z int, a int, primary key(z), " +
-                "foreign key (a) references TEST(a))");
+        "foreign key (a) references TEST(a))");
         stat.execute("insert into test2(z, a) values (99, 1)");
         // should make no difference
         stat.execute("alter table test add d int default 6");
@@ -194,19 +194,19 @@ public class TestViewAlterTable extends TestDb {
         while (rs.next()) {
             // should have no tables left in the database
             assertEquals(rs.getString(2) + "." + rs.getString(3),
-                    "INFORMATION_SCHEMA", rs.getString(2));
+            "INFORMATION_SCHEMA", rs.getString(2));
         }
 
     }
 
     // original error: table "XX_COPY_xx_xx" not found
-    private void testAlterTableDropColumnInViewWithDoubleQuotes() throws SQLException{
+    private void testAlterTableDropColumnInViewWithDoubleQuotes() throws SQLException {
         // simple
         stat.execute("create table \"test\"(id identity, name varchar) " +
-                "as select 1, 'Hello' from dual");
+        "as select 1, 'Hello' from dual");
         stat.execute("create view test_view as select * from \"test\"");
         assertThrows(ErrorCode.COLUMN_IS_REFERENCED_1, stat).
-                execute("alter table \"test\" drop name");
+        execute("alter table \"test\" drop name");
         ResultSet rs = stat.executeQuery("select * from test_view");
         assertTrue(rs.next());
         stat.execute("drop view test_view");

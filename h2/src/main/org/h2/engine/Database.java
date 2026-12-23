@@ -188,7 +188,7 @@ public final class Database implements DataHandler, CastDataProvider {
     private Mode mode = Mode.getRegular();
     private DefaultNullOrdering defaultNullOrdering = DefaultNullOrdering.LOW;
     private int maxOperationMemory =
-            Constants.DEFAULT_MAX_OPERATION_MEMORY;
+    Constants.DEFAULT_MAX_OPERATION_MEMORY;
     private SmallLRUCache<String, String[]> lobFileListCache;
     private final boolean closeAtVmShutdown;
     private final boolean autoServerMode;
@@ -243,7 +243,7 @@ public final class Database implements DataHandler, CastDataProvider {
         }
         String lockMethodName = ci.getProperty("FILE_LOCK", null);
         fileLockMethod = lockMethodName != null ? FileLock.getFileLockMethod(lockMethodName) :
-                            autoServerMode ? FileLockMethod.FILE : FileLockMethod.FS;
+        autoServerMode ? FileLockMethod.FILE : FileLockMethod.FS;
         this.databaseURL = ci.getURL();
         String s = ci.removeProperty("DATABASE_EVENT_LISTENER", null);
         if (s != null) {
@@ -271,9 +271,9 @@ public final class Database implements DataHandler, CastDataProvider {
         }
         this.allowBuiltinAliasOverride = ci.getProperty("BUILTIN_ALIAS_OVERRIDE", false);
         if (autoServerMode && (readOnly || !persistent || fileLockMethod == FileLockMethod.NO
-                || fileLockMethod == FileLockMethod.FS)) {
+        || fileLockMethod == FileLockMethod.FS)) {
             throw DbException.getUnsupportedException(
-                    "AUTO_SERVER=TRUE && (readOnly || inMemory || FILE_LOCK=NO || FILE_LOCK=FS)");
+            "AUTO_SERVER=TRUE && (readOnly || inMemory || FILE_LOCK=NO || FILE_LOCK=FS)");
         }
         closeAtVmShutdown = ci.getProperty("DB_CLOSE_ON_EXIT", persistent);
         if (autoServerMode && !closeAtVmShutdown) {
@@ -281,7 +281,7 @@ public final class Database implements DataHandler, CastDataProvider {
         }
         int traceLevelFile = ci.getIntProperty(SetTypes.TRACE_LEVEL_FILE, TraceSystem.DEFAULT_TRACE_LEVEL_FILE);
         int traceLevelSystemOut = ci.getIntProperty(SetTypes.TRACE_LEVEL_SYSTEM_OUT,
-                TraceSystem.DEFAULT_TRACE_LEVEL_SYSTEM_OUT);
+        TraceSystem.DEFAULT_TRACE_LEVEL_SYSTEM_OUT);
         this.cacheType = StringUtils.toUpperEnglish(ci.removeProperty("CACHE_TYPE", Constants.CACHE_TYPE_DEFAULT));
         this.ignoreCatalogs = ci.getProperty("IGNORE_CATALOGS", dbSettings.ignoreCatalogs);
         this.lockMode = ci.getProperty("LOCK_MODE", Constants.DEFAULT_LOCK_MODE);
@@ -290,7 +290,7 @@ public final class Database implements DataHandler, CastDataProvider {
             if (readOnly) {
                 if (traceLevelFile >= TraceSystem.DEBUG) {
                     traceFile = Utils.getProperty("java.io.tmpdir", ".") + "/h2_" + System.currentTimeMillis()
-                            + Constants.SUFFIX_TRACE_FILE;
+                    + Constants.SUFFIX_TRACE_FILE;
                 } else {
                     traceFile = null;
                 }
@@ -331,7 +331,7 @@ public final class Database implements DataHandler, CastDataProvider {
             systemUser = new User(this, 0, SYSTEM_USER_NAME, true);
             systemUser.setAdmin(true);
             mainSchema = new Schema(this, Constants.MAIN_SCHEMA_ID, sysIdentifier(Constants.SCHEMA_MAIN), systemUser,
-                    true);
+            true);
             infoSchema = new InformationSchema(this, systemUser);
             schemas.put(mainSchema.getName(), mainSchema);
             schemas.put(infoSchema.getName(), infoSchema);
@@ -353,7 +353,7 @@ public final class Database implements DataHandler, CastDataProvider {
             meta = mainSchema.createTable(data);
             IndexColumn[] pkCols = IndexColumn.wrap(new Column[] { data.columns.get(0) });
             metaIdIndex = meta.addIndex(systemSession, "SYS_ID", 0, pkCols, 1,
-                    IndexType.createPrimaryKey(false, false), true, null);
+            IndexType.createPrimaryKey(false, false), true, null);
             systemSession.commit(true);
             objectIds.set(0);
             executeMeta();
@@ -514,7 +514,7 @@ public final class Database implements DataHandler, CastDataProvider {
             throw DbException.get(ErrorCode.FILE_NOT_FOUND_1, name);
         }
         FileStore store = FileStore.open(this, name, openMode, cipher,
-                filePasswordHash);
+        filePasswordHash);
         try {
             store.init();
         } catch (DbException e) {
@@ -544,17 +544,17 @@ public final class Database implements DataHandler, CastDataProvider {
         loop: while (--i >= 0) {
             char ch = n.charAt(i);
             switch (ch) {
-            case '/':
-            case ':':
-            case '\\':
-                break loop;
+                case '/':
+                case ':':
+                case '\\':
+                    break loop;
             }
         }
         n = ++i == l ? "UNNAMED" : n.substring(i);
         return StringUtils.truncateString(
-                dbSettings.databaseToUpper ? StringUtils.toUpperEnglish(n)
-                        : dbSettings.databaseToLower ? StringUtils.toLowerEnglish(n) : n,
-                Constants.MAX_IDENTIFIER_LENGTH);
+        dbSettings.databaseToUpper ? StringUtils.toUpperEnglish(n)
+        : dbSettings.databaseToLower ? StringUtils.toLowerEnglish(n) : n,
+        Constants.MAX_IDENTIFIER_LENGTH);
     }
 
     private CreateTableData createSysTableData() {
@@ -578,32 +578,32 @@ public final class Database implements DataHandler, CastDataProvider {
     private void executeMeta() {
         Cursor cursor = metaIdIndex.find(systemSession, null, null, false);
         ArrayList<MetaRecord> firstRecords = new ArrayList<>(), domainRecords = new ArrayList<>(),
-                middleRecords = new ArrayList<>(), constraintRecords = new ArrayList<>(),
-                lastRecords = new ArrayList<>();
+        middleRecords = new ArrayList<>(), constraintRecords = new ArrayList<>(),
+        lastRecords = new ArrayList<>();
         while (cursor.next()) {
             MetaRecord rec = new MetaRecord(cursor.get());
             objectIds.set(rec.getId());
             switch (rec.getObjectType()) {
-            case DbObject.SETTING:
-            case DbObject.USER:
-            case DbObject.SCHEMA:
-            case DbObject.FUNCTION_ALIAS:
-                firstRecords.add(rec);
-                break;
-            case DbObject.DOMAIN:
-                domainRecords.add(rec);
-                break;
-            case DbObject.SEQUENCE:
-            case DbObject.CONSTANT:
-            case DbObject.TABLE_OR_VIEW:
-            case DbObject.INDEX:
-                middleRecords.add(rec);
-                break;
-            case DbObject.CONSTRAINT:
-                constraintRecords.add(rec);
-                break;
-            default:
-                lastRecords.add(rec);
+                case DbObject.SETTING:
+                case DbObject.USER:
+                case DbObject.SCHEMA:
+                case DbObject.FUNCTION_ALIAS:
+                    firstRecords.add(rec);
+                    break;
+                case DbObject.DOMAIN:
+                    domainRecords.add(rec);
+                    break;
+                case DbObject.SEQUENCE:
+                case DbObject.CONSTANT:
+                case DbObject.TABLE_OR_VIEW:
+                case DbObject.INDEX:
+                    middleRecords.add(rec);
+                    break;
+                case DbObject.CONSTRAINT:
+                    constraintRecords.add(rec);
+                    break;
+                default:
+                    lastRecords.add(rec);
             }
         }
         final SessionLocal systemSession = this.systemSession;
@@ -613,7 +613,7 @@ public final class Database implements DataHandler, CastDataProvider {
             // Domains may depend on other domains
             int count = domainRecords.size();
             if (count > 0) {
-                for (int j = 0;; count = j) {
+                for (int j = 0; ; count = j) {
                     DbException exception = null;
                     for (int i = 0; i < count; i++) {
                         MetaRecord rec = domainRecords.get(i);
@@ -670,10 +670,10 @@ public final class Database implements DataHandler, CastDataProvider {
     private void startServer(String key) {
         try {
             server = Server.createTcpServer(
-                    "-tcpPort", Integer.toString(autoServerPort),
-                    "-tcpAllowOthers",
-                    "-tcpDaemon",
-                    "-key", key, databaseName);
+            "-tcpPort", Integer.toString(autoServerPort),
+            "-tcpAllowOthers",
+            "-tcpDaemon",
+            "-key", key, databaseName);
             server.start();
         } catch (SQLException e) {
             throw DbException.convert(e);
@@ -787,12 +787,12 @@ public final class Database implements DataHandler, CastDataProvider {
                 META_LOCK_DEBUGGING.set(session);
                 META_LOCK_DEBUGGING_DB.set(this);
                 META_LOCK_DEBUGGING_STACK.set(new Throwable("Last meta lock granted in this stack trace, "
-                        + "this is debug information for following IllegalStateException"));
+                + "this is debug information for following IllegalStateException"));
             } else if (prev != session) {
                 META_LOCK_DEBUGGING_STACK.get().printStackTrace();
                 throw new IllegalStateException("meta currently locked by " + prev + ", sessionid=" + prev.getId()
-                        + " and trying to be locked by different session, " + session + ", sessionid=" //
-                        + session.getId() + " on same thread");
+                + " and trying to be locked by different session, " + session + ", sessionid=" //
+                + session.getId() + " on same thread");
             }
         }
     }
@@ -875,24 +875,24 @@ public final class Database implements DataHandler, CastDataProvider {
     private ConcurrentHashMap<String, DbObject> getMap(int type) {
         Map<String, ? extends DbObject> result;
         switch (type) {
-        case DbObject.USER:
-        case DbObject.ROLE:
-            result = usersAndRoles;
-            break;
-        case DbObject.SETTING:
-            result = settings;
-            break;
-        case DbObject.RIGHT:
-            result = rights;
-            break;
-        case DbObject.SCHEMA:
-            result = schemas;
-            break;
-        case DbObject.COMMENT:
-            result = comments;
-            break;
-        default:
-            throw DbException.getInternalError("type=" + type);
+            case DbObject.USER:
+            case DbObject.ROLE:
+                result = usersAndRoles;
+                break;
+            case DbObject.SETTING:
+                result = settings;
+                break;
+            case DbObject.RIGHT:
+                result = rights;
+                break;
+            case DbObject.SCHEMA:
+                result = schemas;
+                break;
+            case DbObject.COMMENT:
+                result = comments;
+                break;
+            default:
+                throw DbException.getInternalError("type=" + type);
         }
         return (ConcurrentHashMap<String, DbObject>) result;
     }
@@ -1286,9 +1286,9 @@ public final class Database implements DataHandler, CastDataProvider {
                     store.closeImmediately();
                 } else {
                     int allowedCompactionTime =
-                            compactMode == CommandInterface.SHUTDOWN_COMPACT ||
-                            compactMode == CommandInterface.SHUTDOWN_DEFRAG ||
-                            dbSettings.defragAlways ? -1 : dbSettings.maxCompactTime;
+                    compactMode == CommandInterface.SHUTDOWN_COMPACT ||
+                    compactMode == CommandInterface.SHUTDOWN_DEFRAG ||
+                    dbSettings.defragAlways ? -1 : dbSettings.maxCompactTime;
                     store.close(allowedCompactionTime);
                 }
                 if (persistent) {
@@ -1503,7 +1503,7 @@ public final class Database implements DataHandler, CastDataProvider {
      * @param newName the new name
      */
     public synchronized void renameSchemaObject(SessionLocal session,
-            SchemaObject obj, String newName) {
+    SchemaObject obj, String newName) {
         checkWritingAllowed();
         obj.getSchema().rename(obj, newName);
         updateMetaAndFirstLevelChildren(session, obj);
@@ -1534,7 +1534,7 @@ public final class Database implements DataHandler, CastDataProvider {
      * @param newName the new name
      */
     public synchronized void renameDatabaseObject(SessionLocal session,
-            DbObject obj, String newName) {
+    DbObject obj, String newName) {
         checkWritingAllowed();
         int type = obj.getType();
         ConcurrentHashMap<String, DbObject> map = getMap(type);
@@ -1557,7 +1557,7 @@ public final class Database implements DataHandler, CastDataProvider {
         String path = FileUtils.getParent(databaseName);
         for (String name : FileUtils.newDirectoryStream(path)) {
             if (name.endsWith(Constants.SUFFIX_TEMP_FILE) &&
-                    name.startsWith(databaseName)) {
+            name.startsWith(databaseName)) {
                 // can't always delete the files, they may still be open
                 FileUtils.tryDelete(name);
             }
@@ -1613,14 +1613,14 @@ public final class Database implements DataHandler, CastDataProvider {
      */
     public Table getDependentTable(SchemaObject obj, Table except) {
         switch (obj.getType()) {
-        case DbObject.COMMENT:
-        case DbObject.CONSTRAINT:
-        case DbObject.INDEX:
-        case DbObject.RIGHT:
-        case DbObject.TRIGGER:
-        case DbObject.USER:
-            return null;
-        default:
+            case DbObject.COMMENT:
+            case DbObject.CONSTRAINT:
+            case DbObject.INDEX:
+            case DbObject.RIGHT:
+            case DbObject.TRIGGER:
+            case DbObject.USER:
+                return null;
+            default:
         }
         HashSet<DbObject> set = new HashSet<>();
         for (Schema schema : schemas.values()) {
@@ -1645,7 +1645,7 @@ public final class Database implements DataHandler, CastDataProvider {
      * @param obj the object to be removed
      */
     public void removeSchemaObject(SessionLocal session,
-            SchemaObject obj) {
+    SchemaObject obj) {
         int type = obj.getType();
         if (type == DbObject.TABLE_OR_VIEW) {
             Table table = (Table) obj;
@@ -1828,7 +1828,7 @@ public final class Database implements DataHandler, CastDataProvider {
 
     public Throwable getBackgroundException() {
         MVStoreException exception = store.getMvStore().getPanicException();
-        if(exception != null) {
+        if (exception != null) {
             return exception;
         }
         return backgroundException.getAndSet(null);
@@ -1859,7 +1859,7 @@ public final class Database implements DataHandler, CastDataProvider {
         } else {
             try {
                 eventListener = (DatabaseEventListener)
-                        JdbcUtils.loadUserClass(className).getDeclaredConstructor().newInstance();
+                JdbcUtils.loadUserClass(className).getDeclaredConstructor().newInstance();
                 String url = databaseURL;
                 if (cipher != null) {
                     url += ";CIPHER=" + cipher;
@@ -1867,8 +1867,8 @@ public final class Database implements DataHandler, CastDataProvider {
                 eventListener.init(url);
             } catch (Throwable e) {
                 throw DbException.get(
-                        ErrorCode.ERROR_SETTING_DATABASE_EVENT_LISTENER_2, e,
-                        className, e.toString());
+                ErrorCode.ERROR_SETTING_DATABASE_EVENT_LISTENER_2, e,
+                className, e.toString());
             }
         }
     }
@@ -1930,15 +1930,15 @@ public final class Database implements DataHandler, CastDataProvider {
 
     public void setLockMode(int lockMode) {
         switch (lockMode) {
-        case Constants.LOCK_MODE_OFF:
-        case Constants.LOCK_MODE_READ_COMMITTED:
-            break;
-        case Constants.LOCK_MODE_TABLE:
-        case Constants.LOCK_MODE_TABLE_GC:
-            lockMode = Constants.LOCK_MODE_READ_COMMITTED;
-            break;
-        default:
-            throw DbException.getInvalidValueException("lock mode", lockMode);
+            case Constants.LOCK_MODE_OFF:
+            case Constants.LOCK_MODE_READ_COMMITTED:
+                break;
+            case Constants.LOCK_MODE_TABLE:
+            case Constants.LOCK_MODE_TABLE_GC:
+                lockMode = Constants.LOCK_MODE_READ_COMMITTED;
+                break;
+            default:
+                throw DbException.getInvalidValueException("lock mode", lockMode);
         }
         this.lockMode = lockMode;
     }
@@ -2104,7 +2104,7 @@ public final class Database implements DataHandler, CastDataProvider {
     }
 
     public void setMaxOperationMemory(int maxOperationMemory) {
-        this.maxOperationMemory  = maxOperationMemory;
+        this.maxOperationMemory = maxOperationMemory;
     }
 
     public int getMaxOperationMemory() {
@@ -2125,7 +2125,7 @@ public final class Database implements DataHandler, CastDataProvider {
      */
     public boolean setExclusiveSession(SessionLocal session, boolean closeOthers) {
         if (exclusiveSession.get() != session &&
-                !exclusiveSession.compareAndSet(null, session)) {
+        !exclusiveSession.compareAndSet(null, session)) {
             return false;
         }
         if (closeOthers) {
@@ -2143,7 +2143,7 @@ public final class Database implements DataHandler, CastDataProvider {
      */
     public boolean unsetExclusiveSession(SessionLocal session) {
         return exclusiveSession.get() == null
-            || exclusiveSession.compareAndSet(session, null);
+        || exclusiveSession.compareAndSet(session, null);
     }
 
     @Override
@@ -2184,12 +2184,12 @@ public final class Database implements DataHandler, CastDataProvider {
      * @return the connection
      */
     public TableLinkConnection getLinkConnection(String driver, String url,
-            String user, String password) {
+    String user, String password) {
         if (linkConnections == null) {
             linkConnections = new HashMap<>();
         }
         return TableLinkConnection.open(linkConnections, driver, url, user,
-                password, dbSettings.shareLinkedConnections);
+        password, dbSettings.shareLinkedConnections);
     }
 
     @Override
@@ -2231,7 +2231,7 @@ public final class Database implements DataHandler, CastDataProvider {
                 }
                 // exclude the LOB_MAP that the Recover tool creates
                 if (schema.getId() == Constants.INFORMATION_SCHEMA_ID
-                        && table.getName().equalsIgnoreCase("LOB_BLOCKS")) {
+                && table.getName().equalsIgnoreCase("LOB_BLOCKS")) {
                     continue;
                 }
                 return table;
@@ -2312,7 +2312,7 @@ public final class Database implements DataHandler, CastDataProvider {
      */
     public <V> HashMap<String, V> newStringMap(int initialCapacity) {
         return dbSettings.caseInsensitiveIdentifiers ? new CaseInsensitiveMap<>(initialCapacity)
-                : new HashMap<>(initialCapacity);
+        : new HashMap<>(initialCapacity);
     }
 
     /**
@@ -2324,7 +2324,7 @@ public final class Database implements DataHandler, CastDataProvider {
      */
     public <V> ConcurrentHashMap<String, V> newConcurrentStringMap() {
         return dbSettings.caseInsensitiveIdentifiers ? new CaseInsensitiveConcurrentMap<>()
-                : new ConcurrentHashMap<>();
+        : new ConcurrentHashMap<>();
     }
 
     /**
@@ -2403,10 +2403,10 @@ public final class Database implements DataHandler, CastDataProvider {
             if (serializerName != null) {
                 serializerName = serializerName.trim();
                 if (!serializerName.isEmpty() &&
-                        !serializerName.equals("null")) {
+                !serializerName.equals("null")) {
                     try {
                         javaObjectSerializer = (JavaObjectSerializer)
-                                JdbcUtils.loadUserClass(serializerName).getDeclaredConstructor().newInstance();
+                        JdbcUtils.loadUserClass(serializerName).getDeclaredConstructor().newInstance();
                     } catch (Exception e) {
                         throw DbException.convert(e);
                     }

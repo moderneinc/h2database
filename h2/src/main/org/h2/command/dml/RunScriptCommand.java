@@ -107,7 +107,7 @@ public class RunScriptCommand extends ScriptBase {
                 int idx = sql.indexOf(", NULL, '");
                 if (idx >= 0) {
                     sql = new StringBuilder(sql.length() + 1).append(sql, 0, idx + 8).append("X'")
-                            .append(sql, idx + 9, sql.length()).toString();
+                    .append(sql, idx + 9, sql.length()).toString();
                 }
             }
         }

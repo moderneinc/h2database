@@ -43,7 +43,7 @@ public class TestLocale extends TestDb {
             // not "I"
             Locale.setDefault(new Locale("tr"));
             stat.execute("create table test(I1 int, i2 int, b int, c int, d int) " +
-                    "as select 1, 1, 1, 1, 1");
+            "as select 1, 1, 1, 1, 1");
             ResultSet rs = stat.executeQuery("select * from test");
             rs.next();
             rs.getString("I1");
@@ -67,7 +67,7 @@ public class TestLocale extends TestDb {
             // the imperial japanese calendar
             Locale.setDefault(new Locale("ja", "JP", "JP"));
             stat.execute("CREATE TABLE test(d TIMESTAMP, dz TIMESTAMP WITH TIME ZONE) " +
-                    "as select '2017-12-03T00:00:00Z', '2017-12-03T00:00:00Z'");
+            "as select '2017-12-03T00:00:00Z', '2017-12-03T00:00:00Z'");
             ResultSet rs = stat.executeQuery("select YEAR(d) y, YEAR(dz) yz from test");
             rs.next();
             assertEquals(2017, rs.getInt("y"));
@@ -75,7 +75,7 @@ public class TestLocale extends TestDb {
             stat.execute("drop table test");
 
             rs = stat.executeQuery(
-                    "CALL FORMATDATETIME(TIMESTAMP '2001-02-03 04:05:06', 'yyyy-MM-dd HH:mm:ss', 'en')");
+            "CALL FORMATDATETIME(TIMESTAMP '2001-02-03 04:05:06', 'yyyy-MM-dd HH:mm:ss', 'en')");
             rs.next();
             assertEquals("2001-02-03 04:05:06", rs.getString(1));
 

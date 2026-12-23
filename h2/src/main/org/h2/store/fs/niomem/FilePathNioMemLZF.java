@@ -19,7 +19,7 @@ public class FilePathNioMemLZF extends FilePathNioMem {
     public FilePathNioMem getPath(String path) {
         if (!path.startsWith(getScheme())) {
             throw new IllegalArgumentException(path +
-                    " doesn't start with " + getScheme());
+            " doesn't start with " + getScheme());
         }
         int idx1 = path.indexOf(':');
         int idx2 = path.lastIndexOf(':');

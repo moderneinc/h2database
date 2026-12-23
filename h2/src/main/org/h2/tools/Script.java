@@ -111,7 +111,7 @@ public class Script extends Tool {
      * @throws SQLException on failure
      */
     public static void process(String url, String user, String password, String fileName, String options1,
-            String options2) throws SQLException {
+    String options2) throws SQLException {
         try (Connection conn = JdbcUtils.getConnection(null, url, user, password)) {
             process(conn, fileName, options1, options2);
         }
@@ -128,7 +128,7 @@ public class Script extends Tool {
      * @throws SQLException on failure
      */
     public static void process(Connection conn,
-            String fileName, String options1, String options2) throws SQLException {
+    String fileName, String options1, String options2) throws SQLException {
 
         try (Statement stat = conn.createStatement()) {
             String sql = "SCRIPT " + options1 + " TO '" + fileName + "' " + options2;

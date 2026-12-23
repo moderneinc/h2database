@@ -68,7 +68,7 @@ public class TestOpenClose extends TestDb {
         Connection conn;
         conn = getConnection("jdbc:h2:" + getBaseDir() + "/openClose;FILE_LOCK=FS");
         assertThrows(ErrorCode.DATABASE_ALREADY_OPEN_1,
-                () -> getConnection("jdbc:h2:" + getBaseDir() + "/openClose;FILE_LOCK=FS;OPEN_NEW=TRUE"));
+        () -> getConnection("jdbc:h2:" + getBaseDir() + "/openClose;FILE_LOCK=FS;OPEN_NEW=TRUE"));
         conn.close();
     }
 
@@ -82,9 +82,9 @@ public class TestOpenClose extends TestDb {
         String url = getURL("jdbc:h2:split:18:" + getBaseDir() + "/openClose2", true);
         conn = DriverManager.getConnection(url);
         conn.createStatement().execute("create table test(id int, name varchar) " +
-                "as select 1, space(1000000)");
+        "as select 1, space(1000000)");
         conn.close();
-        FileChannel c = FileUtils.open(fn+".1.part", "rw");
+        FileChannel c = FileUtils.open(fn + ".1.part", "rw");
         c.position(c.size() * 2 - 1);
         c.write(ByteBuffer.wrap(new byte[1]));
         c.close();
@@ -147,14 +147,14 @@ public class TestOpenClose extends TestDb {
         // Create a table, inserting a lot of data to end up with young (current time - creation time < retention time)
         // dead chunks in the database file
         stat.execute("CREATE TABLE BIG_TABLE(ID BIGINT NOT NULL, GROUP_ID BIGINT, CREATION_DATE TIMESTAMP, " +
-                "HASH_DATA CHARACTER VARYING, VERSION BIGINT NOT NULL)");
+        "HASH_DATA CHARACTER VARYING, VERSION BIGINT NOT NULL)");
         stat.execute("ALTER TABLE BIG_TABLE ADD CONSTRAINT CONSTRAINT_PK PRIMARY KEY(ID)");
-        for (int i = 0; i < 1_000_000;) {
+        for (int i = 0; i < 1_000_000; ) {
             stat.execute(String.format("INSERT INTO BIG_TABLE VALUES (%s, %s, TIMESTAMP '2024-06-14 10:00:00.000'," +
-                    "'y4TMhpkNcw566aUxHtQGL8Hj6rEK8NNyDxZ2hV6HjNbJEHXKwszmyVVi4VI=', 1)", i++, i % 10));
+            "'y4TMhpkNcw566aUxHtQGL8Hj6rEK8NNyDxZ2hV6HjNbJEHXKwszmyVVi4VI=', 1)", i++, i % 10));
         }
         stat.execute("CREATE INDEX IDX_BIG_TABLE_HASH_GROUP ON BIG_TABLE("
-                + "HASH_DATA NULLS FIRST, GROUP_ID NULLS FIRST)");
+        + "HASH_DATA NULLS FIRST, GROUP_ID NULLS FIRST)");
         stat.execute("CREATE INDEX IDX_BIG_TABLE_CREATION_DATA ON BIG_TABLE(CREATION_DATE NULLS FIRST)");
 
         try {
@@ -189,14 +189,14 @@ public class TestOpenClose extends TestDb {
         deleteDb("openClose");
         String user = getUser(), password = getPassword();
         String url = getURL("openClose;DATABASE_EVENT_LISTENER='" +
-                MyDatabaseEventListener.class.getName() + "'", true);
+        MyDatabaseEventListener.class.getName() + "'", true);
         Connection conn = DriverManager.getConnection(url, user, password);
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID IDENTITY, NAME VARCHAR)");
         stat.execute("SET MAX_MEMORY_UNDO 100000");
         stat.execute("CREATE INDEX IDXNAME ON TEST(NAME)");
         stat.execute("INSERT INTO TEST SELECT X, X || ' Data' " +
-                "FROM SYSTEM_RANGE(1, 1000)");
+        "FROM SYSTEM_RANGE(1, 1000)");
         stat.close();
         conn.close();
         conn = DriverManager.getConnection(url, user, password);
@@ -228,7 +228,7 @@ public class TestOpenClose extends TestDb {
         Connection conn = DriverManager.getConnection(url, user, password);
         conn.createStatement().execute("drop table employee if exists");
         conn.createStatement().execute(
-                "create table employee(id int primary key, name varchar, salary int)");
+        "create table employee(id int primary key, name varchar, salary int)");
         conn.close();
         // previously using getSize(200, 1000);
         // but for Ubuntu, the default ulimit is 1024,
@@ -241,7 +241,7 @@ public class TestOpenClose extends TestDb {
                 public void call() throws SQLException {
                     Connection c = DriverManager.getConnection(url, user, password);
                     PreparedStatement prep = c
-                            .prepareStatement("insert into employee values(?, ?, 0)");
+                    .prepareStatement("insert into employee values(?, ?, 0)");
                     int id = getNextId();
                     prep.setInt(1, id);
                     prep.setString(2, "employee " + id);
@@ -259,7 +259,7 @@ public class TestOpenClose extends TestDb {
         }
         conn = DriverManager.getConnection(url, user, password);
         ResultSet rs = conn.createStatement().executeQuery(
-                "select count(*) from employee");
+        "select count(*) from employee");
         rs.next();
         assertEquals(len, rs.getInt(1));
         conn.close();
@@ -274,7 +274,7 @@ public class TestOpenClose extends TestDb {
         Files.createFile(old);
         try {
             assertThrows(ErrorCode.FILE_VERSION_ERROR_1,
-                    () -> DriverManager.getConnection("jdbc:h2:" + getBaseDir() + "/db"));
+            () -> DriverManager.getConnection("jdbc:h2:" + getBaseDir() + "/db"));
         } finally {
             Files.deleteIfExists(old);
         }
@@ -295,25 +295,25 @@ public class TestOpenClose extends TestDb {
         public void setProgress(int state, String name, long current, long max) {
             String stateName;
             switch (state) {
-            case STATE_SCAN_FILE:
-                stateName = "Scan " + name + " " + current + "/" + max;
-                if (current > 0) {
-                    throw new AssertionError("unexpected: " + stateName);
-                }
-                break;
-            case STATE_STATEMENT_START:
-                break;
-            case STATE_CREATE_INDEX:
-                stateName = "Create Index " + name + " " + current + "/" + max;
-                if (!"SYS:SYS_ID".equals(name)) {
-                    throw new AssertionError("unexpected: " + stateName);
-                }
-                break;
-            case STATE_RECOVER:
-                stateName = "Recover " + current + "/" + max;
-                break;
-            default:
-                stateName = "?";
+                case STATE_SCAN_FILE:
+                    stateName = "Scan " + name + " " + current + "/" + max;
+                    if (current > 0) {
+                        throw new AssertionError("unexpected: " + stateName);
+                    }
+                    break;
+                case STATE_STATEMENT_START:
+                    break;
+                case STATE_CREATE_INDEX:
+                    stateName = "Create Index " + name + " " + current + "/" + max;
+                    if (!"SYS:SYS_ID".equals(name)) {
+                        throw new AssertionError("unexpected: " + stateName);
+                    }
+                    break;
+                case STATE_RECOVER:
+                    stateName = "Recover " + current + "/" + max;
+                    break;
+                default:
+                    stateName = "?";
             }
             // System.out.println(": " + stateName);
         }

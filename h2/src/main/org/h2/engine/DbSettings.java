@@ -127,7 +127,7 @@ public class DbSettings extends SettingsBase {
      * FTL_SEARCH). This value is used by the optimizer.
      */
     public final int estimatedFunctionTableRows = get(
-            "ESTIMATED_FUNCTION_TABLE_ROWS", 1000);
+    "ESTIMATED_FUNCTION_TABLE_ROWS", 1000);
 
     /**
      * Database setting <code>LOB_TIMEOUT</code> (default: 300000,
@@ -172,7 +172,7 @@ public class DbSettings extends SettingsBase {
      * Optimize subqueries that are not dependent on the outer query.
      */
     public final boolean optimizeEvaluatableSubqueries = get(
-            "OPTIMIZE_EVALUATABLE_SUBQUERIES", true);
+    "OPTIMIZE_EVALUATABLE_SUBQUERIES", true);
 
     /**
      * Database setting <code>OPTIMIZE_INSERT_FROM_SELECT</code>
@@ -181,7 +181,7 @@ public class DbSettings extends SettingsBase {
      * This also applies to create table as select.
      */
     public final boolean optimizeInsertFromSelect = get(
-            "OPTIMIZE_INSERT_FROM_SELECT", true);
+    "OPTIMIZE_INSERT_FROM_SELECT", true);
 
     /**
      * Database setting <code>OPTIMIZE_IN_LIST</code> (default: true).
@@ -251,7 +251,7 @@ public class DbSettings extends SettingsBase {
      * database.
      */
     public final boolean shareLinkedConnections = get(
-            "SHARE_LINKED_CONNECTIONS", true);
+    "SHARE_LINKED_CONNECTIONS", true);
 
     /**
      * Database setting <code>DEFAULT_TABLE_ENGINE</code>
@@ -297,7 +297,7 @@ public class DbSettings extends SettingsBase {
         if (lower && upper) {
             if (upperSet) {
                 throw DbException.get(ErrorCode.UNSUPPORTED_SETTING_COMBINATION,
-                        "DATABASE_TO_LOWER & DATABASE_TO_UPPER");
+                "DATABASE_TO_LOWER & DATABASE_TO_UPPER");
             }
             upper = false;
         }

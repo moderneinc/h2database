@@ -75,14 +75,14 @@ public class TestRights extends TestDb {
             stat = conn.createStatement();
             stat.execute("create user test password 'test'");
             stat.execute("create linked table test" +
-                    "(null, 'jdbc:h2:mem:', 'sa', 'sa', 'DUAL')");
+            "(null, 'jdbc:h2:mem:', 'sa', 'sa', 'DUAL')");
             // password is invisible to non-admin
             Connection conn2 = getConnection(
-                    "rights", "test", getPassword("test"));
+            "rights", "test", getPassword("test"));
             Statement stat2 = conn2.createStatement();
             ResultSet rs = stat2.executeQuery(
-                    "select * from information_schema.tables " +
-                    "where table_name = 'TEST'");
+            "select * from information_schema.tables " +
+            "where table_name = 'TEST'");
             assertTrue(rs.next());
             ResultSetMetaData meta = rs.getMetaData();
             for (int i = 1; i <= meta.getColumnCount(); i++) {
@@ -92,8 +92,8 @@ public class TestRights extends TestDb {
             conn2.close();
             // password is visible to admin
             rs = stat.executeQuery(
-                    "select * from information_schema.tables " +
-                    "where table_name = 'TEST'");
+            "select * from information_schema.tables " +
+            "where table_name = 'TEST'");
             assertTrue(rs.next());
             meta = rs.getMetaData();
             boolean foundPassword = false;
@@ -118,12 +118,12 @@ public class TestRights extends TestDb {
         stat.execute("create table test(id int)");
         stat.execute("grant select on test to new_role");
         ResultSet rs = stat.executeQuery(
-                "select * from information_schema.table_privileges");
+        "select * from information_schema.table_privileges");
         assertTrue(rs.next());
         assertFalse(rs.next());
         stat.execute("grant insert on test to new_role");
         rs = stat.executeQuery(
-                "select * from information_schema.table_privileges");
+        "select * from information_schema.table_privileges");
         assertTrue(rs.next());
         assertTrue(rs.next());
         assertFalse(rs.next());
@@ -207,13 +207,13 @@ public class TestRights extends TestDb {
 
         // Must not proceed
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "insert into test1 values (2)");
+        stat, "insert into test1 values (2)");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "insert into test2 values (2)");
+        stat, "insert into test2 values (2)");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "insert into test3 values (2)");
+        stat, "insert into test3 values (2)");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "insert into test4 values (2)");
+        stat, "insert into test4 values (2)");
 
         // Test with role
         statAdmin.execute("create role test_role");
@@ -231,15 +231,15 @@ public class TestRights extends TestDb {
 
         // Must not proceed
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "select * from test1");
+        stat, "select * from test1");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "select * from test2");
+        stat, "select * from test2");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "select * from test3");
+        stat, "select * from test3");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "select * from test4");
+        stat, "select * from test4");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1,
-                stat, "select * from test5");
+        stat, "select * from test5");
 
         conn.close();
         connAdmin.close();
@@ -252,11 +252,11 @@ public class TestRights extends TestDb {
         }
         deleteDb("rights");
         Connection conn = getConnection(
-                    "rights;MODE=MYSQL");
+        "rights;MODE=MYSQL");
         stat = conn.createStatement();
         stat.execute("create user test password 'test'");
         Connection conn2 = getConnection(
-                    "rights;MODE=MYSQL", "test", getPassword("test"));
+        "rights;MODE=MYSQL", "test", getPassword("test"));
         conn2.close();
         conn.close();
         if (config.memory) {
@@ -293,17 +293,17 @@ public class TestRights extends TestDb {
 
         DatabaseMetaData meta = conn2.getMetaData();
         ResultSet rs;
-        rs = meta.getTables(null, "PUBLIC", "%", new String[]{"TABLE", "VIEW", "SEQUENCE"});
+        rs = meta.getTables(null, "PUBLIC", "%", new String[] { "TABLE", "VIEW", "SEQUENCE" });
         assertTrue(rs.next());
         assertTrue(rs.next());
         assertFalse(rs.next());
         for (String s : new String[] {
-                "information_schema.settings where setting_name='property.java.runtime.version'",
-                "information_schema.users where user_name='SA'",
-                "information_schema.roles",
-                "information_schema.rights",
-                "information_schema.sessions where user_name='SA'"
-                }) {
+        "information_schema.settings where setting_name='property.java.runtime.version'",
+        "information_schema.users where user_name='SA'",
+        "information_schema.roles",
+        "information_schema.rights",
+        "information_schema.sessions where user_name='SA'"
+        }) {
             rs = stat2.executeQuery("select * from " + s);
             assertFalse(rs.next());
             rs = stat.executeQuery("select * from " + s);
@@ -312,13 +312,14 @@ public class TestRights extends TestDb {
         conn2.close();
         conn.close();
     }
+
     private void testDropOwnUser() throws SQLException {
         deleteDb("rights");
         String user = getUser().toUpperCase();
         Connection conn = getConnection("rights");
         stat = conn.createStatement();
         assertThrows(ErrorCode.CANNOT_DROP_CURRENT_USER, stat).
-                execute("DROP USER " + user);
+        execute("DROP USER " + user);
         stat.execute("CREATE USER TEST PASSWORD 'TEST' ADMIN");
         stat.execute("DROP USER " + user);
         conn.close();
@@ -352,7 +353,7 @@ public class TestRights extends TestDb {
         stat.execute("GRANT ALL ON TABLE TEST TO TEST");
         Connection conn2 = getConnection("rights", "TEST", getPassword("TEST"));
         DatabaseMetaData meta = conn2.getMetaData();
-        meta.getTables(null, null, "%", new String[]{"TABLE", "VIEW", "SEQUENCE"});
+        meta.getTables(null, null, "%", new String[] { "TABLE", "VIEW", "SEQUENCE" });
         conn2.close();
         conn.close();
     }
@@ -366,7 +367,7 @@ public class TestRights extends TestDb {
         Connection conn2 = getConnection("rights", "READER", getPassword("READER"));
         Statement stat2 = conn2.createStatement();
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat2).
-                execute("SELECT * FROM TEST");
+        execute("SELECT * FROM TEST");
         stat2.execute("CREATE LOCAL TEMPORARY TABLE IF NOT EXISTS MY_TEST(ID INT)");
         stat2.execute("INSERT INTO MY_TEST VALUES(1)");
         stat2.execute("SELECT * FROM MY_TEST");
@@ -391,7 +392,7 @@ public class TestRights extends TestDb {
         stat = conn.createStatement();
         stat.execute("select * from b.test");
         assertThrows(ErrorCode.CANNOT_DROP_2, stat).
-                execute("drop user test1");
+        execute("drop user test1");
         stat.execute("drop schema b cascade");
         stat.execute("drop user test1");
         conn.close();
@@ -415,13 +416,13 @@ public class TestRights extends TestDb {
 
         executeSuccess("CREATE SCHEMA SCHEMA_RIGHT_TEST");
         executeSuccess("ALTER SCHEMA SCHEMA_RIGHT_TEST " +
-                "RENAME TO SCHEMA_RIGHT_TEST_RENAMED");
+        "RENAME TO SCHEMA_RIGHT_TEST_RENAMED");
         executeSuccess("DROP SCHEMA SCHEMA_RIGHT_TEST_RENAMED");
 
         /* create this for tests below */
         executeSuccess("CREATE SCHEMA SCHEMA_RIGHT_TEST_EXISTS");
         executeSuccess("CREATE TABLE SCHEMA_RIGHT_TEST_EXISTS.TEST_EXISTS" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR)");
+        "(ID INT PRIMARY KEY, NAME VARCHAR)");
         conn.close();
 
         String url = "rights";
@@ -430,11 +431,11 @@ public class TestRights extends TestDb {
         conn = getConnection(url, "SCHEMA_CREATOR", getPassword("xyz"));
         stat = conn.createStatement();
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).execute(
-                "CREATE SCHEMA SCHEMA_RIGHT_TEST_WILL_FAIL");
+        "CREATE SCHEMA SCHEMA_RIGHT_TEST_WILL_FAIL");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).execute(
-                "ALTER SCHEMA SCHEMA_RIGHT_TEST_EXISTS RENAME TO SCHEMA_RIGHT_TEST_WILL_FAIL");
+        "ALTER SCHEMA SCHEMA_RIGHT_TEST_EXISTS RENAME TO SCHEMA_RIGHT_TEST_WILL_FAIL");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).execute(
-                "DROP SCHEMA SCHEMA_RIGHT_TEST_EXISTS");
+        "DROP SCHEMA SCHEMA_RIGHT_TEST_EXISTS");
         conn.close();
 
         // grant the right
@@ -477,18 +478,18 @@ public class TestRights extends TestDb {
         conn = getConnection(url, "SCHEMA_CREATOR", getPassword("xyz"));
         stat = conn.createStatement();
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-            execute("CREATE SCHEMA SCHEMA_RIGHT_TEST");
+        execute("CREATE SCHEMA SCHEMA_RIGHT_TEST");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-            execute("ALTER SCHEMA SCHEMA_RIGHT_TEST_EXISTS " +
-                    "RENAME TO SCHEMA_RIGHT_TEST_RENAMED");
+        execute("ALTER SCHEMA SCHEMA_RIGHT_TEST_EXISTS " +
+        "RENAME TO SCHEMA_RIGHT_TEST_RENAMED");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).
-            execute("DROP SCHEMA SCHEMA_RIGHT_TEST_EXISTS");
+        execute("DROP SCHEMA SCHEMA_RIGHT_TEST_EXISTS");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).
         execute("CREATE TABLE SCHEMA_RIGHT_TEST_EXISTS.TEST" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR)");
+        "(ID INT PRIMARY KEY, NAME VARCHAR)");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).
         execute("INSERT INTO  SCHEMA_RIGHT_TEST_EXISTS.TEST_EXISTS " +
-                "(ID, NAME) VALUES (42, 'Adams')");
+        "(ID, NAME) VALUES (42, 'Adams')");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).
         execute("UPDATE SCHEMA_RIGHT_TEST_EXISTS.TEST_EXISTS Set NAME = 'Douglas'");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).
@@ -567,7 +568,7 @@ public class TestRights extends TestDb {
         executeSuccess("CREATE USER PASS_READER PASSWORD 'abc'");
         executeSuccess("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         executeSuccess("CREATE TABLE PASS(ID INT PRIMARY KEY, " +
-                "NAME VARCHAR, PASSWORD VARCHAR)");
+        "NAME VARCHAR, PASSWORD VARCHAR)");
         executeSuccess("CREATE VIEW PASS_NAME AS SELECT ID, NAME FROM PASS");
         executeSuccess("GRANT SELECT ON PASS_NAME TO PASS_READER");
         executeSuccess("GRANT SELECT, INSERT, UPDATE ON TEST TO PASS_READER");
@@ -587,9 +588,9 @@ public class TestRights extends TestDb {
         executeError("DELETE FROM TEST WHERE NAME=(SELECT PASSWORD FROM PASS)");
         executeError("SELECT * FROM (SELECT * FROM PASS)");
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat).
-                execute("CREATE VIEW X AS SELECT * FROM PASS_READER");
+        execute("CREATE VIEW X AS SELECT * FROM PASS_READER");
         assertThrows(ErrorCode.NOT_ENOUGH_RIGHTS_FOR_1, stat).
-                execute("CREATE VIEW X AS SELECT * FROM PASS_NAME");
+        execute("CREATE VIEW X AS SELECT * FROM PASS_NAME");
         conn.close();
 
         conn = getConnection("rights");
@@ -610,7 +611,7 @@ public class TestRights extends TestDb {
         executeSuccess("GRANT UPDATE ON ROLE_TABLE TO TEST_ROLE");
         executeSuccess("REVOKE UPDATE ON ROLE_TABLE FROM TEST_ROLE");
         assertThrows(ErrorCode.ROLES_AND_RIGHT_CANNOT_BE_MIXED, stat).
-                execute("REVOKE SELECT, SUB1 ON ROLE_TABLE FROM TEST_ROLE");
+        execute("REVOKE SELECT, SUB1 ON ROLE_TABLE FROM TEST_ROLE");
         executeSuccess("GRANT TEST_ROLE TO TEST");
         executeSuccess("GRANT SELECT ON PUB_TABLE TO PUBLIC");
         executeSuccess("GRANT SELECT ON TEST TO TEST");
@@ -626,7 +627,7 @@ public class TestRights extends TestDb {
         executeSuccess("CREATE USER TEST2 PASSWORD 'def' ADMIN");
         executeSuccess("ALTER USER TEST ADMIN FALSE");
         executeSuccess("SCRIPT TO '" + getBaseDir() +
-                    "/rights.sql' CIPHER AES PASSWORD 'test'");
+        "/rights.sql' CIPHER AES PASSWORD 'test'");
         conn.close();
 
         try {
@@ -651,7 +652,7 @@ public class TestRights extends TestDb {
         stat = conn.createStatement();
 
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("SET DEFAULT_TABLE_TYPE MEMORY");
+        execute("SET DEFAULT_TABLE_TYPE MEMORY");
 
         executeSuccess("SELECT * FROM TEST");
         executeSuccess("SELECT * FROM SYSTEM_RANGE(1,2)");
@@ -669,18 +670,18 @@ public class TestRights extends TestDb {
         executeError("UPDATE SUB_TABLE SET ID=0");
 
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("CREATE USER TEST3 PASSWORD 'def'");
+        execute("CREATE USER TEST3 PASSWORD 'def'");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("ALTER USER TEST2 ADMIN FALSE");
+        execute("ALTER USER TEST2 ADMIN FALSE");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("ALTER USER TEST2 SET PASSWORD 'ghi'");
+        execute("ALTER USER TEST2 SET PASSWORD 'ghi'");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("ALTER USER TEST2 RENAME TO TEST_X");
+        execute("ALTER USER TEST2 RENAME TO TEST_X");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("ALTER USER TEST RENAME TO TEST_X");
+        execute("ALTER USER TEST RENAME TO TEST_X");
         executeSuccess("ALTER USER TEST SET PASSWORD 'ghi'");
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, stat).
-                execute("DROP USER TEST2");
+        execute("DROP USER TEST2");
 
         conn.close();
         conn = getConnection("rights");
@@ -708,7 +709,7 @@ public class TestRights extends TestDb {
         executeSuccess("SET DEFAULT_TABLE_TYPE " + type);
         executeSuccess("CREATE TABLE TEST(ID INT)");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT STORAGE_TYPE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='TEST'");
+        "SELECT STORAGE_TYPE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='TEST'");
         rs.next();
         assertEquals(type, rs.getString(1));
         executeSuccess("DROP TABLE TEST");
@@ -756,7 +757,7 @@ public class TestRights extends TestDb {
     }
 
     private void testSchemaOwner(Statement statAdmin, Statement statSchemaAdmin, Statement statSchemaOwner,
-            Statement statOther, String authorization) throws SQLException {
+    Statement statOther, String authorization) throws SQLException {
         executeSuccessErrorAdmin(statSchemaAdmin, statSchemaOwner, "CREATE SCHEMA S AUTHORIZATION " + authorization);
         executeSuccessError(statSchemaOwner, statOther, "CREATE DOMAIN S.D INT");
         executeSuccessError(statSchemaOwner, statOther, "ALTER DOMAIN S.D ADD CONSTRAINT S.D_C CHECK (VALUE > 0)");
@@ -768,7 +769,7 @@ public class TestRights extends TestDb {
         executeSuccessErrorAdmin(statAdmin, statSchemaAdmin, "CREATE ALIAS S.F FOR 'java.lang.Math.max(long,long)'");
         executeSuccessError(statSchemaOwner, statOther, "DROP ALIAS S.F");
         executeSuccessErrorAdmin(statAdmin, statSchemaAdmin,
-                "CREATE AGGREGATE S.A FOR \'" + TestFunctions.MedianStringType.class.getName() + '\'');
+        "CREATE AGGREGATE S.A FOR \'" + TestFunctions.MedianStringType.class.getName() + '\'');
         executeSuccessError(statSchemaOwner, statOther, "DROP AGGREGATE S.A");
         executeSuccessError(statSchemaOwner, statOther, "CREATE SEQUENCE S.S");
         executeSuccessError(statSchemaOwner, statOther, "ALTER SEQUENCE S.S RESTART WITH 2");
@@ -785,7 +786,7 @@ public class TestRights extends TestDb {
         executeSuccessError(statSchemaOwner, statOther, "ALTER INDEX S.I RENAME TO S.I2");
         executeSuccessError(statSchemaOwner, statOther, "DROP INDEX S.I2");
         executeSuccessErrorAdmin(statAdmin, statSchemaAdmin,
-                "CREATE TRIGGER S.G BEFORE INSERT ON S.T FOR EACH ROW CALL \'" + TestTrigger.class.getName() + '\'');
+        "CREATE TRIGGER S.G BEFORE INSERT ON S.T FOR EACH ROW CALL \'" + TestTrigger.class.getName() + '\'');
         executeSuccessError(statSchemaOwner, statOther, "DROP TRIGGER S.G");
         executeSuccessError(statSchemaOwner, statOther, "GRANT SELECT ON S.T TO OTHER");
         executeSuccessError(statSchemaOwner, statOther, "REVOKE SELECT ON S.T FROM OTHER");

@@ -53,7 +53,7 @@ public abstract class Tool {
      * @throws SQLException on failure
      */
     protected SQLException showUsageAndThrowUnsupportedOption(String option)
-            throws SQLException {
+    throws SQLException {
         showUsage();
         throw throwUnsupportedOption(option);
     }
@@ -66,9 +66,9 @@ public abstract class Tool {
      * @throws SQLException on failure
      */
     protected SQLException throwUnsupportedOption(String option)
-            throws SQLException {
+    throws SQLException {
         throw DbException.getJdbcSQLException(
-                ErrorCode.FEATURE_NOT_SUPPORTED_1, option);
+        ErrorCode.FEATURE_NOT_SUPPORTED_1, option);
     }
 
     /**
@@ -112,10 +112,10 @@ public abstract class Tool {
         }
         String className = getMainClassName();
         out.println(resources.get(className));
-        out.println("Usage: java "+getClass().getName() + " <options>");
+        out.println("Usage: java " + getClass().getName() + " <options>");
         out.println(resources.get(className + ".main"));
         out.println("See also https://h2database.com/javadoc/" +
-                className.replace('.', '/') + ".html");
+        className.replace('.', '/') + ".html");
     }
 
     /**
@@ -141,7 +141,7 @@ public abstract class Tool {
             return true;
         } else if (arg.startsWith(option)) {
             throw DbException.getUnsupportedException(
-                    "expected: " + option + " got: " + arg);
+            "expected: " + option + " got: " + arg);
         }
         return false;
     }

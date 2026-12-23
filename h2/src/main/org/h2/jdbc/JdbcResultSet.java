@@ -92,7 +92,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
     private final CommandInterface command;
 
     public JdbcResultSet(JdbcConnection conn, JdbcStatement stat, CommandInterface command, ResultInterface result,
-            int id, boolean scrollable, boolean updatable, boolean triggerUpdatable) {
+    int id, boolean scrollable, boolean updatable, boolean triggerUpdatable) {
         setTrace(conn.getSession().getTrace(), TraceObject.RESULT_SET, id);
         this.conn = conn;
         this.stat = stat;
@@ -105,8 +105,8 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
     }
 
     JdbcResultSet(JdbcConnection conn, JdbcPreparedStatement preparedStatement, CommandInterface command,
-            ResultInterface result, int id, boolean scrollable, boolean updatable,
-            HashMap<String, Integer> columnLabelMap) {
+    ResultInterface result, int id, boolean scrollable, boolean updatable,
+    HashMap<String, Integer> columnLabelMap) {
         this(conn, preparedStatement, command, result, id, scrollable, updatable, false);
         this.columnLabelMap = columnLabelMap;
         this.preparedStatement = preparedStatement;
@@ -941,7 +941,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
      */
     @Override
     public Object getObject(int columnIndex, Map<String, Class<?>> map)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("map");
     }
 
@@ -951,7 +951,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
      */
     @Override
     public Object getObject(String columnLabel, Map<String, Class<?>> map)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("map");
     }
 
@@ -993,7 +993,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("getDate(" + columnIndex + ", calendar)");
             }
             return LegacyDateTimeUtils.toDate(conn, calendar != null ? calendar.getTimeZone() : null,
-                    get(checkColumnIndex(columnIndex)));
+            get(checkColumnIndex(columnIndex)));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1021,7 +1021,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("getDate(" + quote(columnLabel) + ", calendar)");
             }
             return LegacyDateTimeUtils.toDate(conn, calendar != null ? calendar.getTimeZone() : null,
-                    get(getColumnIndex(columnLabel)));
+            get(getColumnIndex(columnLabel)));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1049,7 +1049,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("getTime(" + columnIndex + ", calendar)");
             }
             return LegacyDateTimeUtils.toTime(conn, calendar != null ? calendar.getTimeZone() : null,
-                    get(checkColumnIndex(columnIndex)));
+            get(checkColumnIndex(columnIndex)));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1077,7 +1077,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("getTime(" + quote(columnLabel) + ", calendar)");
             }
             return LegacyDateTimeUtils.toTime(conn, calendar != null ? calendar.getTimeZone() : null,
-                    get(getColumnIndex(columnLabel)));
+            get(getColumnIndex(columnLabel)));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1105,7 +1105,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("getTimestamp(" + columnIndex + ", calendar)");
             }
             return LegacyDateTimeUtils.toTimestamp(conn, calendar != null ? calendar.getTimeZone() : null,
-                    get(checkColumnIndex(columnIndex)));
+            get(checkColumnIndex(columnIndex)));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1132,7 +1132,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("getTimestamp(" + quote(columnLabel) + ", calendar)");
             }
             return LegacyDateTimeUtils.toTimestamp(conn, calendar != null ? calendar.getTimeZone() : null,
-                    get(getColumnIndex(columnLabel)));
+            get(getColumnIndex(columnLabel)));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1887,7 +1887,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("updateDate(" + columnIndex + ", " + quoteDate(x) + ')');
             }
             update(checkColumnIndex(columnIndex),
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromDate(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromDate(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1913,7 +1913,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("updateDate(" + quote(columnLabel) + ", " + quoteDate(x) + ')');
             }
             update(getColumnIndex(columnLabel),
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromDate(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromDate(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1939,7 +1939,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("updateTime(" + columnIndex + ", " + quoteTime(x) + ')');
             }
             update(checkColumnIndex(columnIndex),
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTime(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTime(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1965,7 +1965,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("updateTime(" + quote(columnLabel) + ", " + quoteTime(x) + ')');
             }
             update(getColumnIndex(columnLabel),
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTime(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTime(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1991,7 +1991,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("updateTimestamp(" + columnIndex + ", " + quoteTimestamp(x) + ')');
             }
             update(checkColumnIndex(columnIndex),
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTimestamp(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTimestamp(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -2017,7 +2017,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
                 debugCode("updateTimestamp(" + quote(columnLabel) + ", " + quoteTimestamp(x) + ')');
             }
             update(getColumnIndex(columnLabel),
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTimestamp(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTimestamp(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -2493,7 +2493,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
         try {
             if (isDebugEnabled()) {
                 debugCode("updateObject(" + columnIndex + ", x, " + DataType.sqlTypeToString(targetSqlType) + ", "
-                        + scaleOrLength + ')');
+                + scaleOrLength + ')');
             }
             update(checkColumnIndex(columnIndex), convertToValue(x, targetSqlType));
         } catch (Exception e) {
@@ -2514,7 +2514,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
         try {
             if (isDebugEnabled()) {
                 debugCode("updateObject(" + quote(columnLabel) + ", x, " + DataType.sqlTypeToString(targetSqlType)
-                        + ')');
+                + ')');
             }
             update(getColumnIndex(columnLabel), convertToValue(x, targetSqlType));
         } catch (Exception e) {
@@ -2533,11 +2533,11 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
      */
     @Override
     public void updateObject(String columnLabel, Object x, SQLType targetSqlType, int scaleOrLength)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("updateObject(" + quote(columnLabel) + ", x, " + DataType.sqlTypeToString(targetSqlType)
-                        + ", " + scaleOrLength + ')');
+                + ", " + scaleOrLength + ')');
             }
             update(getColumnIndex(columnLabel), convertToValue(x, targetSqlType));
         } catch (Exception e) {
@@ -2841,7 +2841,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
 
     private void updateArrayImpl(int columnIndex, Array x) throws SQLException {
         update(columnIndex, x == null ? ValueNull.INSTANCE
-                : ValueToObjectConverter.objectToValue(stat.session, x.getArray(), Value.ARRAY));
+        : ValueToObjectConverter.objectToValue(stat.session, x.getArray(), Value.ARRAY));
     }
 
     /**
@@ -2893,7 +2893,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
             }
             UpdatableRow row = new UpdatableRow(conn, result);
             return row.isUpdatable() ? ResultSet.CONCUR_UPDATABLE
-                    : ResultSet.CONCUR_READ_ONLY;
+            : ResultSet.CONCUR_READ_ONLY;
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -3501,10 +3501,10 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
         int idx = columnLabel.indexOf('.');
         if (idx > 0) {
             String table = columnLabel.substring(0, idx);
-            String col = columnLabel.substring(idx+1);
+            String col = columnLabel.substring(idx + 1);
             for (int i = 0; i < columnCount; i++) {
                 if (table.equalsIgnoreCase(result.getTableName(i)) &&
-                        col.equalsIgnoreCase(result.getColumnName(i))) {
+                col.equalsIgnoreCase(result.getColumnName(i))) {
                     return i + 1;
                 }
             }
@@ -3990,7 +3990,7 @@ public final class JdbcResultSet extends TraceObject implements ResultSet {
 
     private void updateSQLXMLImpl(int columnIndex, SQLXML xmlObject) throws SQLException {
         update(columnIndex,
-                xmlObject == null ? ValueNull.INSTANCE : conn.createClob(xmlObject.getCharacterStream(), -1));
+        xmlObject == null ? ValueNull.INSTANCE : conn.createClob(xmlObject.getCharacterStream(), -1));
     }
 
     /**

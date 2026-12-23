@@ -46,7 +46,7 @@ public class ValueEnumBase extends Value {
     @Override
     public boolean equals(final Object other) {
         return other instanceof ValueEnumBase &&
-            getInt() == ((ValueEnumBase) other).getInt();
+        getInt() == ((ValueEnumBase) other).getInt();
     }
 
     /**

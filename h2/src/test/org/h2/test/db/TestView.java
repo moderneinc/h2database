@@ -60,8 +60,8 @@ public class TestView extends TestDb {
         stat.execute("create table test(a int, b int, c int)");
         stat.execute("insert into test values(1, 1, 1)");
         ResultSet rs = stat.executeQuery("select 1 x from (select a, b, c from " +
-                "(select * from test) bbb where bbb.a >=1 and bbb.a <= 1) sp " +
-                "where sp.a = 1 and sp.b = 1 and sp.c = 1");
+        "(select * from test) bbb where bbb.a >=1 and bbb.a <= 1) sp " +
+        "where sp.a = 1 and sp.b = 1 and sp.c = 1");
         assertTrue(rs.next());
         conn.close();
     }
@@ -74,7 +74,7 @@ public class TestView extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("drop table test if exists");
         stat.execute("create table test(id int primary key, " +
-                "name varchar(25) unique, age int unique)");
+        "name varchar(25) unique, age int unique)");
 
         // check that initial cache size is empty
         SessionLocal s = (SessionLocal) ((JdbcConnection) conn).getSession();
@@ -122,16 +122,16 @@ public class TestView extends TestDb {
         stat.execute("insert into test(id, name) values(1, 'b'), (3, 'a')");
         ResultSet rs;
         rs = stat.executeQuery(
-                "select nr from (select rownum() as nr, " +
-                "a.id as id from (select id from test order by name) as a) as b " +
-                "where b.id = 1;");
+        "select nr from (select rownum() as nr, " +
+        "a.id as id from (select id from test order by name) as a) as b " +
+        "where b.id = 1;");
         assertTrue(rs.next());
         assertEquals(2, rs.getInt(1));
         assertFalse(rs.next());
         rs = stat.executeQuery(
-                "select nr from (select row_number() over() as nr, " +
-                "a.id as id from (select id from test order by name) as a) as b " +
-                "where b.id = 1;");
+        "select nr from (select row_number() over() as nr, " +
+        "a.id as id from (select id from test order by name) as a) as b " +
+        "where b.id = 1;");
         assertTrue(rs.next());
         assertEquals(2, rs.getInt(1));
         assertFalse(rs.next());
@@ -143,15 +143,15 @@ public class TestView extends TestDb {
         Connection conn = getConnection("view");
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "select x from (select x from (" +
-                "select x from system_range(1, 5)) " +
-                "where x > 2 and x < 4) where x = 3");
+        "select x from (select x from (" +
+        "select x from system_range(1, 5)) " +
+        "where x > 2 and x < 4) where x = 3");
         assertTrue(rs.next());
         assertFalse(rs.next());
         rs = stat.executeQuery(
-                "select x from (select x from (" +
-                "select x from system_range(1, 5)) " +
-                "where x = 3) where x > 2 and x < 4");
+        "select x from (select x from (" +
+        "select x from system_range(1, 5)) " +
+        "where x = 3) where x > 2 and x < 4");
         assertTrue(rs.next());
         assertFalse(rs.next());
         conn.close();
@@ -185,14 +185,14 @@ public class TestView extends TestDb {
         Connection conn = getConnection("view");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE Test(id INT AUTO_INCREMENT NOT NULL, " +
-                "f1 VARCHAR NOT NULL, f2 VARCHAR NOT NULL)");
+        "f1 VARCHAR NOT NULL, f2 VARCHAR NOT NULL)");
         stat.execute("INSERT INTO Test(f1, f2) VALUES ('value1','value2')");
         stat.execute("INSERT INTO Test(f1, f2) VALUES ('value1','value3')");
         PreparedStatement ps = conn.prepareStatement(
-                "CREATE VIEW Test_View AS SELECT f2 FROM Test WHERE f1=?");
+        "CREATE VIEW Test_View AS SELECT f2 FROM Test WHERE f1=?");
         ps.setString(1, "value1");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, ps).
-                executeUpdate();
+        executeUpdate();
         // ResultSet rs;
         // rs = stat.executeQuery("SELECT * FROM Test_View");
         // assertTrue(rs.next());
@@ -211,8 +211,8 @@ public class TestView extends TestDb {
         Statement stat = conn.createStatement();
         x = 8;
         stat.execute("CREATE ALIAS GET_X " +
-                (deterministic ? "DETERMINISTIC" : "") +
-                " FOR '" + getClass().getName() + ".getX'");
+        (deterministic ? "DETERMINISTIC" : "") +
+        " FOR '" + getClass().getName() + ".getX'");
         stat.execute("CREATE VIEW V AS SELECT * FROM (SELECT GET_X())");
         ResultSet rs;
         rs = stat.executeQuery("SELECT * FROM V");
@@ -257,8 +257,8 @@ public class TestView extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key) as select 1");
         PreparedStatement prep = conn.prepareStatement(
-                "select * from test t where t.id in " +
-                "(select t2.id from test t2 where t2.id in (?, ?))");
+        "select * from test t where t.id in " +
+        "(select t2.id from test t2 where t2.id in (?, ?))");
         prep.setInt(1, 1);
         prep.setInt(2, 2);
         prep.execute();
@@ -276,12 +276,12 @@ public class TestView extends TestDb {
         stat.execute("create table t2(k smallint, ts timestamp(6))");
         stat.execute("create table t3(k smallint, ts timestamp(6))");
         stat.execute("create view v_max_ts as select " +
-                "max(ts) from (select max(ts) as ts from t1 " +
-                "union select max(ts) as ts from t2 " +
-                "union select max(ts) as ts from t3)");
+        "max(ts) from (select max(ts) as ts from t1 " +
+        "union select max(ts) as ts from t2 " +
+        "union select max(ts) as ts from t3)");
         stat.execute("create view v_test as select max(ts) as ts from t1 " +
-                "union select max(ts) as ts from t2 " +
-                "union select max(ts) as ts from t3");
+        "union select max(ts) as ts from t2 " +
+        "union select max(ts) as ts from t3");
         conn.close();
         conn = getConnection("view");
         stat = conn.createStatement();
@@ -300,7 +300,7 @@ public class TestView extends TestDb {
             s.execute("create view t" + (i + 1) + " as select * from t" + i);
             s.execute("select * from t" + (i + 1));
             ResultSet rs = s.executeQuery(
-                    "select count(*) from t" + (i + 1) + " where id=2");
+            "select count(*) from t" + (i + 1) + " where id=2");
             assertTrue(rs.next());
             assertEquals(1, rs.getInt(1));
         }
@@ -317,8 +317,8 @@ public class TestView extends TestDb {
         s.execute("create table t0(id int primary key)");
         s.execute("create view t1 as select * from t0");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, s).execute(
-                "create table t2(id int primary key, " +
-                "col1 int not null, foreign key (col1) references t1(id))");
+        "create table t2(id int primary key, " +
+        "col1 int not null, foreign key (col1) references t1(id))");
         conn.close();
         deleteDb("view");
     }

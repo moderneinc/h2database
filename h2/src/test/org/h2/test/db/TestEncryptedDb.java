@@ -40,7 +40,7 @@ public class TestEncryptedDb extends TestDb {
     public void test() throws SQLException {
         deleteDb("encrypted");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1,
-                () -> getConnection("encrypted;CIPHER=AES;PAGE_SIZE=2048", "sa", "1234 1234"));
+        () -> getConnection("encrypted;CIPHER=AES;PAGE_SIZE=2048", "sa", "1234 1234"));
         try (Connection conn = getConnection("encrypted;CIPHER=AES", "sa", "123 123")) {
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE TEST(ID INT)");
@@ -51,7 +51,7 @@ public class TestEncryptedDb extends TestDb {
         }
 
         assertThrows(ErrorCode.FILE_ENCRYPTION_ERROR_1, //
-                () -> getConnection("encrypted;CIPHER=AES", "sa", "1234 1234"));
+        () -> getConnection("encrypted;CIPHER=AES", "sa", "1234 1234"));
 
         try (Connection conn = getConnection("encrypted;CIPHER=AES", "sa", "123 123")) {
             Statement stat = conn.createStatement();

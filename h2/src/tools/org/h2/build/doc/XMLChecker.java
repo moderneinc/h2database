@@ -94,11 +94,11 @@ public class XMLChecker {
         // String lastElement = null;
         // <li>: replace <li>([^\r]*[^<]*) with <li>$1</li>
         // use this for html file, for example if <li> is not closed
-        String[] noClose = {"br", "hr", "input", "link", "meta", "wbr"};
+        String[] noClose = { "br", "hr", "input", "link", "meta", "wbr" };
         XMLParser parser = new XMLParser(xml);
         Stack<Object[]> stack = new Stack<>();
         boolean rootElement = false;
-        loop: for (;;) {
+        loop: for (; ; ) {
             int event = parser.next();
             if (event == XMLParser.END_DOCUMENT) {
                 break;
@@ -151,7 +151,7 @@ public class XMLChecker {
             } else {
                 int eventType = parser.getEventType();
                 throw new Exception("Unexpected event " + eventType + " at "
-                        + parser.getRemaining());
+                + parser.getRemaining());
             }
         }
         if (!stack.isEmpty()) {

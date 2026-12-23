@@ -50,12 +50,12 @@ public class TestKill extends TestDb {
         String password = getPassword();
         String selfDestruct = SelfDestructor.getPropertyString(60);
         String[] procDef = {
-                getJVM(), selfDestruct,
-                "-cp", getClassPath(),
-                "org.h2.test.synth.TestKillProcess", url, user,
-                password, getBaseDir(), "" + ACCOUNTS };
+        getJVM(), selfDestruct,
+        "-cp", getClassPath(),
+        "org.h2.test.synth.TestKillProcess", url, user,
+        password, getBaseDir(), "" + ACCOUNTS };
 
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             printTime("TestKill " + i);
             if (i % 10 == 0) {
                 trace("deleting db...");
@@ -88,14 +88,14 @@ public class TestKill extends TestDb {
         trace("createTables...");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE IF NOT EXISTS ACCOUNT" +
-                "(ID INT PRIMARY KEY, SUM INT)");
+        "(ID INT PRIMARY KEY, SUM INT)");
         stat.execute("CREATE TABLE IF NOT EXISTS LOG(" +
-                        "ID IDENTITY, ACCOUNTID INT, AMOUNT INT, " +
-                        "FOREIGN KEY(ACCOUNTID) REFERENCES ACCOUNT(ID))");
+        "ID IDENTITY, ACCOUNTID INT, AMOUNT INT, " +
+        "FOREIGN KEY(ACCOUNTID) REFERENCES ACCOUNT(ID))");
         stat.execute("CREATE TABLE IF NOT EXISTS TEST_A" +
-                        "(ID INT PRIMARY KEY, DATA VARCHAR)");
+        "(ID INT PRIMARY KEY, DATA VARCHAR)");
         stat.execute("CREATE TABLE IF NOT EXISTS TEST_B" +
-                        "(ID INT PRIMARY KEY, DATA VARCHAR)");
+        "(ID INT PRIMARY KEY, DATA VARCHAR)");
     }
 
     private void initData() throws SQLException {
@@ -106,15 +106,15 @@ public class TestKill extends TestDb {
         conn.createStatement().execute("DROP TABLE TEST_B");
         createTables();
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO ACCOUNT VALUES(?, 0)");
+        "INSERT INTO ACCOUNT VALUES(?, 0)");
         for (int i = 0; i < ACCOUNTS; i++) {
             prep.setInt(1, i);
             prep.execute();
         }
         PreparedStatement p1 = conn.prepareStatement(
-                "INSERT INTO TEST_A VALUES(?, '')");
+        "INSERT INTO TEST_A VALUES(?, '')");
         PreparedStatement p2 = conn.prepareStatement(
-                "INSERT INTO TEST_B VALUES(?, '')");
+        "INSERT INTO TEST_B VALUES(?, '')");
         for (int i = 0; i < ACCOUNTS; i++) {
             p1.setInt(1, i);
             p2.setInt(1, i);
@@ -126,9 +126,9 @@ public class TestKill extends TestDb {
     private void checkData() throws SQLException {
         trace("checkData...");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT * FROM ACCOUNT ORDER BY ID");
+        "SELECT * FROM ACCOUNT ORDER BY ID");
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT SUM(AMOUNT) FROM LOG WHERE ACCOUNTID=?");
+        "SELECT SUM(AMOUNT) FROM LOG WHERE ACCOUNTID=?");
         while (rs.next()) {
             int account = rs.getInt(1);
             int sum = rs.getInt(2);
@@ -140,9 +140,9 @@ public class TestKill extends TestDb {
             trace("account=" + account + " sum=" + sum);
         }
         PreparedStatement p1 = conn.prepareStatement(
-                "SELECT * FROM TEST_A WHERE ID=?");
+        "SELECT * FROM TEST_A WHERE ID=?");
         PreparedStatement p2 = conn.prepareStatement(
-                "SELECT * FROM TEST_B WHERE ID=?");
+        "SELECT * FROM TEST_B WHERE ID=?");
         for (int i = 0; i < ACCOUNTS; i++) {
             p1.setInt(1, i);
             p2.setInt(1, i);

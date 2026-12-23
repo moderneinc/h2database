@@ -72,7 +72,7 @@ public class Restore extends Tool {
     }
 
     private static String getOriginalDbName(String fileName, String db)
-            throws IOException {
+    throws IOException {
 
         try (InputStream in = FileUtils.newInputStream(fileName)) {
             ZipInputStream zipIn = new ZipInputStream(in);
@@ -119,7 +119,7 @@ public class Restore extends Tool {
     private static String getDatabaseNameFromFileName(String fileName) {
         if (fileName.endsWith(Constants.SUFFIX_MV_FILE)) {
             return fileName.substring(0,
-                    fileName.length() - Constants.SUFFIX_MV_FILE.length());
+            fileName.length() - Constants.SUFFIX_MV_FILE.length());
         }
         return null;
     }

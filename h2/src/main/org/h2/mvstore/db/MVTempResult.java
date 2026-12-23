@@ -78,11 +78,11 @@ public abstract class MVTempResult implements ResultExternal {
      * @return temporary result
      */
     public static ResultExternal of(Database database, Expression[] expressions, boolean distinct,
-            int[] distinctIndexes, int visibleColumnCount, int resultColumnCount, SortOrder sort) {
+    int[] distinctIndexes, int visibleColumnCount, int resultColumnCount, SortOrder sort) {
         return distinct || distinctIndexes != null || sort != null
-                ? new MVSortedTempResult(database, expressions, distinct, distinctIndexes, visibleColumnCount,
-                        resultColumnCount, sort)
-                : new MVPlainTempResult(database, expressions, visibleColumnCount, resultColumnCount);
+        ? new MVSortedTempResult(database, expressions, distinct, distinctIndexes, visibleColumnCount,
+        resultColumnCount, sort)
+        : new MVPlainTempResult(database, expressions, visibleColumnCount, resultColumnCount);
     }
 
     private final Database database;
@@ -179,7 +179,7 @@ public abstract class MVTempResult implements ResultExternal {
 
             FileStore<?> fileStore = database.getStore().getMvStore().getFileStore().open(fileName, false);
             MVStore.Builder builder = new MVStore.Builder().adoptFileStore(fileStore).cacheSize(0)
-                    .autoCommitDisabled();
+            .autoCommitDisabled();
             store = builder.open();
             this.expressions = expressions;
             this.visibleColumnCount = visibleColumnCount;

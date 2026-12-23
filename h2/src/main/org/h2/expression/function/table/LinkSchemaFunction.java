@@ -40,7 +40,7 @@ public final class LinkSchemaFunction extends TableFunction {
         String password = getValue(session, 4);
         String sourceSchema = getValue(session, 5);
         if (targetSchema == null || driver == null || url == null || user == null || password == null
-                || sourceSchema == null) {
+        || sourceSchema == null) {
             return getValueTemplate(session);
         }
         Connection conn = session.createConnection(false);
@@ -53,11 +53,11 @@ public final class LinkSchemaFunction extends TableFunction {
             c2 = JdbcUtils.getConnection(driver, url, user, password);
             stat = conn.createStatement();
             stat.execute(StringUtils.quoteIdentifier(new StringBuilder("CREATE SCHEMA IF NOT EXISTS "), targetSchema)
-                    .toString());
+            .toString());
             // Workaround for PostgreSQL to avoid index names
             if (url.startsWith("jdbc:postgresql:")) {
                 rs = c2.getMetaData().getTables(null, sourceSchema, null,
-                        new String[] { "TABLE", "LINKED TABLE", "VIEW", "EXTERNAL" });
+                new String[] { "TABLE", "LINKED TABLE", "VIEW", "EXTERNAL" });
             } else {
                 rs = c2.getMetaData().getTables(null, sourceSchema, null, null);
             }

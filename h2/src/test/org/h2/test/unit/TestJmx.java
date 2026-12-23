@@ -53,30 +53,30 @@ public class TestJmx extends TestDb {
         name = new ObjectName("org.h2:name=JMX,path=mem_jmx");
         info = mbeanServer.getMBeanInfo(name);
         assertEquals("0", mbeanServer.
-                getAttribute(name, "CacheSizeMax").toString());
+        getAttribute(name, "CacheSizeMax").toString());
         // cache size is ignored for in-memory databases
         mbeanServer.setAttribute(name, new Attribute("CacheSizeMax", 1));
         assertEquals("0", mbeanServer.
-                getAttribute(name, "CacheSizeMax").toString());
+        getAttribute(name, "CacheSizeMax").toString());
         assertEquals("0", mbeanServer.
-                getAttribute(name, "CacheSize").toString());
+        getAttribute(name, "CacheSize").toString());
         assertEquals("false", mbeanServer.
-                getAttribute(name, "Exclusive").toString());
+        getAttribute(name, "Exclusive").toString());
         assertEquals("0", mbeanServer.
-                getAttribute(name, "FileSize").toString());
+        getAttribute(name, "FileSize").toString());
         assertEquals("0", mbeanServer.
-                getAttribute(name, "FileReadCount").toString());
+        getAttribute(name, "FileReadCount").toString());
         assertEquals("0", mbeanServer.
-                getAttribute(name, "FileWriteCount").toString());
+        getAttribute(name, "FileWriteCount").toString());
         assertEquals("REGULAR", mbeanServer.
-                getAttribute(name, "Mode").toString());
+        getAttribute(name, "Mode").toString());
         assertEquals("false", mbeanServer.
-                getAttribute(name, "ReadOnly").toString());
+        getAttribute(name, "ReadOnly").toString());
         assertEquals("1", mbeanServer.
-                getAttribute(name, "TraceLevel").toString());
+        getAttribute(name, "TraceLevel").toString());
         mbeanServer.setAttribute(name, new Attribute("TraceLevel", 0));
         assertEquals("0", mbeanServer.
-                getAttribute(name, "TraceLevel").toString());
+        getAttribute(name, "TraceLevel").toString());
         assertEquals(Constants.FULL_VERSION, mbeanServer.getAttribute(name, "Version").toString());
         assertEquals(10, info.getAttributes().length);
         result = mbeanServer.invoke(name, "listSettings", null, null).toString();
@@ -117,22 +117,22 @@ public class TestJmx extends TestDb {
 
         if (config.memory) {
             assertEquals("0", mbeanServer.
-                    getAttribute(name, "CacheSizeMax").toString());
+            getAttribute(name, "CacheSizeMax").toString());
         } else {
             assertEquals("16384", mbeanServer.
-                    getAttribute(name, "CacheSizeMax").toString());
+            getAttribute(name, "CacheSizeMax").toString());
         }
         mbeanServer.setAttribute(name, new Attribute("CacheSizeMax", 1));
         if (config.memory) {
             assertEquals("0", mbeanServer.
-                    getAttribute(name, "CacheSizeMax").toString());
+            getAttribute(name, "CacheSizeMax").toString());
         } else {
             assertEquals("1024", mbeanServer.
-                    getAttribute(name, "CacheSizeMax").toString());
+            getAttribute(name, "CacheSizeMax").toString());
             assertEquals("0", mbeanServer.
-                    getAttribute(name, "CacheSize").toString());
+            getAttribute(name, "CacheSize").toString());
             assertTrue(0 < (Long) mbeanServer.
-                    getAttribute(name, "FileReadCount"));
+            getAttribute(name, "FileReadCount"));
             // FileWriteCount can be not yet updated and may return 0
             assertTrue(0 <= (Long) mbeanServer.getAttribute(name, "FileWriteCount"));
         }

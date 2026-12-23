@@ -250,32 +250,32 @@ public class TestAll {
         // Locale.setDefault(new Locale("ru", "ru"));
     }
 
-/*
-
-PIT test:
-java org.pitest.mutationtest.MutationCoverageReport
---reportDir data --targetClasses org.h2.dev.store.btree.StreamStore*
---targetTests org.h2.test.store.TestStreamStore
---sourceDirs src/test,src/tools
-
-Dump heap on out of memory:
--XX:+HeapDumpOnOutOfMemoryError
-
-Random test:
-java15
-cd h2database/h2/bin
-del *.db
-start cmd /k "java -cp .;%H2DRIVERS% org.h2.test.TestAll join >testJoin.txt"
-start cmd /k "java -cp . org.h2.test.TestAll synth >testSynth.txt"
-start cmd /k "java -cp . org.h2.test.TestAll all >testAll.txt"
-start cmd /k "java -cp . org.h2.test.TestAll random >testRandom.txt"
-start cmd /k "java -cp . org.h2.test.TestAll btree >testBtree.txt"
-start cmd /k "java -cp . org.h2.test.TestAll halt >testHalt.txt"
-java -cp . org.h2.test.TestAll crash >testCrash.txt
-
-java org.h2.test.TestAll timer
-
-*/
+    /*
+    
+    PIT test:
+    java org.pitest.mutationtest.MutationCoverageReport
+    --reportDir data --targetClasses org.h2.dev.store.btree.StreamStore*
+    --targetTests org.h2.test.store.TestStreamStore
+    --sourceDirs src/test,src/tools
+    
+    Dump heap on out of memory:
+    -XX:+HeapDumpOnOutOfMemoryError
+    
+    Random test:
+    java15
+    cd h2database/h2/bin
+    del *.db
+    start cmd /k "java -cp .;%H2DRIVERS% org.h2.test.TestAll join >testJoin.txt"
+    start cmd /k "java -cp . org.h2.test.TestAll synth >testSynth.txt"
+    start cmd /k "java -cp . org.h2.test.TestAll all >testAll.txt"
+    start cmd /k "java -cp . org.h2.test.TestAll random >testRandom.txt"
+    start cmd /k "java -cp . org.h2.test.TestAll btree >testBtree.txt"
+    start cmd /k "java -cp . org.h2.test.TestAll halt >testHalt.txt"
+    java -cp . org.h2.test.TestAll crash >testCrash.txt
+    
+    java org.h2.test.TestAll timer
+    
+    */
 
     /**
      * Set to true if any of the tests fail. Used to return an error code from
@@ -463,30 +463,30 @@ java org.h2.test.TestAll timer
         // System.setProperty("h2.syncMethod", "");
 
 /*
-
-recovery tests with small freeList pages, page size 64
-
-reopen org.h2.test.unit.TestPageStore
--Xmx1500m -D reopenOffset=3 -D reopenShift=1
-
-power failure test
-power failure test: larger binaries and additional index.
-power failure test with randomly generating / dropping indexes and tables.
-
-drop table test;
-create table test(id identity, name varchar(100) default space(100));
-@LOOP 10 insert into test select null, null from system_range(1, 100000);
-delete from test;
-
-documentation: review package and class level javadocs
-documentation: rolling review at main.html
-
--------------
-
-kill a test:
-kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
-
-*/
+        
+        recovery tests with small freeList pages, page size 64
+        
+        reopen org.h2.test.unit.TestPageStore
+        -Xmx1500m -D reopenOffset=3 -D reopenShift=1
+        
+        power failure test
+        power failure test: larger binaries and additional index.
+        power failure test with randomly generating / dropping indexes and tables.
+        
+        drop table test;
+        create table test(id identity, name varchar(100) default space(100));
+        @LOOP 10 insert into test select null, null from system_range(1, 100000);
+        delete from test;
+        
+        documentation: review package and class level javadocs
+        documentation: rolling review at main.html
+        
+        -------------
+        
+        kill a test:
+        kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
+        
+        */
         TestAll test = new TestAll();
         if (args.length > 0) {
             if ("ci".equals(args[0])) {
@@ -537,7 +537,7 @@ kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
             test.testAll(args, 0);
         }
         System.out.println(TestBase.formatTime(new StringBuilder(),
-                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time)).append(" total").toString());
+        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time)).append(" total").toString());
     }
 
     private void testAll(String[] args, int offset) throws Exception {
@@ -706,7 +706,7 @@ kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
     private void test() throws SQLException {
         System.out.println();
         System.out.println("Test " + toString() +
-                " (" + Utils.getMemoryUsed() + " KB used)");
+        " (" + Utils.getMemoryUsed() + " KB used)");
         beforeTest();
         try {
             // db
@@ -1094,25 +1094,25 @@ kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
     public static void printSystemInfo() {
         Properties prop = System.getProperties();
         System.out.println("H2 " + Constants.FULL_VERSION +
-                " @ " + new Timestamp(System.currentTimeMillis()).toString());
+        " @ " + new Timestamp(System.currentTimeMillis()).toString());
         System.out.println("Java " +
-                prop.getProperty("java.runtime.version") + ", " +
-                prop.getProperty("java.vm.name")+", " +
-                prop.getProperty("java.vendor") + ", " +
-                prop.getProperty("sun.arch.data.model"));
+        prop.getProperty("java.runtime.version") + ", " +
+        prop.getProperty("java.vm.name") + ", " +
+        prop.getProperty("java.vendor") + ", " +
+        prop.getProperty("sun.arch.data.model"));
         System.out.println(
-                prop.getProperty("os.name") + ", " +
-                prop.getProperty("os.arch")+", "+
-                prop.getProperty("os.version")+", "+
-                prop.getProperty("sun.os.patch.level")+", "+
-                prop.getProperty("file.separator")+" "+
-                prop.getProperty("path.separator")+" "+
-                StringUtils.javaEncode(prop.getProperty("line.separator")) + " " +
-                prop.getProperty("user.country") + " " +
-                prop.getProperty("user.language") + " " +
-                prop.getProperty("user.timezone") + " " +
-                prop.getProperty("user.variant")+" "+
-                prop.getProperty("file.encoding"));
+        prop.getProperty("os.name") + ", " +
+        prop.getProperty("os.arch") + ", " +
+        prop.getProperty("os.version") + ", " +
+        prop.getProperty("sun.os.patch.level") + ", " +
+        prop.getProperty("file.separator") + " " +
+        prop.getProperty("path.separator") + " " +
+        StringUtils.javaEncode(prop.getProperty("line.separator")) + " " +
+        prop.getProperty("user.country") + " " +
+        prop.getProperty("user.language") + " " +
+        prop.getProperty("user.timezone") + " " +
+        prop.getProperty("user.variant") + " " +
+        prop.getProperty("file.encoding"));
     }
 
     @Override

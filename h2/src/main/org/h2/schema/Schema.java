@@ -116,8 +116,8 @@ public class Schema extends DbObject {
      */
     public boolean isEmpty() {
         return tablesAndViews.isEmpty() && domains.isEmpty() && synonyms.isEmpty() && indexes.isEmpty()
-                && sequences.isEmpty() && triggers.isEmpty() && constraints.isEmpty() && constants.isEmpty()
-                && functionsAndAggregates.isEmpty();
+        && sequences.isEmpty() && triggers.isEmpty() && constraints.isEmpty() && constants.isEmpty()
+        && functionsAndAggregates.isEmpty();
     }
 
     @Override
@@ -151,7 +151,7 @@ public class Schema extends DbObject {
                         newModified = true;
                     } else if (dependentTable.getSchema() != this) {
                         throw DbException.get(ErrorCode.CANNOT_DROP_2, //
-                                obj.getTraceSQL(), dependentTable.getTraceSQL());
+                        obj.getTraceSQL(), dependentTable.getTraceSQL());
                     } else if (!modified) {
                         dependentTable.removeColumnExpressionsDependencies(session);
                         dependentTable.setModified();
@@ -223,36 +223,36 @@ public class Schema extends DbObject {
     private Map<String, SchemaObject> getMap(int type) {
         Map<String, ? extends SchemaObject> result;
         switch (type) {
-        case DbObject.TABLE_OR_VIEW:
-            result = tablesAndViews;
-            break;
-        case DbObject.DOMAIN:
-            result = domains;
-            break;
-        case DbObject.SYNONYM:
-            result = synonyms;
-            break;
-        case DbObject.SEQUENCE:
-            result = sequences;
-            break;
-        case DbObject.INDEX:
-            result = indexes;
-            break;
-        case DbObject.TRIGGER:
-            result = triggers;
-            break;
-        case DbObject.CONSTRAINT:
-            result = constraints;
-            break;
-        case DbObject.CONSTANT:
-            result = constants;
-            break;
-        case DbObject.FUNCTION_ALIAS:
-        case DbObject.AGGREGATE:
-            result = functionsAndAggregates;
-            break;
-        default:
-            throw DbException.getInternalError("type=" + type);
+            case DbObject.TABLE_OR_VIEW:
+                result = tablesAndViews;
+                break;
+            case DbObject.DOMAIN:
+                result = domains;
+                break;
+            case DbObject.SYNONYM:
+                result = synonyms;
+                break;
+            case DbObject.SEQUENCE:
+                result = sequences;
+                break;
+            case DbObject.INDEX:
+                result = indexes;
+                break;
+            case DbObject.TRIGGER:
+                result = triggers;
+                break;
+            case DbObject.CONSTRAINT:
+                result = constraints;
+                break;
+            case DbObject.CONSTANT:
+                result = constants;
+                break;
+            case DbObject.FUNCTION_ALIAS:
+            case DbObject.AGGREGATE:
+                result = functionsAndAggregates;
+                break;
+            default:
+                throw DbException.getInternalError("type=" + type);
         }
         return (Map<String, SchemaObject>) result;
     }
@@ -520,7 +520,7 @@ public class Schema extends DbObject {
                 }
             }
             int nameLength = nameBuilder.append('_').length();
-            for (int i = 0;; i++) {
+            for (int i = 0; ; i++) {
                 String name = nameBuilder.append(i).toString();
                 if (!map.containsKey(name) && temporaryUniqueNames.add(name)) {
                     return name;
@@ -835,12 +835,12 @@ public class Schema extends DbObject {
      * @return the {@link TableLink} object
      */
     public TableLink createTableLink(int id, String tableName, String driver,
-            String url, String user, String password, String originalSchema,
-            String originalTable, boolean emitUpdates, boolean force) {
+    String url, String user, String password, String originalSchema,
+    String originalTable, boolean emitUpdates, boolean force) {
         synchronized (database) {
             return new TableLink(this, id, tableName,
-                    driver, url, user, password,
-                    originalSchema, originalTable, emitUpdates, force);
+            driver, url, user, password,
+            originalSchema, originalTable, emitUpdates, force);
         }
     }
 

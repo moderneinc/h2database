@@ -135,7 +135,7 @@ public final class JdbcBlob extends JdbcLob implements Blob {
      */
     @Override
     public int setBytes(long pos, byte[] bytes, int offset, int len)
-            throws SQLException {
+    throws SQLException {
         if (bytes == null) {
             throw new NullPointerException();
         }

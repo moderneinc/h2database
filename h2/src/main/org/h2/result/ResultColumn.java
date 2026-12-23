@@ -78,7 +78,7 @@ public class ResultColumn {
      * @throws IOException on failure
      */
     public static void writeColumn(Transfer out, ResultInterface result, int i)
-            throws IOException {
+    throws IOException {
         out.writeString(result.getAlias(i));
         out.writeString(result.getSchemaName(i));
         out.writeString(result.getTableName(i));

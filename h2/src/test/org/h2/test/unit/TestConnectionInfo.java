@@ -53,32 +53,32 @@ public class TestConnectionInfo extends TestDb {
 
     private void testConnectionInfo() {
         ConnectionInfo connectionInfo = new ConnectionInfo(
-                "jdbc:h2:mem:" + getTestName() +
-                        ";ACCESS_MODE_DATA=rws" +
-                        ";INIT=CREATE this...\\;INSERT that..." +
-                        ";IFEXISTS=TRUE",
-                null, null, null);
+        "jdbc:h2:mem:" + getTestName() +
+        ";ACCESS_MODE_DATA=rws" +
+        ";INIT=CREATE this...\\;INSERT that..." +
+        ";IFEXISTS=TRUE",
+        null, null, null);
 
         assertEquals("jdbc:h2:mem:" + getTestName(),
-                connectionInfo.getURL());
+        connectionInfo.getURL());
 
         assertEquals("rws",
-                connectionInfo.getProperty("ACCESS_MODE_DATA", ""));
+        connectionInfo.getProperty("ACCESS_MODE_DATA", ""));
         assertEquals("CREATE this...;INSERT that...",
-                connectionInfo.getProperty("INIT", ""));
+        connectionInfo.getProperty("INIT", ""));
         assertEquals("TRUE",
-                connectionInfo.getProperty("IFEXISTS", ""));
+        connectionInfo.getProperty("IFEXISTS", ""));
         assertEquals("undefined",
-                connectionInfo.getProperty("CACHE_TYPE", "undefined"));
+        connectionInfo.getProperty("CACHE_TYPE", "undefined"));
     }
 
     private void testName() throws Exception {
         char differentFileSeparator = File.separatorChar == '/' ? '\\' : '/';
         ConnectionInfo connectionInfo = new ConnectionInfo("./test" +
-                differentFileSeparator + "subDir");
+        differentFileSeparator + "subDir");
         File file = new File("test" + File.separatorChar + "subDir");
         assertEquals(file.getCanonicalPath().replace('\\', '/'),
-                connectionInfo.getName());
+        connectionInfo.getName());
     }
 
 }

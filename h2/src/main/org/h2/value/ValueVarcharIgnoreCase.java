@@ -38,7 +38,7 @@ public final class ValueVarcharIgnoreCase extends ValueStringBase {
     @Override
     public boolean equals(Object other) {
         return other instanceof ValueVarcharIgnoreCase
-                && value.equalsIgnoreCase(((ValueVarcharIgnoreCase) other).value);
+        && value.equalsIgnoreCase(((ValueVarcharIgnoreCase) other).value);
     }
 
     @Override
@@ -54,7 +54,7 @@ public final class ValueVarcharIgnoreCase extends ValueStringBase {
     public StringBuilder getSQL(StringBuilder builder, int sqlFlags) {
         if ((sqlFlags & NO_CASTS) == 0) {
             return StringUtils.quoteStringSQL(builder.append("CAST("), value).append(" AS VARCHAR_IGNORECASE(")
-                    .append(value.length()).append("))");
+            .append(value.length()).append("))");
         }
         return StringUtils.quoteStringSQL(builder, value);
     }

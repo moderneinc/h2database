@@ -99,7 +99,7 @@ public class ChangeFileEncryption extends Tool {
         if ((encryptPassword == null && decryptPassword == null) || cipher == null) {
             showUsage();
             throw new SQLException(
-                    "Encryption or decryption password not set, or cipher not set");
+            "Encryption or decryption password not set, or cipher not set");
         }
         try {
             process(dir, db, cipher, decryptPassword, encryptPassword, quiet);
@@ -122,19 +122,19 @@ public class ChangeFileEncryption extends Tool {
      * @throws SQLException on failure
      */
     public static void execute(String dir, String db, String cipher,
-            char[] decryptPassword, char[] encryptPassword, boolean quiet)
-            throws SQLException {
+    char[] decryptPassword, char[] encryptPassword, boolean quiet)
+    throws SQLException {
         try {
             new ChangeFileEncryption().process(dir, db, cipher,
-                    decryptPassword, encryptPassword, quiet);
+            decryptPassword, encryptPassword, quiet);
         } catch (Exception e) {
             throw DbException.toSQLException(e);
         }
     }
 
     private void process(String dir, String db, String cipher,
-            char[] decryptPassword, char[] encryptPassword, boolean quiet)
-            throws SQLException {
+    char[] decryptPassword, char[] encryptPassword, boolean quiet)
+    throws SQLException {
         dir = FileLister.getDir(dir);
         ChangeFileEncryption change = new ChangeFileEncryption();
         if (encryptPassword != null) {
@@ -183,7 +183,7 @@ public class ChangeFileEncryption extends Tool {
                 copyMvStore(fileName, quiet, decryptPassword);
             } catch (IOException e) {
                 throw DbException.convertIOException(e,
-                        "Error encrypting / decrypting file " + fileName);
+                "Error encrypting / decrypting file " + fileName);
             }
             return;
         }
@@ -196,17 +196,17 @@ public class ChangeFileEncryption extends Tool {
         // check that we have the right encryption key
         try {
             final MVStore source = new MVStore.Builder().
-                    fileName(fileName).
-                    readOnly().
-                    encryptionKey(decryptPassword).
-                    open();
+            fileName(fileName).
+            readOnly().
+            encryptionKey(decryptPassword).
+            open();
             source.close();
         } catch (IllegalStateException ex) {
             throw new SQLException("error decrypting file " + fileName, ex);
         }
 
         String temp = directory + "/temp.db";
-        try (FileChannel fileIn = getFileChannel(fileName, "r", decryptKey)){
+        try (FileChannel fileIn = getFileChannel(fileName, "r", decryptKey)) {
             try (InputStream inStream = Channels.newInputStream(fileIn)) {
                 FileUtils.delete(temp);
                 try (OutputStream outStream = Channels.newOutputStream(getFileChannel(temp, "rw", encryptKey))) {
@@ -232,11 +232,11 @@ public class ChangeFileEncryption extends Tool {
     }
 
     private static FileChannel getFileChannel(String fileName, String r,
-            byte[] decryptKey) throws IOException {
+    byte[] decryptKey) throws IOException {
         FileChannel fileIn = FilePath.get(fileName).open(r);
         if (decryptKey != null) {
             fileIn = new FileEncrypt(fileName, decryptKey,
-                    fileIn);
+            fileIn);
         }
         return fileIn;
     }

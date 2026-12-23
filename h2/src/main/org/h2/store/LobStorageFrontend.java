@@ -47,7 +47,7 @@ public class LobStorageFrontend implements LobStorageInterface {
 
     @Override
     public InputStream getInputStream(long lobId,
-            long byteCount) throws IOException {
+    long byteCount) throws IOException {
         // this method is only implemented on the server side of a TCP connection
         throw new IllegalStateException();
     }

@@ -151,7 +151,7 @@ public class TestCompress extends TestDb {
             String table = rs.getString(1);
             if (!"COLLATIONS".equals(table)) {
                 stat2.execute("create table " + table +
-                        " as select * from information_schema." + table);
+                " as select * from information_schema." + table);
             }
         }
         conn.close();
@@ -174,8 +174,8 @@ public class TestCompress extends TestDb {
                 in.close();
             }
             System.out.println("compress: " +
-                    TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time) +
-                    " ms");
+            TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time) +
+            " ms");
         }
 
         for (int j = 0; j < 4; j++) {
@@ -200,8 +200,8 @@ public class TestCompress extends TestDb {
                 }
             }
             System.out.println("expand: " +
-                    TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time) +
-                    " ms");
+            TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time) +
+            " ms");
         }
     }
 
@@ -215,26 +215,26 @@ public class TestCompress extends TestDb {
         for (int pattern = 0; pattern < 4; pattern++) {
             byte[] b = new byte[len];
             switch (pattern) {
-            case 0:
-                // leave empty
-                break;
-            case 1: {
-                r.nextBytes(b);
-                break;
-            }
-            case 2: {
-                for (int x = 0; x < len; x++) {
-                    b[x] = (byte) (x & 10);
+                case 0:
+                    // leave empty
+                    break;
+                case 1: {
+                    r.nextBytes(b);
+                    break;
                 }
-                break;
-            }
-            case 3: {
-                for (int x = 0; x < len; x++) {
-                    b[x] = (byte) (x / 10);
+                case 2: {
+                    for (int x = 0; x < len; x++) {
+                        b[x] = (byte) (x & 10);
+                    }
+                    break;
                 }
-                break;
-            }
-            default:
+                case 3: {
+                    for (int x = 0; x < len; x++) {
+                        b[x] = (byte) (x / 10);
+                    }
+                    break;
+                }
+                default:
             }
             if (r.nextInt(2) < 1) {
                 for (int x = 0; x < len; x++) {
@@ -246,18 +246,18 @@ public class TestCompress extends TestDb {
             CompressTool utils = CompressTool.getInstance();
             // level 9 is highest, strategy 2 is huffman only
             for (String a : new String[] { "LZF", "No",
-                    "Deflate", "Deflate level 9 strategy 2" }) {
+            "Deflate", "Deflate level 9 strategy 2" }) {
                 long time = System.nanoTime();
                 byte[] out = utils.compress(b, a);
                 byte[] test = utils.expand(out);
                 if (testPerformance) {
                     System.out.println("p:" +
-                            pattern +
-                            " len: " +
-                            out.length +
-                            " time: " +
-                            TimeUnit.NANOSECONDS.toMillis(System.nanoTime() -
-                                    time) + " " + a);
+                    pattern +
+                    " len: " +
+                    out.length +
+                    " time: " +
+                    TimeUnit.NANOSECONDS.toMillis(System.nanoTime() -
+                    time) + " " + a);
                 }
                 assertEquals(b.length, test.length);
                 assertEquals(b, test);
@@ -288,26 +288,26 @@ public class TestCompress extends TestDb {
         for (int pattern = 0; pattern < 4; pattern++) {
             byte[] b = new byte[len];
             switch (pattern) {
-            case 0:
-                // leave empty
-                break;
-            case 1: {
-                r.nextBytes(b);
-                break;
-            }
-            case 2: {
-                for (int x = 0; x < len; x++) {
-                    b[x] = (byte) (x & 10);
+                case 0:
+                    // leave empty
+                    break;
+                case 1: {
+                    r.nextBytes(b);
+                    break;
                 }
-                break;
-            }
-            case 3: {
-                for (int x = 0; x < len; x++) {
-                    b[x] = (byte) (x / 10);
+                case 2: {
+                    for (int x = 0; x < len; x++) {
+                        b[x] = (byte) (x & 10);
+                    }
+                    break;
                 }
-                break;
-            }
-            default:
+                case 3: {
+                    for (int x = 0; x < len; x++) {
+                        b[x] = (byte) (x / 10);
+                    }
+                    break;
+                }
+                default:
             }
             if (r.nextInt(2) < 1) {
                 for (int x = 0; x < len; x++) {

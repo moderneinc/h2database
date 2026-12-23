@@ -47,10 +47,10 @@ public class TestAlterSchemaRename extends TestDb {
 
     private void testTryToRenameSystemSchemas() throws SQLException {
         assertThrows(ErrorCode.SCHEMA_CAN_NOT_BE_DROPPED_1, stat).
-                execute("alter schema information_schema rename to test_info");
+        execute("alter schema information_schema rename to test_info");
         stat.execute("create sequence test_sequence");
         assertThrows(ErrorCode.SCHEMA_CAN_NOT_BE_DROPPED_1, stat).
-                execute("alter schema public rename to test_schema");
+        execute("alter schema public rename to test_schema");
     }
 
     private void testSimpleRename() throws SQLException {
@@ -72,7 +72,7 @@ public class TestAlterSchemaRename extends TestDb {
         stat.execute("create schema s1");
         stat.execute("create schema s2");
         assertThrows(ErrorCode.SCHEMA_ALREADY_EXISTS_1, stat).
-                execute("alter schema s1 rename to s2");
+        execute("alter schema s1 rename to s2");
         stat.execute("drop schema s1");
         stat.execute("drop schema s2");
     }
@@ -108,9 +108,9 @@ public class TestAlterSchemaRename extends TestDb {
     private void testAlias() throws SQLException {
         stat.execute("create schema s1");
         stat.execute("CREATE ALIAS S1.REVERSE AS $$ " +
-                "String reverse(String s) {" +
-                "   return new StringBuilder(s).reverse().toString();" +
-                "} $$;");
+        "String reverse(String s) {" +
+        "   return new StringBuilder(s).reverse().toString();" +
+        "} $$;");
         stat.execute("alter schema s1 rename to s2");
         ResultSet rs = stat.executeQuery("CALL S2.REVERSE('1234')");
         assertTrue(rs.next());

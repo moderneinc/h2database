@@ -63,7 +63,7 @@ public class TestUpdatableResultSet extends TestDb {
         Statement stat;
         ResultSet rs;
         stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
 
         stat.execute("create table test(id int primary key, name varchar)");
         rs = stat.executeQuery("select * from test");
@@ -75,7 +75,7 @@ public class TestUpdatableResultSet extends TestDb {
         assertEquals(ResultSet.CONCUR_READ_ONLY, rs.getConcurrency());
 
         stat.execute("create table test(a int, b int, " +
-                "name varchar, primary key(a, b))");
+        "name varchar, primary key(a, b))");
         rs = stat.executeQuery("select * from test");
         assertEquals(ResultSet.CONCUR_UPDATABLE, rs.getConcurrency());
         rs = stat.executeQuery("select a, name from test");
@@ -99,7 +99,7 @@ public class TestUpdatableResultSet extends TestDb {
         stat.execute("drop table test");
 
         stat.execute("create table test(a int, b int, c int unique, " +
-                "name varchar, primary key(a, b))");
+        "name varchar, primary key(a, b))");
         rs = stat.executeQuery("select * from test");
         assertEquals(ResultSet.CONCUR_UPDATABLE, rs.getConcurrency());
         rs = stat.executeQuery("select a, name, c from test");
@@ -109,7 +109,7 @@ public class TestUpdatableResultSet extends TestDb {
         stat.execute("drop table test");
 
         stat.execute("create table test(id int primary key, " +
-                "a int, b int, i int, j int, k int, name varchar)");
+        "a int, b int, i int, j int, k int, name varchar)");
         stat.execute("create unique index on test(b, a)");
         stat.execute("create unique index on test(i, j)");
         stat.execute("create unique index on test(a, j)");
@@ -137,19 +137,19 @@ public class TestUpdatableResultSet extends TestDb {
         Connection conn = getConnection("updatableResultSet");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE object_index " +
-                "(id integer primary key, object other, number integer)");
+        "(id integer primary key, object other, number integer)");
 
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO object_index (id,object)  VALUES (1,?)");
+        "INSERT INTO object_index (id,object)  VALUES (1,?)");
         prep.setObject(1, "hello", Types.JAVA_OBJECT);
         prep.execute();
 
         ResultSet rs = stat.executeQuery(
-                "SELECT object,id,number FROM object_index WHERE id =1");
+        "SELECT object,id,number FROM object_index WHERE id =1");
         rs.next();
         assertEquals("hello", rs.getObject(1).toString());
         stat = conn.createStatement(ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         rs = stat.executeQuery("SELECT object,id,number FROM object_index WHERE id =1");
         rs.next();
         assertEquals("hello", rs.getObject(1).toString());
@@ -167,7 +167,7 @@ public class TestUpdatableResultSet extends TestDb {
         deleteDb("updatableResultSet");
         Connection conn = getConnection("updatableResultSet");
         Statement stat = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         stat.execute("INSERT INTO TEST VALUES(2, 'World')");
@@ -201,7 +201,7 @@ public class TestUpdatableResultSet extends TestDb {
         deleteDb("updatableResultSet");
         Connection conn = getConnection("updatableResultSet");
         Statement stat = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello'), (2, 'World'), (3, 'Test')");
 
@@ -303,11 +303,11 @@ public class TestUpdatableResultSet extends TestDb {
         deleteDb("updatableResultSet");
         Connection conn = getConnection("updatableResultSet");
         Statement stat = conn.createStatement(ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255), "
-                + "DEC DECIMAL(10,2), BOO BIT, BYE TINYINT, BIN VARBINARY(100), "
-                + "D DATE, T TIME, TS TIMESTAMP(9), TSTZ TIMESTAMP(9) WITH TIME ZONE, DB DOUBLE, R REAL, L BIGINT, "
-                + "O_I INT, SH SMALLINT, CL CLOB, BL BLOB)");
+        + "DEC DECIMAL(10,2), BOO BIT, BYE TINYINT, BIN VARBINARY(100), "
+        + "D DATE, T TIME, TS TIMESTAMP(9), TSTZ TIMESTAMP(9) WITH TIME ZONE, DB DOUBLE, R REAL, L BIGINT, "
+        + "O_I INT, SH SMALLINT, CL CLOB, BL BLOB)");
         final int clobIndex = 16, blobIndex = 17;
         ResultSet rs = stat.executeQuery("SELECT * FROM TEST");
         ResultSetMetaData meta = rs.getMetaData();
@@ -356,7 +356,7 @@ public class TestUpdatableResultSet extends TestDb {
         rs.updateShort(++c, (short) 0);
         rs.updateCharacterStream(++c, new StringReader("test"), 0);
         rs.updateBinaryStream(++c,
-                new ByteArrayInputStream(new byte[] { (byte) 0xff, 0x00 }), 0);
+        new ByteArrayInputStream(new byte[] { (byte) 0xff, 0x00 }), 0);
         rs.insertRow();
 
         rs.moveToInsertRow();
@@ -369,9 +369,9 @@ public class TestUpdatableResultSet extends TestDb {
         rs.updateDate("D", Date.valueOf("2005-09-21"));
         rs.updateTime("T", Time.valueOf("21:46:28"));
         rs.updateTimestamp("TS",
-                Timestamp.valueOf("2005-09-21 21:47:09.567890123"));
+        Timestamp.valueOf("2005-09-21 21:47:09.567890123"));
         rs.updateObject("TSTZ", OffsetDateTime.of(LocalDate.of(2005, 9, 21),
-                LocalTime.ofNanoOfDay(81_189_123_456_789L), ZoneOffset.ofHours(1)));
+        LocalTime.ofNanoOfDay(81_189_123_456_789L), ZoneOffset.ofHours(1)));
         rs.updateDouble("DB", 1.725);
         rs.updateFloat("R", 2.5f);
         rs.updateLong("L", Long.MAX_VALUE);
@@ -380,35 +380,35 @@ public class TestUpdatableResultSet extends TestDb {
         // auml, ouml, uuml
         rs.updateCharacterStream("CL", new StringReader("\u00ef\u00f6\u00fc"), 0);
         rs.updateBinaryStream("BL",
-                new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }), 0);
+        new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }), 0);
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 3);
         rs.updateCharacterStream("CL", new StringReader("\u00ef\u00f6\u00fc"));
         rs.updateBinaryStream("BL",
-                new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
+        new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 4);
         rs.updateCharacterStream(clobIndex, new StringReader("\u00ef\u00f6\u00fc"));
         rs.updateBinaryStream(blobIndex,
-                new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
+        new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 5);
         rs.updateClob("CL", new StringReader("\u00ef\u00f6\u00fc"));
         rs.updateBlob("BL",
-                new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
+        new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 6);
         rs.updateClob(clobIndex, new StringReader("\u00ef\u00f6\u00fc"));
         rs.updateBlob(blobIndex,
-                new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
+        new ByteArrayInputStream(new byte[] { (byte) 0xab, 0x12 }));
         rs.insertRow();
 
         rs.moveToInsertRow();
@@ -442,28 +442,28 @@ public class TestUpdatableResultSet extends TestDb {
         rs.moveToInsertRow();
         rs.updateInt("ID", 11);
         rs.updateNCharacterStream("CL",
-                new StringReader("\u00ef\u00f6\u00fc"), -1);
+        new StringReader("\u00ef\u00f6\u00fc"), -1);
         rs.updateBlob("BL", b);
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 12);
         rs.updateNCharacterStream(clobIndex,
-                new StringReader("\u00ef\u00f6\u00fc"), -1);
+        new StringReader("\u00ef\u00f6\u00fc"), -1);
         rs.updateBlob(blobIndex, b);
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 13);
         rs.updateNCharacterStream("CL",
-                new StringReader("\u00ef\u00f6\u00fc"));
+        new StringReader("\u00ef\u00f6\u00fc"));
         rs.updateBlob("BL", b);
         rs.insertRow();
 
         rs.moveToInsertRow();
         rs.updateInt("ID", 14);
         rs.updateNCharacterStream(clobIndex,
-                new StringReader("\u00ef\u00f6\u00fc"));
+        new StringReader("\u00ef\u00f6\u00fc"));
         rs.updateBlob(blobIndex, b);
         rs.insertRow();
 
@@ -537,7 +537,7 @@ public class TestUpdatableResultSet extends TestDb {
         rs.updateTime(++c, Time.valueOf("21:46:29"));
         rs.updateTimestamp(++c, Timestamp.valueOf("2005-09-21 21:47:10.111222333"));
         rs.updateObject(++c, OffsetDateTime.of(LocalDate.of(2005, 9, 22), LocalTime.ofNanoOfDay(10_111_222_333L),
-                ZoneOffset.ofHours(2)));
+        ZoneOffset.ofHours(2)));
         rs.updateDouble(++c, 2.25);
         rs.updateFloat(++c, 3.5f);
         rs.updateLong(++c, Long.MAX_VALUE - 1);
@@ -586,7 +586,7 @@ public class TestUpdatableResultSet extends TestDb {
         Connection c1 = getConnection("updatableResultSet");
         Connection c2 = getConnection("updatableResultSet");
         Statement stat = c1.createStatement(ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         int max = 8;
@@ -664,10 +664,10 @@ public class TestUpdatableResultSet extends TestDb {
     private void testScrollable(Connection conn, int rows) throws SQLException {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE IF NOT EXISTS TEST" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+        "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("DELETE FROM TEST");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         for (int i = 0; i < rows; i++) {
             prep.setInt(1, i);
             prep.setString(2, "Data " + i);
@@ -676,12 +676,12 @@ public class TestUpdatableResultSet extends TestDb {
         Statement regular = conn.createStatement();
         testScrollResultSet(regular, ResultSet.TYPE_FORWARD_ONLY, rows);
         Statement scroll = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         testScrollResultSet(scroll, ResultSet.TYPE_SCROLL_INSENSITIVE, rows);
     }
 
     private void testScrollResultSet(Statement stat, int type, int rows)
-            throws SQLException {
+    throws SQLException {
         boolean error = false;
         if (type == ResultSet.TYPE_FORWARD_ONLY) {
             error = true;
@@ -745,10 +745,10 @@ public class TestUpdatableResultSet extends TestDb {
             prep.executeUpdate();
         }
         prep = conn.prepareStatement("TABLE TEST ORDER BY ID", ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         try (ResultSet rs = prep.executeQuery()) {
             for (int i = 1; i <= 12; i++) {
-            rs.next();
+                rs.next();
                 assertEquals(i, rs.getInt(1));
                 assertEquals(i, rs.getInt(2));
                 testUpdateObjectUpdateRow(rs, i, i * 10);
@@ -779,46 +779,46 @@ public class TestUpdatableResultSet extends TestDb {
 
     private static void testUpdateObjectUpdateRow(ResultSet rs, int method, Object value) throws SQLException {
         switch (method) {
-        case 1:
-            rs.updateObject(2, value);
-            break;
-        case 2:
-            rs.updateObject("V", value);
-            break;
-        case 3:
-            rs.updateObject(2, value, 0);
-            break;
-        case 4:
-            rs.updateObject(2, value, JDBCType.INTEGER);
-            break;
-        case 5:
-            rs.updateObject(2, value, H2Type.INTEGER);
-            break;
-        case 6:
-            rs.updateObject("V", value, 0);
-            break;
-        case 7:
-            rs.updateObject("V", value, JDBCType.INTEGER);
-            break;
-        case 8:
-            rs.updateObject("V", value, H2Type.INTEGER);
-            break;
-        case 9:
-            rs.updateObject(2, value, JDBCType.INTEGER, 0);
-            break;
-        case 10:
-            rs.updateObject(2, value, H2Type.INTEGER, 0);
-            break;
-        case 11:
-            rs.updateObject("V", value, JDBCType.INTEGER, 0);
-            break;
-        case 12:
-            rs.updateObject("V", value, H2Type.INTEGER, 0);
+            case 1:
+                rs.updateObject(2, value);
+                break;
+            case 2:
+                rs.updateObject("V", value);
+                break;
+            case 3:
+                rs.updateObject(2, value, 0);
+                break;
+            case 4:
+                rs.updateObject(2, value, JDBCType.INTEGER);
+                break;
+            case 5:
+                rs.updateObject(2, value, H2Type.INTEGER);
+                break;
+            case 6:
+                rs.updateObject("V", value, 0);
+                break;
+            case 7:
+                rs.updateObject("V", value, JDBCType.INTEGER);
+                break;
+            case 8:
+                rs.updateObject("V", value, H2Type.INTEGER);
+                break;
+            case 9:
+                rs.updateObject(2, value, JDBCType.INTEGER, 0);
+                break;
+            case 10:
+                rs.updateObject(2, value, H2Type.INTEGER, 0);
+                break;
+            case 11:
+                rs.updateObject("V", value, JDBCType.INTEGER, 0);
+                break;
+            case 12:
+                rs.updateObject("V", value, H2Type.INTEGER, 0);
         }
     }
 
     private void assertState(ResultSet rs, boolean beforeFirst,
-            boolean first, boolean last, boolean afterLast) throws SQLException {
+    boolean first, boolean last, boolean afterLast) throws SQLException {
         assertEquals(beforeFirst, rs.isBeforeFirst());
         assertEquals(first, rs.isFirst());
         assertEquals(last, rs.isLast());

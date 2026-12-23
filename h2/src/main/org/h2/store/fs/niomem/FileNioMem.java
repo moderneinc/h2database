@@ -59,7 +59,7 @@ class FileNioMem extends FileBaseDefault {
         data.touch(readOnly);
         // offset is 0 because we start writing from src.position()
         long newPosition = data.readWrite(position, src, 0, src.remaining(), true);
-        int len = (int)(newPosition - position);
+        int len = (int) (newPosition - position);
         src.position(src.position() + len);
         return len;
     }
@@ -95,7 +95,7 @@ class FileNioMem extends FileBaseDefault {
 
     @Override
     public FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         if (closed) {
             throw new ClosedChannelException();
         }

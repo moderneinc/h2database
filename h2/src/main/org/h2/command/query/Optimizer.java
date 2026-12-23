@@ -98,10 +98,10 @@ class Optimizer {
 
     private boolean canStop(int x) {
         return (x & 127) == 0
-                // don't calculate for simple queries (no rows or so)
-                && cost >= 0
-                // 100 microseconds * cost
-                && System.nanoTime() - startNs > cost * 100_000L;
+        // don't calculate for simple queries (no rows or so)
+        && cost >= 0
+        // 100 microseconds * cost
+        && System.nanoTime() - startNs > cost * 100_000L;
     }
 
     private void calculateBruteForceAll() {
@@ -135,7 +135,7 @@ class Optimizer {
                             break;
                         }
                         list[i] = filters[j];
-                        Plan part = new Plan(list, i+1, condition);
+                        Plan part = new Plan(list, i + 1, condition);
                         double costNow = part.calculateCost(session, allColumnsSet);
                         if (costPart < 0 || costNow < costPart) {
                             costPart = costNow;

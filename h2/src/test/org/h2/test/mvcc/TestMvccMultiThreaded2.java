@@ -56,20 +56,20 @@ public class TestMvccMultiThreaded2 extends TestDb {
     }
 
     private void testSelectForUpdateConcurrency()
-            throws SQLException, InterruptedException {
+    throws SQLException, InterruptedException {
         deleteDb(getTestName());
         Connection conn = getConnection(getTestName() + URL);
         conn.setAutoCommit(false);
 
         String sql = "CREATE TABLE test ("
-                + "entity_id INTEGER NOT NULL PRIMARY KEY, "
-                + "lastUpdated INTEGER NOT NULL)";
+        + "entity_id INTEGER NOT NULL PRIMARY KEY, "
+        + "lastUpdated INTEGER NOT NULL)";
 
         Statement smtm = conn.createStatement();
         smtm.executeUpdate(sql);
 
         PreparedStatement ps = conn.prepareStatement(
-                "INSERT INTO test (entity_id, lastUpdated) VALUES (?, ?)");
+        "INSERT INTO test (entity_id, lastUpdated) VALUES (?, ?)");
         ps.setInt(1, 1);
         ps.setInt(2, 100);
         ps.executeUpdate();
@@ -82,7 +82,7 @@ public class TestMvccMultiThreaded2 extends TestDb {
         ArrayList<SelectForUpdate> threads = new ArrayList<>();
         for (int i = 0; i < TEST_THREAD_COUNT; i++) {
             SelectForUpdate sfu = new SelectForUpdate(latch);
-            sfu.setName("Test SelectForUpdate Thread#"+i);
+            sfu.setName("Test SelectForUpdate Thread#" + i);
             threads.add(sfu);
             sfu.start();
         }
@@ -109,10 +109,10 @@ public class TestMvccMultiThreaded2 extends TestDb {
 
         if (DISPLAY_STATS) {
             println(String.format(
-                    "+ INFO: TestMvccMultiThreaded2 RUN STATS threads=%d, minProcessed=%d, maxProcessed=%d, "
-                            + "totalProcessed=%d, averagePerThread=%d, averagePerThreadPerSecond=%d\n",
-                    TEST_THREAD_COUNT, minProcessed, maxProcessed, totalProcessed, totalProcessed / TEST_THREAD_COUNT,
-                    totalProcessed / (TEST_THREAD_COUNT * getTestDuration())));
+            "+ INFO: TestMvccMultiThreaded2 RUN STATS threads=%d, minProcessed=%d, maxProcessed=%d, "
+            + "totalProcessed=%d, averagePerThread=%d, averagePerThreadPerSecond=%d\n",
+            TEST_THREAD_COUNT, minProcessed, maxProcessed, totalProcessed, totalProcessed / TEST_THREAD_COUNT,
+            totalProcessed / (TEST_THREAD_COUNT * getTestDuration())));
         }
 
         IOUtils.closeSilently(conn);
@@ -147,7 +147,7 @@ public class TestMvccMultiThreaded2 extends TestDb {
                 latch.await();
 
                 PreparedStatement ps = conn.prepareStatement(
-                        "SELECT * FROM test WHERE entity_id = ? FOR UPDATE");
+                "SELECT * FROM test WHERE entity_id = ? FOR UPDATE");
                 while (!done) {
                     String id;
                     int value;
@@ -175,10 +175,10 @@ public class TestMvccMultiThreaded2 extends TestDb {
                 ok = true;
             } catch (InterruptedException ignore) {
             } catch (SQLException e) {
-                TestBase.logError("SQL error from thread "+getName(), e);
+                TestBase.logError("SQL error from thread " + getName(), e);
                 throw DbException.convert(e);
             } catch (Exception e) {
-                TestBase.logError("General error from thread "+getName(), e);
+                TestBase.logError("General error from thread " + getName(), e);
                 throw e;
             }
         }

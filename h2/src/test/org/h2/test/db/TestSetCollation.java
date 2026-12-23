@@ -17,7 +17,7 @@ import org.h2.test.TestBase;
 import org.h2.test.TestDb;
 
 public class TestSetCollation extends TestDb {
-    private static final String[] TEST_STRINGS = new String[]{"A", "\u00c4", "AA", "B", "$", "1A", null};
+    private static final String[] TEST_STRINGS = new String[] { "A", "\u00c4", "AA", "B", "$", "1A", null };
 
     private static final String DB_NAME = "collator";
 
@@ -55,7 +55,7 @@ public class TestSetCollation extends TestDb {
     private void testCp500Collator() throws Exception {
         // IBM z/OS codepage
         assertEquals(Arrays.asList(null, "A", "AA", "B", "1A", "$", "\u00c4"),
-                orderedWithCollator("CHARSET_CP500"));
+        orderedWithCollator("CHARSET_CP500"));
     }
 
     private void testUrlParameter() throws Exception {
@@ -77,10 +77,10 @@ public class TestSetCollation extends TestDb {
         orderedWithCollator("DE");
 
         try (Connection con = getConnection(DB_NAME)) {
-            insertValues(con, new String[]{"A", "\u00c4"}, 100);
+            insertValues(con, new String[] { "A", "\u00c4" }, 100);
 
             assertEquals(Arrays.asList(null, "$", "1A", "A", "A", "\u00c4", "\u00c4", "AA", "B"),
-                    loadTableValues(con));
+            loadTableValues(con));
         }
     }
 
@@ -99,10 +99,10 @@ public class TestSetCollation extends TestDb {
         // reopen the database without specifying a collation in the url.
         // This should keep the initial collation.
         try (Connection con = getConnection(DB_NAME)) {
-            insertValues(con, new String[]{"A", "\u00c4"}, 100);
+            insertValues(con, new String[] { "A", "\u00c4" }, 100);
 
             assertEquals(Arrays.asList(null, "$", "1A", "A", "A", "\u00c4", "\u00c4", "AA", "B"),
-                    loadTableValues(con));
+            loadTableValues(con));
         }
 
     }
@@ -142,10 +142,10 @@ public class TestSetCollation extends TestDb {
 
         config.collation = "DE";
         try (Connection con = getConnection(DB_NAME)) {
-            insertValues(con, new String[]{"A", "\u00c4"}, 100);
+            insertValues(con, new String[] { "A", "\u00c4" }, 100);
 
             assertEquals(Arrays.asList(null, "$", "1A", "A", "A", "\u00c4", "\u00c4", "AA", "B"),
-                    loadTableValues(con));
+            loadTableValues(con));
         } finally {
             config.collation = null;
         }

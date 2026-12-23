@@ -46,22 +46,22 @@ public final class ValueInterval extends Value {
     public static final int MAXIMUM_SCALE = 9;
 
     private static final long[] MULTIPLIERS = {
-            // INTERVAL_SECOND
-            DateTimeUtils.NANOS_PER_SECOND,
-            // INTERVAL_YEAR_TO_MONTH
-            12,
-            // INTERVAL_DAY_TO_HOUR
-            24,
-            // INTERVAL_DAY_TO_MINUTE
-            24 * 60,
-            // INTERVAL_DAY_TO_SECOND
-            DateTimeUtils.NANOS_PER_DAY,
-            // INTERVAL_HOUR_TO_MINUTE:
-            60,
-            // INTERVAL_HOUR_TO_SECOND
-            DateTimeUtils.NANOS_PER_HOUR,
-            // INTERVAL_MINUTE_TO_SECOND
-            DateTimeUtils.NANOS_PER_MINUTE //
+    // INTERVAL_SECOND
+    DateTimeUtils.NANOS_PER_SECOND,
+    // INTERVAL_YEAR_TO_MONTH
+    12,
+    // INTERVAL_DAY_TO_HOUR
+    24,
+    // INTERVAL_DAY_TO_MINUTE
+    24 * 60,
+    // INTERVAL_DAY_TO_SECOND
+    DateTimeUtils.NANOS_PER_DAY,
+    // INTERVAL_HOUR_TO_MINUTE:
+    60,
+    // INTERVAL_HOUR_TO_SECOND
+    DateTimeUtils.NANOS_PER_HOUR,
+    // INTERVAL_MINUTE_TO_SECOND
+    DateTimeUtils.NANOS_PER_MINUTE //
     };
 
     private final int valueType;
@@ -88,7 +88,7 @@ public final class ValueInterval extends Value {
     public static ValueInterval from(IntervalQualifier qualifier, boolean negative, long leading, long remaining) {
         negative = IntervalUtils.validateInterval(qualifier, negative, leading, remaining);
         return (ValueInterval) Value
-                .cache(new ValueInterval(qualifier.ordinal() + INTERVAL_YEAR, negative, leading, remaining));
+        .cache(new ValueInterval(qualifier.ordinal() + INTERVAL_YEAR, negative, leading, remaining));
     }
 
     /**
@@ -106,50 +106,50 @@ public final class ValueInterval extends Value {
      */
     public static int getDisplaySize(int type, int precision, int scale) {
         switch (type) {
-        case INTERVAL_YEAR:
-        case INTERVAL_HOUR:
-            // INTERVAL '-11' YEAR
-            // INTERVAL '-11' HOUR
-            return 17 + precision;
-        case INTERVAL_MONTH:
-            // INTERVAL '-11' MONTH
-            return 18 + precision;
-        case INTERVAL_DAY:
-            // INTERVAL '-11' DAY
-            return 16 + precision;
-        case INTERVAL_MINUTE:
-            // INTERVAL '-11' MINUTE
-            return 19 + precision;
-        case INTERVAL_SECOND:
-            // INTERVAL '-11' SECOND
-            // INTERVAL '-11.999999' SECOND
-            return scale > 0 ? 20 + precision + scale : 19 + precision;
-        case INTERVAL_YEAR_TO_MONTH:
-            // INTERVAL '-11-11' YEAR TO MONTH
-            return 29 + precision;
-        case INTERVAL_DAY_TO_HOUR:
-            // INTERVAL '-11 23' DAY TO HOUR
-            return 27 + precision;
-        case INTERVAL_DAY_TO_MINUTE:
-            // INTERVAL '-11 23:59' DAY TO MINUTE
-            return 32 + precision;
-        case INTERVAL_DAY_TO_SECOND:
-            // INTERVAL '-11 23:59.59' DAY TO SECOND
-            // INTERVAL '-11 23:59.59.999999' DAY TO SECOND
-            return scale > 0 ? 36 + precision + scale : 35 + precision;
-        case INTERVAL_HOUR_TO_MINUTE:
-            // INTERVAL '-11:59' HOUR TO MINUTE
-            return 30 + precision;
-        case INTERVAL_HOUR_TO_SECOND:
-            // INTERVAL '-11:59:59' HOUR TO SECOND
-            // INTERVAL '-11:59:59.999999' HOUR TO SECOND
-            return scale > 0 ? 34 + precision + scale : 33 + precision;
-        case INTERVAL_MINUTE_TO_SECOND:
-            // INTERVAL '-11:59' MINUTE TO SECOND
-            // INTERVAL '-11:59.999999' MINUTE TO SECOND
-            return scale > 0 ? 33 + precision + scale : 32 + precision;
-        default:
-            throw DbException.getUnsupportedException(Integer.toString(type));
+            case INTERVAL_YEAR:
+            case INTERVAL_HOUR:
+                // INTERVAL '-11' YEAR
+                // INTERVAL '-11' HOUR
+                return 17 + precision;
+            case INTERVAL_MONTH:
+                // INTERVAL '-11' MONTH
+                return 18 + precision;
+            case INTERVAL_DAY:
+                // INTERVAL '-11' DAY
+                return 16 + precision;
+            case INTERVAL_MINUTE:
+                // INTERVAL '-11' MINUTE
+                return 19 + precision;
+            case INTERVAL_SECOND:
+                // INTERVAL '-11' SECOND
+                // INTERVAL '-11.999999' SECOND
+                return scale > 0 ? 20 + precision + scale : 19 + precision;
+            case INTERVAL_YEAR_TO_MONTH:
+                // INTERVAL '-11-11' YEAR TO MONTH
+                return 29 + precision;
+            case INTERVAL_DAY_TO_HOUR:
+                // INTERVAL '-11 23' DAY TO HOUR
+                return 27 + precision;
+            case INTERVAL_DAY_TO_MINUTE:
+                // INTERVAL '-11 23:59' DAY TO MINUTE
+                return 32 + precision;
+            case INTERVAL_DAY_TO_SECOND:
+                // INTERVAL '-11 23:59.59' DAY TO SECOND
+                // INTERVAL '-11 23:59.59.999999' DAY TO SECOND
+                return scale > 0 ? 36 + precision + scale : 35 + precision;
+            case INTERVAL_HOUR_TO_MINUTE:
+                // INTERVAL '-11:59' HOUR TO MINUTE
+                return 30 + precision;
+            case INTERVAL_HOUR_TO_SECOND:
+                // INTERVAL '-11:59:59' HOUR TO SECOND
+                // INTERVAL '-11:59:59.999999' HOUR TO SECOND
+                return scale > 0 ? 34 + precision + scale : 33 + precision;
+            case INTERVAL_MINUTE_TO_SECOND:
+                // INTERVAL '-11:59' MINUTE TO SECOND
+                // INTERVAL '-11:59.999999' MINUTE TO SECOND
+                return scale > 0 ? 33 + precision + scale : 32 + precision;
+            default:
+                throw DbException.getUnsupportedException(Integer.toString(type));
         }
     }
 
@@ -206,24 +206,24 @@ public final class ValueInterval extends Value {
         convertScale: if (targetScale < ValueInterval.MAXIMUM_SCALE) {
             long range;
             switch (valueType) {
-            case INTERVAL_SECOND:
-                range = NANOS_PER_SECOND;
-                break;
-            case INTERVAL_DAY_TO_SECOND:
-                range = NANOS_PER_DAY;
-                break;
-            case INTERVAL_HOUR_TO_SECOND:
-                range = NANOS_PER_HOUR;
-                break;
-            case INTERVAL_MINUTE_TO_SECOND:
-                range = NANOS_PER_MINUTE;
-                break;
-            default:
-                break convertScale;
+                case INTERVAL_SECOND:
+                    range = NANOS_PER_SECOND;
+                    break;
+                case INTERVAL_DAY_TO_SECOND:
+                    range = NANOS_PER_DAY;
+                    break;
+                case INTERVAL_HOUR_TO_SECOND:
+                    range = NANOS_PER_HOUR;
+                    break;
+                case INTERVAL_MINUTE_TO_SECOND:
+                    range = NANOS_PER_MINUTE;
+                    break;
+                default:
+                    break convertScale;
             }
             long l = leading;
             long r = DateTimeUtils.convertScale(remaining, targetScale,
-                    l == 999_999_999_999_999_999L ? range : Long.MAX_VALUE);
+            l == 999_999_999_999_999_999L ? range : Long.MAX_VALUE);
             if (r != remaining) {
                 if (r >= range) {
                     l++;
@@ -241,14 +241,14 @@ public final class ValueInterval extends Value {
     @Override
     public String getString() {
         return IntervalUtils.appendInterval(new StringBuilder(), getQualifier(), negative, leading, remaining)
-                .toString();
+        .toString();
     }
 
     @Override
     public long getLong() {
         long l = leading;
         if (valueType >= INTERVAL_SECOND && remaining != 0L
-                && remaining >= MULTIPLIERS[valueType - INTERVAL_SECOND] >> 1) {
+        && remaining >= MULTIPLIERS[valueType - INTERVAL_SECOND] >> 1) {
             l++;
         }
         return negative ? -l : l;
@@ -261,8 +261,8 @@ public final class ValueInterval extends Value {
         }
         BigDecimal m = BigDecimal.valueOf(MULTIPLIERS[valueType - INTERVAL_SECOND]);
         BigDecimal bd = BigDecimal.valueOf(leading)
-                .add(BigDecimal.valueOf(remaining).divide(m, m.precision(), RoundingMode.HALF_DOWN)) //
-                .stripTrailingZeros();
+        .add(BigDecimal.valueOf(remaining).divide(m, m.precision(), RoundingMode.HALF_DOWN)) //
+        .stripTrailingZeros();
         return negative ? bd.negate() : bd;
     }
 
@@ -350,7 +350,7 @@ public final class ValueInterval extends Value {
         }
         ValueInterval other = (ValueInterval) obj;
         return valueType == other.valueType && negative == other.negative && leading == other.leading
-                && remaining == other.remaining;
+        && remaining == other.remaining;
     }
 
     @Override
@@ -374,13 +374,13 @@ public final class ValueInterval extends Value {
     @Override
     public Value add(Value v) {
         return IntervalUtils.intervalFromAbsolute(getQualifier(),
-                IntervalUtils.intervalToAbsolute(this).add(IntervalUtils.intervalToAbsolute((ValueInterval) v)));
+        IntervalUtils.intervalToAbsolute(this).add(IntervalUtils.intervalToAbsolute((ValueInterval) v)));
     }
 
     @Override
     public Value subtract(Value v) {
         return IntervalUtils.intervalFromAbsolute(getQualifier(),
-                IntervalUtils.intervalToAbsolute(this).subtract(IntervalUtils.intervalToAbsolute((ValueInterval) v)));
+        IntervalUtils.intervalToAbsolute(this).subtract(IntervalUtils.intervalToAbsolute((ValueInterval) v)));
     }
 
     @Override

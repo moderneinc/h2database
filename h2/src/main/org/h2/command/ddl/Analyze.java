@@ -170,15 +170,15 @@ public class Analyze extends DefineCommand {
      */
     public static void analyzeTable(SessionLocal session, Table table, int sample, boolean manual) {
         if (!table.isValid()
-                || table.getTableType() != TableType.TABLE //
-                || session == null //
-                || !manual && (session.getDatabase().isSysTableLocked() || table.hasSelectTrigger()) //
-                || table.isTemporary() && !table.isGlobalTemporary() //
-                        && session.findLocalTempTable(table.getName()) == null //
-                || table.isLockedExclusively() && !table.isLockedExclusivelyBy(session)
-                || !session.getUser().hasTableRight(table, Right.SELECT) //
-                // if the connection is closed and there is something to undo
-                || session.getCancel() != 0) {
+        || table.getTableType() != TableType.TABLE //
+        || session == null //
+        || !manual && (session.getDatabase().isSysTableLocked() || table.hasSelectTrigger()) //
+        || table.isTemporary() && !table.isGlobalTemporary() //
+        && session.findLocalTempTable(table.getName()) == null //
+        || table.isLockedExclusively() && !table.isLockedExclusivelyBy(session)
+        || !session.getUser().hasTableRight(table, Right.SELECT) //
+        // if the connection is closed and there is something to undo
+        || session.getCancel() != 0) {
             return;
         }
         table.lock(session, Table.READ_LOCK);

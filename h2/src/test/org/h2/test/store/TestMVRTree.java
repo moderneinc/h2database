@@ -77,7 +77,7 @@ public class TestMVRTree extends TestMVStore {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         try (MVStore s = new MVStore.Builder().fileName(fileName).
-                                pageSplitSize(100).open()) {
+             pageSplitSize(100).open()) {
             MVRTreeMap<String> map = s.openMap("data", new MVRTreeMap.Builder<>());
             Random r = new Random(1);
             for (int i = 0; i < 1000; i++) {
@@ -127,7 +127,7 @@ public class TestMVRTree extends TestMVStore {
 
             // iterate over the intersecting keys
             Iterator<Spatial> it = r.findIntersectingKeys(
-                    new SpatialKey(0, 0f, 9f, 3f, 6f));
+            new SpatialKey(0, 0f, 9f, 3f, 6f));
             for (Spatial k; it.hasNext(); ) {
                 k = it.next();
                 // System.out.println(k + ": " + r.get(k));
@@ -143,8 +143,8 @@ public class TestMVRTree extends TestMVStore {
         try (MVStore s = openStore(fileName)) {
             // s.setMaxPageSize(50);
             MVRTreeMap<String> r = s.openMap("data",
-                    new MVRTreeMap.Builder<String>().dimensions(2).
-                            valueType(StringDataType.INSTANCE));
+            new MVRTreeMap.Builder<String>().dimensions(2).
+            valueType(StringDataType.INSTANCE));
             // r.setQuadraticSplit(true);
             Random rand = new Random(1);
             // long t = System.nanoTime();
@@ -165,8 +165,8 @@ public class TestMVRTree extends TestMVStore {
         }
         try (MVStore s = openStore(fileName)) {
             MVRTreeMap<String> r = s.openMap("data",
-                    new MVRTreeMap.Builder<String>().dimensions(2).
-                            valueType(StringDataType.INSTANCE));
+            new MVRTreeMap.Builder<String>().dimensions(2).
+            valueType(StringDataType.INSTANCE));
             Random rand = new Random(1);
             for (int i = 0; i < len; i++) {
                 float x = rand.nextFloat(), y = rand.nextFloat();
@@ -197,8 +197,8 @@ public class TestMVRTree extends TestMVStore {
         FileUtils.delete(fileName);
         try (MVStore s = openStore(fileName)) {
             MVRTreeMap<String> r = s.openMap("data",
-                    new MVRTreeMap.Builder<String>().dimensions(2).
-                            valueType(StringDataType.INSTANCE));
+            new MVRTreeMap.Builder<String>().dimensions(2).
+            valueType(StringDataType.INSTANCE));
 
             add(r, "Bern", key(0, 46.57, 7.27, 124381));
             add(r, "Basel", key(1, 47.34, 7.36, 170903));
@@ -220,8 +220,8 @@ public class TestMVRTree extends TestMVStore {
             }
             Collections.sort(list);
             assertEquals("[Basel, Bellinzona, Bern, Biel/Bienne, Chur, Geneva, " +
-                            "Lausanne, Lucerne, Lugano, St. Gallen, Thun, Winterthur, Zurich]",
-                    list.toString());
+            "Lausanne, Lucerne, Lugano, St. Gallen, Thun, Winterthur, Zurich]",
+            list.toString());
 
 
             // intersection
@@ -263,17 +263,17 @@ public class TestMVRTree extends TestMVStore {
     private static void render(MVRTreeMap<String> r, String fileName) {
         int width = 1000, height = 500;
         BufferedImage img = new BufferedImage(width, height,
-                BufferedImage.TYPE_INT_ARGB);
+        BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = (Graphics2D) img.getGraphics();
         g2d.setBackground(Color.WHITE);
         g2d.setColor(Color.WHITE);
         g2d.fillRect(0, 0, width, height);
         g2d.setComposite(AlphaComposite.SrcOver.derive(0.5f));
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
+        RenderingHints.VALUE_ANTIALIAS_ON);
         g2d.setColor(Color.BLACK);
         SpatialKey b = new SpatialKey(0, Float.MAX_VALUE, Float.MIN_VALUE,
-                Float.MAX_VALUE, Float.MIN_VALUE);
+        Float.MAX_VALUE, Float.MIN_VALUE);
         for (Spatial x : r.keySet()) {
             b.setMin(0, Math.min(b.min(0), x.min(0)));
             b.setMin(1, Math.min(b.min(1), x.min(1)));
@@ -289,7 +289,7 @@ public class TestMVRTree extends TestMVStore {
         }
         g2d.setColor(Color.red);
         ArrayList<Spatial> list = new ArrayList<>();
-        r.addNodeKeys(list,  r.getRootPage());
+        r.addNodeKeys(list, r.getRootPage());
         for (Spatial x : list) {
             int[] rect = scale(b, x, width, height);
             g2d.drawRect(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]);
@@ -305,14 +305,14 @@ public class TestMVRTree extends TestMVStore {
 
     private static int[] scale(Spatial b, Spatial x, int width, int height) {
         int[] rect = {
-                (int) ((x.min(0) - b.min(0)) * (width * 0.9) /
-                        (b.max(0) - b.min(0)) + width * 0.05),
-                (int) ((x.min(1) - b.min(1)) * (height * 0.9) /
-                        (b.max(1) - b.min(1)) + height * 0.05),
-                (int) ((x.max(0) - b.min(0)) * (width * 0.9) /
-                        (b.max(0) - b.min(0)) + width * 0.05),
-                (int) ((x.max(1) - b.min(1)) * (height * 0.9) /
-                        (b.max(1) - b.min(1)) + height * 0.05),
+        (int) ((x.min(0) - b.min(0)) * (width * 0.9) /
+        (b.max(0) - b.min(0)) + width * 0.05),
+        (int) ((x.min(1) - b.min(1)) * (height * 0.9) /
+        (b.max(1) - b.min(1)) + height * 0.05),
+        (int) ((x.max(0) - b.min(0)) * (width * 0.9) /
+        (b.max(0) - b.min(0)) + width * 0.05),
+        (int) ((x.max(1) - b.min(1)) * (height * 0.9) /
+        (b.max(1) - b.min(1)) + height * 0.05) ,
                 };
         return rect;
     }
@@ -372,7 +372,7 @@ public class TestMVRTree extends TestMVStore {
         FileUtils.delete(fileName);
         try (MVStore s = openStore(fileName)) {
             MVRTreeMap<String> m = s.openMap("data",
-                    new MVRTreeMap.Builder<>());
+            new MVRTreeMap.Builder<>());
 
             m.setQuadraticSplit(quadraticSplit);
             HashMap<Spatial, String> map = new HashMap<>();

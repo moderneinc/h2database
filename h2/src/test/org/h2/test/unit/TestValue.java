@@ -125,7 +125,7 @@ public class TestValue extends TestDb {
         TypeInfo typeInfo = TypeInfo.getTypeInfo(Value.ARRAY, 1L, 0, TypeInfo.TYPE_VARCHAR);
         assertEquals(2, v.getType().getPrecision());
         assertEquals(1, v.castTo(typeInfo, null).getType().getPrecision());
-        v = ValueArray.get(new Value[]{ValueVarchar.get(""), ValueVarchar.get("")}, null);
+        v = ValueArray.get(new Value[] { ValueVarchar.get(""), ValueVarchar.get("") }, null);
         assertEquals(2, v.getType().getPrecision());
         assertEquals("ARRAY ['']", v.castTo(typeInfo, null).toString());
 
@@ -188,7 +188,7 @@ public class TestValue extends TestDb {
         testDataType(TypeInfo.TYPE_BLOB, InputStream.class);
         testDataType(TypeInfo.TYPE_BLOB, Blob.class);
         testDataType(TypeInfo.getTypeInfo(Value.ARRAY, Integer.MAX_VALUE, 0, TypeInfo.TYPE_JAVA_OBJECT),
-                Object[].class);
+        Object[].class);
         testDataType(TypeInfo.TYPE_JAVA_OBJECT, StringBuffer.class);
     }
 
@@ -198,34 +198,34 @@ public class TestValue extends TestDb {
 
     private void testDouble(boolean useFloat) {
         double[] d = {
-                Double.NEGATIVE_INFINITY,
-                -1,
-                0,
-                1,
-                Double.POSITIVE_INFINITY,
-                Double.NaN
+        Double.NEGATIVE_INFINITY,
+        -1,
+        0,
+        1,
+        Double.POSITIVE_INFINITY,
+        Double.NaN
         };
         int[] signum = {
-                -1,
-                -1,
-                0,
-                1,
-                1,
-                0
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        0
         };
         Value[] values = new Value[d.length];
         for (int i = 0; i < d.length; i++) {
             Value v = useFloat ? (Value) ValueReal.get((float) d[i])
-                    : (Value) ValueDouble.get(d[i]);
+            : (Value) ValueDouble.get(d[i]);
             values[i] = v;
             assertTrue(values[i].compareTypeSafe(values[i], null, null) == 0);
             assertTrue(v.equals(v));
             assertEquals(signum[i], v.getSignum());
         }
         for (int i = 0; i < d.length - 1; i++) {
-            assertTrue(values[i].compareTypeSafe(values[i+1], null, null) < 0);
+            assertTrue(values[i].compareTypeSafe(values[i + 1], null, null) < 0);
             assertTrue(values[i + 1].compareTypeSafe(values[i], null, null) > 0);
-            assertFalse(values[i].equals(values[i+1]));
+            assertFalse(values[i].equals(values[i + 1]));
         }
     }
 
@@ -233,37 +233,37 @@ public class TestValue extends TestDb {
         ValueTimestamp valueTs = ValueTimestamp.parse("2000-01-15 10:20:30.333222111", null);
         Timestamp ts = Timestamp.valueOf("2000-01-15 10:20:30.333222111");
         assertEquals(ts.toString(), valueTs.getString());
-        assertEquals(ts, LegacyDateTimeUtils.toTimestamp(null,  null, valueTs));
+        assertEquals(ts, LegacyDateTimeUtils.toTimestamp(null, null, valueTs));
         Calendar c = Calendar.getInstance(TimeZone.getTimeZone("Europe/Berlin"));
         c.set(2018, 02, 25, 1, 59, 00);
         c.set(Calendar.MILLISECOND, 123);
         long expected = c.getTimeInMillis();
-        ts = LegacyDateTimeUtils.toTimestamp(null,  null,
-                ValueTimestamp.parse("2018-03-25 01:59:00.123123123 Europe/Berlin", null));
+        ts = LegacyDateTimeUtils.toTimestamp(null, null,
+        ValueTimestamp.parse("2018-03-25 01:59:00.123123123 Europe/Berlin", null));
         assertEquals(expected, ts.getTime());
         assertEquals(123123123, ts.getNanos());
         ts = LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("2018-03-25 01:59:00.123123123+01", null));
+        ValueTimestamp.parse("2018-03-25 01:59:00.123123123+01", null));
         assertEquals(expected, ts.getTime());
         assertEquals(123123123, ts.getNanos());
         expected += 60000; // 1 minute
         ts = LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("2018-03-25 03:00:00.123123123 Europe/Berlin", null));
+        ValueTimestamp.parse("2018-03-25 03:00:00.123123123 Europe/Berlin", null));
         assertEquals(expected, ts.getTime());
         assertEquals(123123123, ts.getNanos());
         ts = LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("2018-03-25 03:00:00.123123123+02", null));
+        ValueTimestamp.parse("2018-03-25 03:00:00.123123123+02", null));
         assertEquals(expected, ts.getTime());
         assertEquals(123123123, ts.getNanos());
     }
 
     private void testArray() {
         ValueArray src = ValueArray.get(
-                new Value[] {ValueVarchar.get("1"), ValueVarchar.get("22"), ValueVarchar.get("333")}, null);
+        new Value[] { ValueVarchar.get("1"), ValueVarchar.get("22"), ValueVarchar.get("333") }, null);
         assertEquals(3, src.getType().getPrecision());
         assertSame(src, src.castTo(TypeInfo.getTypeInfo(Value.ARRAY, 3L, 0, TypeInfo.TYPE_VARCHAR), null));
         ValueArray exp = ValueArray.get(
-                new Value[] {ValueVarchar.get("1"), ValueVarchar.get("22")}, null);
+        new Value[] { ValueVarchar.get("1"), ValueVarchar.get("22") }, null);
         Value got = src.castTo(TypeInfo.getTypeInfo(Value.ARRAY, 2L, 0, TypeInfo.TYPE_VARCHAR), null);
         assertEquals(exp, got);
         assertEquals(Value.VARCHAR, ((ValueArray) got).getComponentType().getValueType());
@@ -297,7 +297,7 @@ public class TestValue extends TestDb {
         assertEquals(origUUID, valUUID.getUuid());
 
         ValueJavaObject voString = ValueJavaObject.getNoCopy(JdbcUtils.serialize(
-                new String("This is not a ValueUuid object"), null));
+        new String("This is not a ValueUuid object"), null));
         assertThrows(ErrorCode.DESERIALIZATION_FAILED_1, () -> voString.convertToUuid());
     }
 
@@ -350,7 +350,7 @@ public class TestValue extends TestDb {
     }
 
     private static int testLobComparisonImpl(DataHandler dh, int type, int size1, int size2, int suffix1,
-            int suffix2) {
+    int suffix2) {
         byte[] bytes1 = new byte[size1];
         byte[] bytes2 = new byte[size2];
         if (size1 > 0) {
@@ -392,7 +392,7 @@ public class TestValue extends TestDb {
         testTypeInfoCheck(Value.REAL, 24, 0, 15, TypeInfo.TYPE_REAL, TypeInfo.getTypeInfo(Value.REAL));
         testTypeInfoCheck(Value.DOUBLE, 53, 0, 24, TypeInfo.TYPE_DOUBLE, TypeInfo.getTypeInfo(Value.DOUBLE));
         testTypeInfoCheck(Value.NUMERIC, MAX_NUMERIC_PRECISION, MAX_NUMERIC_PRECISION / 2, MAX_NUMERIC_PRECISION + 2,
-                TypeInfo.TYPE_NUMERIC_FLOATING_POINT);
+        TypeInfo.TYPE_NUMERIC_FLOATING_POINT);
 
         testTypeInfoCheck(Value.TIME, 18, 9, 18, TypeInfo.TYPE_TIME, TypeInfo.getTypeInfo(Value.TIME));
         for (int s = 0; s <= 9; s++) {
@@ -406,7 +406,7 @@ public class TestValue extends TestDb {
             testTypeInfoCheck(Value.TIMESTAMP, d, s, d, TypeInfo.getTypeInfo(Value.TIMESTAMP, 0, s, null));
         }
         testTypeInfoCheck(Value.TIMESTAMP_TZ, 35, 9, 35, TypeInfo.TYPE_TIMESTAMP_TZ,
-                TypeInfo.getTypeInfo(Value.TIMESTAMP_TZ));
+        TypeInfo.getTypeInfo(Value.TIMESTAMP_TZ));
         for (int s = 0; s <= 9; s++) {
             int d = s > 0 ? s + 26 : 25;
             testTypeInfoCheck(Value.TIMESTAMP_TZ, d, s, d, TypeInfo.getTypeInfo(Value.TIMESTAMP_TZ, 0, s, null));
@@ -414,28 +414,28 @@ public class TestValue extends TestDb {
 
         testTypeInfoCheck(Value.BINARY, 1, 0, 2, TypeInfo.getTypeInfo(Value.BINARY));
         testTypeInfoCheck(Value.VARBINARY, MAX_STRING_LENGTH, 0, MAX_STRING_LENGTH * 2,
-                TypeInfo.getTypeInfo(Value.VARBINARY));
+        TypeInfo.getTypeInfo(Value.VARBINARY));
         testTypeInfoCheck(Value.BLOB, Long.MAX_VALUE, 0, Integer.MAX_VALUE, TypeInfo.getTypeInfo(Value.BLOB));
         testTypeInfoCheck(Value.CLOB, Long.MAX_VALUE, 0, Integer.MAX_VALUE, TypeInfo.getTypeInfo(Value.CLOB));
 
         testTypeInfoCheck(Value.VARCHAR, MAX_STRING_LENGTH, 0, MAX_STRING_LENGTH, TypeInfo.TYPE_VARCHAR,
-                TypeInfo.getTypeInfo(Value.VARCHAR));
+        TypeInfo.getTypeInfo(Value.VARCHAR));
         testTypeInfoCheck(Value.CHAR, 1, 0, 1, TypeInfo.getTypeInfo(Value.CHAR));
         testTypeInfoCheck(Value.VARCHAR_IGNORECASE, MAX_STRING_LENGTH, 0, MAX_STRING_LENGTH,
-                TypeInfo.getTypeInfo(Value.VARCHAR_IGNORECASE));
+        TypeInfo.getTypeInfo(Value.VARCHAR_IGNORECASE));
 
         testTypeInfoCheck(Value.ARRAY, MAX_ARRAY_CARDINALITY, 0, Integer.MAX_VALUE, TypeInfo.TYPE_ARRAY_UNKNOWN,
-                TypeInfo.getTypeInfo(Value.ARRAY));
+        TypeInfo.getTypeInfo(Value.ARRAY));
         testTypeInfoCheck(Value.ROW, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, TypeInfo.TYPE_ROW_EMPTY,
-                TypeInfo.getTypeInfo(Value.ROW));
+        TypeInfo.getTypeInfo(Value.ROW));
 
         testTypeInfoCheck(Value.JAVA_OBJECT, MAX_STRING_LENGTH, 0, MAX_STRING_LENGTH * 2, TypeInfo.TYPE_JAVA_OBJECT,
-                TypeInfo.getTypeInfo(Value.JAVA_OBJECT));
+        TypeInfo.getTypeInfo(Value.JAVA_OBJECT));
         testTypeInfoCheck(Value.UUID, 16, 0, 36, TypeInfo.TYPE_UUID, TypeInfo.getTypeInfo(Value.UUID));
         testTypeInfoCheck(Value.GEOMETRY, MAX_STRING_LENGTH, 0, Integer.MAX_VALUE, TypeInfo.TYPE_GEOMETRY,
-                TypeInfo.getTypeInfo(Value.GEOMETRY));
+        TypeInfo.getTypeInfo(Value.GEOMETRY));
         testTypeInfoCheck(Value.ENUM, MAX_STRING_LENGTH, 0, MAX_STRING_LENGTH, TypeInfo.TYPE_ENUM_UNDEFINED,
-                TypeInfo.getTypeInfo(Value.ENUM));
+        TypeInfo.getTypeInfo(Value.ENUM));
 
         testTypeInfoInterval1(Value.INTERVAL_YEAR);
         testTypeInfoInterval1(Value.INTERVAL_MONTH);
@@ -452,14 +452,14 @@ public class TestValue extends TestDb {
         testTypeInfoInterval2(Value.INTERVAL_MINUTE_TO_SECOND);
 
         testTypeInfoCheck(Value.JSON, MAX_STRING_LENGTH, 0, MAX_STRING_LENGTH, TypeInfo.TYPE_JSON,
-                TypeInfo.getTypeInfo(Value.JSON));
+        TypeInfo.getTypeInfo(Value.JSON));
     }
 
     private void testTypeInfoInterval1(int type) {
         testTypeInfoCheck(type, 18, 0, ValueInterval.getDisplaySize(type, 18, 0), TypeInfo.getTypeInfo(type));
         for (int p = 1; p <= 18; p++) {
             testTypeInfoCheck(type, p, 0, ValueInterval.getDisplaySize(type, p, 0),
-                    TypeInfo.getTypeInfo(type, p, 0, null));
+            TypeInfo.getTypeInfo(type, p, 0, null));
         }
     }
 
@@ -468,7 +468,7 @@ public class TestValue extends TestDb {
         for (int p = 1; p <= 18; p++) {
             for (int s = 0; s <= 9; s++) {
                 testTypeInfoCheck(type, p, s, ValueInterval.getDisplaySize(type, p, s),
-                        TypeInfo.getTypeInfo(type, p, s, null));
+                TypeInfo.getTypeInfo(type, p, s, null));
             }
         }
     }
@@ -547,10 +547,10 @@ public class TestValue extends TestDb {
     }
 
     private void testHigherTypeNumeric(long expectedPrecision, int expectedScale, long precision1, int scale1,
-            long precision2, int scale2) {
+    long precision2, int scale2) {
         assertEquals(TypeInfo.getTypeInfo(Value.NUMERIC, expectedPrecision, expectedScale, null),
-                TypeInfo.getHigherType(TypeInfo.getTypeInfo(Value.NUMERIC, precision1, scale1, null),
-                        TypeInfo.getTypeInfo(Value.NUMERIC, precision2, scale2, null)));
+        TypeInfo.getHigherType(TypeInfo.getTypeInfo(Value.NUMERIC, precision1, scale1, null),
+        TypeInfo.getTypeInfo(Value.NUMERIC, precision2, scale2, null)));
     }
 
 }

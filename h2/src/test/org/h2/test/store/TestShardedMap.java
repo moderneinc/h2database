@@ -45,11 +45,11 @@ public class TestShardedMap extends TestBase {
             assertEquals(i * 10, map.get(i).intValue());
         }
         assertEquals("[0, 1, 2, 3, 4]",
-                a.keySet().toString());
+        a.keySet().toString());
         assertEquals("[5, 6, 7, 8, 9]",
-                b.keySet().toString());
+        b.keySet().toString());
         assertEquals("[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
-                map.keySet().toString());
+        map.keySet().toString());
         assertEquals(10, map.sizeAsLong());
     }
 
@@ -67,11 +67,11 @@ public class TestShardedMap extends TestBase {
             assertEquals(i * 10, map.get(i).intValue());
         }
         assertEquals("[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
-                a.keySet().toString());
+        a.keySet().toString());
         assertEquals("[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
-                b.keySet().toString());
+        b.keySet().toString());
         assertEquals("[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
-                map.keySet().toString());
+        map.keySet().toString());
         assertEquals(10, map.sizeAsLong());
     }
 
@@ -90,9 +90,9 @@ public class TestShardedMap extends TestBase {
             assertEquals(i * 10, map.get(i).intValue());
         }
         assertEquals("[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
-                a.keySet().toString());
+        a.keySet().toString());
         assertEquals("[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]",
-                b.keySet().toString());
+        b.keySet().toString());
         assertEquals(-1, map.sizeAsLong());
     }
 

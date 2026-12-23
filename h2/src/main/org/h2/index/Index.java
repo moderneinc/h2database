@@ -96,7 +96,7 @@ public abstract class Index extends SchemaObject {
      * @param newIndexType the index type
      */
     protected Index(Table newTable, int id, String name, IndexColumn[] newIndexColumns, int uniqueColumnCount,
-            IndexType newIndexType) {
+    IndexType newIndexType) {
         super(newTable.getSchema(), id, name, Trace.INDEX);
         this.uniqueColumnColumn = uniqueColumnCount;
         this.indexType = newIndexType;
@@ -116,14 +116,14 @@ public abstract class Index extends SchemaObject {
         CompareMode compareMode = database.getCompareMode();
         Column[] tableColumns = table.getColumns();
         rowFactory = databaseRowFactory.createRowFactory(database, compareMode, database, tableColumns,
-                newIndexType.isScan() ? null : newIndexColumns, true);
+        newIndexType.isScan() ? null : newIndexColumns, true);
         RowFactory uniqueRowFactory;
         if (uniqueColumnCount > 0) {
             if (newIndexColumns == null || uniqueColumnCount == newIndexColumns.length) {
                 uniqueRowFactory = rowFactory;
             } else {
                 uniqueRowFactory = databaseRowFactory.createRowFactory(database, compareMode, database, tableColumns,
-                        Arrays.copyOf(newIndexColumns, uniqueColumnCount), true);
+                Arrays.copyOf(newIndexColumns, uniqueColumnCount), true);
             }
         } else {
             uniqueRowFactory = null;
@@ -264,7 +264,7 @@ public abstract class Index extends SchemaObject {
      * @return the estimated cost
      */
     public abstract double getCost(SessionLocal session, int[] masks, TableFilter[] filters, int filter,
-            SortOrder sortOrder, AllColumnsForPlan allColumnsSet);
+    SortOrder sortOrder, AllColumnsForPlan allColumnsSet);
 
     /**
      * Remove the index.
@@ -557,7 +557,7 @@ public abstract class Index extends SchemaObject {
      * @return the estimated cost
      */
     protected final long getCostRangeIndex(int[] masks, long rowCount, TableFilter[] filters, int filter,
-            SortOrder sortOrder, boolean isScanIndex, AllColumnsForPlan allColumnsSet) {
+    SortOrder sortOrder, boolean isScanIndex, AllColumnsForPlan allColumnsSet) {
         rowCount += Constants.COST_ROW_OFFSET;
         int totalSelectivity = 0;
         long rowsCost = rowCount;
@@ -574,7 +574,7 @@ public abstract class Index extends SchemaObject {
                         break;
                     }
                     totalSelectivity = 100 - ((100 - totalSelectivity) *
-                            (100 - column.getSelectivity()) / 100);
+                    (100 - column.getSelectivity()) / 100);
                     long distinctRows = rowCount * totalSelectivity / 100;
                     if (distinctRows <= 0) {
                         distinctRows = 1;
@@ -712,7 +712,7 @@ public abstract class Index extends SchemaObject {
     public final boolean needsUniqueCheck(SearchRow searchRow) {
         NullsDistinct nullsDistinct = indexType.getEffectiveNullsDistinct();
         return nullsDistinct != null && (nullsDistinct == NullsDistinct.NOT_DISTINCT
-                || needsUniqueCheck(searchRow, nullsDistinct == NullsDistinct.DISTINCT));
+        || needsUniqueCheck(searchRow, nullsDistinct == NullsDistinct.DISTINCT));
     }
 
     private boolean needsUniqueCheck(SearchRow searchRow, boolean distinct) {

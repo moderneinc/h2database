@@ -69,12 +69,12 @@ public final class FunctionAlias extends UserDefinedFunction {
      * @return the database object
      */
     public static FunctionAlias newInstance(
-            Schema schema, int id, String name, String javaClassMethod,
-            boolean force) {
+    Schema schema, int id, String name, String javaClassMethod,
+    boolean force) {
         FunctionAlias alias = new FunctionAlias(schema, id, name);
         int paren = javaClassMethod.indexOf('(');
         int lastDot = javaClassMethod.lastIndexOf('.', paren < 0 ?
-                javaClassMethod.length() : paren);
+        javaClassMethod.length() : paren);
         if (lastDot < 0) {
             throw DbException.get(ErrorCode.SYNTAX_ERROR_1, javaClassMethod);
         }
@@ -95,7 +95,7 @@ public final class FunctionAlias extends UserDefinedFunction {
      * @return the database object
      */
     public static FunctionAlias newInstanceFromSource(
-            Schema schema, int id, String name, String source, boolean force) {
+    Schema schema, int id, String name, String source, boolean force) {
         FunctionAlias alias = new FunctionAlias(schema, id, name);
         alias.source = source;
         alias.init(force);
@@ -134,7 +134,7 @@ public final class FunctionAlias extends UserDefinedFunction {
                 Method m = compiler.getMethod(fullClassName);
                 JavaMethod method = new JavaMethod(m, 0);
                 javaMethods = new JavaMethod[] {
-                        method
+                method
                 };
             } catch (DbException e) {
                 throw e;
@@ -154,13 +154,13 @@ public final class FunctionAlias extends UserDefinedFunction {
                 continue;
             }
             if (m.getName().equals(methodName) ||
-                    getMethodSignature(m).equals(methodName)) {
+            getMethodSignature(m).equals(methodName)) {
                 JavaMethod javaMethod = new JavaMethod(m, i);
                 for (JavaMethod old : list) {
                     if (old.getParameterCount() == javaMethod.getParameterCount()) {
                         throw DbException.get(ErrorCode.
-                                METHODS_MUST_HAVE_DIFFERENT_PARAMETER_COUNTS_2,
-                                old.toString(), javaMethod.toString());
+                        METHODS_MUST_HAVE_DIFFERENT_PARAMETER_COUNTS_2,
+                        old.toString(), javaMethod.toString());
                     }
                 }
                 list.add(javaMethod);
@@ -168,8 +168,8 @@ public final class FunctionAlias extends UserDefinedFunction {
         }
         if (list.isEmpty()) {
             throw DbException.get(
-                    ErrorCode.PUBLIC_STATIC_JAVA_METHOD_NOT_FOUND_1,
-                    methodName + " (" + className + ")");
+            ErrorCode.PUBLIC_STATIC_JAVA_METHOD_NOT_FOUND_1,
+            methodName + " (" + className + ")");
         }
         javaMethods = list.toArray(new JavaMethod[0]);
         // Sort elements. Methods with a variable number of arguments must be at
@@ -246,12 +246,12 @@ public final class FunctionAlias extends UserDefinedFunction {
         for (JavaMethod m : javaMethods) {
             int count = m.getParameterCount();
             if (count == parameterCount || (m.isVarArgs() &&
-                    count <= parameterCount + 1)) {
+            count <= parameterCount + 1)) {
                 return m;
             }
         }
         throw DbException.get(ErrorCode.METHOD_NOT_FOUND_1, getName() + " (" +
-                className + ", parameter count: " + parameterCount + ")");
+        className + ", parameter count: " + parameterCount + ")");
     }
 
     public String getJavaMethodName() {
@@ -315,7 +315,7 @@ public final class FunctionAlias extends UserDefinedFunction {
             }
             Class<?> returnClass = method.getReturnType();
             dataType = ResultSet.class.isAssignableFrom(returnClass) ? null
-                    : ValueToObjectConverter2.classToType(returnClass);
+            : ValueToObjectConverter2.classToType(returnClass);
         }
 
         @Override
@@ -347,7 +347,7 @@ public final class FunctionAlias extends UserDefinedFunction {
                 return (Value) returnValue;
             }
             return ValueToObjectConverter.objectToValue(session, returnValue, dataType.getValueType())
-                    .convertTo(dataType, session);
+            .convertTo(dataType, session);
         }
 
         /**
@@ -394,10 +394,10 @@ public final class FunctionAlias extends UserDefinedFunction {
                     TypeInfo typeInfo;
                     if (columnType == Value.ARRAY && columnTypeName.endsWith(" ARRAY")) {
                         typeInfo = TypeInfo
-                                .getTypeInfo(Value.ARRAY, -1L, 0,
-                                        TypeInfo.getTypeInfo(DataType.getTypeByName(
-                                                columnTypeName.substring(0, columnTypeName.length() - 6),
-                                                session.getMode()).type));
+                        .getTypeInfo(Value.ARRAY, -1L, 0,
+                        TypeInfo.getTypeInfo(DataType.getTypeByName(
+                        columnTypeName.substring(0, columnTypeName.length() - 6),
+                        session.getMode()).type));
                     } else {
                         typeInfo = TypeInfo.getTypeInfo(columnType, precision, scale, null);
                     }
@@ -412,7 +412,7 @@ public final class FunctionAlias extends UserDefinedFunction {
                     Value[] list = new Value[columnCount];
                     for (int j = 0; j < columnCount; j++) {
                         list[j] = ValueToObjectConverter.objectToValue(session, rs.getObject(j + 1),
-                                columns[j].getType().getValueType());
+                        columns[j].getType().getValueType());
                     }
                     result.addRow(list);
                 }
@@ -436,14 +436,14 @@ public final class FunctionAlias extends UserDefinedFunction {
             Object varArg = null;
             if (varArgs) {
                 int len = args.length - params.length + 1 +
-                        (hasConnectionParam ? 1 : 0);
+                (hasConnectionParam ? 1 : 0);
                 varArg = Array.newInstance(varArgClass, len);
                 params[params.length - 1] = varArg;
             }
 
             for (int a = 0, len = args.length; a < len; a++, p++) {
                 boolean currentIsVarArg = varArgs &&
-                        p >= paramClasses.length - 1;
+                p >= paramClasses.length - 1;
                 Class<?> paramClass;
                 if (currentIsVarArg) {
                     paramClass = varArgClass;
@@ -472,7 +472,7 @@ public final class FunctionAlias extends UserDefinedFunction {
                         }
                     } else {
                         o = ValueToObjectConverter.valueToObject(
-                                (Class<?>) (primitive ? Utils.getNonPrimitiveClass(paramClass) : paramClass), v, conn);
+                        (Class<?>) (primitive ? Utils.getNonPrimitiveClass(paramClass) : paramClass), v, conn);
                     }
                 }
                 if (currentIsVarArg) {
@@ -484,7 +484,7 @@ public final class FunctionAlias extends UserDefinedFunction {
             boolean old = session.getAutoCommit();
             Value identity = session.getLastIdentity();
             boolean defaultConnection = session.getDatabase().
-                    getSettings().defaultConnection;
+            getSettings().defaultConnection;
             try {
                 session.setAutoCommit(false);
                 Object returnValue;

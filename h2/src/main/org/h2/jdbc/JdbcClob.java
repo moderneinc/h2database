@@ -146,7 +146,7 @@ public final class JdbcClob extends JdbcLob implements NClob {
                 throw DbException.getInvalidValueException("length", length);
             }
             StringWriter writer = new StringWriter(
-                    Math.min(Constants.IO_BUFFER_SIZE, length));
+            Math.min(Constants.IO_BUFFER_SIZE, length));
             try (Reader reader = value.getReader()) {
                 IOUtils.skipFully(reader, pos - 1);
                 IOUtils.copyAndCloseInput(reader, writer, length);
@@ -199,7 +199,7 @@ public final class JdbcClob extends JdbcLob implements NClob {
      */
     @Override
     public int setString(long pos, String str, int offset, int len)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setString(" + pos + ", " + quote(str) + ", " + offset + ", " + len + ')');

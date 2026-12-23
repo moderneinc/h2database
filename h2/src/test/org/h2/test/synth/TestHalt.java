@@ -120,7 +120,7 @@ public abstract class TestHalt extends TestBase {
 
     @Override
     public void test() {
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             operations = OP_INSERT | i;
             flags = i >> 4;
             // flags |= FLAG_NO_DELAY; // | FLAG_LOBS;
@@ -147,7 +147,7 @@ public abstract class TestHalt extends TestBase {
         connect();
         try {
             traceOperation("connected, operations:" +
-                    operations + " flags:" + flags + " value:" + value);
+            operations + " flags:" + flags + " value:" + value);
             processAppStart();
             System.out.println("READY");
             System.out.println("READY");
@@ -216,7 +216,7 @@ public abstract class TestHalt extends TestBase {
         for (int i = 0; i < 10; i++) {
             traceOperation("backing up " + sequenceId);
             Backup.execute(getBaseDir() + "/haltSeq" +
-                    sequenceId + ".zip", getBaseDir(), null, true);
+            sequenceId + ".zip", getBaseDir(), null, true);
             sequenceId++;
             // int operations = OP_INSERT;
             // OP_DELETE = 1, OP_UPDATE = 2, OP_SELECT = 4;
@@ -228,8 +228,8 @@ public abstract class TestHalt extends TestBase {
             // .;D:/data/java/hsqldb.jar;D:/data/java/derby.jar";
             String selfDestruct = SelfDestructor.getPropertyString(60);
             String[] procDef = { getJVM(), selfDestruct,
-                    "-cp", getClassPath(),
-                    getClass().getName(), "" + operations, "" + flags, "" + testValue};
+            "-cp", getClassPath(),
+            getClass().getName(), "" + operations, "" + flags, "" + testValue };
             traceOperation("start: " + StringUtils.arrayCombine(procDef, ' '));
             Process p = Runtime.getRuntime().exec(procDef);
             InputStream in = p.getInputStream();
@@ -238,8 +238,8 @@ public abstract class TestHalt extends TestBase {
             String s = catcher.readLine(5 * 60 * 1000);
             if (s == null) {
                 throw new IOException(
-                        "No reply from process, command: " +
-                        StringUtils.arrayCombine(procDef, ' '));
+                "No reply from process, command: " +
+                StringUtils.arrayCombine(procDef, ' '));
             } else if (s.startsWith("READY")) {
                 traceOperation("got reply: " + s);
             }
@@ -249,16 +249,16 @@ public abstract class TestHalt extends TestBase {
             try {
                 traceOperation("backing up " + sequenceId);
                 Backup.execute(getBaseDir() + "/haltSeq" +
-                        sequenceId + ".zip", getBaseDir(), null, true);
+                sequenceId + ".zip", getBaseDir(), null, true);
                 // new File(BASE_DIR + "/haltSeq" + (sequenceId-20) +
                 // ".zip").delete();
                 connect();
                 controllerCheckAfterCrash();
             } catch (Exception e) {
                 File zip = new File(getBaseDir() + "/haltSeq" +
-                        sequenceId + ".zip");
+                sequenceId + ".zip");
                 File zipId = new File(getBaseDir() + "/haltSeq" +
-                        sequenceId + "-" + errorId + ".zip");
+                sequenceId + "-" + errorId + ".zip");
                 zip.renameTo(zipId);
                 printTime("ERROR: " + sequenceId + " " + errorId + " " + e.toString());
                 e.printStackTrace();

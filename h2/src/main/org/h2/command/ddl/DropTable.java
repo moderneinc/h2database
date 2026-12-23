@@ -38,8 +38,8 @@ public class DropTable extends DefineCommand {
     public DropTable(SessionLocal session) {
         super(session);
         dropAction = getDatabase().getSettings().dropRestrict ?
-                ConstraintActionType.RESTRICT :
-                    ConstraintActionType.CASCADE;
+        ConstraintActionType.RESTRICT :
+        ConstraintActionType.CASCADE;
     }
 
     public void setIfExists(boolean b) {
@@ -88,7 +88,7 @@ public class DropTable extends DefineCommand {
                     }
                 }
                 CopyOnWriteArrayList<MaterializedView> dependentMaterializedViews = table
-                        .getDependentMaterializedViews();
+                .getDependentMaterializedViews();
                 if (dependentMaterializedViews != null && !dependentMaterializedViews.isEmpty()) {
                     for (MaterializedView v : dependentMaterializedViews) {
                         if (!tablesToDrop.contains(v)) {
@@ -106,7 +106,7 @@ public class DropTable extends DefineCommand {
                 }
                 if (!dependencies.isEmpty()) {
                     throw DbException.get(ErrorCode.CANNOT_DROP_2, table.getName(),
-                            String.join(", ", new HashSet<>(dependencies)));
+                    String.join(", ", new HashSet<>(dependencies)));
                 }
             }
             table.lock(session, Table.EXCLUSIVE_LOCK);

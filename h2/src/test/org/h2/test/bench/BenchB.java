@@ -51,19 +51,19 @@ public class BenchB implements Bench, Runnable {
         conn.setAutoCommit(false);
         try {
             selectAccount = conn.prepareStatement(
-                    "SELECT ABALANCE FROM ACCOUNTS WHERE AID=? FOR UPDATE");
+            "SELECT ABALANCE FROM ACCOUNTS WHERE AID=? FOR UPDATE");
         } catch (SQLException ignored) {
             selectAccount = conn.prepareStatement(
-                    "SELECT ABALANCE FROM ACCOUNTS WHERE AID=?");
+            "SELECT ABALANCE FROM ACCOUNTS WHERE AID=?");
         }
         updateAccount = conn.prepareStatement(
-                "UPDATE ACCOUNTS SET ABALANCE=ABALANCE+? WHERE AID=?");
+        "UPDATE ACCOUNTS SET ABALANCE=ABALANCE+? WHERE AID=?");
         updateTeller = conn.prepareStatement(
-                "UPDATE TELLERS SET TBALANCE=TBALANCE+? WHERE TID=?");
+        "UPDATE TELLERS SET TBALANCE=TBALANCE+? WHERE TID=?");
         updateBranch = conn.prepareStatement(
-                "UPDATE BRANCHES SET BBALANCE=BBALANCE+? WHERE BID=?");
+        "UPDATE BRANCHES SET BBALANCE=BBALANCE+? WHERE BID=?");
         insertHistory = conn.prepareStatement(
-                "INSERT INTO HISTORY(TID, BID, AID, DELTA) VALUES(?, ?, ?, ?)");
+        "INSERT INTO HISTORY(TID, BID, AID, DELTA) VALUES(?, ?, ?, ?)");
     }
 
     @Override
@@ -78,18 +78,18 @@ public class BenchB implements Bench, Runnable {
         db.dropTable("ACCOUNTS");
         db.dropTable("HISTORY");
         String[] create = {
-                "CREATE TABLE BRANCHES(" +
-                        "BID INT NOT NULL PRIMARY KEY, " +
-                        "BBALANCE INT, FILLER VARCHAR(88))",
-                "CREATE TABLE TELLERS(" +
-                        "TID INT NOT NULL PRIMARY KEY, " +
-                        "BID INT, TBALANCE INT, FILLER VARCHAR(84))",
-                "CREATE TABLE ACCOUNTS(" +
-                        "AID INT NOT NULL PRIMARY KEY, " +
-                        "BID INT, ABALANCE INT, FILLER VARCHAR(84))",
-                "CREATE TABLE HISTORY(" +
-                        "TID INT, BID INT, AID INT, " +
-                        "DELTA INT, HTIME DATETIME, FILLER VARCHAR(22))" };
+        "CREATE TABLE BRANCHES(" +
+        "BID INT NOT NULL PRIMARY KEY, " +
+        "BBALANCE INT, FILLER VARCHAR(88))",
+        "CREATE TABLE TELLERS(" +
+        "TID INT NOT NULL PRIMARY KEY, " +
+        "BID INT, TBALANCE INT, FILLER VARCHAR(84))",
+        "CREATE TABLE ACCOUNTS(" +
+        "AID INT NOT NULL PRIMARY KEY, " +
+        "BID INT, ABALANCE INT, FILLER VARCHAR(84))",
+        "CREATE TABLE HISTORY(" +
+        "TID INT, BID INT, AID INT, " +
+        "DELTA INT, HTIME DATETIME, FILLER VARCHAR(22))" };
         for (String sql : create) {
             db.update(sql);
         }
@@ -97,34 +97,34 @@ public class BenchB implements Bench, Runnable {
         db.setAutoCommit(false);
         int commitEvery = 1000;
         prep = db.prepare(
-                "INSERT INTO BRANCHES(BID, BBALANCE) VALUES(?, 0)");
+        "INSERT INTO BRANCHES(BID, BBALANCE) VALUES(?, 0)");
         for (int i = 0; i < BRANCHES * SCALE; i++) {
             prep.setInt(1, i);
             db.update(prep, "insertBranches");
-            if ((i+1) % commitEvery == 0) {
+            if ((i + 1) % commitEvery == 0) {
                 db.commit();
             }
         }
         db.commit();
         prep = db.prepare(
-                "INSERT INTO TELLERS(TID, BID, TBALANCE) VALUES(?, ?, 0)");
+        "INSERT INTO TELLERS(TID, BID, TBALANCE) VALUES(?, ?, 0)");
         for (int i = 0; i < TELLERS * SCALE; i++) {
             prep.setInt(1, i);
             prep.setInt(2, i / TELLERS);
             db.update(prep, "insertTellers");
-            if ((i+1) % commitEvery == 0) {
+            if ((i + 1) % commitEvery == 0) {
                 db.commit();
             }
         }
         db.commit();
         int len = ACCOUNTS * SCALE;
         prep = db.prepare(
-                "INSERT INTO ACCOUNTS(AID, BID, ABALANCE) VALUES(?, ?, 0)");
+        "INSERT INTO ACCOUNTS(AID, BID, ABALANCE) VALUES(?, ?, 0)");
         for (int i = 0; i < len; i++) {
             prep.setInt(1, i);
             prep.setInt(2, i / ACCOUNTS);
             db.update(prep, "insertAccounts");
-            if ((i+1) % commitEvery == 0) {
+            if ((i + 1) % commitEvery == 0) {
                 db.commit();
             }
         }

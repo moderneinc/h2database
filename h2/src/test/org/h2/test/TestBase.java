@@ -148,7 +148,7 @@ public abstract class TestBase {
             println("");
         } catch (Throwable e) {
             println("FAIL " + e.toString());
-            logError("FAIL ("+conf+") " + e.toString(), e);
+            logError("FAIL (" + conf + ") " + e.toString(), e);
             if (config.stopOnError) {
                 throw new AssertionError("ERROR");
             }
@@ -168,7 +168,7 @@ public abstract class TestBase {
      */
     protected String getPassword(String userPassword) {
         return config == null || config.cipher == null ?
-                userPassword : getFilePassword() + " " + userPassword;
+        userPassword : getFilePassword() + " " + userPassword;
     }
 
     /**
@@ -209,7 +209,6 @@ public abstract class TestBase {
         // return "split:nioMapped:" + baseDir;
         return dir;
     }
-
 
 
     /**
@@ -357,7 +356,7 @@ public abstract class TestBase {
         }
         System.out.flush();
         System.err.println("ERROR: " + s + " " + e.toString()
-                + " ------------------------------");
+        + " ------------------------------");
         e.printStackTrace();
         logThrowable(null, e);
     }
@@ -523,7 +522,7 @@ public abstract class TestBase {
         for (int i = 0; i < expected.length; i++) {
             if (expected[i] != actual[i]) {
                 fail("[" + i + "]: expected: " + (int) expected[i] +
-                        " actual: " + (int) actual[i]);
+                " actual: " + (int) actual[i]);
             }
         }
     }
@@ -541,9 +540,9 @@ public abstract class TestBase {
             SimpleTimeZone gmt = new SimpleTimeZone(0, "Z");
             df.setTimeZone(gmt);
             fail("Expected: " +
-                    (expected != null ? df.format(expected) : "null") +
-                    " actual: " +
-                    (actual != null ? df.format(actual) : "null"));
+            (expected != null ? df.format(expected) : "null") +
+            " actual: " +
+            (actual != null ? df.format(actual) : "null"));
         }
     }
 
@@ -597,7 +596,7 @@ public abstract class TestBase {
      * @throws AssertionError if the values are not equal
      */
     protected void assertEqualReaders(Reader expected, Reader actual, int len)
-            throws IOException {
+    throws IOException {
         for (int i = 0; len < 0 || i < len; i++) {
             int ce = expected.read();
             int ca = actual.read();
@@ -619,7 +618,7 @@ public abstract class TestBase {
      * @throws AssertionError if the values are not equal
      */
     protected void assertEqualStreams(InputStream expected, InputStream actual,
-            int len) throws IOException {
+    int len) throws IOException {
         // this doesn't actually read anything - just tests reading 0 bytes
         actual.read(new byte[0]);
         expected.read(new byte[0]);
@@ -678,7 +677,7 @@ public abstract class TestBase {
                 actual = actual.substring(0, 4000);
             }
             fail("Expected: " + expected + " (" + al + ") actual: " + actual
-                    + " (" + bl + ") " + message);
+            + " (" + bl + ") " + message);
         }
     }
 
@@ -702,7 +701,7 @@ public abstract class TestBase {
      * @throws AssertionError if the values are not equal
      */
     protected void assertEquals(String message, ResultSet rs0, ResultSet rs1)
-            throws SQLException {
+    throws SQLException {
         ResultSetMetaData meta = rs0.getMetaData();
         int columns = meta.getColumnCount();
         assertEquals(columns, rs1.getMetaData().getColumnCount());
@@ -950,7 +949,7 @@ public abstract class TestBase {
      * @throws AssertionError if a different number of rows have been found
      */
     protected void assertResultRowCount(int expected, ResultSet rs)
-            throws SQLException {
+    throws SQLException {
         int i = 0;
         while (rs.next()) {
             i++;
@@ -967,7 +966,7 @@ public abstract class TestBase {
      * @throws AssertionError if a different result value was returned
      */
     protected void assertSingleValue(Statement stat, String sql, int expected)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = stat.executeQuery(sql);
         assertTrue(rs.next());
         assertEquals(expected, rs.getInt(1));
@@ -983,7 +982,7 @@ public abstract class TestBase {
      * @throws AssertionError if a different result value was returned
      */
     protected void assertResult(String expected, Statement stat, String sql)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = stat.executeQuery(sql);
         if (rs.next()) {
             String actual = rs.getString(1);
@@ -1001,7 +1000,7 @@ public abstract class TestBase {
      * @param sql the SQL statement to execute
      */
     protected void assertThrows(int expectedErrorCode, Statement stat,
-            String sql) {
+    String sql) {
         try {
             execute(stat, sql);
             fail("Expected error: " + expectedErrorCode);
@@ -1027,7 +1026,7 @@ public abstract class TestBase {
      */
     protected void execute(Statement stat, String sql) throws SQLException {
         boolean query = sql == null ? ((PreparedStatement) stat).execute() :
-            stat.execute(sql);
+        stat.execute(sql);
 
         if (query && config.lazy) {
             try (ResultSet rs = stat.getResultSet()) {
@@ -1049,8 +1048,8 @@ public abstract class TestBase {
      * @param scale the expected scales
      */
     protected void assertResultSetMeta(ResultSet rs, int columnCount,
-            String[] labels, int[] datatypes, int[] precision, int[] scale)
-            throws SQLException {
+    String[] labels, int[] datatypes, int[] precision, int[] scale)
+    throws SQLException {
         ResultSetMetaData meta = rs.getMetaData();
         int cc = meta.getColumnCount();
         if (cc != columnCount) {
@@ -1067,32 +1066,32 @@ public abstract class TestBase {
                 int t = meta.getColumnType(i + 1);
                 if (datatypes[i] != t) {
                     fail("column datatype " + i + " is " + t + " not " + datatypes[i] + " (prec="
-                            + meta.getPrecision(i + 1) + " scale=" + meta.getScale(i + 1) + ")");
+                    + meta.getPrecision(i + 1) + " scale=" + meta.getScale(i + 1) + ")");
                 }
                 String typeName = meta.getColumnTypeName(i + 1);
                 String className = meta.getColumnClassName(i + 1);
                 switch (t) {
-                case Types.INTEGER:
-                    assertEquals("INTEGER", typeName);
-                    assertEquals("java.lang.Integer", className);
-                    break;
-                case Types.VARCHAR:
-                    assertEquals("CHARACTER VARYING", typeName);
-                    assertEquals("java.lang.String", className);
-                    break;
-                case Types.SMALLINT:
-                    assertEquals("SMALLINT", typeName);
-                    assertEquals("java.lang.Integer", className);
-                    break;
-                case Types.TIMESTAMP:
-                    assertEquals("TIMESTAMP", typeName);
-                    assertEquals("java.sql.Timestamp", className);
-                    break;
-                case Types.NUMERIC:
-                    assertEquals("NUMERIC", typeName);
-                    assertEquals("java.math.BigDecimal", className);
-                    break;
-                default:
+                    case Types.INTEGER:
+                        assertEquals("INTEGER", typeName);
+                        assertEquals("java.lang.Integer", className);
+                        break;
+                    case Types.VARCHAR:
+                        assertEquals("CHARACTER VARYING", typeName);
+                        assertEquals("java.lang.String", className);
+                        break;
+                    case Types.SMALLINT:
+                        assertEquals("SMALLINT", typeName);
+                        assertEquals("java.lang.Integer", className);
+                        break;
+                    case Types.TIMESTAMP:
+                        assertEquals("TIMESTAMP", typeName);
+                        assertEquals("java.sql.Timestamp", className);
+                        break;
+                    case Types.NUMERIC:
+                        assertEquals("NUMERIC", typeName);
+                        assertEquals("java.math.BigDecimal", className);
+                        break;
+                    default:
                 }
             }
             if (precision != null) {
@@ -1121,7 +1120,7 @@ public abstract class TestBase {
      * @throws AssertionError if there is a mismatch
      */
     protected void assertResultSetOrdered(ResultSet rs, String[][] data, int[] ignoreColumns)
-            throws SQLException {
+    throws SQLException {
         assertResultSet(true, rs, data, ignoreColumns);
     }
 
@@ -1134,7 +1133,7 @@ public abstract class TestBase {
      * @throws AssertionError if there is a mismatch
      */
     protected void assertResultSetOrdered(ResultSet rs, String[][] data)
-            throws SQLException {
+    throws SQLException {
         assertResultSet(true, rs, data, null);
     }
 
@@ -1148,7 +1147,7 @@ public abstract class TestBase {
      * @throws AssertionError if there is a mismatch
      */
     private void assertResultSet(boolean ordered, ResultSet rs, String[][] data, int[] ignoreColumns)
-            throws SQLException {
+    throws SQLException {
         int len = rs.getMetaData().getColumnCount();
         int rows = data.length;
         if (rows == 0) {
@@ -1170,7 +1169,7 @@ public abstract class TestBase {
                 String[] good = data[i];
                 if (!testRow(good, row, good.length, ignoreColumns)) {
                     fail("testResultSet row not equal, got:\n" + formatRow(row)
-                            + "\n" + formatRow(good));
+                    + "\n" + formatRow(good));
                 }
             } else {
                 boolean found = false;
@@ -1189,7 +1188,7 @@ public abstract class TestBase {
         if (rs.next()) {
             String[] row = getData(rs, len);
             fail("testResultSet expected rowcount:" + rows + " got:>="
-                    + (rows + 1) + " data:" + formatRow(row));
+            + (rows + 1) + " data:" + formatRow(row));
         }
     }
 
@@ -1359,9 +1358,9 @@ public abstract class TestBase {
      * @throws AssertionError if the databases don't match
      */
     protected void assertEqualDatabases(Statement stat1, Statement stat2)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = stat1.executeQuery(
-                "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'ANALYZE_AUTO'");
+        "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'ANALYZE_AUTO'");
         int analyzeAuto = rs.next() ? rs.getInt(1) : 0;
         if (analyzeAuto > 0) {
             stat1.execute("analyze");
@@ -1433,7 +1432,7 @@ public abstract class TestBase {
      */
     public static String getJVM() {
         return System.getProperty("java.home") + File.separatorChar + "bin"
-                + File.separator + "java";
+        + File.separator + "java";
     }
 
     /**
@@ -1466,7 +1465,8 @@ public abstract class TestBase {
             System.gc();
             try {
                 Thread.sleep(20);
-            } catch (InterruptedException ignore) {/**/}
+            } catch (InterruptedException ignore) {/**/
+            }
         }
     }
 
@@ -1479,22 +1479,22 @@ public abstract class TestBase {
      * @return a proxy for the object
      */
     protected <T> T assertThrows(final Class<?> expectedExceptionClass,
-            final T obj) {
+    final T obj) {
         return assertThrows((returnValue, t, m, args) -> {
             if (t == null) {
                 throw new AssertionError("Expected an exception of type " +
-                        expectedExceptionClass.getSimpleName() +
-                        " to be thrown, but the method returned " +
-                        returnValue +
-                        " for " + formatMethodCall(m, args));
+                expectedExceptionClass.getSimpleName() +
+                " to be thrown, but the method returned " +
+                returnValue +
+                " for " + formatMethodCall(m, args));
             }
             if (!expectedExceptionClass.isAssignableFrom(t.getClass())) {
                 throw new AssertionError("Expected an exception of type\n" +
-                        expectedExceptionClass.getSimpleName() +
-                        " to be thrown, but the method under test threw an exception of type\n" +
-                        t.getClass().getSimpleName() +
-                        " (see in the 'Caused by' for the exception that was thrown) for " +
-                        formatMethodCall(m, args), t);
+                expectedExceptionClass.getSimpleName() +
+                " to be thrown, but the method under test threw an exception of type\n" +
+                t.getClass().getSimpleName() +
+                " (see in the 'Caused by' for the exception that was thrown) for " +
+                formatMethodCall(m, args), t);
             }
             return false;
         }, obj);
@@ -1543,7 +1543,7 @@ public abstract class TestBase {
         InvocationHandler ih = new InvocationHandler() {
             @Override
             public Object invoke(Object proxy, Method method, Object[] args)
-                    throws Exception {
+            throws Exception {
                 try {
                     Object ret = method.invoke(obj, args);
                     verifier.verify(ret, null, method, args);
@@ -1578,8 +1578,8 @@ public abstract class TestBase {
         Class<?>[] interfaces = c.getInterfaces();
         if (interfaces.length == 0) {
             throw new RuntimeException("Can not create a proxy for the class " +
-                    c.getSimpleName() +
-                    " because it doesn't implement any interfaces and is final");
+            c.getSimpleName() +
+            " because it doesn't implement any interfaces and is final");
         }
         return (T) Proxy.newProxyInstance(c.getClassLoader(), interfaces, ih);
     }
@@ -1604,7 +1604,7 @@ public abstract class TestBase {
         try {
             Object returnValue = c.call();
             throw new AssertionError("Expected an exception of type " + expectedExceptionClass.getSimpleName()
-                    + " to be thrown, but the method returned " + returnValue);
+            + " to be thrown, but the method returned " + returnValue);
         } catch (Throwable t) {
             checkException(expectedExceptionClass, t);
         }
@@ -1620,7 +1620,7 @@ public abstract class TestBase {
         try {
             c.call();
             throw new AssertionError("Expected an exception of type " + expectedExceptionClass.getSimpleName()
-                    + " to be thrown, but the method returned successfully");
+            + " to be thrown, but the method returned successfully");
         } catch (Throwable t) {
             checkException(expectedExceptionClass, t);
         }
@@ -1637,7 +1637,7 @@ public abstract class TestBase {
         try {
             Object returnValue = c.call();
             throw new AssertionError("Expected an SQLException or DbException with error code " + expectedErrorCode
-                    + " to be thrown, but the method returned " + returnValue);
+            + " to be thrown, but the method returned " + returnValue);
         } catch (Throwable t) {
             checkErrorCode(expectedErrorCode, t);
         }
@@ -1654,7 +1654,7 @@ public abstract class TestBase {
         try {
             c.call();
             throw new AssertionError("Expected an SQLException or DbException with error code " + expectedErrorCode
-                    + " to be thrown, but the method returned successfully");
+            + " to be thrown, but the method returned successfully");
         } catch (Throwable t) {
             checkErrorCode(expectedErrorCode, t);
         }
@@ -1663,8 +1663,8 @@ public abstract class TestBase {
     private static void checkException(Class<?> expectedExceptionClass, Throwable t) throws AssertionError {
         if (!expectedExceptionClass.isAssignableFrom(t.getClass())) {
             throw new AssertionError("Expected an exception of type\n"
-                    + expectedExceptionClass.getSimpleName() + " to be thrown, but an exception of type\n"
-                    + t.getClass().getSimpleName() + " was thrown", t);
+            + expectedExceptionClass.getSimpleName() + " to be thrown, but an exception of type\n"
+            + t.getClass().getSimpleName() + " was thrown", t);
         }
     }
 
@@ -1687,9 +1687,9 @@ public abstract class TestBase {
         }
         if (errorCode != expectedErrorCode) {
             throw new AssertionError("Expected an SQLException or DbException with error code " + expectedErrorCode
-                    + ", but got a "
-                    + (t == null ? "null" : t.getClass().getName() + " exception " + " with error code " + errorCode),
-                    t);
+            + ", but got a "
+            + (t == null ? "null" : t.getClass().getName() + " exception " + " with error code " + errorCode),
+            t);
         }
     }
 

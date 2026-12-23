@@ -114,7 +114,7 @@ public class MVStoreTool {
         pw.printf("File %s, %d bytes, %d MB\n", fileName, size, size / 1024 / 1024);
         int blockSize = FileStore.BLOCK_SIZE;
         TreeMap<Integer, Long> mapSizesTotal =
-                new TreeMap<>();
+        new TreeMap<>();
         long pageSizeTotal = 0;
         try (FileChannel file = FilePath.get(fileName).open("r")) {
             long fileSize = file.size();
@@ -140,7 +140,7 @@ public class MVStoreTool {
                 if (headerType == 'H' && readFileHeaderCount < MAX_NB_FILE_HEADERS_PER_FILE) {
                     String header = new String(buffer.array(), StandardCharsets.ISO_8859_1).trim();
                     pw.printf("%0" + len + "x fileHeader %s%n",
-                            pos, header);
+                    pos, header);
                     pos += blockSize;
                     readFileHeaderCount++;
                     continue;
@@ -174,7 +174,7 @@ public class MVStoreTool {
                 int remaining = c.pageCount;
                 pageCount += c.pageCount;
                 TreeMap<Integer, Integer> mapSizes =
-                        new TreeMap<>();
+                new TreeMap<>();
                 int pageSizeSum = 0;
                 while (remaining > 0) {
                     int start = p;
@@ -188,7 +188,8 @@ public class MVStoreTool {
                     int pageSize = chunk.getInt();
                     // check value (ignored)
                     chunk.getShort();
-                    /*int pageNo =*/ DataUtils.readVarInt(chunk);
+                    /*int pageNo =*/
+                    DataUtils.readVarInt(chunk);
                     int mapId = DataUtils.readVarInt(chunk);
                     int entries = DataUtils.readVarInt(chunk);
                     int type = chunk.get();
@@ -196,15 +197,15 @@ public class MVStoreTool {
                     boolean node = (type & DataUtils.PAGE_TYPE_NODE) != 0;
                     if (details) {
                         pw.printf(
-                                "+%0" + len +
-                                        "x %s, map %x, %d entries, %d bytes, maxLen %x%n",
-                                p,
-                                (node ? "node" : "leaf") +
-                                        (compressed ? " compressed" : ""),
-                                mapId,
-                                node ? entries + 1 : entries,
-                                pageSize,
-                                DataUtils.getPageMaxLength(DataUtils.composePagePos(0, 0, pageSize, 0))
+                        "+%0" + len +
+                        "x %s, map %x, %d entries, %d bytes, maxLen %x%n",
+                        p,
+                        (node ? "node" : "leaf") +
+                        (compressed ? " compressed" : ""),
+                        mapId,
+                        node ? entries + 1 : entries,
+                        pageSize,
+                        DataUtils.getPageMaxLength(DataUtils.composePagePos(0, 0, pageSize, 0))
                         );
                     }
                     p += pageSize;
@@ -259,20 +260,20 @@ public class MVStoreTool {
                             for (int i = 0; i < entries; i++) {
                                 long cp = children[i];
                                 pw.printf("    %d children < %s @ " +
-                                                "chunk %x +%0" +
-                                                len + "x%n",
-                                        counts[i],
-                                        keys[i],
-                                        DataUtils.getPageChunkId(cp),
-                                        DataUtils.getPageOffset(cp));
+                                "chunk %x +%0" +
+                                len + "x%n",
+                                counts[i],
+                                keys[i],
+                                DataUtils.getPageChunkId(cp),
+                                DataUtils.getPageOffset(cp));
                             }
                             long cp = children[entries];
                             pw.printf("    %d children >= %s @ chunk %x +%0" +
-                                            len + "x%n",
-                                    counts[entries],
-                                    entries <= keys.length ? null : keys[entries],
-                                    DataUtils.getPageChunkId(cp),
-                                    DataUtils.getPageOffset(cp));
+                            len + "x%n",
+                            counts[entries],
+                            entries <= keys.length ? null : keys[entries],
+                            DataUtils.getPageChunkId(cp),
+                            DataUtils.getPageOffset(cp));
                         } else {
                             // meta map leaf
                             String[] values = new String[entries];
@@ -282,7 +283,7 @@ public class MVStoreTool {
                             }
                             for (int i = 0; i < entries; i++) {
                                 pw.println("    " + keys[i] +
-                                        " = " + values[i]);
+                                " = " + values[i]);
                             }
                         }
                     } else {
@@ -290,10 +291,10 @@ public class MVStoreTool {
                             for (int i = 0; i <= entries; i++) {
                                 long cp = children[i];
                                 pw.printf("    %d children @ chunk %x +%0" +
-                                                len + "x%n",
-                                        counts[i],
-                                        DataUtils.getPageChunkId(cp),
-                                        DataUtils.getPageOffset(cp));
+                                len + "x%n",
+                                counts[i],
+                                DataUtils.getPageChunkId(cp),
+                                DataUtils.getPageOffset(cp));
                             }
                         }
                     }
@@ -307,10 +308,10 @@ public class MVStoreTool {
                 try {
                     chunk.position(footerPos);
                     pw.printf(
-                            "+%0" + len + "x chunkFooter %s%n",
-                            footerPos,
-                            new String(chunk.array(), chunk.position(),
-                                    Chunk.FOOTER_LENGTH, StandardCharsets.ISO_8859_1).trim());
+                    "+%0" + len + "x chunkFooter %s%n",
+                    footerPos,
+                    new String(chunk.array(), chunk.position(),
+                    Chunk.FOOTER_LENGTH, StandardCharsets.ISO_8859_1).trim());
                 } catch (IllegalArgumentException e) {
                     // too far
                     pw.printf("ERROR illegal footer position %d%n", footerPos);
@@ -320,7 +321,7 @@ public class MVStoreTool {
             pw.printf("\n");
             pageCount = Math.max(1, pageCount);
             pw.printf("page size total: %d bytes, page count: %d, average page size: %d bytes\n",
-                    pageSizeTotal, pageCount, pageSizeTotal / pageCount);
+            pageSizeTotal, pageCount, pageSizeTotal / pageCount);
             pageSizeTotal = Math.max(1, pageSizeTotal);
             for (Integer mapId : mapSizesTotal.keySet()) {
                 int percent = (int) (100 * mapSizesTotal.get(mapId) / pageSizeTotal);
@@ -354,8 +355,8 @@ public class MVStoreTool {
         }
         long fileLength = FileUtils.size(fileName);
         try (MVStore store = new MVStore.Builder().
-                fileName(fileName).recoveryMode().
-                readOnly().open()) {
+             fileName(fileName).recoveryMode().
+             readOnly().open()) {
             Map<String, String> layout = store.getLayoutMap();
             Map<String, Object> header = store.getStoreHeader();
             long fileCreated = DataUtils.readHexLong(header, "created", 0L);
@@ -369,7 +370,7 @@ public class MVStoreTool {
                 if (k.startsWith(DataUtils.META_CHUNK)) {
                     Chunk<?> c = store.getFileStore().createChunk(e.getValue());
                     chunks.put(c.id, c);
-                    chunkLength += (long)c.len * FileStore.BLOCK_SIZE;
+                    chunkLength += (long) c.len * FileStore.BLOCK_SIZE;
                     maxLength += c.maxLen;
                     maxLengthLive += c.maxLenLive;
                     if (c.maxLenLive > 0) {
@@ -379,28 +380,28 @@ public class MVStoreTool {
             }
             pw.printf("Created: %s\n", formatTimestamp(fileCreated, fileCreated));
             pw.printf("Last modified: %s\n",
-                    formatTimestamp(FileUtils.lastModified(fileName), fileCreated));
+            formatTimestamp(FileUtils.lastModified(fileName), fileCreated));
             pw.printf("File length: %d\n", fileLength);
             pw.printf("The last chunk is not listed\n");
             pw.printf("Chunk length: %d\n", chunkLength);
             pw.printf("Chunk count: %d\n", chunks.size());
             pw.printf("Used space: %d%%\n", getPercent(chunkLength, fileLength));
             pw.printf("Chunk fill rate: %d%%\n", maxLength == 0 ? 100 :
-                getPercent(maxLengthLive, maxLength));
+            getPercent(maxLengthLive, maxLength));
             pw.printf("Chunk fill rate excluding empty chunks: %d%%\n",
-                maxLengthNotEmpty == 0 ? 100 :
-                getPercent(maxLengthLive, maxLengthNotEmpty));
+            maxLengthNotEmpty == 0 ? 100 :
+            getPercent(maxLengthLive, maxLengthNotEmpty));
             for (Entry<Integer, Chunk<?>> e : chunks.entrySet()) {
                 Chunk<?> c = e.getValue();
                 long created = fileCreated + c.time;
                 pw.printf("  Chunk %d: %s, %d%% used, %d blocks",
-                        c.id, formatTimestamp(created, fileCreated),
-                        getPercent(c.maxLenLive, c.maxLen),
-                        c.len
-                        );
+                c.id, formatTimestamp(created, fileCreated),
+                getPercent(c.maxLenLive, c.maxLen),
+                c.len
+                );
                 if (c.maxLenLive == 0) {
                     pw.printf(", unused: %s",
-                            formatTimestamp(fileCreated + c.unused, fileCreated));
+                    formatTimestamp(fileCreated + c.unused, fileCreated));
                 }
                 pw.printf("\n");
             }
@@ -499,7 +500,7 @@ public class MVStoreTool {
      */
     public static void compact(String sourceFileName, String targetFileName, boolean compress) {
         try (MVStore source = new MVStore.Builder().
-                fileName(sourceFileName).readOnly().open()) {
+             fileName(sourceFileName).readOnly().open()) {
             // Bugfix - Add double "try-finally" statements to close source and target stores for
             //releasing lock and file resources in these stores even if OOM occurs.
             // Fix issues such as "Cannot delete file "/h2/data/test.mv.db.tempFile" [90025-197]"
@@ -507,7 +508,7 @@ public class MVStoreTool {
             // @since 2018-09-13 little-pan
             FileUtils.delete(targetFileName);
             MVStore.Builder b = new MVStore.Builder().
-                fileName(targetFileName);
+            fileName(targetFileName);
             if (compress) {
                 b.compress();
             }
@@ -590,7 +591,7 @@ public class MVStoreTool {
         };
         while (version >= 0) {
             pw.println(version == Long.MAX_VALUE ? "Trying latest version"
-                    : ("Trying version " + version));
+            : ("Trying version " + version));
             pw.flush();
             version = rollback(fileName, version, new PrintWriter(ignore));
             try {
@@ -637,7 +638,7 @@ public class MVStoreTool {
             long fileSize = file.size();
             ByteBuffer buffer = ByteBuffer.allocate(4096);
             Chunk newestChunk = null;
-            for (long pos = 0; pos < fileSize;) {
+            for (long pos = 0; pos < fileSize; ) {
                 buffer.rewind();
                 DataUtils.readFully(file, pos, buffer);
                 buffer.rewind();
@@ -708,11 +709,11 @@ public class MVStoreTool {
         return newestVersion;
     }
 
-    @SuppressWarnings({"rawtypes","unchecked"})
-    static MVMap.Builder<Object,Object> getGenericMapBuilder() {
-        return (MVMap.Builder)new MVMap.Builder<byte[],byte[]>().
-                keyType(GenericDataType.INSTANCE).
-                valueType(GenericDataType.INSTANCE);
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    static MVMap.Builder<Object, Object> getGenericMapBuilder() {
+        return (MVMap.Builder) new MVMap.Builder<byte[], byte[]>().
+        keyType(GenericDataType.INSTANCE).
+        valueType(GenericDataType.INSTANCE);
     }
 
     /**
@@ -722,7 +723,8 @@ public class MVStoreTool {
     private static class GenericDataType extends BasicDataType<byte[]> {
         static GenericDataType INSTANCE = new GenericDataType();
 
-        private GenericDataType() {}
+        private GenericDataType() {
+        }
 
         @Override
         public boolean isMemoryEstimationAllowed() {

@@ -72,7 +72,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
     public static class DeleteTrigger extends TriggerAdapter {
         @Override
         public void fire(Connection conn, ResultSet oldRow, ResultSet newRow)
-                throws SQLException {
+        throws SQLException {
             conn.createStatement().execute("delete from test");
         }
     }
@@ -124,22 +124,22 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
             PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST VALUES (1, 2)");
 
             stat.executeUpdate("CREATE TRIGGER TEST_TRIGGER BEFORE INSERT ON TEST FOR EACH ROW CALL '"
-                    + WrongTrigger.class.getName() + '\'');
+            + WrongTrigger.class.getName() + '\'');
             assertThrows(ErrorCode.DATA_CONVERSION_ERROR_1, prep).executeUpdate();
             stat.executeUpdate("DROP TRIGGER TEST_TRIGGER");
 
             stat.executeUpdate("CREATE TRIGGER TEST_TRIGGER BEFORE INSERT ON TEST FOR EACH ROW CALL '"
-                    + WrongTriggerAdapter.class.getName() + '\'');
+            + WrongTriggerAdapter.class.getName() + '\'');
             assertThrows(ErrorCode.DATA_CONVERSION_ERROR_1, prep).executeUpdate();
             stat.executeUpdate("DROP TRIGGER TEST_TRIGGER");
 
             stat.executeUpdate("CREATE TRIGGER TEST_TRIGGER BEFORE INSERT ON TEST FOR EACH ROW CALL '"
-                    + NullTrigger.class.getName() + '\'');
+            + NullTrigger.class.getName() + '\'');
             assertThrows(ErrorCode.NULL_NOT_ALLOWED, prep).executeUpdate();
             stat.executeUpdate("DROP TRIGGER TEST_TRIGGER");
 
             stat.executeUpdate("CREATE TRIGGER TEST_TRIGGER BEFORE INSERT ON TEST FOR EACH ROW CALL '"
-                    + NullTriggerAdapter.class.getName() + '\'');
+            + NullTriggerAdapter.class.getName() + '\'');
             assertThrows(ErrorCode.NULL_NOT_ALLOWED, prep).executeUpdate();
             stat.executeUpdate("DROP TRIGGER TEST_TRIGGER");
 
@@ -154,7 +154,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
             stat.execute("create table test(id int) as select 1");
             stat.execute("create table test2(id int) as select 1");
             stat.execute("create trigger test_u before update on test2 " +
-                    "for each row call \"" + DeleteTrigger.class.getName() + "\"");
+            "for each row call \"" + DeleteTrigger.class.getName() + "\"");
             conn.setAutoCommit(false);
             stat.execute("update test set id = 2");
             Task task = new Task() {
@@ -171,8 +171,8 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
                     } catch (SQLException e) {
                         int errorCode = e.getErrorCode();
                         assertTrue(String.valueOf(errorCode),
-                                ErrorCode.LOCK_TIMEOUT_1 == errorCode ||
-                                ErrorCode.DEADLOCK_1 == errorCode);
+                        ErrorCode.LOCK_TIMEOUT_1 == errorCode ||
+                        ErrorCode.DEADLOCK_1 == errorCode);
                     }
                 }
             };
@@ -184,8 +184,8 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
             } catch (SQLException e) {
                 int errorCode = e.getErrorCode();
                 assertTrue(String.valueOf(errorCode),
-                        ErrorCode.LOCK_TIMEOUT_1 == errorCode ||
-                        ErrorCode.DEADLOCK_1 == errorCode);
+                ErrorCode.LOCK_TIMEOUT_1 == errorCode ||
+                ErrorCode.DEADLOCK_1 == errorCode);
             }
             task.get();
             conn.rollback();
@@ -203,8 +203,8 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("create table test(id int, c clob, b blob)");
         stat.execute("create table message(name varchar)");
         stat.execute(
-                "create trigger test_insert before insert, update, delete on test " +
-                "for each row call \"" + TestTriggerAdapter.class.getName() + "\"");
+        "create trigger test_insert before insert, update, delete on test " +
+        "for each row call \"" + TestTriggerAdapter.class.getName() + "\"");
         stat.execute("insert into test values(1, 'hello', 'abcd')");
         ResultSet rs;
         rs = stat.executeQuery("select * from test");
@@ -235,8 +235,8 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("drop table if exists test");
         stat.execute("create table test(id int)");
         assertThrows(ErrorCode.INVALID_TRIGGER_FLAGS_1, stat)
-                .execute("create trigger test_insert before select on test " +
-                    "for each row call \"" + TestTriggerAdapter.class.getName() + "\"");
+        .execute("create trigger test_insert before select on test " +
+        "for each row call \"" + TestTriggerAdapter.class.getName() + "\"");
         conn.close();
     }
 
@@ -249,11 +249,11 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("create table test(id int)");
         stat.execute("create view test_view as select * from test");
         stat.execute("create trigger test_view_insert " +
-                "instead of insert on test_view for each row call \"" +
-                TestView.class.getName() + "\"");
+        "instead of insert on test_view for each row call \"" +
+        TestView.class.getName() + "\"");
         stat.execute("create trigger test_view_delete " +
-                "instead of delete on test_view for each row call \"" +
-                TestView.class.getName() + "\"");
+        "instead of delete on test_view for each row call \"" +
+        TestView.class.getName() + "\"");
         if (!config.memory) {
             conn.close();
             conn = getConnection("trigger");
@@ -281,8 +281,8 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("create table test(id int generated by default as identity)");
         stat.execute("create view test_view as select * from test");
         stat.execute("create trigger test_view_insert " +
-                "instead of insert on test_view for each row call \"" +
-                TestViewGeneratedKeys.class.getName() + "\"");
+        "instead of insert on test_view for each row call \"" +
+        TestViewGeneratedKeys.class.getName() + "\"");
         if (!config.memory) {
             conn.close();
             conn = getConnection("trigger");
@@ -291,7 +291,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         PreparedStatement pstat;
         pstat = conn.prepareStatement(
-                "insert into test_view values()", new int[] { 1 });
+        "insert into test_view values()", new int[] { 1 });
         int count = pstat.executeUpdate();
         assertEquals(1, count);
 
@@ -318,7 +318,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         @Override
         public void fire(Connection conn, ResultSet oldRow, ResultSet newRow)
-                throws SQLException {
+        throws SQLException {
             StringBuilder buff = new StringBuilder();
             if (oldRow != null) {
                 buff.append("-").append(oldRow.getString("id")).append(';');
@@ -342,12 +342,12 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
                 if (oldRow == null) {
                     if (newRow.getInt(1) != 1) {
                         throw new RuntimeException("Expected: 1 got: " +
-                                newRow.getString(1));
+                        newRow.getString(1));
                     }
                 } else {
                     if (newRow.getInt(1) != 2) {
                         throw new RuntimeException("Expected: 2 got: " +
-                                newRow.getString(1));
+                        newRow.getString(1));
                     }
                 }
                 newRow.getCharacterStream(2);
@@ -355,7 +355,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
                 newRow.updateInt(1, newRow.getInt(1) * 10);
             }
             conn.createStatement().execute("insert into message values('" +
-                    buff.toString() + "')");
+            buff.toString() + "')");
         }
 
     }
@@ -369,14 +369,14 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         @Override
         public void init(Connection conn, String schemaName,
-                String triggerName, String tableName, boolean before, int type)
-                throws SQLException {
+        String triggerName, String tableName, boolean before, int type)
+        throws SQLException {
             prepInsert = conn.prepareStatement("insert into test values(?)");
         }
 
         @Override
         public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-                throws SQLException {
+        throws SQLException {
             if (newRow != null) {
                 prepInsert.setInt(1, (Integer) newRow[0]);
                 prepInsert.execute();
@@ -394,15 +394,15 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         @Override
         public void init(Connection conn, String schemaName,
-                String triggerName, String tableName, boolean before, int type)
-                throws SQLException {
+        String triggerName, String tableName, boolean before, int type)
+        throws SQLException {
             prepInsert = conn.prepareStatement(
-                    "insert into test values()", Statement.RETURN_GENERATED_KEYS);
+            "insert into test values()", Statement.RETURN_GENERATED_KEYS);
         }
 
         @Override
         public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-                throws SQLException {
+        throws SQLException {
             if (newRow != null) {
                 prepInsert.execute();
                 ResultSet rs = prepInsert.getGeneratedKeys();
@@ -422,7 +422,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("drop table if exists meta_tables");
         stat.execute("create table meta_tables(name varchar)");
         stat.execute("create trigger meta_tables_select " +
-                "before select on meta_tables call \"" + TestSelect.class.getName() + "\"");
+        "before select on meta_tables call \"" + TestSelect.class.getName() + "\"");
         ResultSet rs;
         rs = stat.executeQuery("select * from meta_tables");
         assertTrue(rs.next());
@@ -455,16 +455,16 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         @Override
         public void init(Connection conn, String schemaName,
-                String triggerName, String tableName, boolean before, int type)
-                throws SQLException {
+        String triggerName, String tableName, boolean before, int type)
+        throws SQLException {
             prepMeta = conn.prepareStatement("insert into meta_tables " +
-                    "select table_name from information_schema.tables " +
-                    "where table_schema='PUBLIC'");
+            "select table_name from information_schema.tables " +
+            "where table_schema='PUBLIC'");
         }
 
         @Override
         public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-                throws SQLException {
+        throws SQLException {
             if (oldRow != null || newRow != null) {
                 throw new SQLException("old and new must be null");
             }
@@ -481,7 +481,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         @Override
         public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-                throws SQLException {
+        throws SQLException {
             conn.createStatement().execute("call next value for seq");
         }
 
@@ -529,20 +529,20 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         t.close();
         if ("java".equals(sourceLang)) {
             String triggerClassName = this.getClass().getName() + "."
-                    + TestTriggerAlterTable.class.getSimpleName();
+            + TestTriggerAlterTable.class.getSimpleName();
             stat.execute("create trigger test_upd before insert on test "
-                    + "as $$org.h2.api.Trigger create() " + "{ return new "
-                    + triggerClassName + "(); } $$");
+            + "as $$org.h2.api.Trigger create() " + "{ return new "
+            + triggerClassName + "(); } $$");
         } else if ("javascript".equals(sourceLang)) {
             String triggerClassName = this.getClass().getName() + "."
-                    + TestTriggerAlterTable.class.getSimpleName();
+            + TestTriggerAlterTable.class.getSimpleName();
             final String body = "//javascript\n"
-                    + "new (Java.type(\"" + triggerClassName + "\"))();";
+            + "new (Java.type(\"" + triggerClassName + "\"))();";
             stat.execute("create trigger test_upd before insert on test as $$"
-                    + body + " $$");
+            + body + " $$");
         } else {
             stat.execute("create trigger test_upd before insert on test call \""
-                    + TestTriggerAlterTable.class.getName() + "\"");
+            + TestTriggerAlterTable.class.getName() + "\"");
         }
         stat.execute("insert into test values(1)");
         assertSingleValue(stat, callSeq, 3);
@@ -559,7 +559,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("create table test(id int primary key, parent int)");
         stat.execute("alter table test add constraint test_parent_id " +
-                "foreign key(parent) references test (id) on delete cascade");
+        "foreign key(parent) references test (id) on delete cascade");
         stat.execute("insert into test select x, x/2 from system_range(0, 100)");
         stat.execute("delete from test");
         assertSingleValue(stat, "select count(*) from test", 0);
@@ -573,23 +573,23 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         stat.execute("create table companies(id identity)");
         stat.execute("create table departments(id identity, "
-                + "company_id int not null, "
-                + "foreign key(company_id) references companies(id))");
+        + "company_id int not null, "
+        + "foreign key(company_id) references companies(id))");
         stat.execute("create table connections (id identity, company_id int not null, "
-                + "first int not null, `second` int not null, "
-                + "foreign key (company_id) references companies(id), "
-                + "foreign key (first) references departments(id), "
-                + "foreign key (`second`) references departments(id), "
-                + "check (select departments.company_id from departments, companies where "
-                + "       departments.id in (first, `second`)) = company_id)");
+        + "first int not null, `second` int not null, "
+        + "foreign key (company_id) references companies(id), "
+        + "foreign key (first) references departments(id), "
+        + "foreign key (`second`) references departments(id), "
+        + "check (select departments.company_id from departments, companies where "
+        + "       departments.id in (first, `second`)) = company_id)");
         stat.execute("insert into companies(id) values(1)");
         stat.execute("insert into departments(id, company_id) "
-                + "values(10, 1)");
+        + "values(10, 1)");
         stat.execute("insert into departments(id, company_id) "
-                + "values(20, 1)");
+        + "values(20, 1)");
         assertThrows(ErrorCode.CHECK_CONSTRAINT_INVALID, stat)
-            .execute("insert into connections(id, company_id, first, `second`) "
-                + "values(100, 1, 10, 20)");
+        .execute("insert into connections(id, company_id, first, `second`) "
+        + "values(100, 1, 10, 20)");
 
         stat.execute("drop table connections");
         stat.execute("drop table departments");
@@ -609,11 +609,11 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
         stat.execute("create table test1(id int primary key, col1 int)");
         stat.execute("alter table test1 add constraint unique_test1 " +
-                "unique (id,col1)");
+        "unique (id,col1)");
 
         stat.execute("create table test2(id int primary key, col1 int)");
         stat.execute("alter table test2 add constraint fk_test2 " +
-                "foreign key(id,col1) references test1 (id,col1)");
+        "foreign key(id,col1) references test1 (id,col1)");
 
         stat.execute("insert into test1 values (1,1)");
         stat.execute("insert into test1 values (2,2)");
@@ -637,36 +637,36 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         // {INSERT|UPDATE|DELETE|ROLLBACK} ON table
         // [FOR EACH ROW] [QUEUE n] [NOWAIT] CALL triggeredClass
         stat.execute("CREATE TRIGGER IF NOT EXISTS INS_BEFORE " +
-                "BEFORE INSERT ON TEST " +
-                "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
+        "BEFORE INSERT ON TEST " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
         stat.execute("CREATE TRIGGER IF NOT EXISTS INS_BEFORE " +
-                "BEFORE INSERT ON TEST " +
-                "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
+        "BEFORE INSERT ON TEST " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
         stat.execute("CREATE TRIGGER INS_AFTER " + "" +
-                "AFTER INSERT ON TEST " +
-                "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
+        "AFTER INSERT ON TEST " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
         stat.execute("CREATE TRIGGER UPD_BEFORE " +
-                "BEFORE UPDATE ON TEST " +
-                "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
+        "BEFORE UPDATE ON TEST " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
         stat.execute("CREATE TRIGGER INS_AFTER_ROLLBACK " +
-                "AFTER INSERT, ROLLBACK ON TEST " +
-                "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
+        "AFTER INSERT, ROLLBACK ON TEST " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + '\'');
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         ResultSet rs;
         rs = stat.executeQuery("SCRIPT");
         checkRows(rs, new String[] {
-                "CREATE FORCE TRIGGER \"PUBLIC\".\"INS_BEFORE\" " +
-                    "BEFORE INSERT ON \"PUBLIC\".\"TEST\" " +
-                    "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
-                "CREATE FORCE TRIGGER \"PUBLIC\".\"INS_AFTER\" " +
-                    "AFTER INSERT ON \"PUBLIC\".\"TEST\" " +
-                    "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
-                "CREATE FORCE TRIGGER \"PUBLIC\".\"UPD_BEFORE\" " +
-                    "BEFORE UPDATE ON \"PUBLIC\".\"TEST\" " +
-                    "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
-                "CREATE FORCE TRIGGER \"PUBLIC\".\"INS_AFTER_ROLLBACK\" " +
-                    "AFTER INSERT, ROLLBACK ON \"PUBLIC\".\"TEST\" " +
-                    "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
+        "CREATE FORCE TRIGGER \"PUBLIC\".\"INS_BEFORE\" " +
+        "BEFORE INSERT ON \"PUBLIC\".\"TEST\" " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
+        "CREATE FORCE TRIGGER \"PUBLIC\".\"INS_AFTER\" " +
+        "AFTER INSERT ON \"PUBLIC\".\"TEST\" " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
+        "CREATE FORCE TRIGGER \"PUBLIC\".\"UPD_BEFORE\" " +
+        "BEFORE UPDATE ON \"PUBLIC\".\"TEST\" " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';",
+        "CREATE FORCE TRIGGER \"PUBLIC\".\"INS_AFTER_ROLLBACK\" " +
+        "AFTER INSERT, ROLLBACK ON \"PUBLIC\".\"TEST\" " +
+        "FOR EACH ROW NOWAIT CALL '" + getClass().getName() + "';" ,
                         });
         while (rs.next()) {
             String sql = rs.getString(1);
@@ -690,7 +690,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         stat.execute("DROP TRIGGER IF EXISTS INS_BEFORE");
         stat.execute("DROP TRIGGER IF EXISTS INS_AFTER_ROLLBACK");
         assertThrows(ErrorCode.TRIGGER_NOT_FOUND_1, stat).
-                execute("DROP TRIGGER INS_BEFORE");
+        execute("DROP TRIGGER INS_BEFORE");
         stat.execute("DROP TRIGGER  INS_AFTER");
         stat.execute("DROP TRIGGER  UPD_BEFORE");
         stat.execute("UPDATE TEST SET NAME=NAME||'-upd-no_trigger'");
@@ -719,7 +719,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(A INT)");
         stat.execute("CREATE TRIGGER TEST_BEFORE BEFORE INSERT, UPDATE ON TEST FOR EACH ROW CALL " +
-                StringUtils.quoteStringSQL(ConcurrentTrigger.class.getName()));
+        StringUtils.quoteStringSQL(ConcurrentTrigger.class.getName()));
         Thread[] threads = new Thread[ConcurrentTrigger.N_T];
         AtomicInteger a = new AtomicInteger();
         for (int i = 0; i < ConcurrentTrigger.N_T; i++) {
@@ -775,7 +775,7 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
 
     @Override
     public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-            throws SQLException {
+    throws SQLException {
         if (mustNotCallTrigger) {
             throw new AssertionError("must not be called now");
         }
@@ -812,23 +812,23 @@ public class TestTriggersConstraints extends TestDb implements Trigger {
     private void checkCommit(Connection conn) throws SQLException {
         assertThrows(ErrorCode.COMMIT_ROLLBACK_NOT_ALLOWED, conn).commit();
         assertThrows(ErrorCode.COMMIT_ROLLBACK_NOT_ALLOWED, conn.createStatement()).
-                execute("CREATE TABLE X(ID INT)");
+        execute("CREATE TABLE X(ID INT)");
     }
 
     @Override
     public void init(Connection conn, String schemaName, String trigger,
-            String tableName, boolean before, int type) {
+    String tableName, boolean before, int type) {
         this.triggerName = trigger;
         if (!"TEST".equals(tableName)) {
             throw new AssertionError("supposed to be TEST");
         }
         if ((trigger.endsWith("AFTER") && before) ||
-                (trigger.endsWith("BEFORE") && !before)) {
+        (trigger.endsWith("BEFORE") && !before)) {
             throw new AssertionError("triggerName: " + trigger + " before:" + before);
         }
         if ((trigger.startsWith("UPD") && type != UPDATE) ||
-                (trigger.startsWith("INS") && type != INSERT) ||
-                (trigger.startsWith("DEL") && type != DELETE)) {
+        (trigger.startsWith("INS") && type != INSERT) ||
+        (trigger.startsWith("DEL") && type != DELETE)) {
             throw new AssertionError("triggerName: " + trigger + " type:" + type);
         }
     }

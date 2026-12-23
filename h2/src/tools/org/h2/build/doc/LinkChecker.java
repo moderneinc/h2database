@@ -32,18 +32,18 @@ public class LinkChecker {
     private static final boolean TEST_EXTERNAL_LINKS = false;
     private static final boolean OPEN_EXTERNAL_LINKS = false;
     private static final String[] IGNORE_MISSING_LINKS_TO = {
-        "SysProperties", "ErrorCode",
-        // TODO check these replacement link too
-        "#build_index",
-        "#datatypes_index",
-        "#faq_index",
-        "#commands_index",
-        "#grammar_index",
-        "#functions_index",
-        "#functions_aggregate_index",
-        "#functions_window_index",
-        "#tutorial_index",
-        "docs/javadoc/"
+    "SysProperties", "ErrorCode",
+    // TODO check these replacement link too
+    "#build_index",
+    "#datatypes_index",
+    "#faq_index",
+    "#commands_index",
+    "#grammar_index",
+    "#functions_index",
+    "#functions_aggregate_index",
+    "#functions_window_index",
+    "#tutorial_index",
+    "docs/javadoc/"
     };
 
     private static enum TargetKind {
@@ -94,26 +94,26 @@ public class LinkChecker {
                         int code = conn.getResponseCode();
                         String msg;
                         switch (code) {
-                        case 200:
-                            msg = "OK";
-                            break;
-                        case 301:
-                            msg = "Moved Permanently";
-                            break;
-                        case 302:
-                            msg = "Found";
-                            break;
-                        case 403:
-                            msg = "Forbidden";
-                            break;
-                        case 404:
-                            msg = "Not Found";
-                            break;
-                        case 500:
-                            msg = "Internal Server Error";
-                            break;
-                        default:
-                            msg = "?";
+                            case 200:
+                                msg = "OK";
+                                break;
+                            case 301:
+                                msg = "Moved Permanently";
+                                break;
+                            case 302:
+                                msg = "Found";
+                                break;
+                            case 403:
+                                msg = "Forbidden";
+                                break;
+                            case 404:
+                                msg = "Not Found";
+                                break;
+                            case 500:
+                                msg = "Internal Server Error";
+                                break;
+                            default:
+                                msg = "?";
                         }
                         System.out.println(code + " " + msg + " " + link);
                         conn.getInputStream().close();
@@ -139,7 +139,7 @@ public class LinkChecker {
         ArrayList<String> errors = new ArrayList<>();
         for (String link : links.keySet()) {
             if (!link.startsWith("http") && !link.endsWith("h2.pdf")
-                    && /* For Javadoc 8 */ !link.startsWith("docs/javadoc")) {
+            && /* For Javadoc 8 */ !link.startsWith("docs/javadoc")) {
                 if (targets.get(link) == null) {
                     errors.add(links.get(link) + ": Link missing " + link);
                 }
@@ -213,7 +213,7 @@ public class LinkChecker {
             String ref = html.substring(start, end);
             if (!ref.startsWith("_")) {
                 targets.put(path + "#" + ref.replaceAll("%3C|&lt;", "<").replaceAll("%3E|&gt;", ">"), //
-                        TargetKind.ID);
+                TargetKind.ID);
             }
         }
         // find all the href links in the document
@@ -256,9 +256,9 @@ public class LinkChecker {
             }
             if (ref != null) {
                 links.put(ref.replace('/', File.separatorChar) //
-                        .replaceAll("%5B", "[").replaceAll("%5D", "]") //
-                        .replaceAll("%3C", "<").replaceAll("%3E", ">"), //
-                        path);
+                .replaceAll("%5B", "[").replaceAll("%5D", "]") //
+                .replaceAll("%3C", "<").replaceAll("%3E", ">"), //
+                path);
             }
         }
         idx = -1;

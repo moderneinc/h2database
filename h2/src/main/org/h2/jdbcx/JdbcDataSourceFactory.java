@@ -29,7 +29,7 @@ public final class JdbcDataSourceFactory implements ObjectFactory {
 
     static {
         traceSystem = new TraceSystem(SysProperties.CLIENT_TRACE_DIRECTORY + "h2datasource"
-                + Constants.SUFFIX_TRACE_FILE);
+        + Constants.SUFFIX_TRACE_FILE);
         traceSystem.setLevelFile(SysProperties.DATASOURCE_TRACE_LEVEL);
     }
 
@@ -54,10 +54,10 @@ public final class JdbcDataSourceFactory implements ObjectFactory {
      */
     @Override
     public synchronized Object getObjectInstance(Object obj, Name name,
-            Context nameCtx, Hashtable<?, ?> environment) {
+    Context nameCtx, Hashtable<?, ?> environment) {
         if (trace.isDebugEnabled()) {
             trace.debug("getObjectInstance obj={0} name={1} " +
-                    "nameCtx={2} environment={3}", obj, name, nameCtx, environment);
+            "nameCtx={2} environment={3}", obj, name, nameCtx, environment);
         }
         if (obj instanceof Reference) {
             Reference ref = (Reference) obj;

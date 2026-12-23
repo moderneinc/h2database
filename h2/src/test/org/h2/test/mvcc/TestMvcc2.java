@@ -20,13 +20,13 @@ import org.h2.util.Task;
 public class TestMvcc2 extends TestDb {
 
     private static final String DROP_TABLE =
-            "DROP TABLE IF EXISTS EMPLOYEE";
+    "DROP TABLE IF EXISTS EMPLOYEE";
     private static final String CREATE_TABLE =
-            "CREATE TABLE EMPLOYEE (id BIGINT, version BIGINT, NAME VARCHAR(255))";
+    "CREATE TABLE EMPLOYEE (id BIGINT, version BIGINT, NAME VARCHAR(255))";
     private static final String INSERT =
-            "INSERT INTO EMPLOYEE (id, version, NAME) VALUES (1, 1, 'Jones')";
+    "INSERT INTO EMPLOYEE (id, version, NAME) VALUES (1, 1, 'Jones')";
     private static final String UPDATE =
-            "UPDATE EMPLOYEE SET NAME = 'Miller' WHERE version = 1";
+    "UPDATE EMPLOYEE SET NAME = 'Miller' WHERE version = 1";
 
     /**
      * Run just this test.
@@ -74,8 +74,8 @@ public class TestMvcc2 extends TestDb {
                     fail();
                 } catch (SQLException e) {
                     assertTrue(e.toString(),
-                            e.getErrorCode() == ErrorCode.DUPLICATE_KEY_1 ||
-                            e.getErrorCode() == ErrorCode.CONCURRENT_UPDATE_1);
+                    e.getErrorCode() == ErrorCode.DUPLICATE_KEY_1 ||
+                    e.getErrorCode() == ErrorCode.CONCURRENT_UPDATE_1);
                 }
             }
         };
@@ -135,7 +135,7 @@ public class TestMvcc2 extends TestDb {
         conn2.setAutoCommit(false);
         conn2.createStatement().execute("select * from test where id = 4 for update");
         assertThrows(ErrorCode.LOCK_TIMEOUT_1, conn2.createStatement()).
-                execute("select * from test where id = 3 for update");
+        execute("select * from test where id = 3 for update");
         conn.close();
         conn2.close();
     }

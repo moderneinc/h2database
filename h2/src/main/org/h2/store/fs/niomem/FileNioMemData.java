@@ -32,7 +32,7 @@ class FileNioMemData {
 
     /** the output buffer when compressing */
     private static final ThreadLocal<byte[]> COMPRESS_OUT_BUF_THREAD_LOCAL = ThreadLocal
-            .withInitial(() -> new byte[BLOCK_SIZE * 2]);
+    .withInitial(() -> new byte[BLOCK_SIZE * 2]);
 
     /**
      * The hash code of the name.
@@ -40,7 +40,7 @@ class FileNioMemData {
     final int nameHashCode;
 
     private final CompressLaterCache<CompressItem, CompressItem> compressLaterCache =
-        new CompressLaterCache<>(CACHE_MIN_SIZE);
+    new CompressLaterCache<>(CACHE_MIN_SIZE);
 
     private String name;
     private final boolean compress;
@@ -276,14 +276,14 @@ class FileNioMemData {
         if (blocks != buffers.length) {
             final AtomicReference<ByteBuffer>[] newBuffers = new AtomicReference[blocks];
             System.arraycopy(buffers, 0, newBuffers, 0,
-                    Math.min(buffers.length, newBuffers.length));
+            Math.min(buffers.length, newBuffers.length));
             for (int i = buffers.length; i < blocks; i++) {
                 newBuffers[i] = new AtomicReference<>(COMPRESSED_EMPTY_BLOCK);
             }
             buffers = newBuffers;
         }
         compressLaterCache.setCacheSize(Math.max(CACHE_MIN_SIZE, (int) (blocks *
-                compressLaterCachePercent / 100)));
+        compressLaterCachePercent / 100)));
     }
 
     /**
@@ -298,7 +298,7 @@ class FileNioMemData {
      */
     long readWrite(long pos, ByteBuffer b, int off, int len, boolean write) {
         final Lock lock = write ? rwLock.writeLock()
-                : rwLock.readLock();
+        : rwLock.readLock();
         lock.lock();
         try {
 

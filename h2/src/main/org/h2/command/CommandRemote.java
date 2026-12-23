@@ -48,7 +48,7 @@ public class CommandRemote implements CommandInterface {
     private final int created;
 
     public CommandRemote(SessionRemote session,
-            ArrayList<Transfer> transferList, String sql, int fetchSize) {
+    ArrayList<Transfer> transferList, String sql, int fetchSize) {
         this.transferList = transferList;
         trace = session.getTrace();
         this.sql = sql;
@@ -75,11 +75,11 @@ public class CommandRemote implements CommandInterface {
                 if (createParams) {
                     s.traceOperation("SESSION_PREPARE_READ_PARAMS2", id);
                     transfer.writeInt(SessionRemote.SESSION_PREPARE_READ_PARAMS2)
-                            .writeInt(id).writeString(sql);
+                    .writeInt(id).writeString(sql);
                 } else {
                     s.traceOperation("SESSION_PREPARE", id);
                     transfer.writeInt(SessionRemote.SESSION_PREPARE).
-                        writeInt(id).writeString(sql);
+                    writeInt(id).writeString(sql);
                 }
                 s.done(transfer);
                 isQuery = transfer.readBoolean();
@@ -140,11 +140,11 @@ public class CommandRemote implements CommandInterface {
                 try {
                     session.traceOperation("COMMAND_GET_META_DATA", id);
                     transfer.writeInt(SessionRemote.COMMAND_GET_META_DATA).
-                            writeInt(id).writeInt(objectId);
+                    writeInt(id).writeInt(objectId);
                     session.done(transfer);
                     int columnCount = transfer.readInt();
                     result = new ResultRemote(session, transfer, objectId,
-                            columnCount, Integer.MAX_VALUE);
+                    columnCount, Integer.MAX_VALUE);
                     break;
                 } catch (IOException e) {
                     session.removeServer(e, i--, ++count);
@@ -287,7 +287,7 @@ public class CommandRemote implements CommandInterface {
                         if (readGeneratedKeys) {
                             int columnCount = transfer.readInt();
                             ResultRemote remoteGeneratedKeys = new ResultRemote(session, transfer, objectId,
-                                    columnCount, Integer.MAX_VALUE);
+                            columnCount, Integer.MAX_VALUE);
                             generatedKeys.add(remoteGeneratedKeys);
                             remoteGeneratedKeys.close();
                         }
@@ -312,7 +312,7 @@ public class CommandRemote implements CommandInterface {
                                 if (readGeneratedKeys) {
                                     int columnCount = transfer.readInt();
                                     ResultRemote remoteGeneratedKeys = new ResultRemote(session, transfer, objectId,
-                                            columnCount, Integer.MAX_VALUE);
+                                    columnCount, Integer.MAX_VALUE);
                                     generatedKeys.add(remoteGeneratedKeys);
                                     remoteGeneratedKeys.close();
                                 }
@@ -367,25 +367,25 @@ public class CommandRemote implements CommandInterface {
     }
 
     private static void sendGeneratedKeysRequest(Object generatedKeysRequest, int generatedKeysMode, Transfer transfer)
-            throws IOException {
+    throws IOException {
         transfer.writeInt(generatedKeysMode);
         switch (generatedKeysMode) {
-        case GeneratedKeysMode.COLUMN_NUMBERS: {
-            int[] keys = (int[]) generatedKeysRequest;
-            transfer.writeInt(keys.length);
-            for (int key : keys) {
-                transfer.writeInt(key);
+            case GeneratedKeysMode.COLUMN_NUMBERS: {
+                int[] keys = (int[]) generatedKeysRequest;
+                transfer.writeInt(keys.length);
+                for (int key : keys) {
+                    transfer.writeInt(key);
+                }
+                break;
             }
-            break;
-        }
-        case GeneratedKeysMode.COLUMN_NAMES: {
-            String[] keys = (String[]) generatedKeysRequest;
-            transfer.writeInt(keys.length);
-            for (String key : keys) {
-                transfer.writeString(key);
+            case GeneratedKeysMode.COLUMN_NAMES: {
+                String[] keys = (String[]) generatedKeysRequest;
+                transfer.writeInt(keys.length);
+                for (String key : keys) {
+                    transfer.writeString(key);
+                }
+                break;
             }
-            break;
-        }
         }
     }
 

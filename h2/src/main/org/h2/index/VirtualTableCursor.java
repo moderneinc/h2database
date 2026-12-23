@@ -41,7 +41,7 @@ class VirtualTableCursor implements Cursor {
      *            the result
      */
     VirtualTableCursor(VirtualTableIndex index, SearchRow first, SearchRow last,
-            ResultInterface result) {
+    ResultInterface result) {
         this.index = index;
         this.first = first;
         this.last = last;

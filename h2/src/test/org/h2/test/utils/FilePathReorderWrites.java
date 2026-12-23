@@ -260,8 +260,8 @@ class FileReorderWrites extends FileBaseDefault {
             buf2.position(buf2.position() + len1);
             int x = addOperation(new FileWriteOperation(id++, position, buf1));
             x += addOperation(
-                    new FileWriteOperation(id++, position + len1, buf2));
-            src.position( src.position() + x );
+            new FileWriteOperation(id++, position + len1, buf2));
+            src.position(src.position() + x);
             return x;
         }
         return addOperation(new FileWriteOperation(id++, position, src));
@@ -276,7 +276,7 @@ class FileReorderWrites extends FileBaseDefault {
 
     @Override
     public synchronized FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         return readBase.tryLock(position, size, shared);
     }
 
@@ -337,7 +337,7 @@ class FileReorderWrites extends FileBaseDefault {
                 return getEndPosition() > other.position;
             }
             return position < other.getEndPosition() &&
-                    getEndPosition() > other.position;
+            getEndPosition() > other.position;
         }
 
         private boolean isTruncate() {
@@ -371,7 +371,7 @@ class FileReorderWrites extends FileBaseDefault {
         @Override
         public String toString() {
             String s = "[" + id + "]: @" + position + (
-                    isTruncate() ? "-truncate" : ("+" + getLength()));
+            isTruncate() ? "-truncate" : ("+" + getLength()));
             return s;
         }
     }

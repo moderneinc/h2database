@@ -319,8 +319,8 @@ public abstract class Session implements CastDataProvider, AutoCloseable {
         sessionStateChanged = false;
         sessionState = Utils.newSmallArrayList();
         CommandInterface ci = prepareCommand(!isOldInformationSchema()
-                ? "SELECT STATE_COMMAND FROM INFORMATION_SCHEMA.SESSION_STATE"
-                : "SELECT SQL FROM INFORMATION_SCHEMA.SESSION_STATE", Integer.MAX_VALUE);
+        ? "SELECT STATE_COMMAND FROM INFORMATION_SCHEMA.SESSION_STATE"
+        : "SELECT SQL FROM INFORMATION_SCHEMA.SESSION_STATE", Integer.MAX_VALUE);
         ResultInterface result = ci.executeQuery(0, false);
         while (result.next()) {
             sessionState.add(result.currentRow()[0].getString());

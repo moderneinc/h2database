@@ -31,8 +31,8 @@ import org.h2.util.json.JSONValueTarget;
 public final class ValueJson extends ValueBytesBase {
 
     private static final byte[] NULL_BYTES = "null".getBytes(StandardCharsets.ISO_8859_1),
-            TRUE_BYTES = "true".getBytes(StandardCharsets.ISO_8859_1),
-            FALSE_BYTES = "false".getBytes(StandardCharsets.ISO_8859_1);
+    TRUE_BYTES = "true".getBytes(StandardCharsets.ISO_8859_1),
+    FALSE_BYTES = "false".getBytes(StandardCharsets.ISO_8859_1);
 
     /**
      * {@code null} JSON value.
@@ -88,12 +88,12 @@ public final class ValueJson extends ValueBytesBase {
      */
     public JSONItemType getItemType() {
         switch (value[0]) {
-        case '[':
-            return JSONItemType.ARRAY;
-        case '{':
-            return JSONItemType.OBJECT;
-        default:
-            return JSONItemType.SCALAR;
+            case '[':
+                return JSONItemType.ARRAY;
+            case '{':
+                return JSONItemType.OBJECT;
+            default:
+                return JSONItemType.SCALAR;
         }
     }
 
@@ -249,7 +249,7 @@ public final class ValueJson extends ValueBytesBase {
      */
     public static ValueJson get(String string) {
         return new ValueJson(JSONByteArrayTarget.encodeString( //
-                new ByteArrayOutputStream(string.length() + 2), string).toByteArray());
+        new ByteArrayOutputStream(string.length() + 2), string).toByteArray());
     }
 
     /**
@@ -262,22 +262,22 @@ public final class ValueJson extends ValueBytesBase {
     public static ValueJson getInternal(byte[] bytes) {
         int l = bytes.length;
         switch (l) {
-        case 1:
-            if (bytes[0] == '0') {
-                return ZERO;
-            }
-            break;
-        case 4:
-            if (Arrays.equals(TRUE_BYTES, bytes)) {
-                return TRUE;
-            } else if (Arrays.equals(NULL_BYTES, bytes)) {
-                return NULL;
-            }
-            break;
-        case 5:
-            if (Arrays.equals(FALSE_BYTES, bytes)) {
-                return FALSE;
-            }
+            case 1:
+                if (bytes[0] == '0') {
+                    return ZERO;
+                }
+                break;
+            case 4:
+                if (Arrays.equals(TRUE_BYTES, bytes)) {
+                    return TRUE;
+                } else if (Arrays.equals(NULL_BYTES, bytes)) {
+                    return NULL;
+                }
+                break;
+            case 5:
+                if (Arrays.equals(FALSE_BYTES, bytes)) {
+                    return FALSE;
+                }
         }
         return new ValueJson(bytes);
     }

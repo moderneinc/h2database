@@ -47,7 +47,7 @@ public final class JavaTableFunction extends TableFunction {
     @Override
     public StringBuilder getSQL(StringBuilder builder, int sqlFlags) {
         return Expression.writeExpressions(functionAlias.getSQL(builder, sqlFlags).append('('), args, sqlFlags)
-                .append(')');
+        .append(')');
     }
 
     @Override

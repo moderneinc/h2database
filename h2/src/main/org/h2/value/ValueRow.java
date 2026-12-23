@@ -104,7 +104,7 @@ public final class ValueRow extends ValueCollectionBase {
 
     public SimpleResult getResult() {
         SimpleResult result = new SimpleResult();
-        for (int i = 0, l = values.length; i < l;) {
+        for (int i = 0, l = values.length; i < l; ) {
             Value v = values[i++];
             result.addColumn("C" + i, v.getType());
         }
@@ -172,14 +172,14 @@ public final class ValueRow extends ValueCollectionBase {
         }
         ExtTypeInfoRow newTypeInfoRow = new ExtTypeInfoRow(newFields);
         TypeInfo newType = new TypeInfo(type.getValueType(), type.getDeclaredPrecision(),
-                type.getDeclaredScale(), newTypeInfoRow);
+        type.getDeclaredScale(), newTypeInfoRow);
 
         return new ValueRow(newType, newValues);
     }
 
     @SuppressWarnings("unchecked")
-    private static <K,V> Map.Entry<K,V>[] createEntriesArray(int length) {
-        return (Map.Entry<K,V>[])new Map.Entry[length];
+    private static <K, V> Map.Entry<K, V>[] createEntriesArray(int length) {
+        return (Map.Entry<K, V>[]) new Map.Entry[length];
     }
 
     @Override

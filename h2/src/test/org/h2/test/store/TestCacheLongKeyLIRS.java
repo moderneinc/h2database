@@ -64,7 +64,7 @@ public class TestCacheLongKeyLIRS extends TestBase {
                         case 0:
                             int memory = r.nextInt(5) + 1;
                             buff.append("add ").append(key).append(' ').
-                                    append(memory).append('\n');
+                            append(memory).append('\n');
                             test.put(key, j, memory);
                             break;
                         case 1:
@@ -124,7 +124,7 @@ public class TestCacheLongKeyLIRS extends TestBase {
             test.put(i, i * 10);
         }
         assertTrue(test.sizeMapArray() + "<" + expectedMapSize,
-                test.sizeMapArray() < expectedMapSize);
+        test.sizeMapArray() < expectedMapSize);
         test = createCache(elements * 16, elements);
         for (int i = 0; i < elements + 1; i++) {
             test.put(i, i * 10);
@@ -135,17 +135,17 @@ public class TestCacheLongKeyLIRS extends TestBase {
             test.put(i, i * 10);
         }
         assertTrue(test.sizeMapArray() + ">" + expectedMapSize,
-                test.sizeMapArray() > expectedMapSize);
+        test.sizeMapArray() > expectedMapSize);
     }
 
     private void testGetPutPeekRemove() {
         CacheLongKeyLIRS<Integer> test = createCache(4, 4);
-        test.put(1,  10, 1);
-        test.put(2,  20, 1);
-        test.put(3,  30, 1);
+        test.put(1, 10, 1);
+        test.put(2, 20, 1);
+        test.put(3, 30, 1);
         assertNull(test.peek(4));
         assertNull(test.get(4));
-        test.put(4,  40, 1);
+        test.put(4, 40, 1);
         verify(test, 4, "stack: 4 3 2 1 cold: non-resident:");
         // move middle to front
         assertEquals(30, test.get(3).intValue());
@@ -156,10 +156,10 @@ public class TestCacheLongKeyLIRS extends TestBase {
         assertEquals(10, test.peek(1).intValue());
         assertEquals(10, test.get(1).intValue());
         verify(test, 4, "stack: 1 2 3 4 cold: non-resident:");
-        test.put(3,  30, 1);
+        test.put(3, 30, 1);
         verify(test, 4, "stack: 3 1 2 4 cold: non-resident:");
         // 5 is cold; will make 4 non-resident
-        test.put(5,  50, 1);
+        test.put(5, 50, 1);
         verify(test, 4, "stack: 5 3 1 2 cold: 5 non-resident: 4");
         assertEquals(1 + MEMORY_OVERHEAD, test.getMemory(1));
         assertEquals(1 + MEMORY_OVERHEAD, test.getMemory(5));
@@ -184,8 +184,8 @@ public class TestCacheLongKeyLIRS extends TestBase {
         verify(test, 3, "stack: 3 2 1 cold: non-resident:");
         assertNull(test.remove(4));
         verify(test, 3, "stack: 3 2 1 cold: non-resident:");
-        test.put(4,  40, 1);
-        test.put(5,  50, 1);
+        test.put(4, 40, 1);
+        test.put(5, 50, 1);
         verify(test, 4, "stack: 5 4 3 2 cold: 5 non-resident: 1");
         test.get(5);
         test.get(2);
@@ -199,8 +199,8 @@ public class TestCacheLongKeyLIRS extends TestBase {
         assertEquals(10, test.remove(1).intValue());
         assertFalse(test.containsKey(1));
         verify(test, 2, "stack: 4 3 cold: non-resident:");
-        test.put(1,  10, 1);
-        test.put(2,  20, 1);
+        test.put(1, 10, 1);
+        test.put(2, 20, 1);
         verify(test, 4, "stack: 2 1 4 3 cold: non-resident:");
         test.get(1);
         test.get(3);
@@ -269,8 +269,8 @@ public class TestCacheLongKeyLIRS extends TestBase {
         // this call needs to prune the stack
         test.remove(1);
         verify(test, 4, "stack: 2 3 4 6 cold: non-resident: 5 0");
-        test.put(0,  0, 1);
-        test.put(1,  10, 1);
+        test.put(0, 0, 1);
+        test.put(1, 10, 1);
         // the stack was not pruned, the following will fail
         verify(test, 5, "stack: 1 0 2 3 4 cold: 1 non-resident: 6 5");
     }
@@ -294,8 +294,8 @@ public class TestCacheLongKeyLIRS extends TestBase {
         assertEquals(40 + 4 * MEMORY_OVERHEAD, test.getMaxMemory());
         assertEquals(36 + 4 * MEMORY_OVERHEAD, test.getUsedMemory());
         assertEquals(4, test.size());
-        assertEquals(3,  test.sizeHot());
-        assertEquals(1,  test.sizeNonResident());
+        assertEquals(3, test.sizeHot());
+        assertEquals(1, test.sizeNonResident());
         assertFalse(test.isEmpty());
 
         long maxMemory = test.getMaxMemory();
@@ -339,7 +339,7 @@ public class TestCacheLongKeyLIRS extends TestBase {
             test.put(i, 10 * i, 1);
         }
         verify(test, 4, "stack: 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 " +
-                "cold: 19 non-resident: 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 0");
+        "cold: 19 non-resident: 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 0");
     }
 
     private void testLimitMemory() {
@@ -423,32 +423,32 @@ public class TestCacheLongKeyLIRS extends TestBase {
                 int key = r.nextInt(size);
                 int value = r.nextInt();
                 switch (r.nextInt(3)) {
-                case 0:
-                    if (log) {
-                        System.out.println(i + " put " + key + " " + value);
-                    }
-                    good.put(key, value);
-                    test.put(key, value);
-                    break;
-                case 1:
-                    if (log) {
-                        System.out.println(i + " get " + key);
-                    }
-                    Integer a = good.get(key);
-                    Integer b = test.get(key);
-                    if (a == null) {
-                        assertNull(b);
-                    } else if (b != null) {
-                        assertEquals(a, b);
-                    }
-                    break;
-                case 2:
-                    if (log) {
-                        System.out.println(i + " remove " + key);
-                    }
-                    good.remove(key);
-                    test.remove(key);
-                    break;
+                    case 0:
+                        if (log) {
+                            System.out.println(i + " put " + key + " " + value);
+                        }
+                        good.put(key, value);
+                        test.put(key, value);
+                        break;
+                    case 1:
+                        if (log) {
+                            System.out.println(i + " get " + key);
+                        }
+                        Integer a = good.get(key);
+                        Integer b = test.get(key);
+                        if (a == null) {
+                            assertNull(b);
+                        } else if (b != null) {
+                            assertEquals(a, b);
+                        }
+                        break;
+                    case 2:
+                        if (log) {
+                            System.out.println(i + " remove " + key);
+                        }
+                        good.remove(key);
+                        test.remove(key);
+                        break;
                 }
                 if (log) {
                     System.out.println(" -> " + toString(test));
@@ -462,15 +462,15 @@ public class TestCacheLongKeyLIRS extends TestBase {
         StringBuilder buff = new StringBuilder();
         buff.append("mem: " + cache.getUsedMemory());
         buff.append(" stack:");
-        for (long k : cache.keys(false,  false)) {
+        for (long k : cache.keys(false, false)) {
             buff.append(' ').append(k);
         }
         buff.append(" cold:");
-        for (long k : cache.keys(true,  false)) {
+        for (long k : cache.keys(true, false)) {
             buff.append(' ').append(k);
         }
         buff.append(" non-resident:");
-        for (long k : cache.keys(true,  true)) {
+        for (long k : cache.keys(true, true)) {
             buff.append(' ').append(k);
         }
         return buff.toString();
@@ -484,7 +484,7 @@ public class TestCacheLongKeyLIRS extends TestBase {
         if (expected != null) {
             String got = toString(cache);
             assertEquals("mem: " + expectedMemory * (valueSize + MEMORY_OVERHEAD) + ' '
-                    + expected, got);
+            + expected, got);
         }
         int mem = 0;
         for (long k : cache.keySet()) {

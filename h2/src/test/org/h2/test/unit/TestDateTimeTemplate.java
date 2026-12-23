@@ -33,7 +33,7 @@ public class TestDateTimeTemplate extends TestBase {
 
         Provider(int year, int month) {
             currentTimestamp = ValueTimestampTimeZone.fromDateValueAndNanos(dateValue(year, month, 15), 1234567890123L,
-                    -12233);
+            -12233);
         }
 
         @Override
@@ -161,26 +161,26 @@ public class TestDateTimeTemplate extends TestBase {
 
         assertEquals("01:02:03.1", time(1, 2, 3, 100_000_000), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF1", provider);
         assertEquals("01:02:03.12", time(1, 2, 3, 120_000_000), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF2", //
-                provider);
+        provider);
         assertEquals("01:02:03.123", time(1, 2, 3, 123_000_000), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF3",
-                provider);
+        provider);
         assertEquals("01:02:03.1234", time(1, 2, 3, 123_400_000), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF4",
-                provider);
+        provider);
         assertEquals("01:02:03.12345", time(1, 2, 3, 123_450_000), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF5",
-                provider);
+        provider);
         assertEquals("01:02:03.123456", time(1, 2, 3, 123_456_000), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF6",
-                provider);
+        provider);
         assertEquals("01:02:03.1234567", time(1, 2, 3, 123_456_700), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF7",
-                provider);
+        provider);
         assertEquals("01:02:03.12345678", time(1, 2, 3, 123_456_780), time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF8",
-                provider);
+        provider);
         assertEquals("01:02:03.123456789", time(1, 2, 3, 123_456_789), "HH24:MI:SS.FF9", provider);
 
         assertEquals("02:03.123456789", time(0, 2, 3, 123_456_789), time(1, 2, 3, 123_456_789), "MI:SS.FF9", provider);
         assertEquals("01:03.123456789", time(1, 0, 3, 123_456_789), time(1, 2, 3, 123_456_789), "HH24:SS.FF9",
-                provider);
+        provider);
         assertEquals("01:02.123456789", time(1, 2, 0, 123_456_789), time(1, 2, 3, 123_456_789), "HH24:MI.FF9",
-                provider);
+        provider);
         assertEquals("01:02:03", time(1, 2, 3, 0), time(1, 2, 3, 123_456_789), "HH24:MI:SS", provider);
 
         assertEquals("37230.987654321", time(10, 20, 30, 987_654_321), "SSSSS.FF9", provider);
@@ -190,33 +190,33 @@ public class TestDateTimeTemplate extends TestBase {
     private void testTimeTz() {
         Provider provider = new Provider(2023, 4);
         assertEquals("01:02:03.123456789+10:23:45", timeTz(1, 2, 3, 123_456_789, 10, 23, 45),
-                "HH24:MI:SS.FF9TZH:TZM:TZS", provider);
+        "HH24:MI:SS.FF9TZH:TZM:TZS", provider);
         assertEquals("01:02:03.123456789-10:23:45", timeTz(1, 2, 3, 123_456_789, -10, -23, -45),
-                "HH24:MI:SS.FF9TZH:TZM:TZS", provider);
+        "HH24:MI:SS.FF9TZH:TZM:TZS", provider);
         assertEquals("01:02:03.123456789-00:23:45", timeTz(1, 2, 3, 123_456_789, 0, -23, -45),
-                "HH24:MI:SS.FF9TZH:TZM:TZS", provider);
+        "HH24:MI:SS.FF9TZH:TZM:TZS", provider);
         assertEquals("01:02:03.123456789-10:23", timeTz(1, 2, 3, 123_456_789, -10, -23, 0),
-                timeTz(1, 2, 3, 123_456_789, -10, -23, -45), "HH24:MI:SS.FF9TZH:TZM", provider);
+        timeTz(1, 2, 3, 123_456_789, -10, -23, -45), "HH24:MI:SS.FF9TZH:TZM", provider);
         assertEquals("01:02:03.123456789-10", timeTz(1, 2, 3, 123_456_789, -10, 0, 0),
-                timeTz(1, 2, 3, 123_456_789, -10, -23, -45), "HH24:MI:SS.FF9TZH", provider);
+        timeTz(1, 2, 3, 123_456_789, -10, -23, -45), "HH24:MI:SS.FF9TZH", provider);
         assertEquals("01:02:03.123456789", timeTz(1, 2, 3, 123_456_789, 0, 0, 0),
-                timeTz(1, 2, 3, 123_456_789, -10, -23, -45), "HH24:MI:SS.FF9", provider);
+        timeTz(1, 2, 3, 123_456_789, -10, -23, -45), "HH24:MI:SS.FF9", provider);
         assertEquals(timeTz(10, 20, 30, 0, 1, 30, 0), DateTimeTemplate.of("HH24:MI:SSTZH:TZM").parse("10:20:30 01:30",
-                TypeInfo.getTypeInfo(Value.TIME_TZ), provider));
+        TypeInfo.getTypeInfo(Value.TIME_TZ), provider));
     }
 
     private void testTimestamp() {
         Provider provider = new Provider(2023, 4);
         assertEquals("2022-10-12 01:02:03.123456789", timestamp(2022, 10, 12, 1, 2, 3, 123_456_789),
-                "YYYY-MM-DD HH24:MI:SS.FF9", provider);
+        "YYYY-MM-DD HH24:MI:SS.FF9", provider);
 
     }
 
     private void testTimestampTz() {
         Provider provider = new Provider(2023, 4);
         assertEquals("2022-10-12 01:02:03.123456789+10:23:45",
-                timestampTz(2022, 10, 12, 1, 2, 3, 123_456_789, 10, 23, 45), "YYYY-MM-DD HH24:MI:SS.FF9TZH:TZM:TZS",
-                provider);
+        timestampTz(2022, 10, 12, 1, 2, 3, 123_456_789, 10, 23, 45), "YYYY-MM-DD HH24:MI:SS.FF9TZH:TZM:TZS",
+        provider);
     }
 
     private void testInvalidCombinations() {
@@ -413,7 +413,7 @@ public class TestDateTimeTemplate extends TestBase {
     }
 
     private void assertEquals(String expectedString, Value expectedValue, Value value, String template,
-            CastDataProvider provider) {
+    CastDataProvider provider) {
         DateTimeTemplate t = DateTimeTemplate.of(template);
         assertEquals(expectedString, t.format(value));
         assertEquals(expectedValue, t.parse(expectedString, value.getType(), provider));
@@ -448,22 +448,22 @@ public class TestDateTimeTemplate extends TestBase {
     }
 
     private static ValueTimeTimeZone timeTz(int hour, int minute, int second, int nanos, int tzHour, int tzMinute,
-            int tzSeconds) {
+    int tzSeconds) {
         return ValueTimeTimeZone.fromNanos(((hour * 60L + minute) * 60 + second) * 1_000_000_000 + nanos,
-                (tzHour * 60 + tzMinute) * 60 + tzSeconds);
+        (tzHour * 60 + tzMinute) * 60 + tzSeconds);
     }
 
     private static ValueTimestamp timestamp(int year, int month, int day, int hour, int minute, int second, //
-            int nanos) {
+    int nanos) {
         return ValueTimestamp.fromDateValueAndNanos(dateValue(year, month, day),
-                ((hour * 60L + minute) * 60 + second) * 1_000_000_000 + nanos);
+        ((hour * 60L + minute) * 60 + second) * 1_000_000_000 + nanos);
     }
 
     private static ValueTimestampTimeZone timestampTz(int year, int month, int day, int hour, int minute, int second,
-            int nanos, int tzHour, int tzMinute, int tzSeconds) {
+    int nanos, int tzHour, int tzMinute, int tzSeconds) {
         return ValueTimestampTimeZone.fromDateValueAndNanos(dateValue(year, month, day),
-                ((hour * 60L + minute) * 60 + second) * 1_000_000_000 + nanos,
-                (tzHour * 60 + tzMinute) * 60 + tzSeconds);
+        ((hour * 60L + minute) * 60 + second) * 1_000_000_000 + nanos,
+        (tzHour * 60 + tzMinute) * 60 + tzSeconds);
     }
 
 }

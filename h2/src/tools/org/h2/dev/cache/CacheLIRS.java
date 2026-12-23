@@ -78,12 +78,12 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
      */
     @SuppressWarnings("unchecked")
     public CacheLIRS(long maxMemory, int segmentCount,
-            int stackMoveDistance) {
+    int stackMoveDistance) {
         setMaxMemory(maxMemory);
         if (Integer.bitCount(segmentCount) != 1) {
             throw new IllegalArgumentException(
-                    "The segment count must be a power of 2, is "
-                            + segmentCount);
+            "The segment count must be a power of 2, is "
+            + segmentCount);
         }
         this.segmentCount = segmentCount;
         this.segmentMask = segmentCount - 1;
@@ -102,7 +102,7 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
         long max = Math.max(1, maxMemory / segmentCount);
         for (int i = 0; i < segmentCount; i++) {
             segments[i] = new Segment<>(
-                    this, max, stackMoveDistance, 8);
+            this, max, stackMoveDistance, 8);
         }
     }
 
@@ -331,7 +331,7 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
     public Set<Map.Entry<K, V>> entrySet() {
         HashMap<K, V> map = new HashMap<>();
         for (K k : keySet()) {
-            map.put(k,  find(k).value);
+            map.put(k, find(k).value);
         }
         return map.entrySet();
     }
@@ -515,7 +515,7 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
          * @param len the number of hash table buckets (must be a power of 2)
          */
         Segment(CacheLIRS<K, V> cache, long maxMemory,
-                int stackMoveDistance, int len) {
+        int stackMoveDistance, int len) {
             this.cache = cache;
             setMaxMemory(maxMemory);
             this.stackMoveDistance = stackMoveDistance;
@@ -645,7 +645,7 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
             if (e.isHot()) {
                 if (e != stack.stackNext) {
                     if (stackMoveDistance == 0 ||
-                            stackMoveCounter - e.topMove > stackMoveDistance) {
+                    stackMoveCounter - e.topMove > stackMoveDistance) {
                         access(key, hash);
                     }
                 }
@@ -669,7 +669,7 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
             if (e.isHot()) {
                 if (e != stack.stackNext) {
                     if (stackMoveDistance == 0 ||
-                            stackMoveCounter - e.topMove > stackMoveDistance) {
+                    stackMoveCounter - e.topMove > stackMoveDistance) {
                         // move a hot entry to the top of the stack
                         // unless it is already there
                         boolean wasEnd = e == stack.stackPrev;
@@ -955,12 +955,12 @@ public class CacheLIRS<K, V> extends AbstractMap<K, V> {
             if (cold) {
                 Entry<K, V> start = nonResident ? queue2 : queue;
                 for (Entry<K, V> e = start.queueNext; e != start;
-                        e = e.queueNext) {
+                     e = e.queueNext) {
                     keys.add(e.key);
                 }
             } else {
                 for (Entry<K, V> e = stack.stackNext; e != stack;
-                        e = e.stackNext) {
+                     e = e.stackNext) {
                     keys.add(e.key);
                 }
             }

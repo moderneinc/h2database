@@ -70,29 +70,29 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
      * @param indexType the index type (only spatial index)
      */
     public MVSpatialIndex(Database db, MVTable table, int id, String indexName, IndexColumn[] columns,
-            int uniqueColumnCount, IndexType indexType) {
+    int uniqueColumnCount, IndexType indexType) {
         super(table, id, indexName, columns, uniqueColumnCount, indexType);
         if (columns.length != 1) {
             throw DbException.getUnsupportedException(
-                    "Can only index one column");
+            "Can only index one column");
         }
         IndexColumn col = columns[0];
         if ((col.sortType & SortOrder.DESCENDING) != 0) {
             throw DbException.getUnsupportedException(
-                    "Cannot index in descending order");
+            "Cannot index in descending order");
         }
         if ((col.sortType & SortOrder.NULLS_FIRST) != 0) {
             throw DbException.getUnsupportedException(
-                    "Nulls first is not supported");
+            "Nulls first is not supported");
         }
         if ((col.sortType & SortOrder.NULLS_LAST) != 0) {
             throw DbException.getUnsupportedException(
-                    "Nulls last is not supported");
+            "Nulls last is not supported");
         }
         if (col.column.getType().getValueType() != Value.GEOMETRY) {
             throw DbException.getUnsupportedException(
-                    "Spatial index on non-geometry column, "
-                    + col.column.getCreateSQL());
+            "Spatial index on non-geometry column, "
+            + col.column.getCreateSQL());
         }
         this.mvTable = table;
         if (!database.isStarting()) {
@@ -101,8 +101,8 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
         String mapName = "index." + getId();
         VersionedValueType<Value, Database> valueType = new VersionedValueType<>(NullValueDataType.INSTANCE);
         MVRTreeMap.Builder<VersionedValue<Value>> mapBuilder =
-                new MVRTreeMap.Builder<VersionedValue<Value>>().
-                valueType(valueType);
+        new MVRTreeMap.Builder<VersionedValue<Value>>().
+        valueType(valueType);
         spatialMap = db.getStore().getMvStore().openMap(mapName, mapBuilder);
         Transaction t = mvTable.getTransactionBegin();
         dataMap = t.openMapX(spatialMap);
@@ -202,12 +202,12 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
 
     @Override
     public Cursor findByGeometry(SessionLocal session, SearchRow first, SearchRow last, boolean reverse,
-            SearchRow intersection) {
+    SearchRow intersection) {
         if (intersection == null) {
             return find(session, first, last, reverse);
         }
         Iterator<Spatial> cursor =
-                spatialMap.findIntersectingKeys(getKey(intersection));
+        spatialMap.findIntersectingKeys(getKey(intersection));
         TransactionMap<Spatial, Value> map = getMap(session);
         Iterator<Spatial> it = new SpatialKeyIterator(map, cursor, false);
         return new MVStoreCursor(session, it, mvTable);
@@ -221,7 +221,7 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
      */
     public Value getBounds(SessionLocal session) {
         FindBoundsCursor cursor = new FindBoundsCursor(spatialMap.getRootPage(), new SpatialKey(0), session,
-                getMap(session), columnIds[0]);
+        getMap(session), columnIds[0]);
         while (cursor.hasNext()) {
             cursor.next();
         }
@@ -237,7 +237,7 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
      * @return the estimated minimum bounding box that encloses all keys, or null
      */
     public Value getEstimatedBounds(SessionLocal session) {
-        Page<Spatial,VersionedValue<Value>> p = spatialMap.getRootPage();
+        Page<Spatial, VersionedValue<Value>> p = spatialMap.getRootPage();
         int count = p.getKeyCount();
         if (count > 0) {
             Spatial key = p.getKey(0);
@@ -258,7 +258,7 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
                     bmaxyf = maxyf;
                 }
             }
-            return ValueGeometry.fromEnvelope(new double[] {bminxf, bmaxxf, bminyf, bmaxyf});
+            return ValueGeometry.fromEnvelope(new double[] { bminxf, bmaxxf, bminyf, bmaxyf });
         }
         return ValueNull.INSTANCE;
     }
@@ -270,8 +270,8 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
             return new SpatialKey(row.getKey());
         }
         return new SpatialKey(row.getKey(),
-                (float) env[MIN_X], (float) env[MAX_X],
-                (float) env[MIN_Y], (float) env[MAX_Y]);
+        (float) env[MIN_X], (float) env[MAX_X],
+        (float) env[MIN_Y], (float) env[MAX_Y]);
     }
 
     @Override
@@ -281,8 +281,8 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
 
     @Override
     public double getCost(SessionLocal session, int[] masks, TableFilter[] filters,
-            int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    int filter, SortOrder sortOrder,
+    AllColumnsForPlan allColumnsSet) {
         // Never use spatial tree index without spatial filter
         if (columns.length == 0) {
             return Long.MAX_VALUE;
@@ -418,7 +418,7 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
         private Spatial current;
 
         SpatialKeyIterator(TransactionMap<Spatial, Value> map,
-                            Iterator<Spatial> iterator, boolean includeUncommitted) {
+        Iterator<Spatial> iterator, boolean includeUncommitted) {
             this.map = map;
             this.iterator = iterator;
             this.includeUncommitted = includeUncommitted;
@@ -465,8 +465,8 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
 
         private double bminxd, bmaxxd, bminyd, bmaxyd;
 
-        FindBoundsCursor(Page<Spatial,VersionedValue<Value>> root, Spatial filter, SessionLocal session,
-                TransactionMap<Spatial, Value> map, int columnId) {
+        FindBoundsCursor(Page<Spatial, VersionedValue<Value>> root, Spatial filter, SessionLocal session,
+        TransactionMap<Spatial, Value> map, int columnId) {
             super(root, filter);
             this.session = session;
             this.map = map;
@@ -479,9 +479,9 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
             if (leaf) {
                 if (hasBounds) {
                     if ((minxf <= bminxf || maxxf >= bmaxxf || minyf <= bminyf || maxyf >= bmaxyf)
-                            && map.containsKey(key)) {
+                    && map.containsKey(key)) {
                         double[] env = ((ValueGeometry) mvTable.getRow(session, key.getId()).getValue(columnId))
-                                .getEnvelopeNoCopy();
+                        .getEnvelopeNoCopy();
                         double minxd = env[MIN_X], maxxd = env[MAX_X], minyd = env[MIN_Y], maxyd = env[MAX_Y];
                         if (minxd < bminxd) {
                             bminxf = minxf;
@@ -503,7 +503,7 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
                 } else if (map.containsKey(key)) {
                     hasBounds = true;
                     double[] env = ((ValueGeometry) mvTable.getRow(session, key.getId()).getValue(columnId))
-                            .getEnvelopeNoCopy();
+                    .getEnvelopeNoCopy();
                     bminxf = minxf;
                     bminxd = env[MIN_X];
                     bmaxxf = maxxf;
@@ -524,8 +524,8 @@ public class MVSpatialIndex extends MVIndex<Spatial, Value> implements SpatialIn
         }
 
         Value getBounds() {
-            return hasBounds ? ValueGeometry.fromEnvelope(new double[] {bminxd, bmaxxd, bminyd, bmaxyd})
-                    : ValueNull.INSTANCE;
+            return hasBounds ? ValueGeometry.fromEnvelope(new double[] { bminxd, bmaxxd, bminyd, bmaxyd })
+            : ValueNull.INSTANCE;
         }
 
     }

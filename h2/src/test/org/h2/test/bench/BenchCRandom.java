@@ -27,7 +27,7 @@ public class BenchCRandom {
     int getNonUniform(int a, int min, int max) {
         int c = 0;
         return (((getInt(0, a) | getInt(min, max)) + c) % (max - min + 1))
-                + min;
+        + min;
     }
 
     /**
@@ -168,7 +168,7 @@ public class BenchCRandom {
      */
     String getLastname(int i) {
         String[] n = { "BAR", "OUGHT", "ABLE", "PRI", "PRES", "ESE", "ANTI",
-                "CALLY", "ATION", "EING" };
+        "CALLY", "ATION", "EING" };
         StringBuilder buff = new StringBuilder();
         buff.append(n[i / 100]);
         buff.append(n[(i / 10) % 10]);

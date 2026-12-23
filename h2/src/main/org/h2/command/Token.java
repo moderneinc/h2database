@@ -178,252 +178,252 @@ public abstract class Token implements Cloneable {
     static final int NOT_TILDE = COLON_EQ + 1;
 
     static final String[] TOKENS = {
-            // Unused
-            null,
-            // KEYWORD
-            null,
-            // IDENTIFIER
-            null,
-            // ALL
-            "ALL",
-            // AND
-            "AND",
-            // ANY
-            "ANY",
-            // ARRAY
-            "ARRAY",
-            // AS
-            "AS",
-            // ASYMMETRIC
-            "ASYMMETRIC",
-            // AUTHORIZATION
-            "AUTHORIZATION",
-            // BETWEEN
-            "BETWEEN",
-            // CASE
-            "CASE",
-            // CAST
-            "CAST",
-            // CHECK
-            "CHECK",
-            // CONSTRAINT
-            "CONSTRAINT",
-            // CROSS
-            "CROSS",
-            // CURRENT_CATALOG
-            "CURRENT_CATALOG",
-            // CURRENT_DATE
-            "CURRENT_DATE",
-            // CURRENT_PATH
-            "CURRENT_PATH",
-            // CURRENT_ROLE
-            "CURRENT_ROLE",
-            // CURRENT_SCHEMA
-            "CURRENT_SCHEMA",
-            // CURRENT_TIME
-            "CURRENT_TIME",
-            // CURRENT_TIMESTAMP
-            "CURRENT_TIMESTAMP",
-            // CURRENT_USER
-            "CURRENT_USER",
-            // DAY
-            "DAY",
-            // DEFAULT
-            "DEFAULT",
-            // DISTINCT
-            "DISTINCT",
-            // ELSE
-            "ELSE",
-            // END
-            "END",
-            // EXCEPT
-            "EXCEPT",
-            // EXISTS
-            "EXISTS",
-            // FALSE
-            "FALSE",
-            // FETCH
-            "FETCH",
-            // FOR
-            "FOR",
-            // FOREIGN
-            "FOREIGN",
-            // FROM
-            "FROM",
-            // FULL
-            "FULL",
-            // GROUP
-            "GROUP",
-            // HAVING
-            "HAVING",
-            // HOUR
-            "HOUR",
-            // IF
-            "IF",
-            // IN
-            "IN",
-            // INNER
-            "INNER",
-            // INTERSECT
-            "INTERSECT",
-            // INTERVAL
-            "INTERVAL",
-            // IS
-            "IS",
-            // JOIN
-            "JOIN",
-            // KEY
-            "KEY",
-            // LEFT
-            "LEFT",
-            // LIKE
-            "LIKE",
-            // LIMIT
-            "LIMIT",
-            // LOCALTIME
-            "LOCALTIME",
-            // LOCALTIMESTAMP
-            "LOCALTIMESTAMP",
-            // MINUS
-            "MINUS",
-            // MINUTE
-            "MINUTE",
-            // MONTH
-            "MONTH",
-            // NATURAL
-            "NATURAL",
-            // NOT
-            "NOT",
-            // NULL
-            "NULL",
-            // OFFSET
-            "OFFSET",
-            // ON
-            "ON",
-            // OR
-            "OR",
-            // ORDER
-            "ORDER",
-            // PRIMARY
-            "PRIMARY",
-            // QUALIFY
-            "QUALIFY",
-            // RIGHT
-            "RIGHT",
-            // ROW
-            "ROW",
-            // ROWNUM
-            "ROWNUM",
-            // SECOND
-            "SECOND",
-            // SELECT
-            "SELECT",
-            // SESSION_USER
-            "SESSION_USER",
-            // SET
-            "SET",
-            // SOME
-            "SOME",
-            // SYMMETRIC
-            "SYMMETRIC",
-            // SYSTEM_USER
-            "SYSTEM_USER",
-            // TABLE
-            "TABLE",
-            // TO
-            "TO",
-            // TRUE
-            "TRUE",
-            // UESCAPE
-            "UESCAPE",
-            // UNION
-            "UNION",
-            // UNIQUE
-            "UNIQUE",
-            // UNKNOWN
-            "UNKNOWN",
-            // USER
-            "USER",
-            // USING
-            "USING",
-            // VALUE
-            "VALUE",
-            // VALUES
-            "VALUES",
-            // WHEN
-            "WHEN",
-            // WHERE
-            "WHERE",
-            // WINDOW
-            "WINDOW",
-            // WITH
-            "WITH",
-            // YEAR
-            "YEAR",
-            // _ROWID_
-            "_ROWID_",
-            // PARAMETER
-            "?",
-            // END_OF_INPUT
-            null,
-            // LITERAL
-            null,
-            // EQUAL
-            "=",
-            // BIGGER_EQUAL
-            ">=",
-            // BIGGER
-            ">",
-            // SMALLER
-            "<",
-            // SMALLER_EQUAL
-            "<=",
-            // NOT_EQUAL
-            "<>",
-            // AT
-            "@",
-            // MINUS_SIGN
-            "-",
-            // PLUS_SIGN
-            "+",
-            // CONCATENATION
-            "||",
-            // OPEN_PAREN
-            "(",
-            // CLOSE_PAREN
-            ")",
-            // SPATIAL_INTERSECTS
-            "&&",
-            // ASTERISK
-            "*",
-            // COMMA
-            ",",
-            // DOT
-            ".",
-            // OPEN_BRACE
-            "{",
-            // CLOSE_BRACE
-            "}",
-            // SLASH
-            "/",
-            // PERCENT
-            "%",
-            // SEMICOLON
-            ";",
-            // COLON
-            ":",
-            // OPEN_BRACKET
-            "[",
-            // CLOSE_BRACKET
-            "]",
-            // TILDE
-            "~",
-            // COLON_COLON
-            "::",
-            // COLON_EQ
-            ":=",
-            // NOT_TILDE
-            "!~",
+    // Unused
+    null,
+    // KEYWORD
+    null,
+    // IDENTIFIER
+    null,
+    // ALL
+    "ALL",
+    // AND
+    "AND",
+    // ANY
+    "ANY",
+    // ARRAY
+    "ARRAY",
+    // AS
+    "AS",
+    // ASYMMETRIC
+    "ASYMMETRIC",
+    // AUTHORIZATION
+    "AUTHORIZATION",
+    // BETWEEN
+    "BETWEEN",
+    // CASE
+    "CASE",
+    // CAST
+    "CAST",
+    // CHECK
+    "CHECK",
+    // CONSTRAINT
+    "CONSTRAINT",
+    // CROSS
+    "CROSS",
+    // CURRENT_CATALOG
+    "CURRENT_CATALOG",
+    // CURRENT_DATE
+    "CURRENT_DATE",
+    // CURRENT_PATH
+    "CURRENT_PATH",
+    // CURRENT_ROLE
+    "CURRENT_ROLE",
+    // CURRENT_SCHEMA
+    "CURRENT_SCHEMA",
+    // CURRENT_TIME
+    "CURRENT_TIME",
+    // CURRENT_TIMESTAMP
+    "CURRENT_TIMESTAMP",
+    // CURRENT_USER
+    "CURRENT_USER",
+    // DAY
+    "DAY",
+    // DEFAULT
+    "DEFAULT",
+    // DISTINCT
+    "DISTINCT",
+    // ELSE
+    "ELSE",
+    // END
+    "END",
+    // EXCEPT
+    "EXCEPT",
+    // EXISTS
+    "EXISTS",
+    // FALSE
+    "FALSE",
+    // FETCH
+    "FETCH",
+    // FOR
+    "FOR",
+    // FOREIGN
+    "FOREIGN",
+    // FROM
+    "FROM",
+    // FULL
+    "FULL",
+    // GROUP
+    "GROUP",
+    // HAVING
+    "HAVING",
+    // HOUR
+    "HOUR",
+    // IF
+    "IF",
+    // IN
+    "IN",
+    // INNER
+    "INNER",
+    // INTERSECT
+    "INTERSECT",
+    // INTERVAL
+    "INTERVAL",
+    // IS
+    "IS",
+    // JOIN
+    "JOIN",
+    // KEY
+    "KEY",
+    // LEFT
+    "LEFT",
+    // LIKE
+    "LIKE",
+    // LIMIT
+    "LIMIT",
+    // LOCALTIME
+    "LOCALTIME",
+    // LOCALTIMESTAMP
+    "LOCALTIMESTAMP",
+    // MINUS
+    "MINUS",
+    // MINUTE
+    "MINUTE",
+    // MONTH
+    "MONTH",
+    // NATURAL
+    "NATURAL",
+    // NOT
+    "NOT",
+    // NULL
+    "NULL",
+    // OFFSET
+    "OFFSET",
+    // ON
+    "ON",
+    // OR
+    "OR",
+    // ORDER
+    "ORDER",
+    // PRIMARY
+    "PRIMARY",
+    // QUALIFY
+    "QUALIFY",
+    // RIGHT
+    "RIGHT",
+    // ROW
+    "ROW",
+    // ROWNUM
+    "ROWNUM",
+    // SECOND
+    "SECOND",
+    // SELECT
+    "SELECT",
+    // SESSION_USER
+    "SESSION_USER",
+    // SET
+    "SET",
+    // SOME
+    "SOME",
+    // SYMMETRIC
+    "SYMMETRIC",
+    // SYSTEM_USER
+    "SYSTEM_USER",
+    // TABLE
+    "TABLE",
+    // TO
+    "TO",
+    // TRUE
+    "TRUE",
+    // UESCAPE
+    "UESCAPE",
+    // UNION
+    "UNION",
+    // UNIQUE
+    "UNIQUE",
+    // UNKNOWN
+    "UNKNOWN",
+    // USER
+    "USER",
+    // USING
+    "USING",
+    // VALUE
+    "VALUE",
+    // VALUES
+    "VALUES",
+    // WHEN
+    "WHEN",
+    // WHERE
+    "WHERE",
+    // WINDOW
+    "WINDOW",
+    // WITH
+    "WITH",
+    // YEAR
+    "YEAR",
+    // _ROWID_
+    "_ROWID_",
+    // PARAMETER
+    "?",
+    // END_OF_INPUT
+    null,
+    // LITERAL
+    null,
+    // EQUAL
+    "=",
+    // BIGGER_EQUAL
+    ">=",
+    // BIGGER
+    ">",
+    // SMALLER
+    "<",
+    // SMALLER_EQUAL
+    "<=",
+    // NOT_EQUAL
+    "<>",
+    // AT
+    "@",
+    // MINUS_SIGN
+    "-",
+    // PLUS_SIGN
+    "+",
+    // CONCATENATION
+    "||",
+    // OPEN_PAREN
+    "(",
+    // CLOSE_PAREN
+    ")",
+    // SPATIAL_INTERSECTS
+    "&&",
+    // ASTERISK
+    "*",
+    // COMMA
+    ",",
+    // DOT
+    ".",
+    // OPEN_BRACE
+    "{",
+    // CLOSE_BRACE
+    "}",
+    // SLASH
+    "/",
+    // PERCENT
+    "%",
+    // SEMICOLON
+    ";",
+    // COLON
+    ":",
+    // OPEN_BRACKET
+    "[",
+    // CLOSE_BRACKET
+    "]",
+    // TILDE
+    "~",
+    // COLON_COLON
+    "::",
+    // COLON_EQ
+    ":=",
+    // NOT_TILDE
+    "!~" ,
             // End
     };
 

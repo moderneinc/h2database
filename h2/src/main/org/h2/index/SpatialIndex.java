@@ -27,6 +27,6 @@ public interface SpatialIndex {
      * @return the cursor to iterate over the results
      */
     Cursor findByGeometry(SessionLocal session, SearchRow first, SearchRow last, boolean reverse,
-            SearchRow intersection);
+    SearchRow intersection);
 
 }

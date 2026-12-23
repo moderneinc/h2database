@@ -53,27 +53,27 @@ import org.h2.util.Utils;
 public class WebServer implements Service {
 
     static final String[][] LANGUAGES = {
-        { "cs", "\u010ce\u0161tina" },
-        { "de", "Deutsch" },
-        { "en", "English" },
-        { "es", "Espa\u00f1ol" },
-        { "fr", "Fran\u00e7ais" },
-        { "hi", "Hindi \u0939\u093f\u0902\u0926\u0940" },
-        { "hu", "Magyar"},
-        { "ko", "\ud55c\uad6d\uc5b4"},
-        { "in", "Indonesia"},
-        { "it", "Italiano"},
-        { "ja", "\u65e5\u672c\u8a9e"},
-        { "nl", "Nederlands"},
-        { "pl", "Polski"},
-        { "pt_BR", "Portugu\u00eas (Brasil)"},
-        { "pt_PT", "Portugu\u00eas (Europeu)"},
-        { "ru", "\u0440\u0443\u0441\u0441\u043a\u0438\u0439"},
-        { "sk", "Slovensky"},
-        { "tr", "T\u00fcrk\u00e7e"},
-        { "uk", "\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430"},
-        { "zh_CN", "\u4e2d\u6587 (\u7b80\u4f53)"},
-        { "zh_TW", "\u4e2d\u6587 (\u7e41\u9ad4)"},
+    { "cs", "\u010ce\u0161tina" },
+    { "de", "Deutsch" },
+    { "en", "English" },
+    { "es", "Espa\u00f1ol" },
+    { "fr", "Fran\u00e7ais" },
+    { "hi", "Hindi \u0939\u093f\u0902\u0926\u0940" },
+    { "hu", "Magyar" },
+    { "ko", "\ud55c\uad6d\uc5b4" },
+    { "in", "Indonesia" },
+    { "it", "Italiano" },
+    { "ja", "\u65e5\u672c\u8a9e" },
+    { "nl", "Nederlands" },
+    { "pl", "Polski" },
+    { "pt_BR", "Portugu\u00eas (Brasil)" },
+    { "pt_PT", "Portugu\u00eas (Europeu)" },
+    { "ru", "\u0440\u0443\u0441\u0441\u043a\u0438\u0439" },
+    { "sk", "Slovensky" },
+    { "tr", "T\u00fcrk\u00e7e" },
+    { "uk", "\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430" },
+    { "zh_CN", "\u4e2d\u6587 (\u7b80\u4f53)" },
+    { "zh_TW", "\u4e2d\u6587 (\u7e41\u9ad4)" } ,
     };
 
     private static final String COMMAND_HISTORY = "commandHistory";
@@ -81,51 +81,51 @@ public class WebServer implements Service {
     private static final String DEFAULT_LANGUAGE = "en";
 
     private static final String[] GENERIC = {
-        "Generic JNDI Data Source|javax.naming.InitialContext|" +
-                "java:comp/env/jdbc/Test|sa",
-        "Generic Teradata|com.teradata.jdbc.TeraDriver|" +
-                "jdbc:teradata://whomooz/|",
-        "Generic Snowflake|com.snowflake.client.jdbc.SnowflakeDriver|" +
-                "jdbc:snowflake://accountName.snowflakecomputing.com|",
-        "Generic Redshift|com.amazon.redshift.jdbc42.Driver|" +
-                "jdbc:redshift://endpoint:5439/database|",
-        "Generic Impala|org.cloudera.impala.jdbc41.Driver|" +
-                "jdbc:impala://clustername:21050/default|",
-        "Generic Hive 2|org.apache.hive.jdbc.HiveDriver|" +
-                "jdbc:hive2://clustername:10000/default|",
-        "Generic Hive|org.apache.hadoop.hive.jdbc.HiveDriver|" +
-                "jdbc:hive://clustername:10000/default|",
-        "Generic Azure SQL|com.microsoft.sqlserver.jdbc.SQLServerDriver|" +
-                "jdbc:sqlserver://name.database.windows.net:1433|",
-        "Generic Firebird Server|org.firebirdsql.jdbc.FBDriver|" +
-                "jdbc:firebirdsql:localhost:c:/temp/firebird/test|sysdba",
-        "Generic SQLite|org.sqlite.JDBC|" +
-                "jdbc:sqlite:test|sa",
-        "Generic DB2|com.ibm.db2.jcc.DB2Driver|" +
-                "jdbc:db2://localhost/test|" ,
-        "Generic Oracle|oracle.jdbc.driver.OracleDriver|" +
-                    "jdbc:oracle:thin:@localhost:1521:XE|sa" ,
-        "Generic MS SQL Server 2000|com.microsoft.jdbc.sqlserver.SQLServerDriver|" +
-                "jdbc:microsoft:sqlserver://localhost:1433;DatabaseName=sqlexpress|sa",
-        "Generic MS SQL Server 2005|com.microsoft.sqlserver.jdbc.SQLServerDriver|" +
-                "jdbc:sqlserver://localhost;DatabaseName=test|sa",
-        "Generic PostgreSQL|org.postgresql.Driver|" +
-                "jdbc:postgresql:test|" ,
-        "Generic MySQL|com.mysql.cj.jdbc.Driver|" +
-                "jdbc:mysql://localhost:3306/test|" ,
-        "Generic MariaDB|org.mariadb.jdbc.Driver|" +
-                "jdbc:mariadb://localhost:3306/test|" ,
-        "Generic HSQLDB|org.hsqldb.jdbcDriver|" +
-                "jdbc:hsqldb:test;hsqldb.default_table_type=cached|sa" ,
-        "Generic Derby (Server)|org.apache.derby.client.ClientAutoloadedDriver|" +
-                "jdbc:derby://localhost:1527/test;create=true|sa",
-        "Generic Derby (Embedded)|org.apache.derby.iapi.jdbc.AutoloadedDriver|" +
-                "jdbc:derby:test;create=true|sa",
-        "Generic H2 (Server)|org.h2.Driver|" +
-                "jdbc:h2:tcp://localhost/~/test|sa",
-        // this will be listed on top for new installations
-        "Generic H2 (Embedded)|org.h2.Driver|" +
-                "jdbc:h2:~/test|sa",
+    "Generic JNDI Data Source|javax.naming.InitialContext|" +
+    "java:comp/env/jdbc/Test|sa",
+    "Generic Teradata|com.teradata.jdbc.TeraDriver|" +
+    "jdbc:teradata://whomooz/|",
+    "Generic Snowflake|com.snowflake.client.jdbc.SnowflakeDriver|" +
+    "jdbc:snowflake://accountName.snowflakecomputing.com|",
+    "Generic Redshift|com.amazon.redshift.jdbc42.Driver|" +
+    "jdbc:redshift://endpoint:5439/database|",
+    "Generic Impala|org.cloudera.impala.jdbc41.Driver|" +
+    "jdbc:impala://clustername:21050/default|",
+    "Generic Hive 2|org.apache.hive.jdbc.HiveDriver|" +
+    "jdbc:hive2://clustername:10000/default|",
+    "Generic Hive|org.apache.hadoop.hive.jdbc.HiveDriver|" +
+    "jdbc:hive://clustername:10000/default|",
+    "Generic Azure SQL|com.microsoft.sqlserver.jdbc.SQLServerDriver|" +
+    "jdbc:sqlserver://name.database.windows.net:1433|",
+    "Generic Firebird Server|org.firebirdsql.jdbc.FBDriver|" +
+    "jdbc:firebirdsql:localhost:c:/temp/firebird/test|sysdba",
+    "Generic SQLite|org.sqlite.JDBC|" +
+    "jdbc:sqlite:test|sa",
+    "Generic DB2|com.ibm.db2.jcc.DB2Driver|" +
+    "jdbc:db2://localhost/test|",
+    "Generic Oracle|oracle.jdbc.driver.OracleDriver|" +
+    "jdbc:oracle:thin:@localhost:1521:XE|sa",
+    "Generic MS SQL Server 2000|com.microsoft.jdbc.sqlserver.SQLServerDriver|" +
+    "jdbc:microsoft:sqlserver://localhost:1433;DatabaseName=sqlexpress|sa",
+    "Generic MS SQL Server 2005|com.microsoft.sqlserver.jdbc.SQLServerDriver|" +
+    "jdbc:sqlserver://localhost;DatabaseName=test|sa",
+    "Generic PostgreSQL|org.postgresql.Driver|" +
+    "jdbc:postgresql:test|",
+    "Generic MySQL|com.mysql.cj.jdbc.Driver|" +
+    "jdbc:mysql://localhost:3306/test|",
+    "Generic MariaDB|org.mariadb.jdbc.Driver|" +
+    "jdbc:mariadb://localhost:3306/test|",
+    "Generic HSQLDB|org.hsqldb.jdbcDriver|" +
+    "jdbc:hsqldb:test;hsqldb.default_table_type=cached|sa",
+    "Generic Derby (Server)|org.apache.derby.client.ClientAutoloadedDriver|" +
+    "jdbc:derby://localhost:1527/test;create=true|sa",
+    "Generic Derby (Embedded)|org.apache.derby.iapi.jdbc.AutoloadedDriver|" +
+    "jdbc:derby:test;create=true|sa",
+    "Generic H2 (Server)|org.h2.Driver|" +
+    "jdbc:h2:tcp://localhost/~/test|sa",
+    // this will be listed on top for new installations
+    "Generic H2 (Embedded)|org.h2.Driver|" +
+    "jdbc:h2:~/test|sa" ,
     };
 
     private static int ticker;
@@ -162,7 +162,7 @@ public class WebServer implements Service {
     private String externalNames;
     private boolean isDaemon;
     private final Set<WebThread> running =
-            Collections.synchronizedSet(new HashSet<>());
+    Collections.synchronizedSet(new HashSet<>());
     private boolean ssl;
     private byte[] adminPassword;
     private final HashMap<String, ConnectionInfo> connInfoMap = new HashMap<>();
@@ -272,7 +272,7 @@ public class WebServer implements Service {
     String getStartDateTime() {
         if (startDateTime == null) {
             startDateTime = DateTimeFormatter.ofPattern("EEE, d MMM yyyy HH:mm:ss z", Locale.ENGLISH)
-                .format(ZonedDateTime.now(ZoneId.of("UTC")));
+            .format(ZonedDateTime.now(ZoneId.of("UTC")));
         }
         return startDateTime;
     }
@@ -317,11 +317,11 @@ public class WebServer implements Service {
         }
         Properties prop = loadProperties();
         port = SortedProperties.getIntProperty(prop,
-                "webPort", Constants.DEFAULT_HTTP_PORT);
+        "webPort", Constants.DEFAULT_HTTP_PORT);
         ssl = SortedProperties.getBooleanProperty(prop,
-                "webSSL", false);
+        "webSSL", false);
         allowOthers = SortedProperties.getBooleanProperty(prop,
-                "webAllowOthers", false);
+        "webAllowOthers", false);
         setExternalNames(SortedProperties.getStringProperty(prop, "webExternalNames", null));
         setAdminPassword(SortedProperties.getStringProperty(prop, "webAdminPassword", null));
         commandHistoryString = prop.getProperty(COMMAND_HISTORY);
@@ -333,11 +333,11 @@ public class WebServer implements Service {
                 ssl = true;
             } else if (Tool.isOption(a, "-webAllowOthers")) {
                 allowOthers = true;
-            }  else if (Tool.isOption(a, "-webExternalNames")) {
+            } else if (Tool.isOption(a, "-webExternalNames")) {
                 setExternalNames(args[++i]);
             } else if (Tool.isOption(a, "-webDaemon")) {
                 isDaemon = true;
-            } else if (Tool.isOption(a,  "-webVirtualThreads")) {
+            } else if (Tool.isOption(a, "-webVirtualThreads")) {
                 virtualThreads = Utils.parseBoolean(args[++i], virtualThreads, true);
             } else if (Tool.isOption(a, "-baseDir")) {
                 String baseDir = args[++i];
@@ -397,7 +397,7 @@ public class WebServer implements Service {
         try {
             host = StringUtils.toLowerEnglish(NetUtils.getLocalAddress());
             StringBuilder builder = new StringBuilder(ssl ? "https" : "http").append("://")
-                    .append(host).append(':').append(port);
+            .append(host).append(':').append(port);
             if (key != null && serverSocket != null) {
                 builder.append("?key=").append(key);
             }
@@ -523,8 +523,8 @@ public class WebServer implements Service {
     void readTranslations(WebSession session, String language) {
         Properties text = new Properties();
         try {
-            trace("translation: "+language);
-            byte[] trans = getFile("_text_"+language+".prop");
+            trace("translation: " + language);
+            byte[] trans = getFile("_text_" + language + ".prop");
             String s = new String(trans, StandardCharsets.UTF_8);
             trace("  " + s);
             text = SortedProperties.fromLines(s);
@@ -619,9 +619,9 @@ public class WebServer implements Service {
         // Split the commandHistoryString on non-escaped semicolons
         // and unescape it.
         StringBuilder sb = new StringBuilder();
-        for (int end = 0;; end++) {
+        for (int end = 0; ; end++) {
             if (end == commandHistoryString.length() ||
-                    commandHistoryString.charAt(end) == ';') {
+            commandHistoryString.charAt(end) == ';') {
                 if (sb.length() > 0) {
                     result.add(sb.toString());
                     sb.delete(0, sb.length());
@@ -630,7 +630,7 @@ public class WebServer implements Service {
                     break;
                 }
             } else if (commandHistoryString.charAt(end) == '\\' &&
-                    end < commandHistoryString.length() - 1) {
+            end < commandHistoryString.length() - 1) {
                 sb.append(commandHistoryString.charAt(++end));
             } else {
                 sb.append(commandHistoryString.charAt(end));
@@ -691,7 +691,7 @@ public class WebServer implements Service {
                 return new Properties();
             }
             return SortedProperties.loadProperties(
-                    serverPropertiesDir + "/" + Constants.SERVER_PROPERTIES_NAME);
+            serverPropertiesDir + "/" + Constants.SERVER_PROPERTIES_NAME);
         } catch (Exception e) {
             DbException.traceThrowable(e);
             return new Properties();
@@ -728,7 +728,7 @@ public class WebServer implements Service {
                     updateSetting(info);
                 }
             } else {
-                for (int i = 0;; i++) {
+                for (int i = 0; ; i++) {
                     String data = prop.getProperty(Integer.toString(i));
                     if (data == null) {
                         break;
@@ -756,14 +756,14 @@ public class WebServer implements Service {
                 Properties old = loadProperties();
                 prop = new SortedProperties();
                 prop.setProperty("webPort",
-                        Integer.toString(SortedProperties.getIntProperty(old, "webPort", port)));
+                Integer.toString(SortedProperties.getIntProperty(old, "webPort", port)));
                 prop.setProperty("webAllowOthers",
-                        Boolean.toString(SortedProperties.getBooleanProperty(old, "webAllowOthers", allowOthers)));
+                Boolean.toString(SortedProperties.getBooleanProperty(old, "webAllowOthers", allowOthers)));
                 if (externalNames != null) {
                     prop.setProperty("webExternalNames", externalNames);
                 }
                 prop.setProperty("webSSL",
-                        Boolean.toString(SortedProperties.getBooleanProperty(old, "webSSL", ssl)));
+                Boolean.toString(SortedProperties.getBooleanProperty(old, "webSSL", ssl)));
                 if (adminPassword != null) {
                     prop.setProperty("webAdminPassword", StringUtils.convertBytesToHex(adminPassword));
                 }
@@ -781,7 +781,7 @@ public class WebServer implements Service {
             }
             if (!"null".equals(serverPropertiesDir)) {
                 OutputStream out = FileUtils.newOutputStream(
-                        serverPropertiesDir + "/" + Constants.SERVER_PROPERTIES_NAME, false);
+                serverPropertiesDir + "/" + Constants.SERVER_PROPERTIES_NAME, false);
                 prop.store(out, "H2 Server Properties");
                 out.close();
             }
@@ -803,13 +803,13 @@ public class WebServer implements Service {
      * @throws SQLException on failure
      */
     Connection getConnection(String driver, String databaseUrl, String user,
-            String password, String userKey, NetworkConnectionInfo networkConnectionInfo) throws SQLException {
+    String password, String userKey, NetworkConnectionInfo networkConnectionInfo) throws SQLException {
         driver = driver.trim();
         databaseUrl = databaseUrl.trim();
         // do not trim the password, otherwise an
         // encrypted H2 database with empty user password doesn't work
         return JdbcUtils.getConnection(driver, databaseUrl, user.trim(), password, networkConnectionInfo,
-                ifExists && (!allowSecureCreation || key == null || !key.equals(userKey)));
+        ifExists && (!allowSecureCreation || key == null || !key.equals(userKey)));
     }
 
     /**
@@ -931,7 +931,7 @@ public class WebServer implements Service {
         }
         if (password.length() != 128) {
             throw new IllegalArgumentException(
-                    "Use result of org.h2.server.web.WebServer.encodeAdminPassword(String)");
+            "Use result of org.h2.server.web.WebServer.encodeAdminPassword(String)");
         }
         adminPassword = StringUtils.convertHexToBytes(password);
     }

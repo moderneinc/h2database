@@ -34,36 +34,36 @@ public final class JSONBytesSource extends JSONTextSource {
             byte b2 = bytes[2];
             byte b3 = bytes[3];
             switch (b0) {
-            case -2:
-                if (b1 == -1) {
-                    charset = StandardCharsets.UTF_16BE;
-                }
-                break;
-            case -1:
-                if (b1 == -2) {
-                    if (b2 == 0 && b3 == 0) {
-                        charset = Charset.forName("UTF-32LE");
-                    } else {
-                        charset = StandardCharsets.UTF_16LE;
+                case -2:
+                    if (b1 == -1) {
+                        charset = StandardCharsets.UTF_16BE;
                     }
-                }
-                break;
-            case 0:
-                if (b1 != 0) {
-                    charset = StandardCharsets.UTF_16BE;
-                } else if (b2 == 0 && b3 != 0 || b2 == -2 && b3 == -1) {
-                    charset = Charset.forName("UTF-32BE");
-                }
-                break;
-            default:
-                if (b1 == 0) {
-                    if (b2 == 0 && b3 == 0) {
-                        charset = Charset.forName("UTF-32LE");
-                    } else {
-                        charset = StandardCharsets.UTF_16LE;
+                    break;
+                case -1:
+                    if (b1 == -2) {
+                        if (b2 == 0 && b3 == 0) {
+                            charset = Charset.forName("UTF-32LE");
+                        } else {
+                            charset = StandardCharsets.UTF_16LE;
+                        }
                     }
-                }
-                break;
+                    break;
+                case 0:
+                    if (b1 != 0) {
+                        charset = StandardCharsets.UTF_16BE;
+                    } else if (b2 == 0 && b3 != 0 || b2 == -2 && b3 == -1) {
+                        charset = Charset.forName("UTF-32BE");
+                    }
+                    break;
+                default:
+                    if (b1 == 0) {
+                        if (b2 == 0 && b3 == 0) {
+                            charset = Charset.forName("UTF-32LE");
+                        } else {
+                            charset = StandardCharsets.UTF_16LE;
+                        }
+                    }
+                    break;
             }
         } else if (length >= 2) {
             byte b0 = bytes[0];
@@ -77,7 +77,7 @@ public final class JSONBytesSource extends JSONTextSource {
             }
         }
         (charset == null ? new JSONBytesSource(bytes, target)
-                : new JSONStringSource(new String(bytes, charset), target)).parse();
+        : new JSONStringSource(new String(bytes, charset), target)).parse();
         return target.getResult();
     }
 
@@ -114,17 +114,17 @@ public final class JSONBytesSource extends JSONTextSource {
         while (index < length) {
             byte ch = bytes[index++];
             switch (ch) {
-            case '\t':
-            case '\n':
-            case '\r':
-            case ' ':
-                break;
-            default:
-                if (ch < 0) {
-                    throw new IllegalArgumentException();
-                }
-                this.index = index;
-                return ch;
+                case '\t':
+                case '\n':
+                case '\r':
+                case ' ':
+                    break;
+                default:
+                    if (ch < 0) {
+                        throw new IllegalArgumentException();
+                    }
+                    this.index = index;
+                    return ch;
             }
         }
         return -1;
@@ -206,7 +206,7 @@ public final class JSONBytesSource extends JSONTextSource {
                     int b4 = bytes[index++] & 0xff;
                     b1 = ((b1 & 0xf) << 18) + ((b2 & 0x3f) << 12) + ((b3 & 0x3f) << 6) + (b4 & 0x3f);
                     if (b1 < 0x10000 || b1 > Character.MAX_CODE_POINT || (b2 & 0xc0) != 0x80 || (b3 & 0xc0) != 0x80
-                            || (b4 & 0xc0) != 0x80) {
+                    || (b4 & 0xc0) != 0x80) {
                         throw new IllegalArgumentException();
                     }
                 } else {
@@ -252,7 +252,7 @@ public final class JSONBytesSource extends JSONTextSource {
     @Override
     public String toString() {
         return new String(bytes, 0, index, StandardCharsets.UTF_8) + "[*]"
-                + new String(bytes, index, length, StandardCharsets.UTF_8);
+        + new String(bytes, index, length, StandardCharsets.UTF_8);
     }
 
 }

@@ -232,37 +232,37 @@ public class TestJakartaServlet extends TestDb {
 
         @Override
         public ServletRegistration.Dynamic addServlet(
-                String arg0, String arg1) {
+        String arg0, String arg1) {
             throw new UnsupportedOperationException();
         }
 
         @Override
         public ServletRegistration.Dynamic addServlet(
-                String arg0, Servlet arg1) {
+        String arg0, Servlet arg1) {
             throw new UnsupportedOperationException();
         }
 
         @Override
         public ServletRegistration.Dynamic addServlet(
-                String arg0, Class<? extends Servlet> arg1) {
+        String arg0, Class<? extends Servlet> arg1) {
             throw new UnsupportedOperationException();
         }
 
         @Override
         public <T extends Filter> T createFilter(Class<T> arg0)
-                throws ServletException {
+        throws ServletException {
             throw new UnsupportedOperationException();
         }
 
         @Override
         public <T extends EventListener> T createListener(Class<T> arg0)
-                throws ServletException {
+        throws ServletException {
             throw new UnsupportedOperationException();
         }
 
         @Override
         public <T extends Servlet> T createServlet(Class<T> arg0)
-                throws ServletException {
+        throws ServletException {
             throw new UnsupportedOperationException();
         }
 
@@ -410,25 +410,25 @@ public class TestJakartaServlet extends TestDb {
         String u2 = url.substring(url.indexOf("servlet"));
         u2 = "jdbc:h2:tcp://localhost:8888/" + getBaseDir() + "/" + u2;
         Connection conn2 = DriverManager.getConnection(
-                u2, getUser(), getPassword());
+        u2, getUser(), getPassword());
         Statement stat2 = conn2.createStatement();
         stat2.execute("SELECT * FROM T");
         stat2.execute("DROP TABLE T");
 
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1, stat1).
-                execute("SELECT * FROM T");
+        execute("SELECT * FROM T");
         conn2.close();
 
         listener.contextDestroyed(event);
 
         // listener must be stopped
         assertThrows(ErrorCode.CONNECTION_BROKEN_1,
-                () -> getConnection("jdbc:h2:tcp://localhost:8888/" + getBaseDir() + "/servlet", getUser(),
-                        getPassword()));
+        () -> getConnection("jdbc:h2:tcp://localhost:8888/" + getBaseDir() + "/servlet", getUser(),
+        getPassword()));
 
         // connection must be closed
         assertThrows(ErrorCode.OBJECT_CLOSED, stat1).
-                execute("SELECT * FROM DUAL");
+        execute("SELECT * FROM DUAL");
 
         deleteDb("servlet");
 

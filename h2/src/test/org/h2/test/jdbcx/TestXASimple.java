@@ -51,7 +51,7 @@ public class TestXASimple extends TestDb {
     }
 
     private void testTwoPhase(String db, boolean shutdown, boolean commit)
-            throws Exception {
+    throws Exception {
         deleteDb(db);
         JdbcDataSource ds = new JdbcDataSource();
         ds.setPassword(getPassword());
@@ -142,9 +142,9 @@ public class TestXASimple extends TestDb {
         c2.setAutoCommit(false);
 
         c1.createStatement().executeUpdate(
-                "create table test(id int, test varchar(255))");
+        "create table test(id int, test varchar(255))");
         c2.createStatement().executeUpdate(
-                "create table test(id int, test varchar(255))");
+        "create table test(id int, test varchar(255))");
 
         // ut.rollback();
         c1.close();

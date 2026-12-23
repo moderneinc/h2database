@@ -27,7 +27,7 @@ public class AbbaDetector {
      *      (stack trace where locked) )
      */
     private static final Map<Object, Map<Object, Exception>> LOCK_ORDERING =
-            new WeakHashMap<>();
+    new WeakHashMap<>();
 
     private static final Set<String> KNOWN_DEADLOCKS = new HashSet<>();
 
@@ -64,7 +64,7 @@ public class AbbaDetector {
             String thread = "[thread " + Thread.currentThread().getId() + "]";
             String indent = new String(new char[stack.size() * 2]).replace((char) 0, ' ');
             System.out.println(thread + " " + indent +
-                    "sync " + getObjectName(o));
+            "sync " + getObjectName(o));
         }
         if (!stack.isEmpty()) {
             markHigher(o, stack);
@@ -102,8 +102,8 @@ public class AbbaDetector {
                     String deadlockType = test.getClass() + " " + oldTest.getClass();
                     if (!KNOWN_DEADLOCKS.contains(deadlockType)) {
                         String message = getObjectName(test) +
-                                " synchronized after \n " + getObjectName(oldTest) +
-                                ", but in the past before";
+                        " synchronized after \n " + getObjectName(oldTest) +
+                        ", but in the past before";
                         RuntimeException ex = new RuntimeException(message);
                         ex.initCause(e);
                         ex.printStackTrace(System.out);

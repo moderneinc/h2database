@@ -414,7 +414,7 @@ public class TestInterval extends TestBase {
 
     private void testOfDaysHoursMinutesSecondsBad(long days, int hours, int minutes, int seconds) {
         assertThrows(IllegalArgumentException.class,
-                () -> Interval.ofDaysHoursMinutesSeconds(days, hours, minutes, seconds));
+        () -> Interval.ofDaysHoursMinutesSeconds(days, hours, minutes, seconds));
     }
 
     private void testOfHoursMinutes() {

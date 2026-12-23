@@ -118,7 +118,7 @@ public class TestIndex extends TestDb {
         stat.execute("insert into test values (2, 'a'), (1, 'a')");
         stat.execute("create index on test(name)");
         ResultSet rs = stat.executeQuery(
-                "select id from test where name = 'a' order by id");
+        "select id from test where name = 'a' order by id");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
         assertTrue(rs.next());
@@ -166,7 +166,7 @@ public class TestIndex extends TestDb {
         stat.execute("create table test(id int, name int, unique(name))");
         testErrorMessage("CONSTRAINT_INDEX_2 ON PUBLIC.TEST(NAME NULLS FIRST)");
         stat.execute("create table test(id int, name int, " +
-                "constraint abc unique(name, id))");
+        "constraint abc unique(name, id))");
         testErrorMessage("ABC_INDEX_2 ON PUBLIC.TEST(NAME NULLS FIRST, ID NULLS FIRST)");
     }
 
@@ -214,7 +214,7 @@ public class TestIndex extends TestDb {
         boolean haveDuplicateKeyException;
 
         ConcurrentUpdateThread(Connection c, AtomicInteger concurrentUpdateId,
-                AtomicInteger concurrentUpdateValue) throws SQLException {
+        AtomicInteger concurrentUpdateValue) throws SQLException {
             this.concurrentUpdateId = concurrentUpdateId;
             this.concurrentUpdateValue = concurrentUpdateValue;
             psInsert = c.prepareStatement("insert into test(id, v) values (?, ?)");
@@ -235,14 +235,14 @@ public class TestIndex extends TestDb {
                     }
                 } catch (SQLException ex) {
                     switch (ex.getErrorCode()) {
-                    case 23505:
-                        haveDuplicateKeyException = true;
-                        break;
-                    case 90131:
-                        // Unlikely but possible
-                        break;
-                    default:
-                        ex.printStackTrace();
+                        case 23505:
+                            haveDuplicateKeyException = true;
+                            break;
+                        case 90131:
+                            // Unlikely but possible
+                            break;
+                        default:
+                            ex.printStackTrace();
                     }
                 }
                 if (Math.random() > 0.95)
@@ -281,7 +281,7 @@ public class TestIndex extends TestDb {
     }
 
     private void testConcurrentUpdateRun(ConcurrentUpdateThread[] threads, PreparedStatement check)
-            throws SQLException {
+    throws SQLException {
         for (ConcurrentUpdateThread t : threads) {
             t.start();
         }
@@ -310,11 +310,11 @@ public class TestIndex extends TestDb {
         stat.execute("create hash index on test(id)");
         Random rand = new Random(1);
         PreparedStatement prepInsert = conn.prepareStatement(
-                "insert into test values(?, ?)");
+        "insert into test values(?, ?)");
         PreparedStatement prepDelete = conn.prepareStatement(
-                "delete from test where id=?");
+        "delete from test where id=?");
         PreparedStatement prepSelect = conn.prepareStatement(
-                "select count(*) from test where id=?");
+        "select count(*) from test where id=?");
         HashMap<Long, Integer> map = new HashMap<>();
         for (int i = 0; i < 1000; i++) {
             long key = rand.nextInt(10) * 1000000000L;
@@ -373,26 +373,26 @@ public class TestIndex extends TestDb {
         int len = getSize(100, 1000);
         for (int i = 0; i < len; i++) {
             switch (rand.nextInt(4)) {
-            case 0:
-                if (rand.nextInt(10) == 0) {
-                    if (reopen) {
-                        trace("reconnect");
-                        reconnect();
+                case 0:
+                    if (rand.nextInt(10) == 0) {
+                        if (reopen) {
+                            trace("reconnect");
+                            reconnect();
+                        }
                     }
-                }
-                break;
-            case 1:
-                trace("insert");
-                stat.execute("insert into test(id) values(null)");
-                break;
-            case 2:
-                trace("delete");
-                stat.execute("delete from test");
-                break;
-            case 3:
-                trace("insert 1-100");
-                stat.execute("insert into test select null from system_range(1, 100)");
-                break;
+                    break;
+                case 1:
+                    trace("insert");
+                    stat.execute("insert into test(id) values(null)");
+                    break;
+                case 2:
+                    trace("delete");
+                    stat.execute("delete from test");
+                    break;
+                case 3:
+                    trace("insert 1-100");
+                    stat.execute("insert into test select null from system_range(1, 100)");
+                    break;
             }
         }
         stat.execute("drop table test");
@@ -404,24 +404,24 @@ public class TestIndex extends TestDb {
         stat.execute("create table testB(id int primary key hash, name varchar)");
         int len = getSize(300, 3000);
         stat.execute("insert into testA select x, 'Hello' from " +
-                "system_range(1, " + len + ")");
+        "system_range(1, " + len + ")");
         stat.execute("insert into testB select x, 'Hello' from " +
-                "system_range(1, " + len + ")");
+        "system_range(1, " + len + ")");
         Random rand = new Random(1);
         for (int i = 0; i < len; i++) {
             int x = rand.nextInt(len);
             String sql = "";
             switch (rand.nextInt(3)) {
-            case 0:
-                sql = "delete from testA where id = " + x;
-                break;
-            case 1:
-                sql = "update testA set name = " + rand.nextInt(100) + " where id = " + x;
-                break;
-            case 2:
-                sql = "select name from testA where id = " + x;
-                break;
-            default:
+                case 0:
+                    sql = "delete from testA where id = " + x;
+                    break;
+                case 1:
+                    sql = "update testA set name = " + rand.nextInt(100) + " where id = " + x;
+                    break;
+                case 2:
+                    sql = "select name from testA where id = " + x;
+                    break;
+                default:
             }
             boolean result = stat.execute(sql);
             if (result) {
@@ -462,7 +462,7 @@ public class TestIndex extends TestDb {
         assertEquals("D", rs.getString("ASC_OR_DESC"));
         stat.execute("INSERT INTO TEST SELECT X FROM SYSTEM_RANGE(1, 30)");
         rs = stat.executeQuery(
-                "SELECT COUNT(*) FROM TEST WHERE ID BETWEEN 10 AND 20");
+        "SELECT COUNT(*) FROM TEST WHERE ID BETWEEN 10 AND 20");
         rs.next();
         assertEquals(11, rs.getInt(1));
         reconnect();
@@ -470,7 +470,7 @@ public class TestIndex extends TestDb {
         rs.next();
         assertEquals("D", rs.getString("ASC_OR_DESC"));
         rs = stat.executeQuery(
-                "SELECT COUNT(*) FROM TEST WHERE ID BETWEEN 10 AND 20");
+        "SELECT COUNT(*) FROM TEST WHERE ID BETWEEN 10 AND 20");
         rs.next();
         assertEquals(11, rs.getInt(1));
         stat.execute("DROP TABLE TEST");
@@ -499,7 +499,7 @@ public class TestIndex extends TestDb {
         stat.execute("CREATE INDEX IDXNAME ON TEST(NAME)");
         for (int i = 0; i < 100; i++) {
             stat.execute("INSERT INTO TEST VALUES(" + i +
-                    ", SPACE(" + length + ") || " + i + " )");
+            ", SPACE(" + length + ") || " + i + " )");
         }
         ResultSet rs = stat.executeQuery("SELECT * FROM TEST ORDER BY NAME");
         while (rs.next()) {
@@ -524,7 +524,7 @@ public class TestIndex extends TestDb {
         stat.execute("CREATE TABLE ABC(ID INT, NAME VARCHAR)");
         stat.execute("INSERT INTO ABC VALUES(1, 'Hello')");
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT * FROM ABC WHERE NAME LIKE CAST(? AS VARCHAR)");
+        "SELECT * FROM ABC WHERE NAME LIKE CAST(? AS VARCHAR)");
         prep.setString(1, "Hi%");
         prep.execute();
         stat.execute("DROP TABLE ABC");
@@ -536,7 +536,7 @@ public class TestIndex extends TestDb {
         }
         stat.execute("CREATE TABLE PARENT(ID INT PRIMARY KEY)");
         stat.execute("CREATE TABLE CHILD(ID INT PRIMARY KEY, " +
-                "PID INT, FOREIGN KEY(PID) REFERENCES PARENT(ID))");
+        "PID INT, FOREIGN KEY(PID) REFERENCES PARENT(ID))");
         reconnect();
         stat.execute("DROP TABLE PARENT, CHILD");
     }
@@ -548,7 +548,7 @@ public class TestIndex extends TestDb {
             stat.execute("CREATE TABLE TEST(NAME VARCHAR(" + i + "))");
             stat.execute("CREATE INDEX IDXNAME ON TEST(NAME)");
             PreparedStatement prep = conn.prepareStatement(
-                    "INSERT INTO TEST VALUES(?)");
+            "INSERT INTO TEST VALUES(?)");
             for (int j = 0; j < getSize(2, 5); j++) {
                 prep.setString(1, getRandomString(i));
                 prep.execute();
@@ -559,7 +559,7 @@ public class TestIndex extends TestDb {
                 stat = conn.createStatement();
             }
             ResultSet rs = stat.executeQuery(
-                    "SELECT COUNT(*) FROM TEST WHERE NAME > 'mdd'");
+            "SELECT COUNT(*) FROM TEST WHERE NAME > 'mdd'");
             rs.next();
             int count = rs.getInt(1);
             trace(i + " count=" + count);
@@ -569,7 +569,7 @@ public class TestIndex extends TestDb {
     }
 
     private void testHashIndex(boolean primaryKey, boolean hash)
-            throws SQLException {
+    throws SQLException {
         if (config.memory) {
             return;
         }
@@ -579,7 +579,7 @@ public class TestIndex extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         if (primaryKey) {
             stat.execute("CREATE TABLE TEST(A INT PRIMARY KEY " +
-                    (hash ? "HASH" : "") + ", B INT)");
+            (hash ? "HASH" : "") + ", B INT)");
         } else {
             stat.execute("CREATE TABLE TEST(A INT, B INT)");
             stat.execute("CREATE UNIQUE " + (hash ? "HASH" : "") + " INDEX ON TEST(A)");
@@ -592,9 +592,9 @@ public class TestIndex extends TestDb {
             prep.setInt(2, a);
             prep.execute();
             assertEquals(1,
-                    getValue("SELECT COUNT(*) FROM TEST WHERE A=" + a));
+            getValue("SELECT COUNT(*) FROM TEST WHERE A=" + a));
             assertEquals(0,
-                    getValue("SELECT COUNT(*) FROM TEST WHERE A=-1-" + a));
+            getValue("SELECT COUNT(*) FROM TEST WHERE A=-1-" + a));
         }
 
         reconnect();
@@ -603,7 +603,7 @@ public class TestIndex extends TestDb {
         for (int a = 0; a < len; a++) {
             if (getValue("SELECT COUNT(*) FROM TEST WHERE A=" + a) != 1) {
                 assertEquals(1,
-                        getValue("SELECT COUNT(*) FROM TEST WHERE A=" + a));
+                getValue("SELECT COUNT(*) FROM TEST WHERE A=" + a));
             }
             prep.setInt(1, a);
             assertEquals(1, prep.executeUpdate());
@@ -628,7 +628,7 @@ public class TestIndex extends TestDb {
         for (int a = 0; a < len; a++) {
             log("SELECT * FROM TEST");
             assertEquals(2,
-                    getValue("SELECT COUNT(*) FROM TEST WHERE A=" + (len - a - 1)));
+            getValue("SELECT COUNT(*) FROM TEST WHERE A=" + (len - a - 1)));
             assertEquals((len - a) * 2, getValue("SELECT COUNT(*) FROM TEST"));
             prep.setInt(1, len - a - 1);
             prep.execute();
@@ -660,7 +660,7 @@ public class TestIndex extends TestDb {
         reconnect();
 
         prep = conn.prepareStatement(
-                "UPDATE TEST SET DATA=DATA||? WHERE A=? AND B=?");
+        "UPDATE TEST SET DATA=DATA||? WHERE A=? AND B=?");
         for (int a = 0; a < len; a++) {
             for (int b = 0; b < len; b += 2) {
                 prep.setString(1, "u(" + a + "," + b + ")");
@@ -673,7 +673,7 @@ public class TestIndex extends TestDb {
         reconnect();
 
         ResultSet rs = stat.executeQuery(
-                "SELECT * FROM TEST WHERE DATA <> 'i('||a||','||b||')u('||a||','||b||')'");
+        "SELECT * FROM TEST WHERE DATA <> 'i('||a||','||b||')u('||a||','||b||')'");
         assertFalse(rs.next());
         assertEquals(len * (len / 2), getValue("SELECT COUNT(*) FROM TEST"));
         stat.execute("DROP TABLE TEST");
@@ -683,15 +683,15 @@ public class TestIndex extends TestDb {
         reconnect();
         stat.execute("drop table if exists hash_index_test");
         stat.execute("create memory table hash_index_test as " +
-                "select x as id, x % 10 as data from (select *  from system_range(1, 100))");
+        "select x as id, x % 10 as data from (select *  from system_range(1, 100))");
         stat.execute("create hash index idx2 on hash_index_test(data)");
         assertEquals(10,
-                getValue("select count(*) from hash_index_test where data = 1"));
+        getValue("select count(*) from hash_index_test where data = 1"));
 
         stat.execute("drop index idx2");
         stat.execute("create unique hash index idx2 on hash_index_test(id)");
         assertEquals(1,
-                getValue("select count(*) from hash_index_test where id = 1"));
+        getValue("select count(*) from hash_index_test where id = 1"));
     }
 
     private int getValue(String sql) throws SQLException {

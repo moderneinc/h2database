@@ -269,7 +269,7 @@ public final class MVStore implements AutoCloseable {
         this.fileStore = fileStore;
         keysPerPage = DataUtils.getConfigParam(config, "keysPerPage", 48);
         backgroundExceptionHandler =
-                (UncaughtExceptionHandler)config.get("backgroundExceptionHandler");
+        (UncaughtExceptionHandler) config.get("backgroundExceptionHandler");
         if (fileStore != null) {
             // 19 KB memory is about 1 KB storage
             int kb = Math.max(1, Math.min(19, Utils.scaleForAvailableMemory(64))) * 1024;
@@ -310,9 +310,9 @@ public final class MVStore implements AutoCloseable {
         onVersionChange(currentVersion);
     }
 
-    public MVMap<String,String> openMetaMap() {
+    public MVMap<String, String> openMetaMap() {
         int metaId = fileStore != null ? fileStore.getMetaMapId(this::getNextMapId) : 1;
-        MVMap<String,String> map = new MVMap<>(this, metaId, StringDataType.INSTANCE, StringDataType.INSTANCE);
+        MVMap<String, String> map = new MVMap<>(this, metaId, StringDataType.INSTANCE, StringDataType.INSTANCE);
         map.setRootPos(getRootPos(map.getId()), currentVersion);
         return map;
     }
@@ -322,7 +322,7 @@ public final class MVStore implements AutoCloseable {
 
         // ensure that there is only one name mapped to each id
         // this could be a leftover of an unfinished map rename
-        for (Iterator<String> it = meta.keyIterator(DataUtils.META_NAME); it.hasNext();) {
+        for (Iterator<String> it = meta.keyIterator(DataUtils.META_NAME); it.hasNext(); ) {
             String key = it.next();
             if (!key.startsWith(DataUtils.META_NAME)) {
                 break;
@@ -330,7 +330,7 @@ public final class MVStore implements AutoCloseable {
             String mapName = key.substring(DataUtils.META_NAME.length());
             int mapId = DataUtils.parseHexInt(meta.get(key));
             String realMapName = getMapName(mapId);
-            if(!mapName.equals(realMapName)) {
+            if (!mapName.equals(realMapName)) {
                 keysToRemove.add(key);
             }
         }
@@ -340,7 +340,7 @@ public final class MVStore implements AutoCloseable {
             markMetaChanged();
         }
 
-        for (Iterator<String> it = meta.keyIterator(DataUtils.META_MAP); it.hasNext();) {
+        for (Iterator<String> it = meta.keyIterator(DataUtils.META_MAP); it.hasNext(); ) {
             String key = it.next();
             if (!key.startsWith(DataUtils.META_MAP)) {
                 break;
@@ -350,7 +350,7 @@ public final class MVStore implements AutoCloseable {
             // ensure that last map id is not smaller than max of any existing map ids
             adjustLastMapId(DataUtils.parseHexInt(mapIdStr));
             // each map should have a proper name
-            if(!mapIdStr.equals(meta.get(DataUtils.META_NAME + mapName))) {
+            if (!mapIdStr.equals(meta.get(DataUtils.META_NAME + mapName))) {
                 meta.put(DataUtils.META_NAME + mapName, mapIdStr);
                 markMetaChanged();
             }
@@ -422,12 +422,12 @@ public final class MVStore implements AutoCloseable {
         if (id >= 0) {
             @SuppressWarnings("unchecked")
             M map = (M) getMap(id);
-            if(map == null) {
+            if (map == null) {
                 map = openMap(id, builder);
             }
             assert builder.getKeyType() == null || map.getKeyType().getClass().equals(builder.getKeyType().getClass());
             assert builder.getValueType() == null
-                    || map.getValueType().getClass().equals(builder.getValueType().getClass());
+            || map.getValueType().getClass().equals(builder.getValueType().getClass());
             return map;
         } else {
             HashMap<String, Object> c = new HashMap<>();
@@ -469,7 +469,7 @@ public final class MVStore implements AutoCloseable {
     @SuppressWarnings("unchecked")
     public <M extends MVMap<K, V>, K, V> M openMap(int id, MVMap.MapBuilder<M, K, V> builder) {
         M map;
-        while ((map = (M)getMap(id)) == null) {
+        while ((map = (M) getMap(id)) == null) {
             String configAsString = meta.get(MVMap.getMapKey(id));
             DataUtils.checkArgument(configAsString != null, "Missing map with id {0}", id);
             HashMap<String, Object> config = new HashMap<>(DataUtils.parseMap(configAsString));
@@ -493,7 +493,7 @@ public final class MVStore implements AutoCloseable {
      * @param id map id
      * @return Map
      */
-    public <K, V> MVMap<K,V> getMap(int id) {
+    public <K, V> MVMap<K, V> getMap(int id) {
         checkNotClosed();
         @SuppressWarnings("unchecked")
         MVMap<K, V> map = (MVMap<K, V>) maps.get(id);
@@ -508,7 +508,7 @@ public final class MVStore implements AutoCloseable {
     public Set<String> getMapNames() {
         HashSet<String> set = new HashSet<>();
         checkNotClosed();
-        for (Iterator<String> it = meta.keyIterator(DataUtils.META_NAME); it.hasNext();) {
+        for (Iterator<String> it = meta.keyIterator(DataUtils.META_NAME); it.hasNext(); ) {
             String x = it.next();
             if (!x.startsWith(DataUtils.META_NAME)) {
                 break;
@@ -538,7 +538,7 @@ public final class MVStore implements AutoCloseable {
     }
 
     @SuppressWarnings("ReferenceEquality")
-    private boolean isRegularMap(MVMap<?,?> map) {
+    private boolean isRegularMap(MVMap<?, ?> map) {
         return map != meta && (fileStore == null || fileStore.isRegularMap(map));
     }
 
@@ -689,7 +689,7 @@ public final class MVStore implements AutoCloseable {
                                 setRetentionTime(0);
                                 commit();
                                 assert oldestVersionToKeep.get() == currentVersion : oldestVersionToKeep.get() + " != "
-                                        + currentVersion;
+                                + currentVersion;
                                 fileStore.stop(allowedCompactionTime);
                             }
 
@@ -771,7 +771,7 @@ public final class MVStore implements AutoCloseable {
     }
 
     private long commit(Predicate<MVStore> check) {
-        if(canStartStoreOperation()) {
+        if (canStartStoreOperation()) {
             storeLock.lock();
             try {
                 if (check.test(this)) {
@@ -795,14 +795,14 @@ public final class MVStore implements AutoCloseable {
         assert storeLock.isHeldByCurrentThread();
         if (isOpenOrStopping() && hasUnsavedChanges() && storeOperationInProgress.compareAndSet(false, true)) {
             try {
-                @SuppressWarnings({"NonAtomicVolatileUpdate", "NonAtomicOperationOnVolatileField"})
+                @SuppressWarnings({ "NonAtomicVolatileUpdate", "NonAtomicOperationOnVolatileField" })
                 long result = ++currentVersion;
                 if (fileStore == null) {
                     setWriteVersion(currentVersion);
                 } else {
                     if (fileStore.isReadOnly()) {
                         throw DataUtils.newMVStoreException(
-                                DataUtils.ERROR_WRITING_FAILED, "This store is read-only");
+                        DataUtils.ERROR_WRITING_FAILED, "This store is read-only");
                     }
                     fileStore.dropUnusedChunks();
                     storeNow(syncWrite);
@@ -827,7 +827,7 @@ public final class MVStore implements AutoCloseable {
         onVersionChange(version);
     }
 
-    @SuppressWarnings({"NonAtomicVolatileUpdate", "NonAtomicOperationOnVolatileField"})
+    @SuppressWarnings({ "NonAtomicVolatileUpdate", "NonAtomicOperationOnVolatileField" })
     void storeNow() {
         // it is ok, since that path suppose to be single-threaded under storeLock
         ++currentVersion;
@@ -850,21 +850,21 @@ public final class MVStore implements AutoCloseable {
             panic(e);
         } catch (Throwable e) {
             panic(DataUtils.newMVStoreException(DataUtils.ERROR_INTERNAL, "{0}", e.toString(),
-                    e));
+            e));
         }
     }
 
-    private ArrayList<Page<?,?>> collectChangedMapRoots(long version) {
+    private ArrayList<Page<?, ?>> collectChangedMapRoots(long version) {
         long lastStoredVersion = version - 2;
-        ArrayList<Page<?,?>> changed = new ArrayList<>();
+        ArrayList<Page<?, ?>> changed = new ArrayList<>();
         for (Iterator<MVMap<?, ?>> iter = maps.values().iterator(); iter.hasNext(); ) {
             MVMap<?, ?> map = iter.next();
-            RootReference<?,?> rootReference = map.setWriteVersion(version);
+            RootReference<?, ?> rootReference = map.setWriteVersion(version);
             if (rootReference == null) {
                 iter.remove();
             } else if (map.getCreateVersion() < version && // if map was created after storing started, skip it
-                    !map.isVolatile() &&
-                    map.hasChangesSince(lastStoredVersion)) {
+            !map.isVolatile() &&
+            map.hasChangesSince(lastStoredVersion)) {
                 assert rootReference.version <= version : rootReference.version + " > " + version;
                 // simply checking rootPage.isSaved() won't work here because
                 // after deletion previously saved page
@@ -873,10 +873,10 @@ public final class MVStore implements AutoCloseable {
                 changed.add(rootReference.root);
             }
         }
-        RootReference<?,?> rootReference = meta.setWriteVersion(version);
+        RootReference<?, ?> rootReference = meta.setWriteVersion(version);
         if (meta.hasChangesSince(lastStoredVersion) || metaChanged) {
             assert rootReference != null && rootReference.version <= version
-                    : rootReference == null ? "null" : rootReference.version + " > " + version;
+            : rootReference == null ? "null" : rootReference.version + " > " + version;
             changed.add(rootReference.root);
         }
         return changed;
@@ -907,7 +907,7 @@ public final class MVStore implements AutoCloseable {
         long lastStoredVersion = currentVersion - 1;
         for (MVMap<?, ?> m : maps.values()) {
             if (!m.isClosed()) {
-                if(m.hasChangesSince(lastStoredVersion)) {
+                if (m.hasChangesSince(lastStoredVersion)) {
                     return true;
                 }
             }
@@ -924,7 +924,7 @@ public final class MVStore implements AutoCloseable {
             panic(e);
         } catch (Throwable e) {
             panic(DataUtils.newMVStoreException(
-                    DataUtils.ERROR_INTERNAL, "{0}", e.toString(), e));
+            DataUtils.ERROR_INTERNAL, "{0}", e.toString(), e));
         } finally {
             unlockAndCheckPanicCondition();
         }
@@ -939,7 +939,7 @@ public final class MVStore implements AutoCloseable {
                 panic(e);
             } catch (Throwable e) {
                 panic(DataUtils.newMVStoreException(
-                        DataUtils.ERROR_INTERNAL, "{0}", e.toString(), e));
+                DataUtils.ERROR_INTERNAL, "{0}", e.toString(), e));
             } finally {
                 unlockAndCheckPanicCondition();
             }
@@ -1016,7 +1016,7 @@ public final class MVStore implements AutoCloseable {
      * @param pos the page position
      * @return the page
      */
-    <K,V> Page<K,V> readPage(MVMap<K,V> map, long pos) {
+    <K, V> Page<K, V> readPage(MVMap<K, V> map, long pos) {
         checkNotClosed();
         return fileStore.readPage(map, pos);
     }
@@ -1183,7 +1183,7 @@ public final class MVStore implements AutoCloseable {
      */
     long getOldestVersionToKeep() {
         return Math.min(oldestVersionToKeep.get(),
-                        Math.max(currentVersion - versionsToKeep, INITIAL_VERSION));
+        Math.max(currentVersion - versionsToKeep, INITIAL_VERSION));
     }
 
     private void setOldestVersionToKeep(long version) {
@@ -1192,7 +1192,7 @@ public final class MVStore implements AutoCloseable {
             long current = oldestVersionToKeep.get();
             // Oldest version may only advance, never goes back
             success = version <= current ||
-                        oldestVersionToKeep.compareAndSet(current, version);
+            oldestVersionToKeep.compareAndSet(current, version);
         } while (!success);
         assert version <= currentVersion : version + " <= " + currentVersion;
 
@@ -1257,12 +1257,12 @@ public final class MVStore implements AutoCloseable {
      */
     void beforeWrite(MVMap<?, ?> map) {
         if (saveNeeded && isOpenOrStopping() &&
-                // condition below is to prevent potential deadlock,
-                // because we should never seek storeLock while holding
-                // map root lock
-                (storeLock.isHeldByCurrentThread() || !map.getRoot().isLockedByCurrentThread()) &&
-                // to avoid infinite recursion via store() -> dropUnusedChunks() -> layout.remove()
-                fileStore.isRegularMap(map)) {
+        // condition below is to prevent potential deadlock,
+        // because we should never seek storeLock while holding
+        // map root lock
+        (storeLock.isHeldByCurrentThread() || !map.getRoot().isLockedByCurrentThread()) &&
+        // to avoid infinite recursion via store() -> dropUnusedChunks() -> layout.remove()
+        fileStore.isRegularMap(map)) {
             saveNeeded = false;
             // check again, because it could have been written by now
             if (needStore()) {
@@ -1414,14 +1414,14 @@ public final class MVStore implements AutoCloseable {
     private void checkOpen() {
         if (!isOpen()) {
             throw DataUtils.newMVStoreException(DataUtils.ERROR_CLOSED,
-                    "This store is closed", panicException);
+            "This store is closed", panicException);
         }
     }
 
     private void checkNotClosed() {
         if (!isOpenOrStopping()) {
             throw DataUtils.newMVStoreException(DataUtils.ERROR_CLOSED,
-                    "This store is closed", panicException);
+            "This store is closed", panicException);
         }
     }
 
@@ -1442,8 +1442,8 @@ public final class MVStore implements AutoCloseable {
             String existingIdHexStr = meta.putIfAbsent(DataUtils.META_NAME + newName, idHexStr);
             // we need to cope with the case of previously unfinished rename
             DataUtils.checkArgument(
-                    existingIdHexStr == null || existingIdHexStr.equals(idHexStr),
-                    "A map named {0} already exists", newName);
+            existingIdHexStr == null || existingIdHexStr.equals(idHexStr),
+            "A map named {0} already exists", newName);
             // switch roles of a new and old names - old one is an alias now
             meta.put(MVMap.getMapKey(id), map.asString(newName));
             // get rid of the old name completely
@@ -1457,12 +1457,12 @@ public final class MVStore implements AutoCloseable {
      *
      * @param map the map to remove
      */
-    public void removeMap(MVMap<?,?> map) {
+    public void removeMap(MVMap<?, ?> map) {
         storeLock.lock();
         try {
             checkOpen();
             DataUtils.checkArgument(isRegularMap(map), "Removing the meta map is not allowed");
-            RootReference<?,?> rootReference = map.clearIt();
+            RootReference<?, ?> rootReference = map.clearIt();
             map.close();
 
             updateCounter += rootReference.updateCounter;
@@ -1505,7 +1505,7 @@ public final class MVStore implements AutoCloseable {
      */
     public void removeMap(String name) {
         int id = getMapId(name);
-        if(id > 0) {
+        if (id > 0) {
             MVMap<?, ?> map = getMap(id);
             if (map == null) {
                 map = openMap(name, MVStoreTool.getGenericMapBuilder());
@@ -1532,7 +1532,7 @@ public final class MVStore implements AutoCloseable {
 
     public void populateInfo(BiConsumer<String, String> consumer) {
         consumer.accept("info.UPDATE_FAILURE_PERCENT",
-            String.format(Locale.ENGLISH, "%.2f%%", 100 * getUpdateFailureRatio()));
+        String.format(Locale.ENGLISH, "%.2f%%", 100 * getUpdateFailureRatio()));
         consumer.accept("info.LEAF_RATIO", Integer.toString(getLeafRatio()));
 
         if (fileStore != null) {
@@ -1544,7 +1544,7 @@ public final class MVStore implements AutoCloseable {
         if (backgroundExceptionHandler != null) {
             try {
                 backgroundExceptionHandler.uncaughtException(Thread.currentThread(), ex);
-            } catch(Throwable e) {
+            } catch (Throwable e) {
                 if (ex != e) { // OOME may be the same
                     ex.addSuppressed(e);
                 }
@@ -1636,21 +1636,21 @@ public final class MVStore implements AutoCloseable {
     }
 
     private int getLeafRatio() {
-        return (int)(leafCount * 100 / Math.max(1, leafCount + nonLeafCount));
+        return (int) (leafCount * 100 / Math.max(1, leafCount + nonLeafCount));
     }
 
     private double getUpdateFailureRatio() {
         long updateCounter = this.updateCounter;
         long updateAttemptCounter = this.updateAttemptCounter;
-        RootReference<?,?> rootReference = meta.getRoot();
+        RootReference<?, ?> rootReference = meta.getRoot();
         updateCounter += rootReference.updateCounter;
         updateAttemptCounter += rootReference.updateAttemptCounter;
         for (MVMap<?, ?> map : maps.values()) {
-            RootReference<?,?> root = map.getRoot();
+            RootReference<?, ?> root = map.getRoot();
             updateCounter += root.updateCounter;
             updateAttemptCounter += root.updateAttemptCounter;
         }
-        return updateAttemptCounter == 0 ? 0 : 1 - ((double)updateCounter / updateAttemptCounter);
+        return updateAttemptCounter == 0 ? 0 : 1 - ((double) updateCounter / updateAttemptCounter);
     }
 
     /**
@@ -1662,9 +1662,9 @@ public final class MVStore implements AutoCloseable {
      */
     public TxCounter registerVersionUsage() {
         TxCounter txCounter;
-        while(true) {
+        while (true) {
             txCounter = currentTxCounter;
-            if(txCounter.incrementAndGet() > 0) {
+            if (txCounter.incrementAndGet() > 0) {
                 return txCounter;
             }
             // The only way for counter to be negative
@@ -1688,7 +1688,7 @@ public final class MVStore implements AutoCloseable {
      * @param txCounter to be decremented, obtained from registerVersionUsage()
      */
     public void deregisterVersionUsage(TxCounter txCounter) {
-        if(decrementVersionUsageCounter(txCounter)) {
+        if (decrementVersionUsageCounter(txCounter)) {
             if (storeLock.isHeldByCurrentThread()) {
                 dropUnusedVersions();
             } else if (storeLock.tryLock()) {
@@ -1709,7 +1709,7 @@ public final class MVStore implements AutoCloseable {
      * @return true if counter reaches zero, which indicates that version is no longer in use, false otherwise.
      */
     public boolean decrementVersionUsageCounter(TxCounter txCounter) {
-        return txCounter != null &&  txCounter.decrementAndGet() <= 0;
+        return txCounter != null && txCounter.decrementAndGet() <= 0;
     }
 
     void onVersionChange(long version) {
@@ -1725,7 +1725,7 @@ public final class MVStore implements AutoCloseable {
     private void dropUnusedVersions() {
         TxCounter txCounter;
         while ((txCounter = versions.peek()) != null
-                && txCounter.get() < 0) {
+        && txCounter.get() < 0) {
             versions.poll();
         }
         long oldestVersionToKeep = (txCounter != null ? txCounter : currentTxCounter).version;
@@ -1758,7 +1758,7 @@ public final class MVStore implements AutoCloseable {
         private volatile int counter;
 
         private static final AtomicIntegerFieldUpdater<TxCounter> counterUpdater =
-                                        AtomicIntegerFieldUpdater.newUpdater(TxCounter.class, "counter");
+        AtomicIntegerFieldUpdater.newUpdater(TxCounter.class, "counter");
 
 
         TxCounter(long version) {
@@ -2000,7 +2000,7 @@ public final class MVStore implements AutoCloseable {
          * @return this
          */
         public Builder backgroundExceptionHandler(
-                Thread.UncaughtExceptionHandler exceptionHandler) {
+        Thread.UncaughtExceptionHandler exceptionHandler) {
             return set("backgroundExceptionHandler", exceptionHandler);
         }
 
@@ -2046,7 +2046,7 @@ public final class MVStore implements AutoCloseable {
          * @param s the string representation
          * @return the builder
          */
-        @SuppressWarnings({"unchecked", "rawtypes", "unused"})
+        @SuppressWarnings({ "unchecked", "rawtypes", "unused" })
         public static Builder fromString(String s) {
             // Cast from HashMap<String, String> to HashMap<String, Object> is safe
             return new Builder((HashMap) DataUtils.parseMap(s));

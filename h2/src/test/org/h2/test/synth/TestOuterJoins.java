@@ -54,7 +54,7 @@ public class TestOuterJoins extends TestDb {
         try {
             Class.forName("org.postgresql.Driver");
             Connection c2 = DriverManager.getConnection(
-                    "jdbc:postgresql:test?loggerLevel=OFF", "sa", "sa");
+            "jdbc:postgresql:test?loggerLevel=OFF", "sa", "sa");
             dbs.add(c2.createStatement());
         } catch (Exception e) {
             // database not installed - ok
@@ -63,8 +63,8 @@ public class TestOuterJoins extends TestDb {
         try {
             Class.forName("org.apache.derby.iapi.jdbc.AutoloadedDriver");
             Connection c2 = DriverManager.getConnection(
-                    "jdbc:derby:" + getBaseDir() +
-                    "/derby/test;create=true", "sa", "sa");
+            "jdbc:derby:" + getBaseDir() +
+            "/derby/test;create=true", "sa", "sa");
             dbs.add(c2.createStatement());
         } catch (Throwable e) {
             // database not installed - ok
@@ -145,7 +145,7 @@ public class TestOuterJoins extends TestDb {
             new File("derby.log").delete();
             try {
                 DriverManager.getConnection("jdbc:derby:" +
-                        getBaseDir() + "/derby/test;shutdown=true", "sa", "sa");
+                getBaseDir() + "/derby/test;shutdown=true", "sa", "sa");
             } catch (Exception e) {
                 // ignore
             }
@@ -157,7 +157,7 @@ public class TestOuterJoins extends TestDb {
     }
 
     private void appendRandomJoin(Random random, StringBuilder buff, int min,
-            int max) {
+    int max) {
         if (min == max) {
             buff.append("t" + min);
             return;
@@ -167,15 +167,15 @@ public class TestOuterJoins extends TestDb {
         int left = min + (m == min ? 0 : random.nextInt(m - min));
         appendRandomJoin(random, buff, min, m);
         switch (random.nextInt(3)) {
-        case 0:
-            buff.append(" inner join ");
-            break;
-        case 1:
-            buff.append(" left outer join ");
-            break;
-        case 2:
-            buff.append(" right outer join ");
-            break;
+            case 0:
+                buff.append(" inner join ");
+                break;
+            case 1:
+                buff.append(" left outer join ");
+                break;
+            case 2:
+                buff.append(" right outer join ");
+                break;
         }
         m++;
         int right = m + (m == max ? 0 : random.nextInt(max - m));
@@ -185,7 +185,7 @@ public class TestOuterJoins extends TestDb {
     }
 
     private static void appendRandomCondition(Random random,
-            StringBuilder buff, int max) {
+    StringBuilder buff, int max) {
         if (max > 0 && random.nextInt(4) == 0) {
             return;
         }
@@ -197,42 +197,42 @@ public class TestOuterJoins extends TestDb {
             }
             buff.append("t" + random.nextInt(max) + ".x");
             switch (random.nextInt(8)) {
-            case 0:
-                buff.append("=");
-                appendRandomValueOrColumn(random, buff, max);
-                break;
-            case 1:
-                buff.append(">=");
-                appendRandomValueOrColumn(random, buff, max);
-                break;
-            case 2:
-                buff.append("<=");
-                appendRandomValueOrColumn(random, buff, max);
-                break;
-            case 3:
-                buff.append("<");
-                appendRandomValueOrColumn(random, buff, max);
-                break;
-            case 4:
-                buff.append(">");
-                appendRandomValueOrColumn(random, buff, max);
-                break;
-            case 5:
-                buff.append("<>");
-                appendRandomValueOrColumn(random, buff, max);
-                break;
-            case 6:
-                buff.append(" is not null");
-                break;
-            case 7:
-                buff.append(" is null");
-                break;
+                case 0:
+                    buff.append("=");
+                    appendRandomValueOrColumn(random, buff, max);
+                    break;
+                case 1:
+                    buff.append(">=");
+                    appendRandomValueOrColumn(random, buff, max);
+                    break;
+                case 2:
+                    buff.append("<=");
+                    appendRandomValueOrColumn(random, buff, max);
+                    break;
+                case 3:
+                    buff.append("<");
+                    appendRandomValueOrColumn(random, buff, max);
+                    break;
+                case 4:
+                    buff.append(">");
+                    appendRandomValueOrColumn(random, buff, max);
+                    break;
+                case 5:
+                    buff.append("<>");
+                    appendRandomValueOrColumn(random, buff, max);
+                    break;
+                case 6:
+                    buff.append(" is not null");
+                    break;
+                case 7:
+                    buff.append(" is null");
+                    break;
             }
         }
     }
 
     private static void appendRandomValueOrColumn(Random random,
-            StringBuilder buff, int max) {
+    StringBuilder buff, int max) {
         if (random.nextBoolean()) {
             buff.append(random.nextInt(8) - 2);
         } else {
@@ -302,7 +302,7 @@ public class TestOuterJoins extends TestDb {
         */
         stat.execute("create table test(id int primary key)");
         rs = stat.executeQuery("explain select * from test a " +
-                "left outer join (test c) on a.id = c.id");
+        "left outer join (test c) on a.id = c.id");
         assertTrue(rs.next());
         sql = rs.getString(1);
         assertContains(sql, "PRIMARY_KEY");
@@ -330,15 +330,15 @@ public class TestOuterJoins extends TestDb {
         stat.execute("insert into t3 values(1,1), (3,3)");
         stat.execute("insert into t4 values(1,1), (2,2), (3,3), (4,4)");
         rs = stat.executeQuery("explain select distinct t1.a, t2.a, t3.a from t1 " +
-                "right outer join t3 on t1.b=t3.a right outer join t2 on t2.b=t1.a");
+        "right outer join t3 on t1.b=t3.a right outer join t2 on t2.b=t1.a");
         assertTrue(rs.next());
         sql = cleanRemarks(rs.getString(1));
         assertEquals("SELECT DISTINCT \"T1\".\"A\", \"T2\".\"A\", \"T3\".\"A\" FROM \"PUBLIC\".\"T2\" " +
-                "LEFT OUTER JOIN ( \"PUBLIC\".\"T3\" " +
-                "LEFT OUTER JOIN \"PUBLIC\".\"T1\" ON \"T1\".\"B\" = \"T3\".\"A\" ) " +
-                "ON \"T2\".\"B\" = \"T1\".\"A\"", sql);
+        "LEFT OUTER JOIN ( \"PUBLIC\".\"T3\" " +
+        "LEFT OUTER JOIN \"PUBLIC\".\"T1\" ON \"T1\".\"B\" = \"T3\".\"A\" ) " +
+        "ON \"T2\".\"B\" = \"T1\".\"A\"", sql);
         rs = stat.executeQuery("select distinct t1.a, t2.a, t3.a from t1 " +
-                "right outer join t3 on t1.b=t3.a right outer join t2 on t2.b=t1.a");
+        "right outer join t3 on t1.b=t3.a right outer join t2 on t2.b=t1.a");
         // expected:
         // null 2 null
         // 1    1 1
@@ -371,15 +371,15 @@ public class TestOuterJoins extends TestDb {
         stat.execute("insert into b values(1)");
         stat.execute("insert into c values(1), (2)");
         rs = stat.executeQuery("explain select a.x, b.x, c.x from a " +
-                "inner join b on a.x = b.x right outer join c on c.x = a.x");
+        "inner join b on a.x = b.x right outer join c on c.x = a.x");
         assertTrue(rs.next());
         sql = cleanRemarks(rs.getString(1));
         assertEquals("SELECT \"A\".\"X\", \"B\".\"X\", \"C\".\"X\" FROM \"PUBLIC\".\"C\" LEFT OUTER JOIN " +
-                "( \"PUBLIC\".\"A\" INNER JOIN \"PUBLIC\".\"B\" " +
-                "ON \"A\".\"X\" = \"B\".\"X\" ) ON \"C\".\"X\" = \"A\".\"X\"", sql);
+        "( \"PUBLIC\".\"A\" INNER JOIN \"PUBLIC\".\"B\" " +
+        "ON \"A\".\"X\" = \"B\".\"X\" ) ON \"C\".\"X\" = \"A\".\"X\"", sql);
         rs = stat.executeQuery("select a.x, b.x, c.x from a " +
-                "inner join b on a.x = b.x " +
-                "right outer join c on c.x = a.x");
+        "inner join b on a.x = b.x " +
+        "right outer join c on c.x = a.x");
         // expected result: 1   1       1; null    null    2
         assertTrue(rs.next());
         assertEquals("1", rs.getString(1));
@@ -414,23 +414,23 @@ public class TestOuterJoins extends TestDb {
         stat.execute("insert into c values(1, 3)");
         stat.execute("insert into c values(4, 5)");
         rs = stat.executeQuery("explain select * from a " +
-                "left outer join (b " +
-                "left outer join c " +
-                "on b.x = c.y) " +
-                "on a.x = c.x");
+        "left outer join (b " +
+        "left outer join c " +
+        "on b.x = c.y) " +
+        "on a.x = c.x");
         assertTrue(rs.next());
         sql = cleanRemarks(rs.getString(1));
         assertEquals("SELECT \"PUBLIC\".\"A\".\"X\", \"PUBLIC\".\"B\".\"X\", " +
-                "\"PUBLIC\".\"C\".\"X\", \"PUBLIC\".\"C\".\"Y\" FROM \"PUBLIC\".\"A\" " +
-                "LEFT OUTER JOIN ( \"PUBLIC\".\"B\" " +
-                "LEFT OUTER JOIN \"PUBLIC\".\"C\" " +
-                "ON \"B\".\"X\" = \"C\".\"Y\" ) " +
-                "ON \"A\".\"X\" = \"C\".\"X\"", sql);
+        "\"PUBLIC\".\"C\".\"X\", \"PUBLIC\".\"C\".\"Y\" FROM \"PUBLIC\".\"A\" " +
+        "LEFT OUTER JOIN ( \"PUBLIC\".\"B\" " +
+        "LEFT OUTER JOIN \"PUBLIC\".\"C\" " +
+        "ON \"B\".\"X\" = \"C\".\"Y\" ) " +
+        "ON \"A\".\"X\" = \"C\".\"X\"", sql);
         rs = stat.executeQuery("select * from a " +
-                "left outer join (b " +
-                "left outer join c " +
-                "on b.x = c.y) " +
-                "on a.x = c.x");
+        "left outer join (b " +
+        "left outer join c " +
+        "on b.x = c.y) " +
+        "on a.x = c.x");
         // expected result: 1   3       1       3;  2       null    null    null
         assertTrue(rs.next());
         assertEquals("1", rs.getString(1));
@@ -451,10 +451,10 @@ public class TestOuterJoins extends TestDb {
         stat.execute("insert into b values(0)");
         stat.execute("create table c(x int primary key)");
         rs = stat.executeQuery("select a.*, b.*, c.* from a " +
-                "left outer join (b " +
-                "inner join c " +
-                "on b.x = c.x) " +
-                "on a.x = b.x");
+        "left outer join (b " +
+        "inner join c " +
+        "on b.x = c.x) " +
+        "on a.x = b.x");
         // expected result: 0, null, null; 1, null, null
         assertTrue(rs.next());
         assertEquals("0", rs.getString(1));
@@ -466,13 +466,13 @@ public class TestOuterJoins extends TestDb {
         assertEquals(null, rs.getString(3));
         assertFalse(rs.next());
         rs = stat.executeQuery("select * from a " +
-                "left outer join b on a.x = b.x " +
-                "inner join c on b.x = c.x");
+        "left outer join b on a.x = b.x " +
+        "inner join c on b.x = c.x");
         // expected result: -
         assertFalse(rs.next());
         rs = stat.executeQuery("select * from a " +
-                "left outer join b on a.x = b.x " +
-                "left outer join c on b.x = c.x");
+        "left outer join b on a.x = b.x " +
+        "left outer join c on b.x = c.x");
         // expected result: 0   0       null; 1       null    null
         assertTrue(rs.next());
         assertEquals("0", rs.getString(1));
@@ -485,8 +485,8 @@ public class TestOuterJoins extends TestDb {
         assertFalse(rs.next());
 
         rs = stat.executeQuery("select * from a " +
-                "left outer join (b " +
-                "inner join c on b.x = c.x) on a.x = b.x");
+        "left outer join (b " +
+        "inner join c on b.x = c.x) on a.x = b.x");
         // expected result: 0   null    null; 1       null    null
         assertTrue(rs.next());
         assertEquals("0", rs.getString(1));
@@ -498,21 +498,21 @@ public class TestOuterJoins extends TestDb {
         assertEquals(null, rs.getString(3));
         assertFalse(rs.next());
         rs = stat.executeQuery("explain select * from a " +
-                "left outer join (b " +
-                "inner join c on c.x = 1) on a.x = b.x");
+        "left outer join (b " +
+        "inner join c on c.x = 1) on a.x = b.x");
         assertTrue(rs.next());
         sql = cleanRemarks(rs.getString(1));
         assertEquals("SELECT \"PUBLIC\".\"A\".\"X\", \"PUBLIC\".\"B\".\"X\", \"PUBLIC\".\"C\".\"X\" " +
-                "FROM \"PUBLIC\".\"A\" " +
-                "LEFT OUTER JOIN ( \"PUBLIC\".\"B\" " +
-                "INNER JOIN \"PUBLIC\".\"C\" ON \"C\".\"X\" = 1 ) ON \"A\".\"X\" = \"B\".\"X\"", sql);
+        "FROM \"PUBLIC\".\"A\" " +
+        "LEFT OUTER JOIN ( \"PUBLIC\".\"B\" " +
+        "INNER JOIN \"PUBLIC\".\"C\" ON \"C\".\"X\" = 1 ) ON \"A\".\"X\" = \"B\".\"X\"", sql);
         stat.execute("drop table a, b, c");
 
         stat.execute("create table test(id int primary key)");
         stat.execute("insert into test values(0), (1), (2)");
         rs = stat.executeQuery("select * from test a " +
-                "left outer join (test b " +
-                "inner join test c on b.id = c.id - 2) on a.id = b.id + 1");
+        "left outer join (test b " +
+        "inner join test c on b.id = c.id - 2) on a.id = b.id + 1");
         // drop table test;
         // create table test(id int primary key);
         // insert into test values(0), (1), (2);
@@ -544,22 +544,22 @@ public class TestOuterJoins extends TestDb {
         stat.execute("insert into b values(2, 'a')");
         stat.execute("insert into b values(3, 'a')");
         rs = stat.executeQuery("explain select a.pk, a_base.pk, b.pk, b_base.pk " +
-                "from a " +
-                "inner join base a_base on a.pk = a_base.pk " +
-                "left outer join (b inner join base b_base " +
-                "on b.pk = b_base.pk and b_base.deleted = 0) on 1=1");
+        "from a " +
+        "inner join base a_base on a.pk = a_base.pk " +
+        "left outer join (b inner join base b_base " +
+        "on b.pk = b_base.pk and b_base.deleted = 0) on 1=1");
         assertTrue(rs.next());
         sql = cleanRemarks(rs.getString(1));
         assertEquals("SELECT \"A\".\"PK\", \"A_BASE\".\"PK\", \"B\".\"PK\", \"B_BASE\".\"PK\" " +
-                "FROM \"PUBLIC\".\"BASE\" \"A_BASE\" " +
-                "LEFT OUTER JOIN ( \"PUBLIC\".\"B\" " +
-                "INNER JOIN \"PUBLIC\".\"BASE\" \"B_BASE\" " +
-                "ON (\"B_BASE\".\"DELETED\" = 0) AND (\"B\".\"PK\" = \"B_BASE\".\"PK\") ) " +
-                "ON 1=1 INNER JOIN \"PUBLIC\".\"A\" ON 1=1 WHERE \"A\".\"PK\" = \"A_BASE\".\"PK\"", sql);
+        "FROM \"PUBLIC\".\"BASE\" \"A_BASE\" " +
+        "LEFT OUTER JOIN ( \"PUBLIC\".\"B\" " +
+        "INNER JOIN \"PUBLIC\".\"BASE\" \"B_BASE\" " +
+        "ON (\"B_BASE\".\"DELETED\" = 0) AND (\"B\".\"PK\" = \"B_BASE\".\"PK\") ) " +
+        "ON 1=1 INNER JOIN \"PUBLIC\".\"A\" ON 1=1 WHERE \"A\".\"PK\" = \"A_BASE\".\"PK\"", sql);
         rs = stat.executeQuery("select a.pk, a_base.pk, b.pk, b_base.pk from a " +
-                "inner join base a_base on a.pk = a_base.pk " +
-                "left outer join (b inner join base b_base " +
-                "on b.pk = b_base.pk and b_base.deleted = 0) on 1=1");
+        "inner join base a_base on a.pk = a_base.pk " +
+        "left outer join (b inner join base b_base " +
+        "on b.pk = b_base.pk and b_base.deleted = 0) on 1=1");
         // expected: 1    1   3   3
         assertTrue(rs.next());
         assertEquals("1", rs.getString(1));

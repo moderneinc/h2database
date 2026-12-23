@@ -196,7 +196,7 @@ public final class ValueToObjectConverter extends TraceObject {
         } else if (x instanceof SQLXML) {
             try {
                 lob = session.getDataHandler().getLobStorage()
-                        .createClob(new BufferedReader(((SQLXML) x).getCharacterStream()), -1);
+                .createClob(new BufferedReader(((SQLXML) x).getCharacterStream()), -1);
             } catch (SQLException e) {
                 throw DbException.convert(e);
             }
@@ -234,7 +234,7 @@ public final class ValueToObjectConverter extends TraceObject {
             Iterator<Entry<String, TypeInfo>> iterator = columns.entrySet().iterator();
             for (int j = 0; j < columnCount; j++) {
                 list[j] = ValueToObjectConverter.objectToValue(session, rs.getObject(j + 1),
-                        iterator.next().getValue().getValueType());
+                iterator.next().getValue().getValueType());
             }
             if (rs.next()) {
                 throw DbException.get(ErrorCode.DATA_CONVERSION_ERROR_1, "Multi-row ResultSet to ROW value");
@@ -246,7 +246,7 @@ public final class ValueToObjectConverter extends TraceObject {
     }
 
     private static LinkedHashMap<String, TypeInfo> readResultSetMeta(Session session, ResultSetMetaData meta,
-            int columnCount) throws SQLException {
+    int columnCount) throws SQLException {
         LinkedHashMap<String, TypeInfo> columns = new LinkedHashMap<>();
         for (int i = 0; i < columnCount; i++) {
             String alias = meta.getColumnLabel(i + 1);
@@ -257,10 +257,10 @@ public final class ValueToObjectConverter extends TraceObject {
             TypeInfo typeInfo;
             if (columnType == Value.ARRAY && columnTypeName.endsWith(" ARRAY")) {
                 typeInfo = TypeInfo
-                        .getTypeInfo(Value.ARRAY, -1L, 0,
-                                TypeInfo.getTypeInfo(DataType.getTypeByName(
-                                        columnTypeName.substring(0, columnTypeName.length() - 6),
-                                        session.getMode()).type));
+                .getTypeInfo(Value.ARRAY, -1L, 0,
+                TypeInfo.getTypeInfo(DataType.getTypeByName(
+                columnTypeName.substring(0, columnTypeName.length() - 6),
+                session.getMode()).type));
             } else {
                 typeInfo = TypeInfo.getTypeInfo(columnType, precision, scale, null);
             }
@@ -361,8 +361,8 @@ public final class ValueToObjectConverter extends TraceObject {
     private static Object valueToOther(Class<?> type, Value value, JdbcConnection conn) {
         if (type == Object.class) {
             return JdbcUtils.deserialize(
-                    value.convertToJavaObject(TypeInfo.TYPE_JAVA_OBJECT, Value.CONVERT_TO, null).getBytesNoCopy(),
-                    conn.getJavaObjectSerializer());
+            value.convertToJavaObject(TypeInfo.TYPE_JAVA_OBJECT, Value.CONVERT_TO, null).getBytesNoCopy(),
+            conn.getJavaObjectSerializer());
         } else if (type == InputStream.class) {
             return value.getInputStream();
         } else if (type == Reader.class) {
@@ -377,7 +377,7 @@ public final class ValueToObjectConverter extends TraceObject {
             return new JdbcSQLXML(conn, value, JdbcLob.State.WITH_VALUE, getNextId(TraceObject.SQLXML));
         } else if (type == ResultSet.class) {
             return new JdbcResultSet(conn, null, null, value.convertToAnyRow().getResult(),
-                    getNextId(TraceObject.RESULT_SET), true, false, false);
+            getNextId(TraceObject.RESULT_SET), true, false, false);
         } else {
             Object obj = LegacyDateTimeUtils.valueToLegacyType(type, value, conn);
             if (obj != null) {
@@ -405,88 +405,88 @@ public final class ValueToObjectConverter extends TraceObject {
      */
     public static Class<?> getDefaultClass(int type, boolean forJdbc) {
         switch (type) {
-        case Value.NULL:
-            return Void.class;
-        case Value.CHAR:
-        case Value.VARCHAR:
-        case Value.VARCHAR_IGNORECASE:
-        case Value.ENUM:
-            return String.class;
-        case Value.CLOB:
-            return Clob.class;
-        case Value.BINARY:
-        case Value.VARBINARY:
-        case Value.JSON:
-            return byte[].class;
-        case Value.BLOB:
-            return Blob.class;
-        case Value.BOOLEAN:
-            return Boolean.class;
-        case Value.TINYINT:
-            if (forJdbc) {
+            case Value.NULL:
+                return Void.class;
+            case Value.CHAR:
+            case Value.VARCHAR:
+            case Value.VARCHAR_IGNORECASE:
+            case Value.ENUM:
+                return String.class;
+            case Value.CLOB:
+                return Clob.class;
+            case Value.BINARY:
+            case Value.VARBINARY:
+            case Value.JSON:
+                return byte[].class;
+            case Value.BLOB:
+                return Blob.class;
+            case Value.BOOLEAN:
+                return Boolean.class;
+            case Value.TINYINT:
+                if (forJdbc) {
+                    return Integer.class;
+                }
+                return Byte.class;
+            case Value.SMALLINT:
+                if (forJdbc) {
+                    return Integer.class;
+                }
+                return Short.class;
+            case Value.INTEGER:
                 return Integer.class;
+            case Value.BIGINT:
+                return Long.class;
+            case Value.NUMERIC:
+            case Value.DECFLOAT:
+                return BigDecimal.class;
+            case Value.REAL:
+                return Float.class;
+            case Value.DOUBLE:
+                return Double.class;
+            case Value.DATE:
+                return forJdbc ? Date.class : LocalDate.class;
+            case Value.TIME:
+                return forJdbc ? Time.class : LocalTime.class;
+            case Value.TIME_TZ:
+                return OffsetTime.class;
+            case Value.TIMESTAMP:
+                return forJdbc ? Timestamp.class : LocalDateTime.class;
+            case Value.TIMESTAMP_TZ:
+                return OffsetDateTime.class;
+            case Value.INTERVAL_YEAR:
+            case Value.INTERVAL_MONTH:
+            case Value.INTERVAL_DAY:
+            case Value.INTERVAL_HOUR:
+            case Value.INTERVAL_MINUTE:
+            case Value.INTERVAL_SECOND:
+            case Value.INTERVAL_YEAR_TO_MONTH:
+            case Value.INTERVAL_DAY_TO_HOUR:
+            case Value.INTERVAL_DAY_TO_MINUTE:
+            case Value.INTERVAL_DAY_TO_SECOND:
+            case Value.INTERVAL_HOUR_TO_MINUTE:
+            case Value.INTERVAL_HOUR_TO_SECOND:
+            case Value.INTERVAL_MINUTE_TO_SECOND:
+                return Interval.class;
+            case Value.JAVA_OBJECT:
+                return forJdbc ? Object.class : byte[].class;
+            case Value.GEOMETRY: {
+                Class<?> clazz = GEOMETRY_CLASS;
+                return clazz != null ? clazz : String.class;
             }
-            return Byte.class;
-        case Value.SMALLINT:
-            if (forJdbc) {
-                return Integer.class;
-            }
-            return Short.class;
-        case Value.INTEGER:
-            return Integer.class;
-        case Value.BIGINT:
-            return Long.class;
-        case Value.NUMERIC:
-        case Value.DECFLOAT:
-            return BigDecimal.class;
-        case Value.REAL:
-            return Float.class;
-        case Value.DOUBLE:
-            return Double.class;
-        case Value.DATE:
-            return forJdbc ? Date.class : LocalDate.class;
-        case Value.TIME:
-            return forJdbc ? Time.class : LocalTime.class;
-        case Value.TIME_TZ:
-            return OffsetTime.class;
-        case Value.TIMESTAMP:
-            return forJdbc ? Timestamp.class : LocalDateTime.class;
-        case Value.TIMESTAMP_TZ:
-            return OffsetDateTime.class;
-        case Value.INTERVAL_YEAR:
-        case Value.INTERVAL_MONTH:
-        case Value.INTERVAL_DAY:
-        case Value.INTERVAL_HOUR:
-        case Value.INTERVAL_MINUTE:
-        case Value.INTERVAL_SECOND:
-        case Value.INTERVAL_YEAR_TO_MONTH:
-        case Value.INTERVAL_DAY_TO_HOUR:
-        case Value.INTERVAL_DAY_TO_MINUTE:
-        case Value.INTERVAL_DAY_TO_SECOND:
-        case Value.INTERVAL_HOUR_TO_MINUTE:
-        case Value.INTERVAL_HOUR_TO_SECOND:
-        case Value.INTERVAL_MINUTE_TO_SECOND:
-            return Interval.class;
-        case Value.JAVA_OBJECT:
-            return forJdbc ? Object.class : byte[].class;
-        case Value.GEOMETRY: {
-            Class<?> clazz = GEOMETRY_CLASS;
-            return clazz != null ? clazz : String.class;
-        }
-        case Value.UUID:
-            return UUID.class;
-        case Value.ARRAY:
-            if (forJdbc) {
-                return Array.class;
-            }
-            return Object[].class;
-        case Value.ROW:
-            if (forJdbc) {
-                return ResultSet.class;
-            }
-            return Object[].class;
-        default:
-            throw DbException.getUnsupportedException("data type " + type);
+            case Value.UUID:
+                return UUID.class;
+            case Value.ARRAY:
+                if (forJdbc) {
+                    return Array.class;
+                }
+                return Object[].class;
+            case Value.ROW:
+                if (forJdbc) {
+                    return ResultSet.class;
+                }
+                return Object[].class;
+            default:
+                throw DbException.getUnsupportedException("data type " + type);
         }
     }
 
@@ -504,89 +504,89 @@ public final class ValueToObjectConverter extends TraceObject {
      */
     public static Object valueToDefaultObject(Value value, JdbcConnection conn, boolean forJdbc) {
         switch (value.getValueType()) {
-        case Value.NULL:
-            return null;
-        case Value.CHAR:
-        case Value.VARCHAR:
-        case Value.VARCHAR_IGNORECASE:
-        case Value.ENUM:
-            return value.getString();
-        case Value.CLOB:
-            return new JdbcClob(conn, value, JdbcLob.State.WITH_VALUE, getNextId(TraceObject.CLOB));
-        case Value.BINARY:
-        case Value.VARBINARY:
-        case Value.JSON:
-            return value.getBytes();
-        case Value.BLOB:
-            return new JdbcBlob(conn, value, JdbcLob.State.WITH_VALUE, getNextId(TraceObject.BLOB));
-        case Value.BOOLEAN:
-            return value.getBoolean();
-        case Value.TINYINT:
-            if (forJdbc) {
+            case Value.NULL:
+                return null;
+            case Value.CHAR:
+            case Value.VARCHAR:
+            case Value.VARCHAR_IGNORECASE:
+            case Value.ENUM:
+                return value.getString();
+            case Value.CLOB:
+                return new JdbcClob(conn, value, JdbcLob.State.WITH_VALUE, getNextId(TraceObject.CLOB));
+            case Value.BINARY:
+            case Value.VARBINARY:
+            case Value.JSON:
+                return value.getBytes();
+            case Value.BLOB:
+                return new JdbcBlob(conn, value, JdbcLob.State.WITH_VALUE, getNextId(TraceObject.BLOB));
+            case Value.BOOLEAN:
+                return value.getBoolean();
+            case Value.TINYINT:
+                if (forJdbc) {
+                    return value.getInt();
+                }
+                return value.getByte();
+            case Value.SMALLINT:
+                if (forJdbc) {
+                    return value.getInt();
+                }
+                return value.getShort();
+            case Value.INTEGER:
                 return value.getInt();
-            }
-            return value.getByte();
-        case Value.SMALLINT:
-            if (forJdbc) {
-                return value.getInt();
-            }
-            return value.getShort();
-        case Value.INTEGER:
-            return value.getInt();
-        case Value.BIGINT:
-            return value.getLong();
-        case Value.NUMERIC:
-        case Value.DECFLOAT:
-            return value.getBigDecimal();
-        case Value.REAL:
-            return value.getFloat();
-        case Value.DOUBLE:
-            return value.getDouble();
-        case Value.DATE:
-            return forJdbc ? LegacyDateTimeUtils.toDate(conn, null, value) : JSR310Utils.valueToLocalDate(value, null);
-        case Value.TIME:
-            return forJdbc ? LegacyDateTimeUtils.toTime(conn, null, value) : JSR310Utils.valueToLocalTime(value, null);
-        case Value.TIME_TZ:
-            return JSR310Utils.valueToOffsetTime(value, null);
-        case Value.TIMESTAMP:
-            return forJdbc ? LegacyDateTimeUtils.toTimestamp(conn, null, value)
-                    : JSR310Utils.valueToLocalDateTime(value, null);
-        case Value.TIMESTAMP_TZ:
-            return JSR310Utils.valueToOffsetDateTime(value, null);
-        case Value.INTERVAL_YEAR:
-        case Value.INTERVAL_MONTH:
-        case Value.INTERVAL_DAY:
-        case Value.INTERVAL_HOUR:
-        case Value.INTERVAL_MINUTE:
-        case Value.INTERVAL_SECOND:
-        case Value.INTERVAL_YEAR_TO_MONTH:
-        case Value.INTERVAL_DAY_TO_HOUR:
-        case Value.INTERVAL_DAY_TO_MINUTE:
-        case Value.INTERVAL_DAY_TO_SECOND:
-        case Value.INTERVAL_HOUR_TO_MINUTE:
-        case Value.INTERVAL_HOUR_TO_SECOND:
-        case Value.INTERVAL_MINUTE_TO_SECOND:
-            return ((ValueInterval) value).getInterval();
-        case Value.JAVA_OBJECT:
-            return forJdbc ? JdbcUtils.deserialize(value.getBytesNoCopy(), conn.getJavaObjectSerializer())
-                    : value.getBytes();
-        case Value.GEOMETRY:
-            return GEOMETRY_CLASS != null ? ((ValueGeometry) value).getGeometry() : value.getString();
-        case Value.UUID:
-            return ((ValueUuid) value).getUuid();
-        case Value.ARRAY:
-            if (forJdbc) {
-                return new JdbcArray(conn, value, getNextId(TraceObject.ARRAY));
-            }
-            return valueToDefaultArray(value, conn, forJdbc);
-        case Value.ROW:
-            if (forJdbc) {
-                return new JdbcResultSet(conn, null, null, ((ValueRow) value).getResult(),
-                        getNextId(TraceObject.RESULT_SET), true, false, false);
-            }
-            return valueToDefaultArray(value, conn, forJdbc);
-        default:
-            throw DbException.getUnsupportedException("data type " + value.getValueType());
+            case Value.BIGINT:
+                return value.getLong();
+            case Value.NUMERIC:
+            case Value.DECFLOAT:
+                return value.getBigDecimal();
+            case Value.REAL:
+                return value.getFloat();
+            case Value.DOUBLE:
+                return value.getDouble();
+            case Value.DATE:
+                return forJdbc ? LegacyDateTimeUtils.toDate(conn, null, value) : JSR310Utils.valueToLocalDate(value, null);
+            case Value.TIME:
+                return forJdbc ? LegacyDateTimeUtils.toTime(conn, null, value) : JSR310Utils.valueToLocalTime(value, null);
+            case Value.TIME_TZ:
+                return JSR310Utils.valueToOffsetTime(value, null);
+            case Value.TIMESTAMP:
+                return forJdbc ? LegacyDateTimeUtils.toTimestamp(conn, null, value)
+                : JSR310Utils.valueToLocalDateTime(value, null);
+            case Value.TIMESTAMP_TZ:
+                return JSR310Utils.valueToOffsetDateTime(value, null);
+            case Value.INTERVAL_YEAR:
+            case Value.INTERVAL_MONTH:
+            case Value.INTERVAL_DAY:
+            case Value.INTERVAL_HOUR:
+            case Value.INTERVAL_MINUTE:
+            case Value.INTERVAL_SECOND:
+            case Value.INTERVAL_YEAR_TO_MONTH:
+            case Value.INTERVAL_DAY_TO_HOUR:
+            case Value.INTERVAL_DAY_TO_MINUTE:
+            case Value.INTERVAL_DAY_TO_SECOND:
+            case Value.INTERVAL_HOUR_TO_MINUTE:
+            case Value.INTERVAL_HOUR_TO_SECOND:
+            case Value.INTERVAL_MINUTE_TO_SECOND:
+                return ((ValueInterval) value).getInterval();
+            case Value.JAVA_OBJECT:
+                return forJdbc ? JdbcUtils.deserialize(value.getBytesNoCopy(), conn.getJavaObjectSerializer())
+                : value.getBytes();
+            case Value.GEOMETRY:
+                return GEOMETRY_CLASS != null ? ((ValueGeometry) value).getGeometry() : value.getString();
+            case Value.UUID:
+                return ((ValueUuid) value).getUuid();
+            case Value.ARRAY:
+                if (forJdbc) {
+                    return new JdbcArray(conn, value, getNextId(TraceObject.ARRAY));
+                }
+                return valueToDefaultArray(value, conn, forJdbc);
+            case Value.ROW:
+                if (forJdbc) {
+                    return new JdbcResultSet(conn, null, null, ((ValueRow) value).getResult(),
+                    getNextId(TraceObject.RESULT_SET), true, false, false);
+                }
+                return valueToDefaultArray(value, conn, forJdbc);
+            default:
+                throw DbException.getUnsupportedException("data type " + value.getValueType());
         }
     }
 
@@ -627,13 +627,13 @@ public final class ValueToObjectConverter extends TraceObject {
     public static Value readValue(Session session, JdbcResultSet rs, int columnIndex) {
         Value value = rs.getInternal(columnIndex);
         switch (value.getValueType()) {
-        case Value.CLOB:
-            value = session.addTemporaryLob(
-                    session.getDataHandler().getLobStorage().createClob(new BufferedReader(value.getReader()), -1));
-            break;
-        case Value.BLOB:
-            value = session
-                    .addTemporaryLob(session.getDataHandler().getLobStorage().createBlob(value.getInputStream(), -1));
+            case Value.CLOB:
+                value = session.addTemporaryLob(
+                session.getDataHandler().getLobStorage().createClob(new BufferedReader(value.getReader()), -1));
+                break;
+            case Value.BLOB:
+                value = session
+                .addTemporaryLob(session.getDataHandler().getLobStorage().createBlob(value.getInputStream(), -1));
         }
         return value;
     }

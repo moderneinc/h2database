@@ -164,382 +164,382 @@ public final class Tokenizer {
         int end = sql.length() - 1;
         boolean foundUnicode = false;
         int lastParameter = 0;
-        loop: for (int i = 0; i <= end;) {
+        loop: for (int i = 0; i <= end; ) {
             char c = sql.charAt(i);
             Token token;
             switch (c) {
-            case '!':
-                if (i < end) {
-                    char c2 = sql.charAt(i + 1);
-                    if (c2 == '=') {
-                        token = new Token.KeywordToken(i++, NOT_EQUAL);
-                        break;
-                    }
-                    if (c2 == '~') {
-                        token = new Token.KeywordToken(i++, NOT_TILDE);
-                        break;
-                    }
-                }
-                throw DbException.getSyntaxError(sql, i);
-            case '"':
-            case '`':
-                i = readQuotedIdentifier(sql, end, i, i, c, false, tokens);
-                continue loop;
-            case '#':
-                if (provider.getMode().supportPoundSymbolForColumnNames) {
-                    i = readIdentifier(sql, end, i, i, tokens);
-                    continue loop;
-                }
-                throw DbException.getSyntaxError(sql, i);
-            case '$':
-                if (i < end) {
-                    char c2 = sql.charAt(i + 1);
-                    if (c2 == '$') {
-                        int stringStart = i + 2;
-                        int stringEnd = sql.indexOf("$$", stringStart);
-                        if (stringEnd < 0) {
-                            throw DbException.getSyntaxError(sql, i);
+                case '!':
+                    if (i < end) {
+                        char c2 = sql.charAt(i + 1);
+                        if (c2 == '=') {
+                            token = new Token.KeywordToken(i++, NOT_EQUAL);
+                            break;
                         }
-                        token = new Token.CharacterStringToken(i, sql.substring(stringStart, stringEnd), false);
-                        i = stringEnd + 1;
-                    } else {
-                        i = parseParameterIndex(sql, end, i, tokens);
-                        lastParameter = assignParameterIndex(tokens, lastParameter, parameters);
-                        continue loop;
+                        if (c2 == '~') {
+                            token = new Token.KeywordToken(i++, NOT_TILDE);
+                            break;
+                        }
                     }
-                } else {
-                    token = new Token.ParameterToken(i, 0);
-                }
-                break;
-            case '%':
-                token = new Token.KeywordToken(i, PERCENT);
-                break;
-            case '&':
-                if (i < end && sql.charAt(i + 1) == '&') {
-                    token = new Token.KeywordToken(i++, SPATIAL_INTERSECTS);
-                    break;
-                }
-                throw DbException.getSyntaxError(sql, i);
-            case '\'':
-                i = readCharacterString(sql, i, end, i, false, tokens);
-                continue loop;
-            case '(':
-                token = new Token.KeywordToken(i, OPEN_PAREN);
-                break;
-            case ')':
-                token = new Token.KeywordToken(i, CLOSE_PAREN);
-                if (stopOnCloseParen) {
-                    tokens.add(token);
-                    end = skipWhitespace(sql, end, i + 1) - 1;
-                    break loop;
-                }
-                break;
-            case '*':
-                token = new Token.KeywordToken(i, ASTERISK);
-                break;
-            case '+':
-                token = new Token.KeywordToken(i, PLUS_SIGN);
-                break;
-            case ',':
-                token = new Token.KeywordToken(i, COMMA);
-                break;
-            case '-':
-                if (i < end && sql.charAt(i + 1) == '-') {
-                    i = skipSimpleComment(sql, end, i);
+                    throw DbException.getSyntaxError(sql, i);
+                case '"':
+                case '`':
+                    i = readQuotedIdentifier(sql, end, i, i, c, false, tokens);
                     continue loop;
-                } else {
-                    token = new Token.KeywordToken(i, MINUS_SIGN);
-                }
-                break;
-            case '.':
-                if (i < end) {
-                    char c2 = sql.charAt(i + 1);
-                    if (c2 >= '0' && c2 <= '9') {
-                        i = readFloat(sql, i, end, i + 1, false, tokens);
+                case '#':
+                    if (provider.getMode().supportPoundSymbolForColumnNames) {
+                        i = readIdentifier(sql, end, i, i, tokens);
                         continue loop;
                     }
-                }
-                token = new Token.KeywordToken(i, DOT);
-                break;
-            case '/':
-                if (i < end) {
-                    char c2 = sql.charAt(i + 1);
-                    if (c2 == '*') {
-                        i = skipBracketedComment(sql, end, i);
-                        continue loop;
-                    } else if (c2 == '/') {
+                    throw DbException.getSyntaxError(sql, i);
+                case '$':
+                    if (i < end) {
+                        char c2 = sql.charAt(i + 1);
+                        if (c2 == '$') {
+                            int stringStart = i + 2;
+                            int stringEnd = sql.indexOf("$$", stringStart);
+                            if (stringEnd < 0) {
+                                throw DbException.getSyntaxError(sql, i);
+                            }
+                            token = new Token.CharacterStringToken(i, sql.substring(stringStart, stringEnd), false);
+                            i = stringEnd + 1;
+                        } else {
+                            i = parseParameterIndex(sql, end, i, tokens);
+                            lastParameter = assignParameterIndex(tokens, lastParameter, parameters);
+                            continue loop;
+                        }
+                    } else {
+                        token = new Token.ParameterToken(i, 0);
+                    }
+                    break;
+                case '%':
+                    token = new Token.KeywordToken(i, PERCENT);
+                    break;
+                case '&':
+                    if (i < end && sql.charAt(i + 1) == '&') {
+                        token = new Token.KeywordToken(i++, SPATIAL_INTERSECTS);
+                        break;
+                    }
+                    throw DbException.getSyntaxError(sql, i);
+                case '\'':
+                    i = readCharacterString(sql, i, end, i, false, tokens);
+                    continue loop;
+                case '(':
+                    token = new Token.KeywordToken(i, OPEN_PAREN);
+                    break;
+                case ')':
+                    token = new Token.KeywordToken(i, CLOSE_PAREN);
+                    if (stopOnCloseParen) {
+                        tokens.add(token);
+                        end = skipWhitespace(sql, end, i + 1) - 1;
+                        break loop;
+                    }
+                    break;
+                case '*':
+                    token = new Token.KeywordToken(i, ASTERISK);
+                    break;
+                case '+':
+                    token = new Token.KeywordToken(i, PLUS_SIGN);
+                    break;
+                case ',':
+                    token = new Token.KeywordToken(i, COMMA);
+                    break;
+                case '-':
+                    if (i < end && sql.charAt(i + 1) == '-') {
                         i = skipSimpleComment(sql, end, i);
                         continue loop;
+                    } else {
+                        token = new Token.KeywordToken(i, MINUS_SIGN);
                     }
-                }
-                token = new Token.KeywordToken(i, SLASH);
-                break;
-            case '0':
-                if (i < end) {
-                    switch (sql.charAt(i + 1) & 0xffdf) {
-                    case 'B':
-                        i = readIntegerNumber(sql, i, end, i + 2, tokens, "Binary number", 2);
-                        continue loop;
-                    case 'O':
-                        i = readIntegerNumber(sql, i, end, i + 2, tokens, "Octal number", 8);
-                        continue loop;
-                    case 'X':
-                        if (provider.getMode().zeroExLiteralsAreBinaryStrings) {
-                            i = read0xBinaryString(sql, end, i + 2, tokens);
-                        } else {
-                            i = readIntegerNumber(sql, i, end, i + 2, tokens, "Hex number", 16);
+                    break;
+                case '.':
+                    if (i < end) {
+                        char c2 = sql.charAt(i + 1);
+                        if (c2 >= '0' && c2 <= '9') {
+                            i = readFloat(sql, i, end, i + 1, false, tokens);
+                            continue loop;
                         }
-                        continue loop;
                     }
-                }
+                    token = new Token.KeywordToken(i, DOT);
+                    break;
+                case '/':
+                    if (i < end) {
+                        char c2 = sql.charAt(i + 1);
+                        if (c2 == '*') {
+                            i = skipBracketedComment(sql, end, i);
+                            continue loop;
+                        } else if (c2 == '/') {
+                            i = skipSimpleComment(sql, end, i);
+                            continue loop;
+                        }
+                    }
+                    token = new Token.KeywordToken(i, SLASH);
+                    break;
+                case '0':
+                    if (i < end) {
+                        switch (sql.charAt(i + 1) & 0xffdf) {
+                            case 'B':
+                                i = readIntegerNumber(sql, i, end, i + 2, tokens, "Binary number", 2);
+                                continue loop;
+                            case 'O':
+                                i = readIntegerNumber(sql, i, end, i + 2, tokens, "Octal number", 8);
+                                continue loop;
+                            case 'X':
+                                if (provider.getMode().zeroExLiteralsAreBinaryStrings) {
+                                    i = read0xBinaryString(sql, end, i + 2, tokens);
+                                } else {
+                                    i = readIntegerNumber(sql, i, end, i + 2, tokens, "Hex number", 16);
+                                }
+                                continue loop;
+                        }
+                    }
                 //$FALL-THROUGH$
-            case '1':
-            case '2':
-            case '3':
-            case '4':
-            case '5':
-            case '6':
-            case '7':
-            case '8':
-            case '9':
-                i = readNumeric(sql, i, end, i + 1, c, tokens);
-                continue loop;
-            case ':':
-                if (i < end) {
-                    char c2 = sql.charAt(i + 1);
-                    if (c2 == ':') {
-                        token = new Token.KeywordToken(i++, COLON_COLON);
-                        break;
-                    } else if (c2 == '=') {
-                        token = new Token.KeywordToken(i++, COLON_EQ);
-                        break;
-                    }
-                }
-                token = new Token.KeywordToken(i, COLON);
-                break;
-            case ';':
-                token = new Token.KeywordToken(i, SEMICOLON);
-                break;
-            case '<':
-                if (i < end) {
-                    char c2 = sql.charAt(i + 1);
-                    if (c2 == '=') {
-                        token = new Token.KeywordToken(i++, SMALLER_EQUAL);
-                        break;
-                    }
-                    if (c2 == '>') {
-                        token = new Token.KeywordToken(i++, NOT_EQUAL);
-                        break;
-                    }
-                }
-                token = new Token.KeywordToken(i, SMALLER);
-                break;
-            case '=':
-                token = new Token.KeywordToken(i, EQUAL);
-                break;
-            case '>':
-                if (i < end && sql.charAt(i + 1) == '=') {
-                    token = new Token.KeywordToken(i++, BIGGER_EQUAL);
-                    break;
-                }
-                token = new Token.KeywordToken(i, BIGGER);
-                break;
-            case '?': {
-                if (i + 1 < end && sql.charAt(i + 1) == '?') {
-                    char c3 = sql.charAt(i + 2);
-                    if (c3 == '(') {
-                        token = new Token.KeywordToken(i, OPEN_BRACKET);
-                        i += 2;
-                        break;
-                    }
-                    if (c3 == ')') {
-                        token = new Token.KeywordToken(i, CLOSE_BRACKET);
-                        i += 2;
-                        break;
-                    }
-                }
-                i = parseParameterIndex(sql, end, i, tokens);
-                lastParameter = assignParameterIndex(tokens, lastParameter, parameters);
-                continue loop;
-            }
-            case '@':
-                token = new Token.KeywordToken(i, AT);
-                break;
-            case 'A':
-            case 'a':
-                i = readA(sql, end, i, tokens);
-                continue loop;
-            case 'B':
-            case 'b':
-                i = readB(sql, end, i, tokens);
-                continue loop;
-            case 'C':
-            case 'c':
-                i = readC(sql, end, i, tokens);
-                continue loop;
-            case 'D':
-            case 'd':
-                i = readD(sql, end, i, tokens);
-                continue loop;
-            case 'E':
-            case 'e':
-                i = readE(sql, end, i, tokens);
-                continue loop;
-            case 'F':
-            case 'f':
-                i = readF(sql, end, i, tokens);
-                continue loop;
-            case 'G':
-            case 'g':
-                i = readG(sql, end, i, tokens);
-                continue loop;
-            case 'H':
-            case 'h':
-                i = readH(sql, end, i, tokens);
-                continue loop;
-            case 'I':
-            case 'i':
-                i = readI(sql, end, i, tokens);
-                continue loop;
-            case 'J':
-            case 'j':
-                i = readJ(sql, end, i, tokens);
-                continue loop;
-            case 'K':
-            case 'k':
-                i = readK(sql, end, i, tokens);
-                continue loop;
-            case 'L':
-            case 'l':
-                i = readL(sql, end, i, tokens);
-                continue loop;
-            case 'M':
-            case 'm':
-                i = readM(sql, end, i, tokens);
-                continue loop;
-            case 'N':
-            case 'n':
-                if (i < end && sql.charAt(i + 1) == '\'') {
-                    i = readCharacterString(sql, i, end, i + 1, false, tokens);
-                } else {
-                    i = readN(sql, end, i, tokens);
-                }
-                continue loop;
-            case 'O':
-            case 'o':
-                i = readO(sql, end, i, tokens);
-                continue loop;
-            case 'P':
-            case 'p':
-                i = readP(sql, end, i, tokens);
-                continue loop;
-            case 'Q':
-            case 'q':
-                i = readQ(sql, end, i, tokens);
-                continue loop;
-            case 'R':
-            case 'r':
-                i = readR(sql, end, i, tokens);
-                continue loop;
-            case 'S':
-            case 's':
-                i = readS(sql, end, i, tokens);
-                continue loop;
-            case 'T':
-            case 't':
-                i = readT(sql, end, i, tokens);
-                continue loop;
-            case 'U':
-            case 'u':
-                if (i + 1 < end && sql.charAt(i + 1) == '&') {
-                    char c3 = sql.charAt(i + 2);
-                    if (c3 == '"') {
-                        i = readQuotedIdentifier(sql, end, i, i + 2, '"', true, tokens);
-                        foundUnicode = true;
-                        continue loop;
-                    } else if (c3 == '\'') {
-                        i = readCharacterString(sql, i, end, i + 2, true, tokens);
-                        foundUnicode = true;
-                        continue loop;
-                    }
-                }
-                i = readU(sql, end, i, tokens);
-                continue loop;
-            case 'V':
-            case 'v':
-                i = readV(sql, end, i, tokens);
-                continue loop;
-            case 'W':
-            case 'w':
-                i = readW(sql, end, i, tokens);
-                continue loop;
-            case 'X':
-            case 'x':
-                if (i < end && sql.charAt(i + 1) == '\'') {
-                    i = readBinaryString(sql, i, end, i + 1, tokens);
-                } else {
-                    i = readIdentifier(sql, end, i, i, tokens);
-                }
-                continue loop;
-            case 'Y':
-            case 'y':
-                i = readY(sql, end, i, tokens);
-                continue loop;
-            case 'Z':
-            case 'z':
-                i = readIdentifier(sql, end, i, i, tokens);
-                continue loop;
-            case '[':
-                if (provider.getMode().squareBracketQuotedNames) {
-                    int identifierStart = i + 1;
-                    int identifierEnd = sql.indexOf(']', identifierStart);
-                    if (identifierEnd < 0) {
-                        throw DbException.getSyntaxError(sql, i);
-                    }
-                    token = new Token.IdentifierToken(i, sql.substring(identifierStart, identifierEnd), true, false);
-                    i = identifierEnd;
-                } else {
-                    token = new Token.KeywordToken(i, OPEN_BRACKET);
-                }
-                break;
-            case ']':
-                token = new Token.KeywordToken(i, CLOSE_BRACKET);
-                break;
-            case '_':
-                i = read_(sql, end, i, tokens);
-                continue loop;
-            case '{':
-                token = new Token.KeywordToken(i, OPEN_BRACE);
-                break;
-            case '|':
-                if (i < end && sql.charAt(i + 1) == '|') {
-                    token = new Token.KeywordToken(i++, CONCATENATION);
-                    break;
-                }
-                throw DbException.getSyntaxError(sql, i);
-            case '}':
-                token = new Token.KeywordToken(i, CLOSE_BRACE);
-                break;
-            case '~':
-                token = new Token.KeywordToken(i, TILDE);
-                break;
-            default:
-                if (c <= ' ') {
-                    i++;
+                case '1':
+                case '2':
+                case '3':
+                case '4':
+                case '5':
+                case '6':
+                case '7':
+                case '8':
+                case '9':
+                    i = readNumeric(sql, i, end, i + 1, c, tokens);
                     continue loop;
-                } else {
-                    int tokenStart = i;
-                    int cp = Character.isHighSurrogate(c) ? sql.codePointAt(i++) : c;
-                    if (Character.isSpaceChar(cp)) {
+                case ':':
+                    if (i < end) {
+                        char c2 = sql.charAt(i + 1);
+                        if (c2 == ':') {
+                            token = new Token.KeywordToken(i++, COLON_COLON);
+                            break;
+                        } else if (c2 == '=') {
+                            token = new Token.KeywordToken(i++, COLON_EQ);
+                            break;
+                        }
+                    }
+                    token = new Token.KeywordToken(i, COLON);
+                    break;
+                case ';':
+                    token = new Token.KeywordToken(i, SEMICOLON);
+                    break;
+                case '<':
+                    if (i < end) {
+                        char c2 = sql.charAt(i + 1);
+                        if (c2 == '=') {
+                            token = new Token.KeywordToken(i++, SMALLER_EQUAL);
+                            break;
+                        }
+                        if (c2 == '>') {
+                            token = new Token.KeywordToken(i++, NOT_EQUAL);
+                            break;
+                        }
+                    }
+                    token = new Token.KeywordToken(i, SMALLER);
+                    break;
+                case '=':
+                    token = new Token.KeywordToken(i, EQUAL);
+                    break;
+                case '>':
+                    if (i < end && sql.charAt(i + 1) == '=') {
+                        token = new Token.KeywordToken(i++, BIGGER_EQUAL);
+                        break;
+                    }
+                    token = new Token.KeywordToken(i, BIGGER);
+                    break;
+                case '?': {
+                    if (i + 1 < end && sql.charAt(i + 1) == '?') {
+                        char c3 = sql.charAt(i + 2);
+                        if (c3 == '(') {
+                            token = new Token.KeywordToken(i, OPEN_BRACKET);
+                            i += 2;
+                            break;
+                        }
+                        if (c3 == ')') {
+                            token = new Token.KeywordToken(i, CLOSE_BRACKET);
+                            i += 2;
+                            break;
+                        }
+                    }
+                    i = parseParameterIndex(sql, end, i, tokens);
+                    lastParameter = assignParameterIndex(tokens, lastParameter, parameters);
+                    continue loop;
+                }
+                case '@':
+                    token = new Token.KeywordToken(i, AT);
+                    break;
+                case 'A':
+                case 'a':
+                    i = readA(sql, end, i, tokens);
+                    continue loop;
+                case 'B':
+                case 'b':
+                    i = readB(sql, end, i, tokens);
+                    continue loop;
+                case 'C':
+                case 'c':
+                    i = readC(sql, end, i, tokens);
+                    continue loop;
+                case 'D':
+                case 'd':
+                    i = readD(sql, end, i, tokens);
+                    continue loop;
+                case 'E':
+                case 'e':
+                    i = readE(sql, end, i, tokens);
+                    continue loop;
+                case 'F':
+                case 'f':
+                    i = readF(sql, end, i, tokens);
+                    continue loop;
+                case 'G':
+                case 'g':
+                    i = readG(sql, end, i, tokens);
+                    continue loop;
+                case 'H':
+                case 'h':
+                    i = readH(sql, end, i, tokens);
+                    continue loop;
+                case 'I':
+                case 'i':
+                    i = readI(sql, end, i, tokens);
+                    continue loop;
+                case 'J':
+                case 'j':
+                    i = readJ(sql, end, i, tokens);
+                    continue loop;
+                case 'K':
+                case 'k':
+                    i = readK(sql, end, i, tokens);
+                    continue loop;
+                case 'L':
+                case 'l':
+                    i = readL(sql, end, i, tokens);
+                    continue loop;
+                case 'M':
+                case 'm':
+                    i = readM(sql, end, i, tokens);
+                    continue loop;
+                case 'N':
+                case 'n':
+                    if (i < end && sql.charAt(i + 1) == '\'') {
+                        i = readCharacterString(sql, i, end, i + 1, false, tokens);
+                    } else {
+                        i = readN(sql, end, i, tokens);
+                    }
+                    continue loop;
+                case 'O':
+                case 'o':
+                    i = readO(sql, end, i, tokens);
+                    continue loop;
+                case 'P':
+                case 'p':
+                    i = readP(sql, end, i, tokens);
+                    continue loop;
+                case 'Q':
+                case 'q':
+                    i = readQ(sql, end, i, tokens);
+                    continue loop;
+                case 'R':
+                case 'r':
+                    i = readR(sql, end, i, tokens);
+                    continue loop;
+                case 'S':
+                case 's':
+                    i = readS(sql, end, i, tokens);
+                    continue loop;
+                case 'T':
+                case 't':
+                    i = readT(sql, end, i, tokens);
+                    continue loop;
+                case 'U':
+                case 'u':
+                    if (i + 1 < end && sql.charAt(i + 1) == '&') {
+                        char c3 = sql.charAt(i + 2);
+                        if (c3 == '"') {
+                            i = readQuotedIdentifier(sql, end, i, i + 2, '"', true, tokens);
+                            foundUnicode = true;
+                            continue loop;
+                        } else if (c3 == '\'') {
+                            i = readCharacterString(sql, i, end, i + 2, true, tokens);
+                            foundUnicode = true;
+                            continue loop;
+                        }
+                    }
+                    i = readU(sql, end, i, tokens);
+                    continue loop;
+                case 'V':
+                case 'v':
+                    i = readV(sql, end, i, tokens);
+                    continue loop;
+                case 'W':
+                case 'w':
+                    i = readW(sql, end, i, tokens);
+                    continue loop;
+                case 'X':
+                case 'x':
+                    if (i < end && sql.charAt(i + 1) == '\'') {
+                        i = readBinaryString(sql, i, end, i + 1, tokens);
+                    } else {
+                        i = readIdentifier(sql, end, i, i, tokens);
+                    }
+                    continue loop;
+                case 'Y':
+                case 'y':
+                    i = readY(sql, end, i, tokens);
+                    continue loop;
+                case 'Z':
+                case 'z':
+                    i = readIdentifier(sql, end, i, i, tokens);
+                    continue loop;
+                case '[':
+                    if (provider.getMode().squareBracketQuotedNames) {
+                        int identifierStart = i + 1;
+                        int identifierEnd = sql.indexOf(']', identifierStart);
+                        if (identifierEnd < 0) {
+                            throw DbException.getSyntaxError(sql, i);
+                        }
+                        token = new Token.IdentifierToken(i, sql.substring(identifierStart, identifierEnd), true, false);
+                        i = identifierEnd;
+                    } else {
+                        token = new Token.KeywordToken(i, OPEN_BRACKET);
+                    }
+                    break;
+                case ']':
+                    token = new Token.KeywordToken(i, CLOSE_BRACKET);
+                    break;
+                case '_':
+                    i = read_(sql, end, i, tokens);
+                    continue loop;
+                case '{':
+                    token = new Token.KeywordToken(i, OPEN_BRACE);
+                    break;
+                case '|':
+                    if (i < end && sql.charAt(i + 1) == '|') {
+                        token = new Token.KeywordToken(i++, CONCATENATION);
+                        break;
+                    }
+                    throw DbException.getSyntaxError(sql, i);
+                case '}':
+                    token = new Token.KeywordToken(i, CLOSE_BRACE);
+                    break;
+                case '~':
+                    token = new Token.KeywordToken(i, TILDE);
+                    break;
+                default:
+                    if (c <= ' ') {
                         i++;
                         continue loop;
+                    } else {
+                        int tokenStart = i;
+                        int cp = Character.isHighSurrogate(c) ? sql.codePointAt(i++) : c;
+                        if (Character.isSpaceChar(cp)) {
+                            i++;
+                            continue loop;
+                        }
+                        if (Character.isJavaIdentifierStart(cp)) {
+                            i = readIdentifier(sql, end, tokenStart, i, tokens);
+                            continue loop;
+                        }
+                        throw DbException.getSyntaxError(sql, tokenStart);
                     }
-                    if (Character.isJavaIdentifierStart(cp)) {
-                        i = readIdentifier(sql, end, tokenStart, i, tokens);
-                        continue loop;
-                    }
-                    throw DbException.getSyntaxError(sql, tokenStart);
-                }
             }
             tokens.add(token);
             i++;
@@ -615,33 +615,33 @@ public final class Tokenizer {
     private static int getTokenTypeCurrent(String s, int tokenStart, int length) {
         tokenStart += 8;
         switch (length) {
-        case 12:
-            if (eqCurrent("CURRENT_DATE", s, tokenStart, length)) {
-                return CURRENT_DATE;
-            } else if (eqCurrent("CURRENT_PATH", s, tokenStart, length)) {
-                return CURRENT_PATH;
-            } else if (eqCurrent("CURRENT_ROLE", s, tokenStart, length)) {
-                return CURRENT_ROLE;
-            } else if (eqCurrent("CURRENT_TIME", s, tokenStart, length)) {
-                return CURRENT_TIME;
-            } else if (eqCurrent("CURRENT_USER", s, tokenStart, length)) {
-                return CURRENT_USER;
-            }
-            break;
-        case 14:
-            if (eqCurrent("CURRENT_SCHEMA", s, tokenStart, length)) {
-                return CURRENT_SCHEMA;
-            }
-            break;
-        case 15:
-            if (eqCurrent("CURRENT_CATALOG", s, tokenStart, length)) {
-                return CURRENT_CATALOG;
-            }
-            break;
-        case 17:
-            if (eqCurrent("CURRENT_TIMESTAMP", s, tokenStart, length)) {
-                return CURRENT_TIMESTAMP;
-            }
+            case 12:
+                if (eqCurrent("CURRENT_DATE", s, tokenStart, length)) {
+                    return CURRENT_DATE;
+                } else if (eqCurrent("CURRENT_PATH", s, tokenStart, length)) {
+                    return CURRENT_PATH;
+                } else if (eqCurrent("CURRENT_ROLE", s, tokenStart, length)) {
+                    return CURRENT_ROLE;
+                } else if (eqCurrent("CURRENT_TIME", s, tokenStart, length)) {
+                    return CURRENT_TIME;
+                } else if (eqCurrent("CURRENT_USER", s, tokenStart, length)) {
+                    return CURRENT_USER;
+                }
+                break;
+            case 14:
+                if (eqCurrent("CURRENT_SCHEMA", s, tokenStart, length)) {
+                    return CURRENT_SCHEMA;
+                }
+                break;
+            case 15:
+                if (eqCurrent("CURRENT_CATALOG", s, tokenStart, length)) {
+                    return CURRENT_CATALOG;
+                }
+                break;
+            case 17:
+                if (eqCurrent("CURRENT_TIMESTAMP", s, tokenStart, length)) {
+                    return CURRENT_TIMESTAMP;
+                }
         }
         return IDENTIFIER;
     }
@@ -738,17 +738,17 @@ public final class Tokenizer {
         int type;
         if (length == 2) {
             switch ((sql.charAt(tokenStart + 1) & 0xffdf)) {
-            case 'F':
-                type = IF;
-                break;
-            case 'N':
-                type = IN;
-                break;
-            case 'S':
-                type = IS;
-                break;
-            default:
-                type = IDENTIFIER;
+                case 'F':
+                    type = IF;
+                    break;
+                case 'N':
+                    type = IN;
+                    break;
+                case 'S':
+                    type = IS;
+                    break;
+                default:
+                    type = IDENTIFIER;
             }
         } else {
             if (eq("INNER", sql, tokenStart, length)) {
@@ -836,14 +836,14 @@ public final class Tokenizer {
         int type;
         if (length == 2) {
             switch ((sql.charAt(tokenStart + 1) & 0xffdf)) {
-            case 'N':
-                type = ON;
-                break;
-            case 'R':
-                type = OR;
-                break;
-            default:
-                type = IDENTIFIER;
+                case 'N':
+                    type = ON;
+                    break;
+                case 'R':
+                    type = OR;
+                    break;
+                default:
+                    type = IDENTIFIER;
             }
         } else {
             if (eq("OFFSET", sql, tokenStart, length)) {
@@ -993,7 +993,7 @@ public final class Tokenizer {
     private int read_(String sql, int end, int tokenStart, ArrayList<Token> tokens) {
         int endIndex = findIdentifierEnd(sql, end, tokenStart);
         int type = endIndex - tokenStart == 7 && "_ROWID_".regionMatches(true, 1, sql, tokenStart + 1, 6) ? _ROWID_
-                : IDENTIFIER;
+        : IDENTIFIER;
         return readIdentifierOrKeyword(sql, tokenStart, tokens, endIndex, type);
     }
 
@@ -1024,10 +1024,10 @@ public final class Tokenizer {
 
     private int findIdentifierEnd(String sql, int end, int i) {
         i++;
-        for (;;) {
+        for (; ; ) {
             int cp;
             if (i > end || (!Character.isJavaIdentifierPart(cp = sql.codePointAt(i))
-                    && (cp != '#' || !provider.getMode().supportPoundSymbolForColumnNames))) {
+            && (cp != '#' || !provider.getMode().supportPoundSymbolForColumnNames))) {
                 break;
             }
             i += Character.charCount(cp);
@@ -1040,7 +1040,7 @@ public final class Tokenizer {
     }
 
     private int readQuotedIdentifier(String sql, int end, int tokenStart, int i, char c, boolean unicode,
-            ArrayList<Token> tokens) {
+    ArrayList<Token> tokens) {
         int identifierEnd = sql.indexOf(c, ++i);
         if (identifierEnd < 0) {
             throw DbException.getSyntaxError(sql, tokenStart);
@@ -1091,7 +1091,7 @@ public final class Tokenizer {
     }
 
     private static int readCharacterString(String sql, int tokenStart, int end, int i, boolean unicode,
-            ArrayList<Token> tokens) {
+    ArrayList<Token> tokens) {
         String s = null;
         StringBuilder builder = null;
         int stringEnd;
@@ -1154,7 +1154,7 @@ public final class Tokenizer {
 
     private static int read0xBinaryString(String sql, int end, int i, ArrayList<Token> tokens) {
         int start = i;
-        for (char c; i <= end && (((c = sql.charAt(i)) >= '0' && c <= '9') || ((c &= 0xffdf) >= 'A' && c <= 'F'));) {
+        for (char c; i <= end && (((c = sql.charAt(i)) >= '0' && c <= '9') || ((c &= 0xffdf) >= 'A' && c <= 'F')); ) {
             i++;
         }
         if (i <= end && Character.isJavaIdentifierPart(sql.codePointAt(i))) {
@@ -1165,7 +1165,7 @@ public final class Tokenizer {
     }
 
     private static int readIntegerNumber(String sql, int tokenStart, int end, int i, ArrayList<Token> tokens,
-            String name, int radix) {
+    String name, int radix) {
         if (i > end) {
             throw DbException.getSyntaxError(sql, tokenStart, name);
         }
@@ -1218,7 +1218,7 @@ public final class Tokenizer {
                     throw DbException.getSyntaxError(sql, tokenStart, name);
                 }
                 return finishBigInteger(sql, tokenStart, end, i, start, i <= end && c == 'L', lastUnderscore >= 0,
-                        radix, tokens);
+                radix, tokens);
             }
         } while (++i <= end);
         if (lastUnderscore == i - 1) {
@@ -1245,18 +1245,18 @@ public final class Tokenizer {
                     throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
                 }
                 switch (c) {
-                case '.':
-                    return readFloat(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
-                case 'E':
-                case 'e':
-                    return readApproximateNumeric(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
-                case 'L':
-                case 'l':
-                    return finishBigInteger(sql, tokenStart, end, i, tokenStart, true, lastUnderscore >= 0, 10, //
-                            tokens);
-                case '_':
-                    lastUnderscore = i;
-                    continue;
+                    case '.':
+                        return readFloat(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
+                    case 'E':
+                    case 'e':
+                        return readApproximateNumeric(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
+                    case 'L':
+                    case 'l':
+                        return finishBigInteger(sql, tokenStart, end, i, tokenStart, true, lastUnderscore >= 0, 10, //
+                        tokens);
+                    case '_':
+                        lastUnderscore = i;
+                        continue;
                 }
                 break;
             }
@@ -1269,14 +1269,14 @@ public final class Tokenizer {
                             throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
                         }
                         switch (c) {
-                        case '.':
-                            return readFloat(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
-                        case 'E':
-                        case 'e':
-                            return readApproximateNumeric(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
-                        case '_':
-                            lastUnderscore = i;
-                            continue;
+                            case '.':
+                                return readFloat(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
+                            case 'E':
+                            case 'e':
+                                return readApproximateNumeric(sql, tokenStart, end, i, lastUnderscore >= 0, tokens);
+                            case '_':
+                                lastUnderscore = i;
+                                continue;
                         }
                         break;
                     }
@@ -1285,7 +1285,7 @@ public final class Tokenizer {
                     throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
                 }
                 return finishBigInteger(sql, tokenStart, end, i, tokenStart, c == 'L' || c == 'l', lastUnderscore >= 0,
-                        10, tokens);
+                10, tokens);
             }
         }
         if (lastUnderscore == i - 1) {
@@ -1296,7 +1296,7 @@ public final class Tokenizer {
     }
 
     private static int readFloat(String sql, int tokenStart, int end, int i, boolean withUnderscore,
-            ArrayList<Token> tokens) {
+    ArrayList<Token> tokens) {
         int start = i + 1;
         int lastUnderscore = Integer.MIN_VALUE;
         while (++i <= end) {
@@ -1306,16 +1306,16 @@ public final class Tokenizer {
                     throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
                 }
                 switch (c) {
-                case 'E':
-                case 'e':
-                    return readApproximateNumeric(sql, tokenStart, end, i, withUnderscore, tokens);
-                case '_':
-                    if (i == start) {
-                        throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
-                    }
-                    lastUnderscore = i;
-                    withUnderscore = true;
-                    continue;
+                    case 'E':
+                    case 'e':
+                        return readApproximateNumeric(sql, tokenStart, end, i, withUnderscore, tokens);
+                    case '_':
+                        if (i == start) {
+                            throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
+                        }
+                        lastUnderscore = i;
+                        withUnderscore = true;
+                        continue;
                 }
                 break;
             }
@@ -1324,12 +1324,12 @@ public final class Tokenizer {
             throw DbException.getSyntaxError(sql, tokenStart, "Numeric");
         }
         tokens.add(new Token.ValueToken(tokenStart, //
-                ValueNumeric.get(readBigDecimal(sql, tokenStart, i, withUnderscore))));
+        ValueNumeric.get(readBigDecimal(sql, tokenStart, i, withUnderscore))));
         return i;
     }
 
     private static int readApproximateNumeric(String sql, int tokenStart, int end, int i, boolean withUnderscore,
-            ArrayList<Token> tokens) {
+    ArrayList<Token> tokens) {
         if (i == end) {
             throw DbException.getSyntaxError(sql, tokenStart, "Approximate numeric");
         }
@@ -1362,7 +1362,7 @@ public final class Tokenizer {
             throw DbException.getSyntaxError(sql, tokenStart, "Approximate numeric");
         }
         tokens.add(new Token.ValueToken(tokenStart,
-                ValueDecfloat.get(readBigDecimal(sql, tokenStart, i, withUnderscore))));
+        ValueDecfloat.get(readBigDecimal(sql, tokenStart, i, withUnderscore))));
         return i;
     }
 
@@ -1378,7 +1378,7 @@ public final class Tokenizer {
     }
 
     private static int finishBigInteger(String sql, int tokenStart, int end, int i, int start, boolean asBigint,
-            boolean withUnderscore, int radix, ArrayList<Token> tokens) {
+    boolean withUnderscore, int radix, ArrayList<Token> tokens) {
         int endIndex = i;
         if (asBigint) {
             i++;
@@ -1417,8 +1417,8 @@ public final class Tokenizer {
     private static int skipBracketedComment(String sql, int end, int i) {
         int tokenStart = i;
         i += 2;
-        for (int level = 1; level > 0;) {
-            for (;;) {
+        for (int level = 1; level > 0; ) {
+            for (; ; ) {
                 if (i >= end) {
                     throw DbException.getSyntaxError(sql, tokenStart);
                 }
@@ -1449,7 +1449,7 @@ public final class Tokenizer {
     private static int parseParameterIndex(String sql, int end, int i, ArrayList<Token> tokens) {
         int tokenStart = i;
         long number = 0;
-        for (char c; ++i <= end && (c = sql.charAt(i)) >= '0' && c <= '9';) {
+        for (char c; ++i <= end && (c = sql.charAt(i)) >= '0' && c <= '9'; ) {
             number = number * 10 + (c - '0');
             if (number > Integer.MAX_VALUE) {
                 throw DbException.getInvalidValueException("parameter index", number);
@@ -1497,14 +1497,14 @@ public final class Tokenizer {
                                 if (s.codePointCount(0, s.length()) == 1) {
                                     int escape = s.codePointAt(0);
                                     if (!Character.isWhitespace(escape) && (escape < '0' || escape > '9')
-                                            && (escape < 'A' || escape > 'F') && (escape < 'a' || escape > 'f')) {
+                                    && (escape < 'A' || escape > 'F') && (escape < 'a' || escape > 'f')) {
                                         switch (escape) {
-                                        default:
-                                            uescape = escape;
-                                            break condition;
-                                        case '"':
-                                        case '\'':
-                                        case '+':
+                                            default:
+                                                uescape = escape;
+                                                break condition;
+                                            case '"':
+                                            case '\'':
+                                            case '+':
                                         }
                                     }
                                 }

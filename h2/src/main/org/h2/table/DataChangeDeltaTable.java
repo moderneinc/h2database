@@ -57,7 +57,7 @@ public class DataChangeDeltaTable extends VirtualConstructedTable {
      *            the inserted row
      */
     public static void collectInsertedFinalRow(SessionLocal session, Table table, ResultTarget deltaChangeCollector,
-            ResultOption deltaChangeCollectionMode, Row newRow) {
+    ResultOption deltaChangeCollectionMode, Row newRow) {
         if (session.getMode().takeInsertedIdentity) {
             Column column = table.getIdentityColumn();
             if (column != null) {
@@ -76,7 +76,7 @@ public class DataChangeDeltaTable extends VirtualConstructedTable {
     private final Expression[] expressions;
 
     public DataChangeDeltaTable(Schema schema, SessionLocal session, DataChangeStatement statement,
-            ResultOption resultOption) {
+    ResultOption resultOption) {
         super(schema, 0, statement.getStatementName());
         this.statement = statement;
         this.resultOption = resultOption;

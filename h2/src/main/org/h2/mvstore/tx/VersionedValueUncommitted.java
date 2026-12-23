@@ -55,7 +55,7 @@ class VersionedValueUncommitted<T> extends VersionedValueCommitted<T> {
     @Override
     public String toString() {
         return super.toString() +
-                " " + TransactionStore.getTransactionId(operationId) + "/" +
-                TransactionStore.getLogId(operationId) + " " + committedValue;
+        " " + TransactionStore.getTransactionId(operationId) + "/" +
+        TransactionStore.getLogId(operationId) + " " + committedValue;
     }
 }

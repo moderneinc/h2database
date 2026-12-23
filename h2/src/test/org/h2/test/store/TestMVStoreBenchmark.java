@@ -114,7 +114,7 @@ public class TestMVStoreBenchmark extends TestBase {
         trace("tree: " + tree / 1024 / 1024 + " mb");
         trace("mv: " + mv / 1024 / 1024 + " mb");
 
-        return new long[]{hash, tree, mv};
+        return new long[] { hash, tree, mv };
     }
 
     private static void addEntries(List<Map<Integer, String>> mapList, int size) {

@@ -25,8 +25,8 @@ public class TestDatabaseEventListener extends TestDb {
      * A flag to mark that the given method was called.
      */
     static boolean calledOpened, calledClosingDatabase, calledScan,
-            calledCreateIndex, calledStatementStart, calledStatementEnd,
-            calledStatementProgress;
+    calledCreateIndex, calledStatementStart, calledStatementEnd,
+    calledStatementProgress;
 
     /**
      * Run just this test.
@@ -120,11 +120,13 @@ public class TestDatabaseEventListener extends TestDb {
             stat.execute("shutdown immediately");
         }
         // now the index should be re-built
-        try (Connection conn = DriverManager.getConnection(url, p)) {/**/}
+        try (Connection conn = DriverManager.getConnection(url, p)) {/**/
+        }
         calledCreateIndex = false;
         p.put("DATABASE_EVENT_LISTENER",
-                MyDatabaseEventListener.class.getName());
-        try (Connection conn = Driver.load().connect(url, p)) {/**/}
+        MyDatabaseEventListener.class.getName());
+        try (Connection conn = Driver.load().connect(url, p)) {/**/
+        }
         assertFalse(calledCreateIndex);
     }
 
@@ -155,7 +157,7 @@ public class TestDatabaseEventListener extends TestDb {
         conn.close();
         calledCreateIndex = false;
         p.put("DATABASE_EVENT_LISTENER",
-                MyDatabaseEventListener.class.getName());
+        MyDatabaseEventListener.class.getName());
         conn = Driver.load().connect(url, p);
         conn.close();
         assertFalse(calledCreateIndex);
@@ -175,7 +177,7 @@ public class TestDatabaseEventListener extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key, name varchar)");
         stat.execute("insert into test select x, space(1000) " +
-                "from system_range(1,1000)");
+        "from system_range(1,1000)");
         if (shutdown) {
             stat.execute("shutdown");
         }

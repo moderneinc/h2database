@@ -84,7 +84,7 @@ public final class ValueBlob extends ValueLob {
      * Create a BLOB in a temporary file.
      */
     private static ValueBlob createTemporary(DataHandler handler, byte[] buff, int len, InputStream in, long remaining)
-            throws IOException {
+    throws IOException {
         String fileName = ValueLob.createTempLobFileName(handler);
         FileStore tempFile = handler.openFile(fileName, "rw", false);
         tempFile.autoDelete();
@@ -176,7 +176,7 @@ public final class ValueBlob extends ValueLob {
         if (lobData.getClass() == lobData2.getClass()) {
             if (lobData instanceof LobDataInMemory) {
                 return Integer.signum(Arrays.compareUnsigned(((LobDataInMemory) lobData).getSmall(),
-                        ((LobDataInMemory) lobData2).getSmall()));
+                ((LobDataInMemory) lobData2).getSmall()));
             } else if (lobData instanceof LobDataDatabase) {
                 if (((LobDataDatabase) lobData).getLobId() == ((LobDataDatabase) lobData2).getLobId()) {
                     return 0;
@@ -206,7 +206,7 @@ public final class ValueBlob extends ValueLob {
             byte[] buf2 = new byte[BLOCK_COMPARISON_SIZE];
             for (; minPrec >= BLOCK_COMPARISON_SIZE; minPrec -= BLOCK_COMPARISON_SIZE) {
                 if (IOUtils.readFully(is1, buf1, BLOCK_COMPARISON_SIZE) != BLOCK_COMPARISON_SIZE
-                        || IOUtils.readFully(is2, buf2, BLOCK_COMPARISON_SIZE) != BLOCK_COMPARISON_SIZE) {
+                || IOUtils.readFully(is2, buf2, BLOCK_COMPARISON_SIZE) != BLOCK_COMPARISON_SIZE) {
                     throw DbException.getUnsupportedException("Invalid LOB");
                 }
                 int cmp = Integer.signum(Arrays.compareUnsigned(buf1, buf2));
@@ -214,7 +214,7 @@ public final class ValueBlob extends ValueLob {
                     return cmp;
                 }
             }
-            for (;;) {
+            for (; ; ) {
                 int c1 = is1.read(), c2 = is2.read();
                 if (c1 < 0) {
                     return c2 < 0 ? 0 : -1;
@@ -234,14 +234,14 @@ public final class ValueBlob extends ValueLob {
     @Override
     public StringBuilder getSQL(StringBuilder builder, int sqlFlags) {
         if ((sqlFlags & REPLACE_LOBS_FOR_TRACE) != 0
-                && (!(lobData instanceof LobDataInMemory) || octetLength > SysProperties.MAX_TRACE_DATA_LENGTH)) {
+        && (!(lobData instanceof LobDataInMemory) || octetLength > SysProperties.MAX_TRACE_DATA_LENGTH)) {
             builder.append("CAST(REPEAT(CHAR(0), ").append(octetLength).append(") AS BINARY VARYING");
             formatLobDataComment(builder);
         } else {
             if ((sqlFlags & (REPLACE_LOBS_FOR_TRACE | NO_CASTS)) == 0) {
                 builder.append("CAST(X'");
                 StringUtils.convertBytesToHex(builder, getBytesNoCopy()).append("' AS BINARY LARGE OBJECT(")
-                        .append(octetLength).append("))");
+                .append(octetLength).append("))");
             } else {
                 builder.append("X'");
                 StringUtils.convertBytesToHex(builder, getBytesNoCopy()).append('\'');
@@ -303,7 +303,7 @@ public final class ValueBlob extends ValueLob {
             } else {
                 try (Reader r = getReader()) {
                     p = 0L;
-                    for (;;) {
+                    for (; ; ) {
                         p += r.skip(Long.MAX_VALUE);
                         if (r.read() < 0) {
                             break;

@@ -47,7 +47,7 @@ public final class ArrayTableFunction extends TableFunction {
     private Column[] columns;
 
     private static final String[] NAMES = { //
-            "UNNEST", "TABLE", "TABLE_DISTINCT" //
+    "UNNEST", "TABLE", "TABLE_DISTINCT" //
     };
 
     private final int function;
@@ -131,22 +131,22 @@ public final class ArrayTableFunction extends TableFunction {
                 } else {
                     Value[] l;
                     switch (v.getValueType()) {
-                    case Value.JSON: {
-                        JSONValue value = v.convertToAnyJson().getDecomposition();
-                        if (value instanceof JSONArray) {
-                            l = ((JSONArray) value).getArray(Value.class, ValueJson::fromJson);
-                        } else {
-                            l = Value.EMPTY_VALUES;
+                        case Value.JSON: {
+                            JSONValue value = v.convertToAnyJson().getDecomposition();
+                            if (value instanceof JSONArray) {
+                                l = ((JSONArray) value).getArray(Value.class, ValueJson::fromJson);
+                            } else {
+                                l = Value.EMPTY_VALUES;
+                            }
+                            break;
                         }
-                        break;
-                    }
-                    case Value.ARRAY:
-                    case Value.ROW: {
-                        l = ((ValueCollectionBase) v).getList();
-                        break;
-                    }
-                    default:
-                        l = new Value[] { v };
+                        case Value.ARRAY:
+                        case Value.ROW: {
+                            l = ((ValueCollectionBase) v).getList();
+                            break;
+                        }
+                        default:
+                            l = new Value[] { v };
                     }
                     list[i] = l;
                     rows = Math.max(rows, l.length);

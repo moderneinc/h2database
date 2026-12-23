@@ -26,7 +26,7 @@ class FileSplit extends FileBaseDefault {
     private volatile long length;
 
     FileSplit(FilePathSplit file, String mode, FileChannel[] list, long length,
-            long maxLength) {
+    long maxLength) {
         this.filePath = file;
         this.mode = mode;
         this.list = list;
@@ -48,7 +48,7 @@ class FileSplit extends FileBaseDefault {
 
     @Override
     public synchronized int read(ByteBuffer dst, long position)
-            throws IOException {
+    throws IOException {
         int len = dst.remaining();
         if (len == 0) {
             return 0;
@@ -144,7 +144,7 @@ class FileSplit extends FileBaseDefault {
 
     @Override
     public synchronized FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         return list[0].tryLock(position, size, shared);
     }
 

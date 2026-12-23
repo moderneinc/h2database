@@ -31,14 +31,14 @@ public class Function {
     public static void main(String... args) throws Exception {
         Class.forName("org.h2.Driver");
         Connection conn = DriverManager.getConnection(
-                "jdbc:h2:mem:", "sa", "");
+        "jdbc:h2:mem:", "sa", "");
         Statement stat = conn.createStatement();
 
         // Using a custom Java function
         stat.execute("CREATE ALIAS IS_PRIME FOR 'org.h2.samples.Function.isPrime'");
         ResultSet rs;
         rs = stat.executeQuery("SELECT IS_PRIME(X), X " +
-                "FROM SYSTEM_RANGE(1, 20) ORDER BY X");
+        "FROM SYSTEM_RANGE(1, 20) ORDER BY X");
         while (rs.next()) {
             boolean isPrime = rs.getBoolean(1);
             if (isPrime) {
@@ -49,11 +49,11 @@ public class Function {
 
         // Calling the built-in 'table' function
         stat.execute("CREATE TABLE TEST(ID INT) AS " +
-                "SELECT X FROM SYSTEM_RANGE(1, 100)");
+        "SELECT X FROM SYSTEM_RANGE(1, 100)");
         PreparedStatement prep;
         prep = conn.prepareStatement(
-                "SELECT * FROM TABLE(X INT=?, O INT=?) J " +
-                "INNER JOIN TEST T ON J.X=T.ID ORDER BY J.O");
+        "SELECT * FROM TABLE(X INT=?, O INT=?) J " +
+        "INNER JOIN TEST T ON J.X=T.ID ORDER BY J.O");
         prep.setObject(1, new Integer[] { 30, 20 });
         prep.setObject(2, new Integer[] { 1, 2 });
         rs = prep.executeQuery();
@@ -66,7 +66,7 @@ public class Function {
         // Using a custom function like table
         stat.execute("CREATE ALIAS MATRIX FOR 'org.h2.samples.Function.getMatrix'");
         prep = conn.prepareStatement("SELECT * FROM MATRIX(?) " +
-                "ORDER BY X, Y");
+        "ORDER BY X, Y");
         prep.setInt(1, 2);
         rs = prep.executeQuery();
         while (rs.next()) {
@@ -78,13 +78,13 @@ public class Function {
         // in this case the JDK classes must be in the classpath
         // where the database is running
         stat.execute("create alias make_point as $$ " +
-                "java.awt.Point newPoint(int x, int y) { " +
-                "return new java.awt.Point(x, y); } $$");
+        "java.awt.Point newPoint(int x, int y) { " +
+        "return new java.awt.Point(x, y); } $$");
         // parameters of type OTHER (or OBJECT or JAVA_OBJECT)
         // are de-serialized to match the type
         stat.execute("create alias get_x as $$ " +
-                "int pointX(java.awt.geom.Point2D p) { " +
-                "return (int) p.getX(); } $$");
+        "int pointX(java.awt.geom.Point2D p) { " +
+        "return (int) p.getX(); } $$");
         rs = stat.executeQuery("call get_x(make_point(10, 20))");
         while (rs.next()) {
             System.out.println(rs.getString(1));
@@ -138,7 +138,7 @@ public class Function {
      * @throws SQLException on failure
      */
     public static ResultSet getMatrix(Connection conn, Integer size)
-            throws SQLException {
+    throws SQLException {
         SimpleResultSet rs = new SimpleResultSet();
         rs.addColumn("X", Types.INTEGER, 10, 0);
         rs.addColumn("Y", Types.INTEGER, 10, 0);

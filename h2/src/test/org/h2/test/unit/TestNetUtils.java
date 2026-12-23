@@ -151,7 +151,7 @@ public class TestNetUtils extends TestBase {
         assertEquals(expected, NetUtils.ipToShortForm(null, addr, addBrackets).toString());
         assertEquals(expected, NetUtils.ipToShortForm(new StringBuilder(), addr, addBrackets).toString());
         assertEquals(expected,
-                NetUtils.ipToShortForm(new StringBuilder("*"), addr, addBrackets).deleteCharAt(0).toString());
+        NetUtils.ipToShortForm(new StringBuilder("*"), addr, addBrackets).deleteCharAt(0).toString());
     }
 
     private void testTcpQuickack() {

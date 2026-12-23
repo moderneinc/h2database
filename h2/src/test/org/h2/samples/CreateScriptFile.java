@@ -50,8 +50,8 @@ public class CreateScriptFile {
         String user = "sa", dbPassword = "sa";
 
         PrintWriter w = openScriptWriter(file,
-                compressionAlgorithm,
-                cipher, filePassword, "UTF-8");
+        compressionAlgorithm,
+        cipher, filePassword, "UTF-8");
         w.println("create table test(id int primary key);");
         w.println("insert into test select x from system_range(1, 10);");
         w.close();
@@ -59,27 +59,27 @@ public class CreateScriptFile {
         Class.forName("org.h2.Driver");
         Connection conn = DriverManager.getConnection(url, user, dbPassword);
         RunScript.main(
-                "-url", url,
-                "-user", user, "-password", dbPassword,
-                "-script", file,
-                "-options",
-                "compression", compressionAlgorithm,
-                "cipher", cipher,
-                "password", "'" + filePassword + "'"
+        "-url", url,
+        "-user", user, "-password", dbPassword,
+        "-script", file,
+        "-options",
+        "compression", compressionAlgorithm,
+        "cipher", cipher,
+        "password", "'" + filePassword + "'"
         );
         Script.main(
-                "-url", url,
-                "-user", user, "-password", dbPassword,
-                "-script", file,
-                "-options",
-                "compression", compressionAlgorithm,
-                "cipher", cipher, "password", "'" + filePassword + "'"
+        "-url", url,
+        "-user", user, "-password", dbPassword,
+        "-script", file,
+        "-options",
+        "compression", compressionAlgorithm,
+        "cipher", cipher, "password", "'" + filePassword + "'"
         );
         conn.close();
 
         LineNumberReader r = openScriptReader(file,
-                compressionAlgorithm,
-                cipher, filePassword, "UTF-8");
+        compressionAlgorithm,
+        cipher, filePassword, "UTF-8");
         while (true) {
             String line = r.readLine();
             if (line == null) {
@@ -103,9 +103,9 @@ public class CreateScriptFile {
      * @throws IOException on failure
      */
     public static PrintWriter openScriptWriter(String fileName,
-            String compressionAlgorithm,
-            String cipher, String password,
-            String charset) throws IOException {
+    String compressionAlgorithm,
+    String cipher, String password,
+    String charset) throws IOException {
         try {
             OutputStream out;
             if (cipher != null) {
@@ -119,7 +119,7 @@ public class CreateScriptFile {
                 out = FileUtils.newOutputStream(fileName, false);
                 out = new BufferedOutputStream(out, Constants.IO_BUFFER_SIZE);
                 out = CompressTool.wrapOutputStream(out,
-                        compressionAlgorithm, "script.sql");
+                compressionAlgorithm, "script.sql");
             }
             return new PrintWriter(new OutputStreamWriter(out, charset));
         } catch (Exception e) {
@@ -139,9 +139,9 @@ public class CreateScriptFile {
      * @throws IOException on failure
      */
     public static LineNumberReader openScriptReader(String fileName,
-            String compressionAlgorithm,
-            String cipher, String password,
-            String charset) throws IOException {
+    String compressionAlgorithm,
+    String cipher, String password,
+    String charset) throws IOException {
         try {
             InputStream in;
             if (cipher != null) {

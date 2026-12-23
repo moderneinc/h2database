@@ -30,8 +30,8 @@ public class DropView extends SchemaCommand {
     public DropView(SessionLocal session, Schema schema) {
         super(session, schema);
         dropAction = getDatabase().getSettings().dropRestrict ?
-                ConstraintActionType.RESTRICT :
-                ConstraintActionType.CASCADE;
+        ConstraintActionType.RESTRICT :
+        ConstraintActionType.CASCADE;
     }
 
     public void setIfExists(boolean b) {

@@ -47,7 +47,7 @@ public class TestSessionsLocks extends TestDb {
         Statement stat = conn.createStatement();
         ResultSet rs;
         rs = stat.executeQuery("select * from information_schema.locks " +
-                "order by session_id");
+        "order by session_id");
         assertFalse(rs.next());
         Connection conn2 = getConnection("sessionsLocks");
         Statement stat2 = conn2.createStatement();
@@ -55,7 +55,7 @@ public class TestSessionsLocks extends TestDb {
         conn2.setAutoCommit(false);
         stat2.execute("insert into test values(1, 'Hello')");
         rs = stat.executeQuery("select * from information_schema.locks " +
-                "order by session_id");
+        "order by session_id");
         rs.next();
         assertEquals("PUBLIC", rs.getString("TABLE_SCHEMA"));
         assertEquals("TEST", rs.getString("TABLE_NAME"));
@@ -66,11 +66,11 @@ public class TestSessionsLocks extends TestDb {
         conn2.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
         stat2.execute("SELECT * FROM TEST");
         rs = stat.executeQuery("select * from information_schema.locks " +
-                "order by session_id");
+        "order by session_id");
         assertFalse(rs.next());
         conn2.commit();
         rs = stat.executeQuery("select * from information_schema.locks " +
-                "order by session_id");
+        "order by session_id");
         assertFalse(rs.next());
         conn.close();
         conn2.close();
@@ -82,7 +82,7 @@ public class TestSessionsLocks extends TestDb {
         Statement stat = conn.createStatement();
         ResultSet rs;
         rs = stat.executeQuery("select * from information_schema.sessions " +
-                "order by SESSION_START, SESSION_ID");
+        "order by SESSION_START, SESSION_ID");
         rs.next();
         int sessionId = rs.getInt("SESSION_ID");
         rs.getString("USER_NAME");
@@ -93,7 +93,7 @@ public class TestSessionsLocks extends TestDb {
         Connection conn2 = getConnection("sessionsLocks");
         Statement stat2 = conn2.createStatement();
         rs = stat.executeQuery("select * from information_schema.sessions " +
-                "order by SESSION_START, SESSION_ID");
+        "order by SESSION_START, SESSION_ID");
         assertTrue(rs.next());
         assertEquals(sessionId, rs.getInt("SESSION_ID"));
         assertTrue(rs.next());
@@ -105,7 +105,7 @@ public class TestSessionsLocks extends TestDb {
         Runnable runnable = () -> {
             try {
                 stat2.execute("select count(*) from " +
-                        "system_range(1, 10000000) t1, system_range(1, 10000000) t2");
+                "system_range(1, 10000000) t1, system_range(1, 10000000) t2");
                 new Error("Unexpected success").printStackTrace();
             } catch (SQLException e) {
                 done[0] = true;
@@ -172,7 +172,7 @@ public class TestSessionsLocks extends TestDb {
         // using the connection for the aborted session is expected to throw an
         // exception
         assertThrows(config.networked ? ErrorCode.CONNECTION_BROKEN_1 : ErrorCode.DATABASE_CALLED_AT_SHUTDOWN, stat2)
-                .executeQuery("select count(*) from test");
+        .executeQuery("select count(*) from test");
 
         conn2.close();
         conn.close();
@@ -180,7 +180,7 @@ public class TestSessionsLocks extends TestDb {
 
     private int getLockCountForSession(Statement stmnt, int otherId) throws SQLException {
         try (ResultSet rs = stmnt
-                .executeQuery("select count(*) from information_schema.locks where session_id = " + otherId)) {
+             .executeQuery("select count(*) from information_schema.locks where session_id = " + otherId)) {
             assertTrue(rs.next());
             return rs.getInt(1);
         }

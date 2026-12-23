@@ -70,7 +70,7 @@ public class TestConnectionPool extends TestDb {
 
     private void testWrongUrl() {
         JdbcConnectionPool cp = JdbcConnectionPool.create(
-                "jdbc:wrong:url", "", "");
+        "jdbc:wrong:url", "", "");
         try {
             cp.getConnection();
         } catch (SQLException e) {
@@ -114,7 +114,7 @@ public class TestConnectionPool extends TestDb {
             assertContains(e.toString().toLowerCase(), "timeout");
             time = System.nanoTime() - time;
             assertTrue("timeout after " + TimeUnit.NANOSECONDS.toMillis(time) +
-                    " ms", time > TimeUnit.SECONDS.toNanos(1));
+            " ms", time > TimeUnit.SECONDS.toNanos(1));
         } finally {
             conn.close();
             t.get();
@@ -203,8 +203,8 @@ public class TestConnectionPool extends TestDb {
                         Connection conn = man.getConnection();
                         if (man.getActiveConnections() >= len + 1) {
                             throw new Exception("a: " +
-                                    man.getActiveConnections()  +
-                                    " is not smaller than b: " + (len + 1));
+                            man.getActiveConnections() +
+                            " is not smaller than b: " + (len + 1));
                         }
                         Statement stat = conn.createStatement();
                         stat.execute("SELECT 1 FROM DUAL");
@@ -249,9 +249,9 @@ public class TestConnectionPool extends TestDb {
         pool.dispose();
         DataSource ds = pool;
         assertThrows(IllegalStateException.class, ds).
-                getConnection();
+        getConnection();
         assertThrows(UnsupportedOperationException.class, ds).
-                getConnection(null, null);
+        getConnection(null, null);
     }
 
     private void testUnwrap() throws SQLException {

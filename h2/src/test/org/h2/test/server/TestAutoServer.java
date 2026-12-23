@@ -46,11 +46,11 @@ public class TestAutoServer extends TestDb {
 
     private void testUnsupportedCombinations() {
         String[] urls = {
-                "jdbc:h2:" + getTestName() + ";file_lock=no;auto_server=true",
-                "jdbc:h2:" + getTestName() + ";file_lock=serialized;auto_server=true",
-                "jdbc:h2:" + getTestName() + ";access_mode_data=r;auto_server=true",
-                "jdbc:h2:" + getTestName() + ";AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE",
-                "jdbc:h2:mem:" + getTestName() + ";AUTO_SERVER=TRUE",
+        "jdbc:h2:" + getTestName() + ";file_lock=no;auto_server=true",
+        "jdbc:h2:" + getTestName() + ";file_lock=serialized;auto_server=true",
+        "jdbc:h2:" + getTestName() + ";access_mode_data=r;auto_server=true",
+        "jdbc:h2:" + getTestName() + ";AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE",
+        "jdbc:h2:mem:" + getTestName() + ";AUTO_SERVER=TRUE" ,
         };
         for (String url : urls) {
             assertThrows(SQLException.class, () -> getConnection(url));
@@ -78,7 +78,7 @@ public class TestAutoServer extends TestDb {
             for (; i > 0; i--) {
                 Thread.sleep(100);
                 SortedProperties prop = SortedProperties.loadProperties(
-                        getBaseDir() + "/" + getTestName() + ".lock.db");
+                getBaseDir() + "/" + getTestName() + ".lock.db");
                 String key = prop.getProperty("id");
                 String server = prop.getProperty("server");
                 if (server != null) {
@@ -123,10 +123,10 @@ public class TestAutoServer extends TestDb {
         }
         String user = getUser(), password = getPassword();
         Connection connServer = getConnection(url + ";OPEN_NEW=TRUE",
-            user, password);
+        user, password);
         try {
             SortedProperties prop = SortedProperties.loadProperties(
-                getBaseDir() + "/" + getTestName() + ".lock.db");
+            getBaseDir() + "/" + getTestName() + ".lock.db");
             String key = prop.getProperty("id");
             String server = prop.getProperty("server");
             if (server != null) {
@@ -136,7 +136,7 @@ public class TestAutoServer extends TestDb {
                 Connection conn = DriverManager.getConnection(u2, user, password);
                 Statement stat = conn.createStatement();
                 assertThrows(ErrorCode.CONNECTION_BROKEN_1, stat).
-                    executeQuery("SELECT MAX(RAND()) FROM SYSTEM_RANGE(1, 100000000)");
+                executeQuery("SELECT MAX(RAND()) FROM SYSTEM_RANGE(1, 100000000)");
                 conn.close();
                 int gotPort = Integer.parseInt(server.substring(server.lastIndexOf(':') + 1));
                 if (port) {
@@ -166,7 +166,8 @@ public class TestAutoServer extends TestDb {
             }
             try {
                 connServer.close();
-            } catch (SQLException ignore) {}
+            } catch (SQLException ignore) {
+            }
         }
 
         deleteDb("autoServer");
@@ -176,7 +177,7 @@ public class TestAutoServer extends TestDb {
      * Tests recreation of temporary linked tables on reconnect
      */
     private void testLinkedLocalTablesWithAutoServerReconnect()
-            throws SQLException {
+    throws SQLException {
         if (config.memory || config.networked) {
             return;
         }
@@ -192,17 +193,17 @@ public class TestAutoServer extends TestDb {
 
         // Server is connection 1
         Connection connAutoServer1 = getConnection(
-                url + ";OPEN_NEW=TRUE", user, password);
+        url + ";OPEN_NEW=TRUE", user, password);
         Statement statAutoServer1 = connAutoServer1.createStatement();
         statAutoServer1.execute("CREATE LOCAL TEMPORARY LINKED TABLE T('', '" +
-                urlLinked + "', '" + user + "', '" + password + "', 'TEST')");
+        urlLinked + "', '" + user + "', '" + password + "', 'TEST')");
 
         // Connection 2 connects
         Connection connAutoServer2 = getConnection(
-                url + ";OPEN_NEW=TRUE", user, password);
+        url + ";OPEN_NEW=TRUE", user, password);
         Statement statAutoServer2 = connAutoServer2.createStatement();
         statAutoServer2.execute("CREATE LOCAL TEMPORARY LINKED TABLE T('', '" +
-                urlLinked + "', '" + user + "', '" + password + "', 'TEST')");
+        urlLinked + "', '" + user + "', '" + password + "', 'TEST')");
 
         // Server 1 closes the connection => connection 2 will be the server
         // => the "force create local temporary linked..." must be reissued

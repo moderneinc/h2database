@@ -63,8 +63,8 @@ public class TransactionStore {
      * Key: opId, value: [ mapId, key, oldValue ].
      */
     @SuppressWarnings("unchecked")
-    final MVMap<Long,Record<?,?>>[] undoLogs = new MVMap[MAX_OPEN_TRANSACTIONS];
-    private final MVMap.Builder<Long, Record<?,?>> undoLogBuilder;
+    final MVMap<Long, Record<?, ?>>[] undoLogs = new MVMap[MAX_OPEN_TRANSACTIONS];
+    private final MVMap.Builder<Long, Record<?, ?>> undoLogBuilder;
 
     private final DataType<?> dataType;
 
@@ -98,7 +98,7 @@ public class TransactionStore {
      * VolatileReferenceArray would do the job here, but there is no such thing in Java yet
      */
     private final AtomicReferenceArray<Transaction> transactions =
-                                                        new AtomicReferenceArray<>(MAX_OPEN_TRANSACTIONS + 1);
+    new AtomicReferenceArray<>(MAX_OPEN_TRANSACTIONS + 1);
 
     private static final String TYPE_REGISTRY_NAME = "_";
 
@@ -127,7 +127,7 @@ public class TransactionStore {
      */
     private static String getUndoLogName(int transactionId) {
         return transactionId > 0 ? UNDO_LOG_NAME_PREFIX + UNDO_LOG_OPEN + transactionId
-                : UNDO_LOG_NAME_PREFIX + UNDO_LOG_OPEN;
+        : UNDO_LOG_NAME_PREFIX + UNDO_LOG_OPEN;
     }
 
     /**
@@ -159,19 +159,19 @@ public class TransactionStore {
         this.undoLogBuilder = createUndoLogBuilder();
     }
 
-    @SuppressWarnings({"unchecked","rawtypes"})
-    MVMap.Builder<Long,Record<?, ?>> createUndoLogBuilder() {
-        return new MVMap.Builder<Long,Record<?,?>>()
-                .singleWriter()
-                .keyType(LongDataType.INSTANCE)
-                .valueType(new Record.Type(this));
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    MVMap.Builder<Long, Record<?, ?>> createUndoLogBuilder() {
+        return new MVMap.Builder<Long, Record<?, ?>>()
+        .singleWriter()
+        .keyType(LongDataType.INSTANCE)
+        .valueType(new Record.Type(this));
     }
 
     private static MVMap<String, DataType<?>> openTypeRegistry(MVStore store, MetaType<?> metaDataType) {
         MVMap.Builder<String, DataType<?>> typeRegistryBuilder =
-                                    new MVMap.Builder<String, DataType<?>>()
-                                                .keyType(StringDataType.INSTANCE)
-                                                .valueType(metaDataType);
+        new MVMap.Builder<String, DataType<?>>()
+        .keyType(StringDataType.INSTANCE)
+        .valueType(metaDataType);
         return store.openMap(TYPE_REGISTRY_NAME, typeRegistryBuilder);
     }
 
@@ -202,7 +202,7 @@ public class TransactionStore {
                         boolean committed = mapName.charAt(UNDO_LOG_NAME_PREFIX.length()) == UNDO_LOG_COMMITTED;
                         if (store.hasData(mapName)) {
                             int transactionId = StringUtils.parseUInt31(mapName, UNDO_LOG_NAME_PREFIX.length() + 1,
-                                    mapName.length());
+                            mapName.length());
                             VersionedBitSet openTxBitSet = openTransactions.get();
                             if (!openTxBitSet.get(transactionId)) {
                                 Object[] data = preparedTransactions.get(transactionId);
@@ -215,7 +215,7 @@ public class TransactionStore {
                                     status = (Integer) data[0];
                                     name = (String) data[1];
                                 }
-                                MVMap<Long, Record<?,?>> undoLog = store.openMap(mapName, undoLogBuilder);
+                                MVMap<Long, Record<?, ?>> undoLog = store.openMap(mapName, undoLogBuilder);
                                 undoLogs[transactionId] = undoLog;
                                 Long lastUndoKey = undoLog.lastKey();
                                 assert lastUndoKey != null;
@@ -235,7 +235,7 @@ public class TransactionStore {
                                     logId = lastUndoKey == null ? 0 : getLogId(lastUndoKey) + 1;
                                 }
                                 registerTransaction(transactionId, status, name, logId, timeoutMillis, 0,
-                                        IsolationLevel.READ_COMMITTED, listener);
+                                IsolationLevel.READ_COMMITTED, listener);
                                 continue;
                             }
                         }
@@ -283,7 +283,7 @@ public class TransactionStore {
      */
     public void setMaxTransactionId(int max) {
         DataUtils.checkArgument(max <= MAX_OPEN_TRANSACTIONS,
-                "Concurrent transactions limit is too high: {0}", max);
+        "Concurrent transactions limit is too high: {0}", max);
         this.maxTransactionId = max;
     }
 
@@ -309,9 +309,9 @@ public class TransactionStore {
      */
     static long getOperationId(int transactionId, long logId) {
         DataUtils.checkArgument(transactionId >= 0 && transactionId < (1 << (64 - LOG_ID_BITS)),
-                "Transaction id out of range: {0}", transactionId);
+        "Transaction id out of range: {0}", transactionId);
         DataUtils.checkArgument(logId >= 0 && logId <= LOG_ID_MASK,
-                "Transaction log id out of range: {0}", logId);
+        "Transaction log id out of range: {0}", logId);
         return ((long) transactionId << LOG_ID_BITS) | logId;
     }
 
@@ -341,16 +341,16 @@ public class TransactionStore {
      * @return the list of transactions (sorted by id)
      */
     public List<Transaction> getOpenTransactions() {
-        if(!init) {
+        if (!init) {
             init();
         }
         ArrayList<Transaction> list = new ArrayList<>();
         int transactionId = 0;
         BitSet bitSet = openTransactions.get();
-        while((transactionId = bitSet.nextSetBit(transactionId + 1)) > 0) {
+        while ((transactionId = bitSet.nextSetBit(transactionId + 1)) > 0) {
             Transaction transaction = getTransaction(transactionId);
-            if(transaction != null) {
-                if(transaction.getStatus() != Transaction.STATUS_CLOSED) {
+            if (transaction != null) {
+                if (transaction.getStatus() != Transaction.STATUS_CLOSED) {
                     list.add(transaction);
                 }
             }
@@ -383,15 +383,15 @@ public class TransactionStore {
      * @return the transaction
      */
     public Transaction begin(RollbackListener listener, int timeoutMillis, int ownerId,
-            IsolationLevel isolationLevel) {
+    IsolationLevel isolationLevel) {
         Transaction transaction = registerTransaction(0, Transaction.STATUS_OPEN, null, 0,
-                timeoutMillis, ownerId, isolationLevel, listener);
+        timeoutMillis, ownerId, isolationLevel, listener);
         return transaction;
     }
 
     private Transaction registerTransaction(int txId, int status, String name, long logId,
-                                            int timeoutMillis, int ownerId,
-                                            IsolationLevel isolationLevel, RollbackListener listener) {
+    int timeoutMillis, int ownerId,
+    IsolationLevel isolationLevel, RollbackListener listener) {
         int transactionId;
         long sequenceNo;
         boolean success;
@@ -405,9 +405,9 @@ public class TransactionStore {
             }
             if (transactionId > maxTransactionId) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_TOO_MANY_OPEN_TRANSACTIONS,
-                        "There are {0} open transactions",
-                        transactionId - 1);
+                DataUtils.ERROR_TOO_MANY_OPEN_TRANSACTIONS,
+                "There are {0} open transactions",
+                transactionId - 1);
             }
             VersionedBitSet clone = original.clone();
             clone.set(transactionId);
@@ -417,14 +417,14 @@ public class TransactionStore {
         } while(!success);
 
         Transaction transaction = new Transaction(this, transactionId, sequenceNo, status, name, logId,
-                timeoutMillis, ownerId, isolationLevel, listener);
+        timeoutMillis, ownerId, isolationLevel, listener);
 
         assert transactions.get(transactionId) == null;
         transactions.set(transactionId, transaction);
 
         if (undoLogs[transactionId] == null) {
             String undoName = getUndoLogName(transactionId);
-            MVMap<Long,Record<?,?>> undoLog = store.openMap(undoName, undoLogBuilder);
+            MVMap<Long, Record<?, ?>> undoLog = store.openMap(undoName, undoLogBuilder);
             undoLogs[transactionId] = undoLog;
         }
         return transaction;
@@ -437,7 +437,7 @@ public class TransactionStore {
      */
     void storeTransaction(Transaction t) {
         if (t.getStatus() == Transaction.STATUS_PREPARED ||
-                t.getName() != null) {
+        t.getName() != null) {
             Object[] v = { t.getStatus(), t.getName() };
             preparedTransactions.put(t.getId(), v);
             t.wasStored = true;
@@ -452,15 +452,15 @@ public class TransactionStore {
      * @param record Record(mapId, key, previousValue) to add
      * @return key for the added record
      */
-    long addUndoLogRecord(int transactionId, long logId, Record<?,?> record) {
-        MVMap<Long, Record<?,?>> undoLog = undoLogs[transactionId];
+    long addUndoLogRecord(int transactionId, long logId, Record<?, ?> record) {
+        MVMap<Long, Record<?, ?>> undoLog = undoLogs[transactionId];
         long undoKey = getOperationId(transactionId, logId);
         if (logId == 0 && !undoLog.isEmpty()) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_TOO_MANY_OPEN_TRANSACTIONS,
-                    "An old transaction with the same id " +
-                    "is still open: {0}",
-                    transactionId);
+            DataUtils.ERROR_TOO_MANY_OPEN_TRANSACTIONS,
+            "An old transaction with the same id " +
+            "is still open: {0}",
+            transactionId);
         }
         undoLog.append(undoKey, record);
         return undoKey;
@@ -479,7 +479,7 @@ public class TransactionStore {
      *
      * @param map the map
      */
-    void removeMap(TransactionMap<?,?> map) {
+    void removeMap(TransactionMap<?, ?> map) {
         store.removeMap(map.map);
     }
 
@@ -495,9 +495,9 @@ public class TransactionStore {
             // First, mark log as "committed".
             // It does not change the way this transaction is treated by others,
             // but preserves fact of commit in case of abrupt termination.
-            MVMap<Long,Record<?,?>> undoLog = undoLogs[transactionId];
-            Cursor<Long,Record<?,?>> cursor;
-            if(recovery) {
+            MVMap<Long, Record<?, ?>> undoLog = undoLogs[transactionId];
+            Cursor<Long, Record<?, ?>> cursor;
+            if (recovery) {
                 removeUndoLogRecord(transactionId);
                 cursor = undoLog.cursor(null);
             } else {
@@ -513,7 +513,7 @@ public class TransactionStore {
             try {
                 while (cursor.hasNext()) {
                     Long undoKey = cursor.next();
-                    Record<?,?> op = cursor.getValue();
+                    Record<?, ?> op = cursor.getValue();
                     int mapId = op.mapId;
                     MVMap<Object, VersionedValue<Object>> map = openMap(mapId);
                     if (map != null && !map.isClosed()) { // might be null if map was removed later
@@ -545,8 +545,8 @@ public class TransactionStore {
         } while(!success);
     }
 
-    <K,V> MVMap<K, VersionedValue<V>> openVersionedMap(String name, DataType<K> keyType, DataType<V> valueType) {
-        VersionedValueType<V,?> vt = valueType == null ? null : new VersionedValueType<>(valueType);
+    <K, V> MVMap<K, VersionedValue<V>> openVersionedMap(String name, DataType<K> keyType, DataType<V> valueType) {
+        VersionedValueType<V, ?> vt = valueType == null ? null : new VersionedValueType<>(valueType);
         return openMap(name, keyType, vt);
     }
 
@@ -560,9 +560,9 @@ public class TransactionStore {
      * @param valueType the value type
      * @return the map
      */
-    public <K,V> MVMap<K, V> openMap(String name, DataType<K> keyType, DataType<V> valueType) {
+    public <K, V> MVMap<K, V> openMap(String name, DataType<K> keyType, DataType<V> valueType) {
         return store.openMap(name, new TxMapBuilder<K, V>(typeRegistry, dataType)
-                                            .keyType(keyType).valueType(valueType));
+        .keyType(keyType).valueType(valueType));
     }
 
     /**
@@ -574,7 +574,7 @@ public class TransactionStore {
      * @param mapId the id
      * @return the map
      */
-    <K,V> MVMap<K, VersionedValue<V>> openMap(int mapId) {
+    <K, V> MVMap<K, VersionedValue<V>> openMap(int mapId) {
         MVMap<K, VersionedValue<V>> map = store.getMap(mapId);
         if (map == null) {
             String mapName = store.getMapName(mapId);
@@ -588,13 +588,13 @@ public class TransactionStore {
         return map;
     }
 
-    <K,V> MVMap<K,VersionedValue<V>> getMap(int mapId) {
+    <K, V> MVMap<K, VersionedValue<V>> getMap(int mapId) {
         MVMap<K, VersionedValue<V>> map = store.getMap(mapId);
         if (map == null && !init) {
             map = openMap(mapId);
         }
         assert map != null : "map with id " + mapId + " is missing" +
-                                (init ? "" : " during initialization");
+        (init ? "" : " during initialization");
         return map;
     }
 
@@ -654,14 +654,14 @@ public class TransactionStore {
      *
      * @return the array of root references or null if snapshotting is not possible
      */
-    RootReference<Long,Record<?,?>>[] collectUndoLogRootReferences() {
+    RootReference<Long, Record<?, ?>>[] collectUndoLogRootReferences() {
         BitSet opentransactions = openTransactions.get();
         @SuppressWarnings("unchecked")
-        RootReference<Long,Record<?,?>>[] undoLogRootReferences = new RootReference[opentransactions.length()];
-        for (int i = opentransactions.nextSetBit(0); i >= 0; i = opentransactions.nextSetBit(i+1)) {
-            MVMap<Long,Record<?,?>> undoLog = undoLogs[i];
+        RootReference<Long, Record<?, ?>>[] undoLogRootReferences = new RootReference[opentransactions.length()];
+        for (int i = opentransactions.nextSetBit(0); i >= 0; i = opentransactions.nextSetBit(i + 1)) {
+            MVMap<Long, Record<?, ?>> undoLog = undoLogs[i];
             if (undoLog != null) {
-                RootReference<Long,Record<?,?>> rootReference = undoLog.getRoot();
+                RootReference<Long, Record<?, ?>> rootReference = undoLog.getRoot();
                 if (rootReference.needFlush()) {
                     // abort attempt to collect snapshots for all undo logs
                     // because map's append buffer can't be flushed from a non-owning thread
@@ -679,9 +679,9 @@ public class TransactionStore {
      * @param undoLogRootReferences the root references
      * @return the number of key-value pairs
      */
-    static long calculateUndoLogsTotalSize(RootReference<Long,Record<?,?>>[] undoLogRootReferences) {
+    static long calculateUndoLogsTotalSize(RootReference<Long, Record<?, ?>>[] undoLogRootReferences) {
         long undoLogsTotalSize = 0;
-        for (RootReference<Long,Record<?,?>> rootReference : undoLogRootReferences) {
+        for (RootReference<Long, Record<?, ?>> rootReference : undoLogRootReferences) {
             if (rootReference != null) {
                 undoLogsTotalSize += rootReference.getTotalCount();
             }
@@ -692,7 +692,7 @@ public class TransactionStore {
     private boolean isUndoEmpty() {
         BitSet openTrans = openTransactions.get();
         for (int i = openTrans.nextSetBit(0); i >= 0; i = openTrans.nextSetBit(i + 1)) {
-            MVMap<Long,Record<?,?>> undoLog = undoLogs[i];
+            MVMap<Long, Record<?, ?>> undoLog = undoLogs[i];
             if (undoLog != null && !undoLog.isEmpty()) {
                 return false;
             }
@@ -719,7 +719,7 @@ public class TransactionStore {
      */
     void rollbackTo(Transaction t, long maxLogId, long toLogId) {
         int transactionId = t.getId();
-        MVMap<Long,Record<?,?>> undoLog = undoLogs[transactionId];
+        MVMap<Long, Record<?, ?>> undoLog = undoLogs[transactionId];
         RollbackDecisionMaker decisionMaker = new RollbackDecisionMaker(this, transactionId, toLogId, t.listener);
         for (long logId = maxLogId - 1; logId >= toLogId; logId--) {
             Long undoKey = getOperationId(transactionId, logId);
@@ -738,9 +738,9 @@ public class TransactionStore {
      * @return the changes
      */
     Iterator<Change> getChanges(final Transaction t, final long maxLogId,
-            final long toLogId) {
+    final long toLogId) {
 
-        final MVMap<Long,Record<?,?>> undoLog = undoLogs[t.getId()];
+        final MVMap<Long, Record<?, ?>> undoLog = undoLogs[t.getId()];
         return new Iterator<Change>() {
 
             private long logId = maxLogId - 1;
@@ -750,7 +750,7 @@ public class TransactionStore {
                 int transactionId = t.getId();
                 while (logId >= toLogId) {
                     Long undoKey = getOperationId(transactionId, logId);
-                    Record<?,?> op = undoLog.get(undoKey);
+                    Record<?, ?> op = undoLog.get(undoKey);
                     logId--;
                     if (op == null) {
                         // partially rolled back: load previous
@@ -766,7 +766,7 @@ public class TransactionStore {
                     if (m != null) { // could be null if map was removed later on
                         VersionedValue<?> oldValue = op.oldValue;
                         current = new Change(m.getName(), op.key,
-                                oldValue == null ? null : oldValue.getCurrentValue());
+                        oldValue == null ? null : oldValue.getCurrentValue());
                         return;
                     }
                 }
@@ -775,7 +775,7 @@ public class TransactionStore {
 
             @Override
             public boolean hasNext() {
-                if(current == null) {
+                if (current == null) {
                     fetchNext();
                 }
                 return current != null;
@@ -783,7 +783,7 @@ public class TransactionStore {
 
             @Override
             public Change next() {
-                if(!hasNext()) {
+                if (!hasNext()) {
                     throw DataUtils.newUnsupportedOperationException("no data");
                 }
                 Change result = current;
@@ -838,13 +838,13 @@ public class TransactionStore {
          * @param existingValue value in the map (null if delete is rolled back)
          * @param restoredValue value to be restored (null if add is rolled back)
          */
-        void onRollback(MVMap<Object,VersionedValue<Object>> map, Object key,
-                        VersionedValue<Object> existingValue, VersionedValue<Object> restoredValue);
+        void onRollback(MVMap<Object, VersionedValue<Object>> map, Object key,
+        VersionedValue<Object> existingValue, VersionedValue<Object> restoredValue);
     }
 
     private static final RollbackListener ROLLBACK_LISTENER_NONE = (map, key, existingValue, restoredValue) -> {};
 
-    private static final class TxMapBuilder<K,V> extends MVMap.Builder<K,V> {
+    private static final class TxMapBuilder<K, V> extends MVMap.Builder<K, V> {
 
         private final MVMap<String, DataType<?>> typeRegistry;
         private final DataType defaultDataType;
@@ -857,7 +857,7 @@ public class TransactionStore {
         private void registerDataType(DataType<?> dataType) {
             String key = getDataTypeRegistrationKey(dataType);
             DataType<?> registeredDataType = typeRegistry.putIfAbsent(key, dataType);
-            if(registeredDataType != null) {
+            if (registeredDataType != null) {
                 // TODO: ensure type consistency
             }
         }
@@ -868,15 +868,15 @@ public class TransactionStore {
 
         @SuppressWarnings("unchecked")
         @Override
-        public MVMap<K,V> create(MVStore store, Map<String, Object> config) {
+        public MVMap<K, V> create(MVStore store, Map<String, Object> config) {
             DataType<K> keyType = getKeyType();
             if (keyType == null) {
                 String keyTypeKey = (String) config.remove("key");
                 if (keyTypeKey != null) {
-                    keyType = (DataType<K>)typeRegistry.get(keyTypeKey);
+                    keyType = (DataType<K>) typeRegistry.get(keyTypeKey);
                     if (keyType == null) {
                         throw DataUtils.newMVStoreException(DataUtils.ERROR_UNKNOWN_DATA_TYPE,
-                                "Data type with hash {0} can not be found", keyTypeKey);
+                        "Data type with hash {0} can not be found", keyTypeKey);
                     }
                     setKeyType(keyType);
                 }
@@ -888,10 +888,10 @@ public class TransactionStore {
             if (valueType == null) {
                 String valueTypeKey = (String) config.remove("val");
                 if (valueTypeKey != null) {
-                    valueType = (DataType<V>)typeRegistry.get(valueTypeKey);
+                    valueType = (DataType<V>) typeRegistry.get(valueTypeKey);
                     if (valueType == null) {
                         throw DataUtils.newMVStoreException(DataUtils.ERROR_UNKNOWN_DATA_TYPE,
-                                "Data type with hash {0} can not be found", valueTypeKey);
+                        "Data type with hash {0} can not be found", valueTypeKey);
                     }
                     setValueType(valueType);
                 }
@@ -904,7 +904,7 @@ public class TransactionStore {
                 registerDataType(getKeyType());
             }
             if (getValueType() == null) {
-                setValueType((DataType<? super V>) new VersionedValueType<V,Object>(defaultDataType));
+                setValueType((DataType<? super V>) new VersionedValueType<V, Object>(defaultDataType));
                 registerDataType(getValueType());
             }
 
@@ -916,21 +916,21 @@ public class TransactionStore {
 
         @Override
         @SuppressWarnings("unchecked")
-        protected MVMap<K,V> create(Map<String,Object> config) {
+        protected MVMap<K, V> create(Map<String, Object> config) {
             if ("rtree".equals(config.get("type"))) {
                 MVMap<K, V> map = (MVMap<K, V>) new MVRTreeMap<>(config, (SpatialDataType) getKeyType(),
-                        getValueType());
+                getValueType());
                 return map;
             }
             return new TMVMap<>(config, getKeyType(), getValueType());
         }
 
-        private static final class TMVMap<K,V> extends MVMap<K,V> {
+        private static final class TMVMap<K, V> extends MVMap<K, V> {
             private final String type;
 
             TMVMap(Map<String, Object> config, DataType<K> keyType, DataType<V> valueType) {
                 super(config, keyType, valueType);
-                type = (String)config.get("type");
+                type = (String) config.get("type");
             }
 
             private TMVMap(MVMap<K, V> source) {

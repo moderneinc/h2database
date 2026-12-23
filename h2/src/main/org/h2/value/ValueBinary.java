@@ -70,7 +70,7 @@ public final class ValueBinary extends ValueBytesBase {
         if ((sqlFlags & NO_CASTS) == 0) {
             int length = value.length;
             return super.getSQL(builder.append("CAST("), sqlFlags).append(" AS BINARY(")
-                    .append(length > 0 ? length : 1).append("))");
+            .append(length > 0 ? length : 1).append("))");
         }
         return super.getSQL(builder, sqlFlags);
     }

@@ -21,42 +21,42 @@ public final class Bits {
      * were a int[] array on big-endian system.
      */
     public static final VarHandle INT_VH_BE = MethodHandles.byteArrayViewVarHandle(int[].class, //
-            ByteOrder.BIG_ENDIAN);
+    ByteOrder.BIG_ENDIAN);
 
     /**
      * VarHandle giving access to elements of a byte[] array viewed as if it
      * were a int[] array on little-endian system.
      */
     public static final VarHandle INT_VH_LE = MethodHandles.byteArrayViewVarHandle(int[].class,
-            ByteOrder.LITTLE_ENDIAN);
+    ByteOrder.LITTLE_ENDIAN);
 
     /**
      * VarHandle giving access to elements of a byte[] array viewed as if it
      * were a long[] array on big-endian system.
      */
     public static final VarHandle LONG_VH_BE = MethodHandles.byteArrayViewVarHandle(long[].class, //
-            ByteOrder.BIG_ENDIAN);
+    ByteOrder.BIG_ENDIAN);
 
     /**
      * VarHandle giving access to elements of a byte[] array viewed as if it
      * were a long[] array on little-endian system.
      */
     public static final VarHandle LONG_VH_LE = MethodHandles.byteArrayViewVarHandle(long[].class,
-            ByteOrder.LITTLE_ENDIAN);
+    ByteOrder.LITTLE_ENDIAN);
 
     /**
      * VarHandle giving access to elements of a byte[] array viewed as if it
      * were a double[] array on big-endian system.
      */
     public static final VarHandle DOUBLE_VH_BE = MethodHandles.byteArrayViewVarHandle(double[].class,
-            ByteOrder.BIG_ENDIAN);
+    ByteOrder.BIG_ENDIAN);
 
     /**
      * VarHandle giving access to elements of a byte[] array viewed as if it
      * were a double[] array on little-endian system.
      */
     public static final VarHandle DOUBLE_VH_LE = MethodHandles.byteArrayViewVarHandle(double[].class,
-            ByteOrder.LITTLE_ENDIAN);
+    ByteOrder.LITTLE_ENDIAN);
 
     /**
      * Converts UUID value to byte array in big-endian order.

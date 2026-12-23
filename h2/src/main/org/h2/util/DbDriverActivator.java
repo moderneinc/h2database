@@ -16,7 +16,7 @@ import org.osgi.framework.BundleContext;
 public class DbDriverActivator implements BundleActivator {
 
     private static final String DATASOURCE_FACTORY_CLASS =
-            "org.osgi.service.jdbc.DataSourceFactory";
+    "org.osgi.service.jdbc.DataSourceFactory";
 
     /**
      * Start the bundle. If the 'org.osgi.service.jdbc.DataSourceFactory' class

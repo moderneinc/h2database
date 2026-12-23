@@ -136,52 +136,52 @@ public class TestPreparedStatement extends TestDb {
         assertTrue(conn == conn.unwrap(Object.class));
         assertTrue(conn == conn.unwrap(Connection.class));
         assertThrows(ErrorCode.INVALID_VALUE_2, conn).
-                unwrap(String.class);
+        unwrap(String.class);
     }
 
     @SuppressWarnings("deprecation")
     private void testUnsupportedOperations(Connection conn) throws Exception {
         PreparedStatement prep = conn.prepareStatement("select ? from dual");
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            addBatch("select 1");
+        addBatch("select 1");
 
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            executeUpdate("create table test(id int)");
+        executeUpdate("create table test(id int)");
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            executeUpdate("create table test(id int)", new int[0]);
+        executeUpdate("create table test(id int)", new int[0]);
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            executeUpdate("create table test(id int)", new String[0]);
+        executeUpdate("create table test(id int)", new String[0]);
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            executeUpdate("create table test(id int)", Statement.RETURN_GENERATED_KEYS);
+        executeUpdate("create table test(id int)", Statement.RETURN_GENERATED_KEYS);
 
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            execute("create table test(id int)");
+        execute("create table test(id int)");
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            execute("create table test(id int)", new int[0]);
+        execute("create table test(id int)", new int[0]);
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            execute("create table test(id int)", new String[0]);
+        execute("create table test(id int)", new String[0]);
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            execute("create table test(id int)", Statement.RETURN_GENERATED_KEYS);
+        execute("create table test(id int)", Statement.RETURN_GENERATED_KEYS);
 
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_PREPARED_STATEMENT, prep).
-            executeQuery("select * from dual");
+        executeQuery("select * from dual");
 
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, prep).
-            setURL(1, new URL("http://www.acme.com"));
+        setURL(1, new URL("http://www.acme.com"));
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, prep).
-            setRowId(1, (RowId) null);
+        setRowId(1, (RowId) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, prep).
-            setUnicodeStream(1, (InputStream) null, 0);
+        setUnicodeStream(1, (InputStream) null, 0);
 
         ParameterMetaData meta = prep.getParameterMetaData();
         assertTrue(meta.toString(), meta.toString().endsWith("parameterCount=1"));
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, conn).
-                createStruct("Integer", new Object[0]);
+        createStruct("Integer", new Object[0]);
     }
 
     private static void testChangeType(Connection conn) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "select (? || ? || ?) from dual");
+        "select (? || ? || ?) from dual");
         prep.setString(1, "a");
         prep.setString(2, "b");
         prep.setString(3, "c");
@@ -237,7 +237,7 @@ public class TestPreparedStatement extends TestDb {
 
     private void testExecuteUpdateCall(Connection conn) throws SQLException {
         assertThrows(ErrorCode.DATA_CONVERSION_ERROR_1, conn.createStatement()).
-                executeUpdate("CALL HASH('SHA256', STRINGTOUTF8('Password'), 1000)");
+        executeUpdate("CALL HASH('SHA256', STRINGTOUTF8('Password'), 1000)");
     }
 
     private void testPrepareExecute(Connection conn) throws SQLException {
@@ -253,7 +253,7 @@ public class TestPreparedStatement extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, DATA CLOB)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         for (int i = 0; i < 5; i++) {
             prep.setInt(1, i);
             if (i % 2 == 0) {
@@ -293,7 +293,7 @@ public class TestPreparedStatement extends TestDb {
 
     private void testExecuteErrorTwice(Connection conn) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "CREATE TABLE BAD AS SELECT A");
+        "CREATE TABLE BAD AS SELECT A");
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, prep).execute();
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, prep).execute();
     }
@@ -305,9 +305,9 @@ public class TestPreparedStatement extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(1)");
         stat.execute("INSERT INTO TEST VALUES(2)");
         prep = conn.prepareStatement("select FIELD FROM "
-                + "(select FIELD FROM (SELECT FIELD  FROM TEST "
-                + "WHERE FIELD = ?) AS T2 "
-                + "WHERE T2.FIELD = ?) AS T3 WHERE T3.FIELD = ?");
+        + "(select FIELD FROM (SELECT FIELD  FROM TEST "
+        + "WHERE FIELD = ?) AS T2 "
+        + "WHERE T2.FIELD = ?) AS T3 WHERE T3.FIELD = ?");
         prep.setInt(1, 1);
         prep.setInt(2, 1);
         prep.setInt(3, 1);
@@ -330,7 +330,7 @@ public class TestPreparedStatement extends TestDb {
 
         stat.execute("CREATE TABLE TEST(ID INT, H VARBINARY)");
         prep = conn.prepareStatement("INSERT INTO TEST " +
-                "VALUES(?, HASH('SHA256', STRINGTOUTF8(?), 5))");
+        "VALUES(?, HASH('SHA256', STRINGTOUTF8(?), 5))");
         prep.setInt(1, 1);
         prep.setString(2, "One");
         prep.execute();
@@ -350,7 +350,7 @@ public class TestPreparedStatement extends TestDb {
         ResultSet rs;
 
         prep = conn.prepareStatement("SELECT COUNT(*) " +
-                "FROM DUAL WHERE ? IS NULL");
+        "FROM DUAL WHERE ? IS NULL");
         prep.setString(1, null);
         prep.executeQuery();
         stat.execute("CREATE TABLE TEST(ID INT)");
@@ -364,7 +364,7 @@ public class TestPreparedStatement extends TestDb {
 
         stat.execute("CREATE TABLE t1 (c1 INT, c2 VARCHAR(10))");
         stat.execute("INSERT INTO t1 SELECT X, CONCAT('Test', X)  " +
-                "FROM SYSTEM_RANGE(1, 5);");
+        "FROM SYSTEM_RANGE(1, 5);");
         prep = conn.prepareStatement("SELECT c1, c2 FROM t1 WHERE c1 = ?");
         prep.setInt(1, 1);
         prep.executeQuery();
@@ -383,7 +383,7 @@ public class TestPreparedStatement extends TestDb {
 
     private void testMaxRowsChange(Connection conn) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT * FROM SYSTEM_RANGE(1, 100)");
+        "SELECT * FROM SYSTEM_RANGE(1, 100)");
         ResultSet rs;
         for (int j = 1; j < 20; j++) {
             prep.setMaxRows(j);
@@ -397,9 +397,9 @@ public class TestPreparedStatement extends TestDb {
 
     private void testUnknownDataType(Connection conn) throws SQLException {
         assertThrows(ErrorCode.UNKNOWN_DATA_TYPE_1, conn).
-            prepareStatement("SELECT * FROM (SELECT ? FROM DUAL)");
+        prepareStatement("SELECT * FROM (SELECT ? FROM DUAL)");
         assertThrows(ErrorCode.UNKNOWN_DATA_TYPE_1, conn).
-            prepareStatement("VALUES BITAND(?, ?)");
+        prepareStatement("VALUES BITAND(?, ?)");
         PreparedStatement prep = conn.prepareStatement("SELECT -?");
         prep.setInt(1, 1);
         execute(prep);
@@ -411,10 +411,10 @@ public class TestPreparedStatement extends TestDb {
 
     private void testCancelReuse(Connection conn) throws Exception {
         conn.createStatement().execute(
-                "CREATE ALIAS SLEEP FOR 'java.lang.Thread.sleep(long)'");
+        "CREATE ALIAS SLEEP FOR 'java.lang.Thread.sleep(long)'");
         // sleep for 10 seconds
         final PreparedStatement prep = conn.prepareStatement(
-                "SELECT SLEEP(?) FROM SYSTEM_RANGE(1, 10000) LIMIT ?");
+        "SELECT SLEEP(?) FROM SYSTEM_RANGE(1, 10000) LIMIT ?");
         prep.setInt(1, 1);
         prep.setInt(2, 10000);
         Task t = new Task() {
@@ -442,16 +442,16 @@ public class TestPreparedStatement extends TestDb {
         stat.executeUpdate("create table test(tm timestamp)");
         stat.executeUpdate("insert into test values(current_timestamp)");
         PreparedStatement prep = conn.prepareStatement(
-                "update test set tm = coalesce(?,tm)");
+        "update test set tm = coalesce(?,tm)");
         prep.setTimestamp(1, new Timestamp(System.currentTimeMillis()));
         prep.executeUpdate();
         stat.executeUpdate("drop table test");
     }
 
     private void testPreparedStatementMetaData(Connection conn)
-            throws SQLException {
+    throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "select * from table(x int = ?, name varchar = ?)");
+        "select * from table(x int = ?, name varchar = ?)");
         ResultSetMetaData meta = prep.getMetaData();
         assertEquals(2, meta.getColumnCount());
         assertEquals("INTEGER", meta.getColumnTypeName(1));
@@ -468,7 +468,7 @@ public class TestPreparedStatement extends TestDb {
 
     private void testArray(Connection conn) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "select * from table(x int = ?) order by x");
+        "select * from table(x int = ?) order by x");
         prep.setObject(1, new Object[] { new BigDecimal("1"), "2" });
         ResultSet rs = prep.executeQuery();
         rs.next();
@@ -482,18 +482,18 @@ public class TestPreparedStatement extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE test_enum(size ENUM('small', 'medium', 'large'))");
 
-        String[] badSizes = new String[]{"green", "smol", "0"};
+        String[] badSizes = new String[] { "green", "smol", "0" };
         for (int i = 0; i < badSizes.length; i++) {
             PreparedStatement prep = conn.prepareStatement(
-                    "INSERT INTO test_enum VALUES(?)");
+            "INSERT INTO test_enum VALUES(?)");
             prep.setObject(1, badSizes[i]);
             assertThrows(ErrorCode.ENUM_VALUE_NOT_PERMITTED, prep).execute();
         }
 
-        String[] goodSizes = new String[]{"small", "medium", "large"};
+        String[] goodSizes = new String[] { "small", "medium", "large" };
         for (int i = 0; i < goodSizes.length; i++) {
             PreparedStatement prep = conn.prepareStatement(
-                    "INSERT INTO test_enum VALUES(?)");
+            "INSERT INTO test_enum VALUES(?)");
             prep.setObject(1, goodSizes[i]);
             prep.execute();
             ResultSet rs = stat.executeQuery("SELECT * FROM test_enum");
@@ -535,7 +535,7 @@ public class TestPreparedStatement extends TestDb {
         stat.execute("create table test_uuid(id uuid primary key)");
         UUID uuid = new UUID(-2, -1);
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test_uuid values(?)");
+        "insert into test_uuid values(?)");
         prep.setObject(1, uuid);
         prep.execute();
         ResultSet rs = stat.executeQuery("select * from test_uuid");
@@ -572,7 +572,7 @@ public class TestPreparedStatement extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(C CHAR(1))");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?)");
+        "INSERT INTO TEST VALUES(?)");
         prep.setObject(1, 'x');
         prep.execute();
         stat.execute("DROP TABLE TEST");
@@ -587,7 +587,7 @@ public class TestPreparedStatement extends TestDb {
         prep.setObject(3, 103, Types.JAVA_OBJECT);
         prep.execute();
         PreparedStatement p2 = conn.prepareStatement(
-                "SELECT * FROM TEST ORDER BY ID");
+        "SELECT * FROM TEST ORDER BY ID");
         ResultSet rs = p2.executeQuery();
         rs.next();
         Object o = rs.getObject(2);
@@ -631,25 +631,25 @@ public class TestPreparedStatement extends TestDb {
     }
 
     private static void testSetObject2SetObjectType(PreparedStatement prep, int method, Object value)
-            throws SQLException {
+    throws SQLException {
         switch (method) {
-        case 1:
-            prep.setObject(1, value);
-            break;
-        case 2:
-            prep.setObject(1, value, Types.INTEGER);
-            break;
-        case 3:
-            prep.setObject(1, value, JDBCType.INTEGER);
-            break;
-        case 4:
-            prep.setObject(1, value, Types.INTEGER, 0);
-            break;
-        case 5:
-            prep.setObject(1, value, JDBCType.INTEGER, 0);
-            break;
-        case 6:
-            prep.setObject(1, value, H2Type.INTEGER, 0);
+            case 1:
+                prep.setObject(1, value);
+                break;
+            case 2:
+                prep.setObject(1, value, Types.INTEGER);
+                break;
+            case 3:
+                prep.setObject(1, value, JDBCType.INTEGER);
+                break;
+            case 4:
+                prep.setObject(1, value, Types.INTEGER, 0);
+                break;
+            case 5:
+                prep.setObject(1, value, JDBCType.INTEGER, 0);
+                break;
+            case 6:
+                prep.setObject(1, value, H2Type.INTEGER, 0);
         }
     }
 
@@ -892,12 +892,12 @@ public class TestPreparedStatement extends TestDb {
     }
 
     private void testPeriod8(PreparedStatement prep, int years, int months, String expectedString)
-            throws SQLException {
+    throws SQLException {
         testPeriod8(prep, years, months, expectedString, years, months);
     }
 
     private void testPeriod8(PreparedStatement prep, int years, int months, String expectedString, int expYears,
-            int expMonths) throws SQLException {
+    int expMonths) throws SQLException {
         Period period = Period.of(years, months, 0);
         Period expectedPeriod = Period.of(expYears, expMonths, 0);
         prep.setObject(1, period);
@@ -948,9 +948,9 @@ public class TestPreparedStatement extends TestDb {
         s.executeUpdate("INSERT INTO TEST(ID, FLAG) VALUES(0, FALSE)");
         s.executeUpdate("INSERT INTO TEST(ID, FLAG) VALUES(1, FALSE)");
         PreparedStatement u = conn.prepareStatement(
-                "SELECT ID, FLAG FROM TEST ORDER BY ID");
+        "SELECT ID, FLAG FROM TEST ORDER BY ID");
         PreparedStatement p = conn.prepareStatement(
-                "UPDATE TEST SET FLAG=true WHERE ID=(SELECT ?)");
+        "UPDATE TEST SET FLAG=true WHERE ID=(SELECT ?)");
         p.clearParameters();
         p.setLong(1, 0);
         assertEquals(1, p.executeUpdate());
@@ -966,7 +966,7 @@ public class TestPreparedStatement extends TestDb {
         assertTrue(rs.getBoolean(2));
 
         p = conn.prepareStatement("SELECT * FROM TEST " +
-                "WHERE EXISTS(SELECT * FROM TEST WHERE ID=?)");
+        "WHERE EXISTS(SELECT * FROM TEST WHERE ID=?)");
         p.setInt(1, -1);
         rs = p.executeQuery();
         assertFalse(rs.next());
@@ -996,11 +996,11 @@ public class TestPreparedStatement extends TestDb {
 
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST3(ID INT, " +
-                "NAME VARCHAR(255), DATA1 DECIMAL(10,2), DATA2 NUMERIC(10,2))");
+        "NAME VARCHAR(255), DATA1 DECIMAL(10,2), DATA2 NUMERIC(10,2))");
         PreparedStatement prep1 = conn.prepareStatement(
-                "UPDATE TEST3 SET ID=?, NAME=?, DATA1=?, DATA2=?");
+        "UPDATE TEST3 SET ID=?, NAME=?, DATA1=?, DATA2=?");
         PreparedStatement prep2 = conn.prepareStatement(
-                "INSERT INTO TEST3 VALUES(?, ?, ?, ?)");
+        "INSERT INTO TEST3 VALUES(?, ?, ?, ?)");
         checkParameter(prep1, 1, "java.lang.Integer", 4, "INTEGER", 32, 0);
         checkParameter(prep1, 2, "java.lang.String", 12, "CHARACTER VARYING", 255, 0);
         checkParameter(prep1, 3, "java.math.BigDecimal", Types.DECIMAL, "DECIMAL", 10, 2);
@@ -1010,7 +1010,7 @@ public class TestPreparedStatement extends TestDb {
         checkParameter(prep2, 3, "java.math.BigDecimal", Types.DECIMAL, "DECIMAL", 10, 2);
         checkParameter(prep2, 4, "java.math.BigDecimal", Types.NUMERIC, "NUMERIC", 10, 2);
         PreparedStatement prep3 = conn.prepareStatement(
-                "SELECT * FROM TEST3 WHERE ID=? AND NAME LIKE ? AND ?>DATA1 AND ?>DATA2");
+        "SELECT * FROM TEST3 WHERE ID=? AND NAME LIKE ? AND ?>DATA1 AND ?>DATA2");
         checkParameter(prep3, 1, "java.lang.Integer", 4, "INTEGER", 32, 0);
         checkParameter(prep3, 2, "java.lang.String", 12, "CHARACTER VARYING", 0, 0);
         checkParameter(prep3, 3, "java.math.BigDecimal", Types.DECIMAL, "DECIMAL", 10, 2);
@@ -1019,8 +1019,8 @@ public class TestPreparedStatement extends TestDb {
     }
 
     private void checkParameter(PreparedStatement prep, int index,
-            String className, int type, String typeName, int precision,
-            int scale) throws SQLException {
+    String className, int type, String typeName, int precision,
+    int scale) throws SQLException {
         ParameterMetaData meta = prep.getParameterMetaData();
         assertEquals(className, meta.getParameterClassName(index));
         assertEquals(type, meta.getParameterType(index));
@@ -1038,10 +1038,10 @@ public class TestPreparedStatement extends TestDb {
         PreparedStatement prep, prepExe;
 
         prep = conn.prepareStatement(
-                "EXPLAIN SELECT * FROM TEST WHERE NAME LIKE ?");
+        "EXPLAIN SELECT * FROM TEST WHERE NAME LIKE ?");
         assertEquals(1, prep.getParameterMetaData().getParameterCount());
         prepExe = conn.prepareStatement(
-                "SELECT * FROM TEST WHERE NAME LIKE ?");
+        "SELECT * FROM TEST WHERE NAME LIKE ?");
         prep.setString(1, "%orld");
         prepExe.setString(1, "%orld");
         ResultSet rs = prep.executeQuery();
@@ -1074,7 +1074,7 @@ public class TestPreparedStatement extends TestDb {
         PreparedStatement prep;
         ResultSet rs;
         prep = conn.prepareStatement("EXPLAIN SELECT COUNT(*) FROM TEST " +
-                "WHERE CASEWHEN(ID=1, ID, ID)=? GROUP BY ID");
+        "WHERE CASEWHEN(ID=1, ID, ID)=? GROUP BY ID");
         prep.setInt(1, 1);
         rs = prep.executeQuery();
         rs.next();
@@ -1082,8 +1082,8 @@ public class TestPreparedStatement extends TestDb {
         trace(plan);
         rs.close();
         prep = conn.prepareStatement("EXPLAIN SELECT COUNT(*) FROM TEST " +
-                "WHERE CASE ID WHEN 1 THEN ID WHEN 2 THEN ID " +
-                "ELSE ID END=? GROUP BY ID");
+        "WHERE CASE ID WHEN 1 THEN ID WHEN 2 THEN ID " +
+        "ELSE ID END=? GROUP BY ID");
         prep.setInt(1, 1);
         rs = prep.executeQuery();
         rs.next();
@@ -1091,7 +1091,7 @@ public class TestPreparedStatement extends TestDb {
         trace(plan);
 
         prep = conn.prepareStatement("SELECT COUNT(*) FROM TEST " +
-                "WHERE CASEWHEN(ID=1, ID, ID)=? GROUP BY ID");
+        "WHERE CASEWHEN(ID=1, ID, ID)=? GROUP BY ID");
         prep.setInt(1, 1);
         rs = prep.executeQuery();
         assertTrue(rs.next());
@@ -1099,8 +1099,8 @@ public class TestPreparedStatement extends TestDb {
         assertFalse(rs.next());
 
         prep = conn.prepareStatement("SELECT COUNT(*) FROM TEST " +
-                "WHERE CASE ID WHEN 1 THEN ID WHEN 2 THEN ID " +
-                "ELSE ID END=? GROUP BY ID");
+        "WHERE CASE ID WHEN 1 THEN ID WHEN 2 THEN ID " +
+        "ELSE ID END=? GROUP BY ID");
         prep.setInt(1, 1);
         rs = prep.executeQuery();
         assertTrue(rs.next());
@@ -1112,9 +1112,9 @@ public class TestPreparedStatement extends TestDb {
         rs = prep.executeQuery();
         assertFalse(rs.next());
         assertThrows(ErrorCode.UNKNOWN_DATA_TYPE_1, conn).
-                prepareStatement("select ? from dual union select ? from dual");
+        prepareStatement("select ? from dual union select ? from dual");
         prep = conn.prepareStatement("select cast(? as varchar) " +
-                "from dual union select ? from dual");
+        "from dual union select ? from dual");
         assertEquals(2, prep.getParameterMetaData().getParameterCount());
         prep.setString(1, "a");
         prep.setString(2, "a");
@@ -1132,7 +1132,7 @@ public class TestPreparedStatement extends TestDb {
         stat.execute("CREATE TABLE TEST(ID INT)");
         stat.execute("INSERT INTO TEST VALUES(1),(2),(3)");
         PreparedStatement prep = conn.prepareStatement("select x.id, ? from "
-                + "(select * from test where id in(?, ?)) x where x.id*2 <>  ?");
+        + "(select * from test where id in(?, ?)) x where x.id*2 <>  ?");
         assertEquals(4, prep.getParameterMetaData().getParameterCount());
         prep.setInt(1, 0);
         prep.setInt(2, 1);
@@ -1148,27 +1148,27 @@ public class TestPreparedStatement extends TestDb {
 
     private void testDataTypes(Connection conn) throws SQLException {
         conn.createStatement(ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_READ_ONLY);
+        ResultSet.CONCUR_READ_ONLY);
         conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         Statement stat = conn.createStatement();
         PreparedStatement prep;
         ResultSet rs;
         trace("Create tables");
         stat.execute("CREATE TABLE T_INT" +
-                "(ID INT PRIMARY KEY,V INT)");
+        "(ID INT PRIMARY KEY,V INT)");
         stat.execute("CREATE TABLE T_VARCHAR" +
-                "(ID INT PRIMARY KEY,V VARCHAR(255))");
+        "(ID INT PRIMARY KEY,V VARCHAR(255))");
         stat.execute("CREATE TABLE T_DECIMAL_0" +
-                "(ID INT PRIMARY KEY,V DECIMAL(30,0))");
+        "(ID INT PRIMARY KEY,V DECIMAL(30,0))");
         stat.execute("CREATE TABLE T_DECIMAL_10" +
-                "(ID INT PRIMARY KEY,V DECIMAL(20,10))");
+        "(ID INT PRIMARY KEY,V DECIMAL(20,10))");
         stat.execute("CREATE TABLE T_DATETIME" +
-                "(ID INT PRIMARY KEY,V DATETIME)");
+        "(ID INT PRIMARY KEY,V DATETIME)");
         stat.execute("CREATE TABLE T_BIGINT" +
-                "(ID INT PRIMARY KEY,V DECIMAL(30,0))");
+        "(ID INT PRIMARY KEY,V DECIMAL(30,0))");
         prep = conn.prepareStatement("INSERT INTO T_INT VALUES(?,?)",
-                ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
         prep.setInt(1, 1);
         prep.setInt(2, 0);
         prep.executeUpdate();
@@ -1233,12 +1233,12 @@ public class TestPreparedStatement extends TestDb {
         assertTrue(stat.execute("SELECT * FROM T_INT ORDER BY ID"));
         rs = stat.getResultSet();
         assertResultSetOrdered(rs, new String[][] { { "1", "0" },
-                { "2", "-1" }, { "3", "3" }, { "4", null }, { "5", "0" },
-                { "6", "-1" }, { "7", "3" }, { "8", null }, { "9", "-4" },
-                { "10", "5" }, { "11", null }, { "12", "1" }, { "13", "0" },
-                { "14", "-20" }, { "15", "100" }, { "16", "30000" },
-                { "17", "-30000" }, { "18", "" + Integer.MAX_VALUE },
-                { "19", "" + Integer.MIN_VALUE }, });
+        { "2", "-1" }, { "3", "3" }, { "4", null }, { "5", "0" },
+        { "6", "-1" }, { "7", "3" }, { "8", null }, { "9", "-4" },
+        { "10", "5" }, { "11", null }, { "12", "1" }, { "13", "0" },
+        { "14", "-20" }, { "15", "100" }, { "16", "30000" },
+        { "17", "-30000" }, { "18", "" + Integer.MAX_VALUE },
+        { "19", "" + Integer.MIN_VALUE } , });
 
         prep = conn.prepareStatement("INSERT INTO T_DECIMAL_0 VALUES(?,?)");
         prep.setInt(1, 1);
@@ -1262,7 +1262,7 @@ public class TestPreparedStatement extends TestDb {
 
         rs = stat.executeQuery("SELECT V FROM T_DECIMAL_0 ORDER BY ID");
         checkBigDecimal(rs, new String[] { "" + Long.MAX_VALUE,
-                "" + Long.MIN_VALUE, "10", "-20", "30", "-40" });
+        "" + Long.MIN_VALUE, "10", "-20", "30", "-40" });
         prep = conn.prepareStatement("INSERT INTO T_BIGINT VALUES(?,?)");
         prep.setInt(1, 1);
         prep.setObject(2, new BigInteger("" + Long.MAX_VALUE));
@@ -1288,7 +1288,7 @@ public class TestPreparedStatement extends TestDb {
 
         rs = stat.executeQuery("SELECT V FROM T_BIGINT ORDER BY ID");
         checkBigDecimal(rs, new String[] { "" + Long.MAX_VALUE,
-                "" + Long.MIN_VALUE, "10", "-20", "30", "-40", "-60" });
+        "" + Long.MIN_VALUE, "10", "-20", "30", "-40", "-60" });
     }
 
     private void testGetMoreResults(Connection conn) throws SQLException {
@@ -1331,7 +1331,7 @@ public class TestPreparedStatement extends TestDb {
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM TEST");
+        "SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM TEST");
         prep.setObject(1, Boolean.TRUE);
         prep.setObject(2, "Abc");
         prep.setObject(3, new BigDecimal("10.2"));
@@ -1344,9 +1344,9 @@ public class TestPreparedStatement extends TestDb {
         prep.setObject(10, Date.valueOf("2001-02-03"));
         prep.setObject(11, Time.valueOf("04:05:06"));
         prep.setObject(12, Timestamp.valueOf(
-                "2001-02-03 04:05:06.123456789"));
+        "2001-02-03 04:05:06.123456789"));
         prep.setObject(13, new java.util.Date(Date.valueOf(
-                "2001-02-03").getTime()));
+        "2001-02-03").getTime()));
         prep.setObject(14, new byte[] { 10, 20, 30 });
         prep.setObject(15, 'a', Types.JAVA_OBJECT);
         prep.setObject(16, "2001-01-02", Types.DATE);
@@ -1355,8 +1355,8 @@ public class TestPreparedStatement extends TestDb {
         prep.setObject(18, "3.725", Types.DOUBLE);
         prep.setObject(19, "23:22:21", Types.TIME);
         prep.setObject(20, new BigInteger("12345"), Types.JAVA_OBJECT);
-        prep.setArray(21, conn.createArrayOf("TINYINT", new Object[] {(byte) 1}));
-        prep.setArray(22, conn.createArrayOf("SMALLINT", new Object[] {(short) -2}));
+        prep.setArray(21, conn.createArrayOf("TINYINT", new Object[] { (byte) 1 }));
+        prep.setArray(22, conn.createArrayOf("SMALLINT", new Object[] { (short) -2 }));
         rs = prep.executeQuery();
         rs.next();
         assertTrue(rs.getObject(1).equals(Boolean.TRUE));
@@ -1369,24 +1369,24 @@ public class TestPreparedStatement extends TestDb {
         assertTrue(rs.getObject(8).equals(Float.MAX_VALUE));
         assertTrue(rs.getObject(9).equals(Double.MAX_VALUE));
         assertTrue(rs.getObject(10).equals(
-                Date.valueOf("2001-02-03")));
+        Date.valueOf("2001-02-03")));
         assertEquals("04:05:06", rs.getObject(11).toString());
         assertTrue(rs.getObject(11).equals(
-                Time.valueOf("04:05:06")));
+        Time.valueOf("04:05:06")));
         assertTrue(rs.getObject(12).equals(
-                Timestamp.valueOf("2001-02-03 04:05:06.123456789")));
+        Timestamp.valueOf("2001-02-03 04:05:06.123456789")));
         assertTrue(rs.getObject(13).equals(
-                Timestamp.valueOf("2001-02-03 00:00:00")));
+        Timestamp.valueOf("2001-02-03 00:00:00")));
         assertEquals(new byte[] { 10, 20, 30 }, (byte[]) rs.getObject(14));
         assertTrue(rs.getObject(15).equals('a'));
         assertTrue(rs.getObject(16).equals(
-                Date.valueOf("2001-01-02")));
+        Date.valueOf("2001-01-02")));
         assertTrue(rs.getObject(17) == null && rs.wasNull());
         assertTrue(rs.getObject(18).equals(3.725d));
         assertTrue(rs.getObject(19).equals(
-                Time.valueOf("23:22:21")));
+        Time.valueOf("23:22:21")));
         assertTrue(rs.getObject(20).equals(
-                new BigInteger("12345")));
+        new BigInteger("12345")));
         Object[] a = (Object[]) ((Array) rs.getObject(21)).getArray();
         assertEquals(a[0], Integer.valueOf(1));
         a = (Object[]) ((Array) rs.getObject(22)).getArray();
@@ -1520,10 +1520,10 @@ public class TestPreparedStatement extends TestDb {
         prep.clearParameters();
         prep.setInt(1, 3);
         prep.setCharacterStream(2,
-                new StringReader(ascii1), ascii1.length());
+        new StringReader(ascii1), ascii1.length());
         prep.setCharacterStream(3, null, 0);
         prep.setAsciiStream(3,
-                new ByteArrayInputStream(ascii2.getBytes()), ascii2.length());
+        new ByteArrayInputStream(ascii2.getBytes()), ascii2.length());
         prep.executeUpdate();
 
         prep.clearParameters();
@@ -1580,12 +1580,12 @@ public class TestPreparedStatement extends TestDb {
         // it works with ALLOW_LITERALS=NONE
         deleteDb("preparedStatement");
         Connection conn = getConnection(
-                "preparedStatement;ANALYZE_AUTO=100");
+        "preparedStatement;ANALYZE_AUTO=100");
         conn.createStatement().execute(
-                "SET ALLOW_LITERALS NONE");
+        "SET ALLOW_LITERALS NONE");
         conn.prepareStatement("CREATE TABLE test (id INT)").execute();
         PreparedStatement ps = conn.prepareStatement(
-                "INSERT INTO test (id) VALUES (?)");
+        "INSERT INTO test (id) VALUES (?)");
         for (int i = 0; i < 200; i++) {
             ps.setInt(1, i);
             ps.executeUpdate();
@@ -1599,12 +1599,12 @@ public class TestPreparedStatement extends TestDb {
         // it works with ALLOW_LITERALS=NONE
         deleteDb("preparedStatement");
         Connection conn = getConnection(
-                "preparedStatement;ANALYZE_AUTO=100");
+        "preparedStatement;ANALYZE_AUTO=100");
         conn.createStatement().execute(
-                "SET ALLOW_LITERALS NONE");
+        "SET ALLOW_LITERALS NONE");
         conn.prepareStatement("CREATE TABLE test (id INT)").execute();
         PreparedStatement ps = conn.prepareStatement(
-                "INSERT INTO test (id) VALUES (?1)");
+        "INSERT INTO test (id) VALUES (?1)");
 
         ps.setInt(1, 1);
         ps.executeUpdate();
@@ -1623,8 +1623,8 @@ public class TestPreparedStatement extends TestDb {
             ps.setInt(2, i * 10);
             ps.executeUpdate();
         }
-        Integer[] values = {-100, 10, 200, 3_000, 40_000, 500_000};
-        int[] expected = {1, 20, 300, 4_000};
+        Integer[] values = { -100, 10, 200, 3_000, 40_000, 500_000 };
+        int[] expected = { 1, 20, 300, 4_000 };
         // Ensure that other methods return the same results
         ps = conn.prepareStatement("SELECT ID FROM TEST WHERE V IN (SELECT * FROM TABLE(X INT=?)) ORDER BY ID");
         anyParameterCheck(ps, values, expected);
@@ -1634,10 +1634,10 @@ public class TestPreparedStatement extends TestDb {
         ps = conn.prepareStatement("SELECT ID FROM TEST WHERE V = ANY(?)");
         assertThrows(ErrorCode.PARAMETER_NOT_SET_1, ps).executeQuery();
         anyParameterCheck(ps, values, expected);
-        anyParameterCheck(ps, 300, new int[] {30});
+        anyParameterCheck(ps, 300, new int[] { 30 });
         anyParameterCheck(ps, -5, new int[0]);
         ps = conn.prepareStatement("SELECT V, CASE V WHEN = ANY(?) THEN 1 ELSE 2 END FROM"
-                + " (VALUES DATE '2000-01-01', DATE '2010-01-01') T(V) ORDER BY V");
+        + " (VALUES DATE '2000-01-01', DATE '2010-01-01') T(V) ORDER BY V");
         ps.setObject(1, new LocalDate[] { LocalDate.of(2000, 1, 1), LocalDate.of(2030, 1, 1) });
         try (ResultSet rs = ps.executeQuery()) {
             assertTrue(rs.next());
@@ -1679,17 +1679,17 @@ public class TestPreparedStatement extends TestDb {
     }
 
     private void testColumnMetaDataWithEquals(Connection conn)
-            throws SQLException {
+    throws SQLException {
         Statement stmt = conn.createStatement();
         stmt.execute("CREATE TABLE TEST( id INT, someColumn INT )");
         PreparedStatement ps = conn
-                .prepareStatement("INSERT INTO TEST VALUES(?,?)");
+        .prepareStatement("INSERT INTO TEST VALUES(?,?)");
         ps.setInt(1, 0);
         ps.setInt(2, 999);
         ps.execute();
         ps = conn.prepareStatement("SELECT * FROM TEST WHERE someColumn = ?");
         assertEquals(Types.INTEGER,
-                ps.getParameterMetaData().getParameterType(1));
+        ps.getParameterMetaData().getParameterType(1));
         stmt.execute("DROP TABLE TEST");
     }
 
@@ -1697,14 +1697,14 @@ public class TestPreparedStatement extends TestDb {
         Statement stmt = conn.createStatement();
         stmt.execute("CREATE TABLE TEST( id INT, someColumn INT )");
         PreparedStatement ps = conn
-                .prepareStatement("INSERT INTO TEST VALUES( ? , ? )");
+        .prepareStatement("INSERT INTO TEST VALUES( ? , ? )");
         ps.setInt(1, 0);
         ps.setInt(2, 999);
         ps.execute();
         ps = conn
-                .prepareStatement("SELECT * FROM TEST WHERE someColumn IN (?,?)");
+        .prepareStatement("SELECT * FROM TEST WHERE someColumn IN (?,?)");
         assertEquals(Types.INTEGER,
-                ps.getParameterMetaData().getParameterType(1));
+        ps.getParameterMetaData().getParameterType(1));
         stmt.execute("DROP TABLE TEST");
     }
 
@@ -1734,9 +1734,9 @@ public class TestPreparedStatement extends TestDb {
         }
         stmt.execute("DROP TABLE TEST");
         ps = conn.prepareStatement("CREATE TABLE A (C1 INT);" //
-                + "CREATE INDEX A_IDX ON A(C1);" //
-                + "ALTER TABLE A ADD (C2 INT);" //
-                + "CREATE TABLE B AS (SELECT C1 FROM A);");
+        + "CREATE INDEX A_IDX ON A(C1);" //
+        + "ALTER TABLE A ADD (C2 INT);" //
+        + "CREATE TABLE B AS (SELECT C1 FROM A);");
         ps.executeUpdate();
         stmt.execute("DROP TABLE A, B");
     }
@@ -1750,8 +1750,8 @@ public class TestPreparedStatement extends TestDb {
         stat.executeUpdate("INSERT INTO T2(ID1, ID2) VALUES(1, 1), (2, 2)");
 
         PreparedStatement query = conn.prepareStatement("SELECT ID2 FROM "
-                + "(SELECT * FROM T1 WHERE ID1 IN (SELECT ID1 FROM T2 WHERE ID2 = ?) AND S = ?) T1 "
-                + "JOIN T2 USING(ID1)");
+        + "(SELECT * FROM T1 WHERE ID1 IN (SELECT ID1 FROM T2 WHERE ID2 = ?) AND S = ?) T1 "
+        + "JOIN T2 USING(ID1)");
 
         query.setLong(1, 2L);
         query.setInt(2, 1);
@@ -1799,11 +1799,11 @@ public class TestPreparedStatement extends TestDb {
 
     private void testUnnestWithArrayParameter(Connection conn) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT * FROM ("
-                + "SELECT * FROM UNNEST(CAST(? AS INTEGER ARRAY)) UNION SELECT * FROM UNNEST(CAST(? AS INTEGER ARRAY))"
-                + ") ORDER BY 1");
-        prep.setObject(1, new Integer[] {1, 2, 3});
-        prep.setObject(2, new Integer[] {3, 4, 5});
+        "SELECT * FROM ("
+        + "SELECT * FROM UNNEST(CAST(? AS INTEGER ARRAY)) UNION SELECT * FROM UNNEST(CAST(? AS INTEGER ARRAY))"
+        + ") ORDER BY 1");
+        prep.setObject(1, new Integer[] { 1, 2, 3 });
+        prep.setObject(2, new Integer[] { 3, 4, 5 });
         try (ResultSet rs = prep.executeQuery()) {
             for (int i = 1; i <= 5; i++) {
                 assertTrue(rs.next());
@@ -1812,7 +1812,7 @@ public class TestPreparedStatement extends TestDb {
             assertFalse(rs.next());
         }
         prep = conn.prepareStatement(
-                "SELECT ARRAY_AGG(V) FROM UNNEST(ARRAY[CAST(? AS INTEGER), CAST(? AS INTEGER)]) T(V)");
+        "SELECT ARRAY_AGG(V) FROM UNNEST(ARRAY[CAST(? AS INTEGER), CAST(? AS INTEGER)]) T(V)");
         prep.setInt(1, 1);
         prep.setInt(2, 2);
         ResultSet rs = prep.executeQuery();

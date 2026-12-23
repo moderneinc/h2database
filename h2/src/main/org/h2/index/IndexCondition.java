@@ -88,14 +88,14 @@ public class IndexCondition {
      *            {@link Comparison}
      */
     private IndexCondition(int compareType, ExpressionColumn column, Column[] columns, Expression expression,
-            List<Expression> list, Query query) {
+    List<Expression> list, Query query) {
 
         this.compareType = compareType;
         if (column != null) {
             this.column = column.getColumn();
             this.columns = null;
             this.compoundColumns = false;
-        } else if (columns !=null) {
+        } else if (columns != null) {
             this.column = null;
             this.columns = columns;
             this.compoundColumns = true;
@@ -199,8 +199,7 @@ public class IndexCondition {
                     v = Column.convert(session, columns, v);
                     valueSet.add(v);
                 }
-            }
-            else {
+            } else {
                 Column column = getColumn();
                 for (Expression e : expressionList) {
                     Value v = e.getValue(session);
@@ -258,8 +257,7 @@ public class IndexCondition {
                 builder.append(expressionList.get(i).getSQL(sqlFlags));
             }
             return builder.append(')');
-        }
-        else {
+        } else {
             throw DbException.getInternalError("Multiple columns can only be used with compound IN lists.");
         }
     }
@@ -267,42 +265,42 @@ public class IndexCondition {
     private StringBuilder buildSql(int sqlFlags, Column column, StringBuilder builder) {
         column.getSQL(builder, sqlFlags);
         switch (compareType) {
-        case Comparison.EQUAL:
-            builder.append(" = ");
-            break;
-        case Comparison.EQUAL_NULL_SAFE:
-            builder.append(expression.isNullConstant()
-                    || column.getType().getValueType() == Value.BOOLEAN && expression.isConstant() //
-                            ? " IS "
-                            : " IS NOT DISTINCT FROM ");
-            break;
-        case Comparison.BIGGER_EQUAL:
-            builder.append(" >= ");
-            break;
-        case Comparison.BIGGER:
-            builder.append(" > ");
-            break;
-        case Comparison.SMALLER_EQUAL:
-            builder.append(" <= ");
-            break;
-        case Comparison.SMALLER:
-            builder.append(" < ");
-            break;
-        case Comparison.IN_LIST:
-            Expression.writeExpressions(builder.append(" IN("), expressionList, sqlFlags).append(')');
-            break;
-        case Comparison.IN_ARRAY:
-            return expression.getSQL(builder.append(" = ANY("), sqlFlags, Expression.AUTO_PARENTHESES).append(')');
-        case Comparison.IN_QUERY:
-            builder.append(" IN(");
-            expressionQuery.getPlanSQL(builder, sqlFlags);
-            builder.append(')');
-            break;
-        case Comparison.SPATIAL_INTERSECTS:
-            builder.append(" && ");
-            break;
-        default:
-            throw DbException.getInternalError("type=" + compareType);
+            case Comparison.EQUAL:
+                builder.append(" = ");
+                break;
+            case Comparison.EQUAL_NULL_SAFE:
+                builder.append(expression.isNullConstant()
+                || column.getType().getValueType() == Value.BOOLEAN && expression.isConstant() //
+                ? " IS "
+                : " IS NOT DISTINCT FROM ");
+                break;
+            case Comparison.BIGGER_EQUAL:
+                builder.append(" >= ");
+                break;
+            case Comparison.BIGGER:
+                builder.append(" > ");
+                break;
+            case Comparison.SMALLER_EQUAL:
+                builder.append(" <= ");
+                break;
+            case Comparison.SMALLER:
+                builder.append(" < ");
+                break;
+            case Comparison.IN_LIST:
+                Expression.writeExpressions(builder.append(" IN("), expressionList, sqlFlags).append(')');
+                break;
+            case Comparison.IN_ARRAY:
+                return expression.getSQL(builder.append(" = ANY("), sqlFlags, Expression.AUTO_PARENTHESES).append(')');
+            case Comparison.IN_QUERY:
+                builder.append(" IN(");
+                expressionQuery.getPlanSQL(builder, sqlFlags);
+                builder.append(')');
+                break;
+            case Comparison.SPATIAL_INTERSECTS:
+                builder.append(" && ");
+                break;
+            default:
+                throw DbException.getInternalError("type=" + compareType);
         }
         if (expression != null) {
             expression.getSQL(builder, sqlFlags, Expression.AUTO_PARENTHESES);
@@ -318,46 +316,45 @@ public class IndexCondition {
      */
     public int getMask(ArrayList<IndexCondition> indexConditions) {
         switch (compareType) {
-        case Comparison.FALSE:
-            return ALWAYS_FALSE;
-        case Comparison.EQUAL:
-        case Comparison.EQUAL_NULL_SAFE:
-            return EQUALITY;
-        case Comparison.IN_LIST:
-        case Comparison.IN_ARRAY:
-        case Comparison.IN_QUERY:
-            if (indexConditions.size() > 1) {
-                if (isCompoundColumns()) {
-                    Column[] columns = getColumns();
-                    for (int i = columns.length; --i >= 0; ) {
-                        if (TableType.TABLE != columns[i].getTable().getTableType()) {
-                            return 0;
+            case Comparison.FALSE:
+                return ALWAYS_FALSE;
+            case Comparison.EQUAL:
+            case Comparison.EQUAL_NULL_SAFE:
+                return EQUALITY;
+            case Comparison.IN_LIST:
+            case Comparison.IN_ARRAY:
+            case Comparison.IN_QUERY:
+                if (indexConditions.size() > 1) {
+                    if (isCompoundColumns()) {
+                        Column[] columns = getColumns();
+                        for (int i = columns.length; --i >= 0; ) {
+                            if (TableType.TABLE != columns[i].getTable().getTableType()) {
+                                return 0;
+                            }
                         }
+                    } else if (TableType.TABLE != getColumn().getTable().getTableType()) {
+                        // if combined with other conditions,
+                        // IN(..) can only be used for regular tables
+                        // test case:
+                        // create table test(a int, b int, primary key(id, name));
+                        // create unique index c on test(b, a);
+                        // insert into test values(1, 10), (2, 20);
+                        // select * from (select * from test)
+                        // where a=1 and b in(10, 20);
+                        return 0;
                     }
                 }
-                else if (TableType.TABLE != getColumn().getTable().getTableType()) {
-                    // if combined with other conditions,
-                    // IN(..) can only be used for regular tables
-                    // test case:
-                    // create table test(a int, b int, primary key(id, name));
-                    // create unique index c on test(b, a);
-                    // insert into test values(1, 10), (2, 20);
-                    // select * from (select * from test)
-                    // where a=1 and b in(10, 20);
-                    return 0;
-                }
-            }
-            return EQUALITY;
-        case Comparison.BIGGER_EQUAL:
-        case Comparison.BIGGER:
-            return START;
-        case Comparison.SMALLER_EQUAL:
-        case Comparison.SMALLER:
-            return END;
-        case Comparison.SPATIAL_INTERSECTS:
-            return SPATIAL_INTERSECTS;
-        default:
-            throw DbException.getInternalError("type=" + compareType);
+                return EQUALITY;
+            case Comparison.BIGGER_EQUAL:
+            case Comparison.BIGGER:
+                return START;
+            case Comparison.SMALLER_EQUAL:
+            case Comparison.SMALLER:
+                return END;
+            case Comparison.SPATIAL_INTERSECTS:
+                return SPATIAL_INTERSECTS;
+            default:
+                throw DbException.getInternalError("type=" + compareType);
         }
     }
 
@@ -378,13 +375,13 @@ public class IndexCondition {
      */
     public boolean isStart() {
         switch (compareType) {
-        case Comparison.EQUAL:
-        case Comparison.EQUAL_NULL_SAFE:
-        case Comparison.BIGGER_EQUAL:
-        case Comparison.BIGGER:
-            return true;
-        default:
-            return false;
+            case Comparison.EQUAL:
+            case Comparison.EQUAL_NULL_SAFE:
+            case Comparison.BIGGER_EQUAL:
+            case Comparison.BIGGER:
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -396,13 +393,13 @@ public class IndexCondition {
      */
     public boolean isEnd() {
         switch (compareType) {
-        case Comparison.EQUAL:
-        case Comparison.EQUAL_NULL_SAFE:
-        case Comparison.SMALLER_EQUAL:
-        case Comparison.SMALLER:
-            return true;
-        default:
-            return false;
+            case Comparison.EQUAL:
+            case Comparison.EQUAL_NULL_SAFE:
+            case Comparison.SMALLER_EQUAL:
+            case Comparison.SMALLER:
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -414,10 +411,10 @@ public class IndexCondition {
      */
     public boolean isSpatialIntersects() {
         switch (compareType) {
-        case Comparison.SPATIAL_INTERSECTS:
-            return true;
-        default:
-            return false;
+            case Comparison.SPATIAL_INTERSECTS:
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -495,7 +492,7 @@ public class IndexCondition {
     public boolean isEvaluatable() {
         if (expression != null) {
             return expression
-                    .isEverything(ExpressionVisitor.EVALUATABLE_VISITOR);
+            .isEverything(ExpressionVisitor.EVALUATABLE_VISITOR);
         }
         if (expressionList != null) {
             for (Expression e : expressionList) {
@@ -506,7 +503,7 @@ public class IndexCondition {
             return true;
         }
         return expressionQuery
-                .isEverything(ExpressionVisitor.EVALUATABLE_VISITOR);
+        .isEverything(ExpressionVisitor.EVALUATABLE_VISITOR);
     }
 
     /**
@@ -547,12 +544,12 @@ public class IndexCondition {
         }
 
         Column[] newColumns = new Column[length];
-        for(int i = 0; i < length; i++) {
+        for (int i = 0; i < length; i++) {
             newColumns[i] = columns[newOrder[i]];
         }
 
         List<Expression> newList = new ArrayList<>(length);
-        for (Expression expression: expressionList) {
+        for (Expression expression : expressionList) {
             if (expression instanceof ValueExpression) {
                 ValueExpression valueExpression = (ValueExpression) expression;
                 ValueRow currentRow = (ValueRow) valueExpression.getValue(null);
@@ -562,8 +559,7 @@ public class IndexCondition {
                 ExpressionList currentRow = (ExpressionList) expression;
                 ExpressionList newRow = currentRow.cloneWithOrder(newOrder);
                 newList.add(newRow);
-            }
-            else {
+            } else {
                 throw DbException.getInternalError("Unexpected expression type: " + expression.getClass());
             }
         }
@@ -582,9 +578,9 @@ public class IndexCondition {
         }
         builder.append(", compareType=");
         return compareTypeToString(builder, compareType)
-            .append(", expression=").append(expression)
-            .append(", expressionList=").append(expressionList)
-            .append(", expressionQuery=").append(expressionQuery).toString();
+        .append(", expression=").append(expression)
+        .append(", expressionList=").append(expressionList)
+        .append(", expressionQuery=").append(expressionQuery).toString();
     }
 
     private static StringBuilder compareTypeToString(StringBuilder builder, int i) {

@@ -54,7 +54,7 @@ public class TestBenchmark extends TestDb {
         String fileName = "nioMemFS:/" + getTestName();
         FileUtils.delete(fileName);
         MVStore store = new MVStore.Builder().cacheSize(16).
-                fileName(fileName).open();
+        fileName(fileName).open();
         MVMap<Integer, byte[]> map = store.openMap("test");
         byte[] data = new byte[1024];
         int count = 1000000;
@@ -71,11 +71,11 @@ public class TestBenchmark extends TestDb {
     }
 
     private void testConcurrency(String fileName,
-            int concurrency, final int count) throws Exception {
+    int concurrency, final int count) throws Exception {
         Thread.sleep(1000);
-            final MVStore store = new MVStore.Builder().cacheSize(256).
-                    cacheConcurrency(concurrency).
-                    fileName(fileName).open();
+        final MVStore store = new MVStore.Builder().cacheSize(256).
+        cacheConcurrency(concurrency).
+        fileName(fileName).open();
         int threadCount = 128;
         final CountDownLatch wait = new CountDownLatch(1);
         final AtomicInteger counter = new AtomicInteger();
@@ -114,7 +114,7 @@ public class TestBenchmark extends TestDb {
         }
         // System.out.println(prof.getTop(5));
         String msg = "concurrency " + concurrency +
-                " threads " + threadCount + " requests: " + counter;
+        " threads " + threadCount + " requests: " + counter;
         System.out.println(msg);
         trace(msg);
         store.close();
@@ -142,7 +142,7 @@ public class TestBenchmark extends TestDb {
         stat.execute("create table test(id bigint primary key, data bigint)");
         conn.setAutoCommit(false);
         PreparedStatement prep = conn
-                .prepareStatement("insert into test values(?, ?)");
+        .prepareStatement("insert into test values(?, ?)");
 
 //        int rowCount = 10000000;
         int rowCount = 1000000;
@@ -165,7 +165,7 @@ public class TestBenchmark extends TestDb {
         // System.out.println(prof.getTop(5));
 
         System.out.println(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start) + " "
-                + (mvStore ? "mvstore" : "default"));
+        + (mvStore ? "mvstore" : "default"));
         conn.createStatement().execute("shutdown compact");
         conn.close();
         for (String f : FileLister.getDatabaseFiles(getBaseDir(), "mvstore", true)) {
@@ -188,7 +188,7 @@ public class TestBenchmark extends TestDb {
         stat.execute("create table test(id bigint primary key, data blob)");
         conn.setAutoCommit(false);
         PreparedStatement prep = conn
-                .prepareStatement("insert into test values(?, ?)");
+        .prepareStatement("insert into test values(?, ?)");
         byte[] data = new byte[1024 * 1024];
 
         int rowCount = 100;
@@ -213,7 +213,7 @@ public class TestBenchmark extends TestDb {
         }
 
         System.out.println(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start) + " "
-                + (mvStore ? "mvstore" : "default"));
+        + (mvStore ? "mvstore" : "default"));
         conn.close();
     }
 
@@ -238,7 +238,7 @@ public class TestBenchmark extends TestDb {
         stat.execute("create table test(id bigint primary key, name varchar)");
         conn.setAutoCommit(false);
         PreparedStatement prep = conn
-                .prepareStatement("insert into test values(?, ?)");
+        .prepareStatement("insert into test values(?, ?)");
         String data = "Hello World";
 
         int rowCount = 100000;
@@ -261,7 +261,7 @@ public class TestBenchmark extends TestDb {
         }
 
         System.out.println(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start) + " "
-                + (mvStore ? "mvstore" : "default"));
+        + (mvStore ? "mvstore" : "default"));
         conn.createStatement().execute("shutdown compact");
         conn.close();
         for (String f : FileLister.getDatabaseFiles(getBaseDir(), "mvstore", true)) {

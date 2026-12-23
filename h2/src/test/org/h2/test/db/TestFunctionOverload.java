@@ -52,7 +52,7 @@ public class TestFunctionOverload extends TestDb {
     private void testOverloadError() throws SQLException {
         Statement stat = conn.createStatement();
         assertThrows(ErrorCode.METHODS_MUST_HAVE_DIFFERENT_PARAMETER_COUNTS_2, stat).
-                execute("create alias overloadError for '" + ME + ".overloadError'");
+        execute("create alias overloadError for '" + ME + ".overloadError'");
     }
 
     private void testControl() throws SQLException {
@@ -97,7 +97,7 @@ public class TestFunctionOverload extends TestDb {
         assertFalse("Second Row", rs.next());
         rs.close();
         assertThrows(ErrorCode.METHOD_NOT_FOUND_1, stat).
-                executeQuery("select overload1or2Named(1, 2) from dual");
+        executeQuery("select overload1or2Named(1, 2) from dual");
         stat.close();
     }
 
@@ -159,7 +159,7 @@ public class TestFunctionOverload extends TestDb {
      * @return the value
      */
     public static int overload1or2WithConn(Connection conn, int one)
-            throws SQLException {
+    throws SQLException {
         conn.createStatement().executeQuery("select 1 from dual");
         return one;
     }

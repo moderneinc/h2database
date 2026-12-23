@@ -334,7 +334,7 @@ public class FileShell extends Tool {
     }
 
     private static void zip(String zipFileName, String base,
-            ArrayList<String> source) {
+    ArrayList<String> source) {
         FileUtils.delete(zipFileName);
         OutputStream fileOut = null;
         try {
@@ -412,7 +412,7 @@ public class FileShell extends Tool {
     }
 
     private int readFileList(String[] list, int i, ArrayList<String> target,
-            boolean recursive) throws IOException {
+    boolean recursive) throws IOException {
         while (i < list.length) {
             String c = list[i++];
             if (";".equals(c)) {
@@ -454,39 +454,39 @@ public class FileShell extends Tool {
     private void showHelp() {
         println("Commands are case sensitive");
         println("? or help                  " +
-                "Display this help");
+        "Display this help");
         println("cat <file>                 " +
-                "Print the contents of the file");
+        "Print the contents of the file");
         println("cd <dir>                   " +
-                "Change the directory");
+        "Change the directory");
         println("chmod -w <file>            " +
-                "Make the file read-only");
+        "Make the file read-only");
         println("cp <source> <target>       " +
-                "Copy a file");
+        "Copy a file");
         println("head <file>                " +
-                "Print the first few lines of the contents");
+        "Print the first few lines of the contents");
         println("ls [<dir>]                 " +
-                "Print the directory contents");
+        "Print the directory contents");
         println("mkdir <dir>                " +
-                "Create a directory (including parent directories)");
+        "Create a directory (including parent directories)");
         println("mv <source> <target>       " +
-                "Rename a file or directory");
+        "Rename a file or directory");
         println("pwd                        " +
-                "Print the current working directory");
+        "Print the current working directory");
         println("rm <file>                  " +
-                "Remove a file");
+        "Remove a file");
         println("rm -r <dir>                " +
-                "Remove a directory, recursively");
+        "Remove a directory, recursively");
         println("rm -rf <dir>               " +
-                "Remove a directory, recursively; force");
+        "Remove a directory, recursively; force");
         println("touch <file>               " +
-                "Update the last modified date (creates the file)");
+        "Update the last modified date (creates the file)");
         println("truncate -s <size> <file>  " +
-                "Set the file length");
+        "Set the file length");
         println("unzip <zip>                " +
-                "Extract all files from the zip file");
+        "Extract all files from the zip file");
         println("zip [-r] <zip> <files..>   " +
-                "Create a zip file (-r to recurse directories)");
+        "Create a zip file (-r to recurse directories)");
         println("exit                       Exit");
         println("");
     }

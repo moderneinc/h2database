@@ -50,8 +50,8 @@ public class TestDiskFull extends TestDb {
         deleteDb("memFS:", null);
         fs.setDiskFullCount(x, 0);
         String url = "jdbc:h2:unstable:memFS:diskFull" + x +
-            ";FILE_LOCK=NO;TRACE_LEVEL_FILE=0;WRITE_DELAY=10;" +
-            "LOCK_TIMEOUT=100;CACHE_SIZE=4096;MAX_COMPACT_TIME=10";
+        ";FILE_LOCK=NO;TRACE_LEVEL_FILE=0;WRITE_DELAY=10;" +
+        "LOCK_TIMEOUT=100;CACHE_SIZE=4096;MAX_COMPACT_TIME=10";
         url = getURL(url, true);
         Connection conn = null;
         Statement stat = null;
@@ -83,15 +83,15 @@ public class TestDiskFull extends TestDb {
                 try {
                     fs.setDiskFullCount(0, 0);
                     stat.execute("create table if not exists test" +
-                            "(id int primary key, name varchar)");
+                    "(id int primary key, name varchar)");
                     stat.execute("insert into test values(4, space(10000))");
                     stat.execute("update test set name='Hallo' where id=3");
                     conn.close();
                 } catch (SQLException e2) {
                     if (e2.getErrorCode() != ErrorCode.IO_EXCEPTION_1
-                            && e2.getErrorCode() != ErrorCode.IO_EXCEPTION_2
-                            && e2.getErrorCode() != ErrorCode.DATABASE_IS_CLOSED
-                            && e2.getErrorCode() != ErrorCode.OBJECT_CLOSED) {
+                    && e2.getErrorCode() != ErrorCode.IO_EXCEPTION_2
+                    && e2.getErrorCode() != ErrorCode.DATABASE_IS_CLOSED
+                    && e2.getErrorCode() != ErrorCode.OBJECT_CLOSED) {
                         throw e2;
                     }
                 }

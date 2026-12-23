@@ -356,7 +356,7 @@ public abstract class Query extends Prepared {
      * @param comparisonType the comparison type
      */
     public abstract void addGlobalCondition(Parameter param, int columnId,
-            int comparisonType);
+    int comparisonType);
 
     /**
      * Check whether adding condition to the query is allowed. This is not
@@ -459,7 +459,7 @@ public abstract class Query extends Prepared {
             long max = getMaxDataModificationId();
             noCache = max == Long.MAX_VALUE;
             if (!isEverything(ExpressionVisitor.DETERMINISTIC_VISITOR) ||
-                    !isEverything(ExpressionVisitor.INDEPENDENT_VISITOR)) {
+            !isEverything(ExpressionVisitor.INDEPENDENT_VISITOR)) {
                 noCache = true;
             }
             cacheableChecked = true;
@@ -477,7 +477,7 @@ public abstract class Query extends Prepared {
         return getMaxDataModificationId() <= lastEval;
     }
 
-    private  Value[] getParameterValues() {
+    private Value[] getParameterValues() {
         ArrayList<Parameter> list = getParameters();
         if (list == null) {
             return Value.EMPTY_VALUES;
@@ -512,14 +512,14 @@ public abstract class Query extends Prepared {
         }
         fireBeforeSelectTriggers();
         if (noCache || !getDatabase().getOptimizeReuseResults() ||
-                (session.isLazyQueryExecution() && !neverLazy)) {
+        (session.isLazyQueryExecution() && !neverLazy)) {
             return queryWithoutCacheLazyCheck(limit, target);
         }
         Value[] params = getParameterValues();
         long now = getDatabase().getModificationDataId();
         if (isEverything(ExpressionVisitor.DETERMINISTIC_VISITOR)) {
             if (lastResult != null && !lastResult.isClosed() &&
-                    limit == lastLimit) {
+            limit == lastLimit) {
                 if (sameResultAsLast(params, lastParameters, lastEvaluated)) {
                     lastResult = lastResult.createShallowCopy(session);
                     if (lastResult != null) {
@@ -594,7 +594,7 @@ public abstract class Query extends Prepared {
      *         otherwise
      */
     boolean initOrder(ArrayList<String> expressionSQL, boolean mustBeInResult, ArrayList<TableFilter> filters) {
-        for (Iterator<QueryOrderBy> i = orderList.iterator(); i.hasNext();) {
+        for (Iterator<QueryOrderBy> i = orderList.iterator(); i.hasNext(); ) {
             QueryOrderBy o = i.next();
             Expression e = o.expression;
             if (e == null) {
@@ -625,7 +625,7 @@ public abstract class Query extends Prepared {
      * @return index on the expression in the {@link #expressions} list.
      */
     int initExpression(ArrayList<String> expressionSQL, Expression e, boolean mustBeInResult,
-            ArrayList<TableFilter> filters) {
+    ArrayList<TableFilter> filters) {
         Database db = getDatabase();
         // special case: SELECT 1 AS A FROM DUAL ORDER BY A
         // (oracle supports it, but only in order by, not in group by and
@@ -685,8 +685,8 @@ public abstract class Query extends Prepared {
             }
         }
         if (expressionSQL == null
-                || mustBeInResult && !db.getMode().allowUnrelatedOrderByExpressionsInDistinctQueries
-                        && !checkOrderOther(session, e, expressionSQL)) {
+        || mustBeInResult && !db.getMode().allowUnrelatedOrderByExpressionsInDistinctQueries
+        && !checkOrderOther(session, e, expressionSQL)) {
             throw DbException.get(ErrorCode.ORDER_BY_NOT_IN_RESULT, e.getTraceSQL());
         }
         int idx = expressions.size();
@@ -713,7 +713,7 @@ public abstract class Query extends Prepared {
             return true;
         }
         String exprSQL = expr.getSQL(DEFAULT_SQL_FLAGS, WITHOUT_PARENTHESES);
-        for (String sql: expressionSQL) {
+        for (String sql : expressionSQL) {
             if (session.getDatabase().equalsIdentifiers(exprSQL, sql)) {
                 return true;
             }
@@ -962,7 +962,7 @@ public abstract class Query extends Prepared {
                 }
             }
             builder.append(!withCount ? " ROW" : " ROWS")
-                    .append(withTies ? " WITH TIES" : " ONLY");
+            .append(withTies ? " WITH TIES" : " ONLY");
         }
     }
 
@@ -1075,13 +1075,13 @@ public abstract class Query extends Prepared {
      * @return the table or the view
      */
     public Table toTable(String alias, Column[] columnTemplates, ArrayList<Parameter> parameters,
-            boolean forCreateView, Query topQuery) {
+    boolean forCreateView, Query topQuery) {
         setParameterList(new ArrayList<>(parameters));
         if (!checkInit) {
             init();
         }
         return new DerivedTable(forCreateView ? getDatabase().getSystemSession() : session, alias,
-                columnTemplates, this, topQuery);
+        columnTemplates, this, topQuery);
     }
 
     @Override
@@ -1099,7 +1099,7 @@ public abstract class Query extends Prepared {
      */
     public boolean isConstantQuery() {
         return !hasOrder() && (offsetExpr == null || offsetExpr.isConstant())
-                && (fetchExpr == null || fetchExpr.isConstant());
+        && (fetchExpr == null || fetchExpr.isConstant());
     }
 
     /**

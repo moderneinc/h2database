@@ -79,7 +79,7 @@ public class TestTableEngines extends TestDb {
         Connection connUser = getConnection("tableEngine", "U", getPassword("1"));
         Statement statUser = connUser.createStatement();
         assertThrows(ErrorCode.ADMIN_RIGHTS_REQUIRED, statUser)
-                .execute("CREATE TABLE T(ID INT, NAME VARCHAR) ENGINE \"" + EndlessTableEngine.class.getName() + '"');
+        .execute("CREATE TABLE T(ID INT, NAME VARCHAR) ENGINE \"" + EndlessTableEngine.class.getName() + '"');
         connUser.close();
         conn.close();
         deleteDb("tableEngine");
@@ -90,31 +90,31 @@ public class TestTableEngines extends TestDb {
         Connection conn = getConnection("tableEngine");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE t1(id int, name varchar) ENGINE \"" +
-                EndlessTableEngine.class.getName() + "\" WITH \"param1\", \"param2\"");
+        EndlessTableEngine.class.getName() + "\" WITH \"param1\", \"param2\"");
         assertEquals(2,
-                EndlessTableEngine.createTableData.tableEngineParams.size());
+        EndlessTableEngine.createTableData.tableEngineParams.size());
         assertEquals("param1",
-                EndlessTableEngine.createTableData.tableEngineParams.get(0));
+        EndlessTableEngine.createTableData.tableEngineParams.get(0));
         assertEquals("param2",
-                EndlessTableEngine.createTableData.tableEngineParams.get(1));
+        EndlessTableEngine.createTableData.tableEngineParams.get(1));
         stat.execute("CREATE TABLE t2(id int, name varchar) WITH \"param1\", \"param2\"");
         assertEquals(2,
-            EndlessTableEngine.createTableData.tableEngineParams.size());
+        EndlessTableEngine.createTableData.tableEngineParams.size());
         assertEquals("param1",
-            EndlessTableEngine.createTableData.tableEngineParams.get(0));
+        EndlessTableEngine.createTableData.tableEngineParams.get(0));
         assertEquals("param2",
-            EndlessTableEngine.createTableData.tableEngineParams.get(1));
+        EndlessTableEngine.createTableData.tableEngineParams.get(1));
         conn.close();
         if (!config.memory) {
             // Test serialization of table parameters
             EndlessTableEngine.createTableData.tableEngineParams.clear();
             conn = getConnection("tableEngine");
             assertEquals(2,
-                    EndlessTableEngine.createTableData.tableEngineParams.size());
+            EndlessTableEngine.createTableData.tableEngineParams.size());
             assertEquals("param1",
-                    EndlessTableEngine.createTableData.tableEngineParams.get(0));
+            EndlessTableEngine.createTableData.tableEngineParams.get(0));
             assertEquals("param2",
-                    EndlessTableEngine.createTableData.tableEngineParams.get(1));
+            EndlessTableEngine.createTableData.tableEngineParams.get(1));
             conn.close();
         }
         // Prevent memory leak
@@ -129,13 +129,13 @@ public class TestTableEngines extends TestDb {
         stat.execute("CREATE SCHEMA s1 WITH \"param1\", \"param2\"");
 
         stat.execute("CREATE TABLE s1.t1(id int, name varchar) ENGINE \"" +
-                EndlessTableEngine.class.getName() + '\"');
+        EndlessTableEngine.class.getName() + '\"');
         assertEquals(2,
-            EndlessTableEngine.createTableData.tableEngineParams.size());
+        EndlessTableEngine.createTableData.tableEngineParams.size());
         assertEquals("param1",
-            EndlessTableEngine.createTableData.tableEngineParams.get(0));
+        EndlessTableEngine.createTableData.tableEngineParams.get(0));
         assertEquals("param2",
-            EndlessTableEngine.createTableData.tableEngineParams.get(1));
+        EndlessTableEngine.createTableData.tableEngineParams.get(1));
         conn.close();
         // Prevent memory leak
         EndlessTableEngine.createTableData = null;
@@ -149,7 +149,7 @@ public class TestTableEngines extends TestDb {
         Connection conn = getConnection("tableEngine");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE t1(id int, name varchar) ENGINE \"" +
-                OneRowTableEngine.class.getName() + "\"");
+        OneRowTableEngine.class.getName() + "\"");
 
         testStatements(stat);
 
@@ -204,8 +204,8 @@ public class TestTableEngines extends TestDb {
         Statement stat = conn.createStatement();
 
         stat.executeUpdate("CREATE TABLE T(A INT, B VARCHAR, C BIGINT, " +
-                "D BIGINT DEFAULT 0) ENGINE \"" +
-                TreeSetIndexTableEngine.class.getName() + "\"");
+        "D BIGINT DEFAULT 0) ENGINE \"" +
+        TreeSetIndexTableEngine.class.getName() + "\"");
 
         stat.executeUpdate("CREATE INDEX IDX_C_B_A ON T(C, B, A)");
         stat.executeUpdate("CREATE INDEX IDX_B_A ON T(B, A)");
@@ -262,35 +262,35 @@ public class TestTableEngines extends TestDb {
         checkResultsNoOrder(stat, 6, "select * from t", "select * from t order by a, c, b");
 
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by a");
+        "select * from t where a > 0 order by a");
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by b");
+        "select * from t where a > 0 order by b");
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by c");
+        "select * from t where a > 0 order by c");
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by c, a");
+        "select * from t where a > 0 order by c, a");
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by b, a");
+        "select * from t where a > 0 order by b, a");
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by c, b, a");
+        "select * from t where a > 0 order by c, b, a");
         checkResultsNoOrder(stat, 4, "select * from t where a > 0",
-                "select * from t where a > 0 order by a, c, b");
+        "select * from t where a > 0 order by a, c, b");
 
         checkResults(6, dataSet, stat,
-                "select * from t order by a", null, new RowComparator(0));
+        "select * from t order by a", null, new RowComparator(0));
         checkResults(6, dataSet, stat,
-                "select * from t order by a desc", null, new RowComparator(true, 0));
+        "select * from t order by a desc", null, new RowComparator(true, 0));
         checkResults(6, dataSet, stat,
-                "select * from t order by b, c", null, new RowComparator(1, 2));
+        "select * from t order by b, c", null, new RowComparator(1, 2));
         checkResults(6, dataSet, stat,
-                "select * from t order by c, a", null, new RowComparator(2, 0));
+        "select * from t order by c, a", null, new RowComparator(2, 0));
         checkResults(6, dataSet, stat,
-                "select * from t order by b, a", null, new RowComparator(1, 0));
+        "select * from t order by b, a", null, new RowComparator(1, 0));
         checkResults(6, dataSet, stat,
-                "select * from t order by c, b, a", null, new RowComparator(2, 1, 0));
+        "select * from t order by c, b, a", null, new RowComparator(2, 1, 0));
 
         checkResults(4, dataSet, stat,
-                "select * from t where a > 0", new RowFilter() {
+        "select * from t where a > 0", new RowFilter() {
             @Override
             protected boolean accept(List<Object> row) {
                 return getInt(row, 0) > 0;
@@ -373,14 +373,14 @@ public class TestTableEngines extends TestDb {
         Connection conn = getConnection("testQueryExpressionFlag");
         Statement stat = conn.createStatement();
         stat.execute("create table QUERY_EXPR_TEST(id int) ENGINE \"" +
-                TreeSetIndexTableEngine.class.getName() + "\"");
+        TreeSetIndexTableEngine.class.getName() + "\"");
         stat.execute("create table QUERY_EXPR_TEST_NO(id int) ENGINE \"" +
-                TreeSetIndexTableEngine.class.getName() + "\"");
+        TreeSetIndexTableEngine.class.getName() + "\"");
         stat.executeQuery("select 1 + (select 1 from QUERY_EXPR_TEST)").next();
         stat.executeQuery("select 1 from QUERY_EXPR_TEST_NO where id in "
-                + "(select id from QUERY_EXPR_TEST)");
+        + "(select id from QUERY_EXPR_TEST)");
         stat.executeQuery("select 1 from QUERY_EXPR_TEST_NO n "
-                + "where exists(select 1 from QUERY_EXPR_TEST y where y.id = n.id)");
+        + "where exists(select 1 from QUERY_EXPR_TEST y where y.id = n.id)");
         conn.close();
         deleteDb("testQueryExpressionFlag");
     }
@@ -390,37 +390,37 @@ public class TestTableEngines extends TestDb {
         Connection conn = getConnection("testSubQueryInfo");
         Statement stat = conn.createStatement();
         stat.execute("create table SUB_QUERY_TEST(id int primary key, name varchar) ENGINE \"" +
-                TreeSetIndexTableEngine.class.getName() + "\"");
+        TreeSetIndexTableEngine.class.getName() + "\"");
         // test sub-queries
         stat.executeQuery("select * from "
-                + "(select t2.id from "
-                + "(select t3.id from sub_query_test t3 where t3.name = '') t4, "
-                + "sub_query_test t2 "
-                + "where t2.id = t4.id) t5").next();
+        + "(select t2.id from "
+        + "(select t3.id from sub_query_test t3 where t3.name = '') t4, "
+        + "sub_query_test t2 "
+        + "where t2.id = t4.id) t5").next();
         // test view 1
         stat.execute("create view t4 as (select t3.id from sub_query_test t3 where t3.name = '')");
         stat.executeQuery("select * from "
-                + "(select t2.id from t4, sub_query_test t2 where t2.id = t4.id) t5").next();
+        + "(select t2.id from t4, sub_query_test t2 where t2.id = t4.id) t5").next();
         // test view 2
         stat.execute("create view t5 as "
-                + "(select t2.id from t4, sub_query_test t2 where t2.id = t4.id)");
+        + "(select t2.id from t4, sub_query_test t2 where t2.id = t4.id)");
         stat.executeQuery("select * from t5").next();
         // test select expressions
         stat.execute("create table EXPR_TEST(id int) ENGINE \"" +
-                TreeSetIndexTableEngine.class.getName() + "\"");
+        TreeSetIndexTableEngine.class.getName() + "\"");
         stat.executeQuery("select * from (select (select id from EXPR_TEST x limit 1) a "
-                + "from dual where 1 = (select id from EXPR_TEST y limit 1)) z").next();
+        + "from dual where 1 = (select id from EXPR_TEST y limit 1)) z").next();
         // test select expressions 2
         stat.execute("create table EXPR_TEST2(id int) ENGINE \"" +
-                TreeSetIndexTableEngine.class.getName() + "\"");
+        TreeSetIndexTableEngine.class.getName() + "\"");
         stat.executeQuery("select * from (select (select 1 from "
-                + "(select (select 2 from EXPR_TEST) from EXPR_TEST2) ZZ) from dual)").next();
+        + "(select (select 2 from EXPR_TEST) from EXPR_TEST2) ZZ) from dual)").next();
         // test select expression plan
         stat.execute("create table test_plan(id int primary key, name varchar)");
         stat.execute("create index MY_NAME_INDEX on test_plan(name)");
         checkPlan(stat, "select * from (select (select id from test_plan "
-                + "where name = 'z') from dual)",
-                "MY_NAME_INDEX");
+        + "where name = 'z') from dual)",
+        "MY_NAME_INDEX");
         conn.close();
         deleteDb("testSubQueryInfo");
     }
@@ -438,7 +438,7 @@ public class TestTableEngines extends TestDb {
     }
 
     private void checkResultsNoOrder(Statement stat, int size, String query1, String query2)
-            throws SQLException {
+    throws SQLException {
         List<List<Object>> res1 = query(stat, query1);
         List<List<Object>> res2 = query(stat, query2);
         if (size != res1.size() || size != res2.size()) {
@@ -458,28 +458,28 @@ public class TestTableEngines extends TestDb {
     }
 
     private void checkResults(int size, List<List<Object>> dataSet,
-            Statement stat, String query, RowFilter filter, RowComparator sort)
-            throws SQLException {
+    Statement stat, String query, RowFilter filter, RowComparator sort)
+    throws SQLException {
         List<List<Object>> res1 = query(stat, query);
         List<List<Object>> res2 = query(dataSet, filter, sort);
 
         assertTrue("Wrong size: " + size + " \n" + res1 + "\n" + res2,
-                res1.size() == size && res2.size() == size);
-        assertTrue(filter != null || sort  != null);
+        res1.size() == size && res2.size() == size);
+        assertTrue(filter != null || sort != null);
 
         for (int i = 0; i < res1.size(); i++) {
             List<Object> row1 = res1.get(i);
             List<Object> row2 = res2.get(i);
 
             assertTrue("Filter failed on row " + i + " of \n" + res1 + "\n" + res2,
-                    filter == null || filter.accept(row1));
-            assertTrue("Sort failed on row "  + i + " of \n" + res1 + "\n" + res2,
-                    sort == null || sort.compare(row1, row2) == 0);
+            filter == null || filter.accept(row1));
+            assertTrue("Sort failed on row " + i + " of \n" + res1 + "\n" + res2,
+            sort == null || sort.compare(row1, row2) == 0);
         }
     }
 
     private static List<List<Object>> query(List<List<Object>> dataSet,
-            RowFilter filter, RowComparator sort) {
+    RowFilter filter, RowComparator sort) {
         List<List<Object>> res = new ArrayList<>();
         if (filter == null) {
             res.addAll(dataSet);
@@ -512,10 +512,10 @@ public class TestTableEngines extends TestDb {
     }
 
     private void checkPlan(Statement stat, String query, String index)
-            throws SQLException {
+    throws SQLException {
         String plan = query(stat, "EXPLAIN " + query).get(0).get(0).toString();
         assertTrue("Index '" + index + "' is not used in query plan: " + plan,
-                plan.contains(index));
+        plan.contains(index));
     }
 
     /**
@@ -535,7 +535,7 @@ public class TestTableEngines extends TestDb {
 
                 Scan(Table table) {
                     super(table, table.getId(), table.getName() + "_SCAN",
-                            IndexColumn.wrap(table.getColumns()), 0, IndexType.createScan(false));
+                    IndexColumn.wrap(table.getColumns()), 0, IndexType.createScan(false));
                 }
 
                 @Override
@@ -575,8 +575,8 @@ public class TestTableEngines extends TestDb {
 
                 @Override
                 public double getCost(SessionLocal session, int[] masks,
-                        TableFilter[] filters, int filter, SortOrder sortOrder,
-                        AllColumnsForPlan allColumnsSet) {
+                TableFilter[] filters, int filter, SortOrder sortOrder,
+                AllColumnsForPlan allColumnsSet) {
                     return 0;
                 }
 
@@ -617,7 +617,7 @@ public class TestTableEngines extends TestDb {
 
             @Override
             public Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-                    int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
+            int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
                 return null;
             }
 
@@ -780,13 +780,13 @@ public class TestTableEngines extends TestDb {
         ArrayList<Index> indexes;
 
         TreeSetIndex scan = new TreeSetIndex(this, "scan",
-                IndexColumn.wrap(getColumns()), IndexType.createScan(false)) {
+        IndexColumn.wrap(getColumns()), IndexType.createScan(false)) {
             @Override
             public double getCost(SessionLocal session, int[] masks,
-                    TableFilter[] filters, int filter, SortOrder sortOrder,
-                    AllColumnsForPlan allColumnsSet) {
+            TableFilter[] filters, int filter, SortOrder sortOrder,
+            AllColumnsForPlan allColumnsSet) {
                 return getCostRangeIndex(masks, getRowCount(session), filters,
-                        filter, sortOrder, true, allColumnsSet);
+                filter, sortOrder, true, allColumnsSet);
             }
         };
 
@@ -834,7 +834,7 @@ public class TestTableEngines extends TestDb {
 
         @Override
         public Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-                int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
+        int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
             if (indexes == null) {
                 indexes = new ArrayList<>(2);
                 // Scan must be always at 0.
@@ -974,7 +974,7 @@ public class TestTableEngines extends TestDb {
                     subSet = set;
                 } else if (first != null) {
                     if (last != null) {
-                        subSet = set.subSet(first,  true, last, true);
+                        subSet = set.subSet(first, true, last, true);
                     } else {
                         subSet = set.tailSet(first, true);
                     }
@@ -992,10 +992,10 @@ public class TestTableEngines extends TestDb {
 
         @Override
         public double getCost(SessionLocal session, int[] masks,
-                TableFilter[] filters, int filter, SortOrder sortOrder,
-                AllColumnsForPlan allColumnsSet) {
+        TableFilter[] filters, int filter, SortOrder sortOrder,
+        AllColumnsForPlan allColumnsSet) {
             return getCostRangeIndex(masks, set.size(), filters, filter,
-                    sortOrder, false, allColumnsSet);
+            sortOrder, false, allColumnsSet);
         }
 
         @Override
@@ -1016,7 +1016,7 @@ public class TestTableEngines extends TestDb {
         @Override
         public Cursor findFirstOrLast(SessionLocal session, boolean first) {
             return set.isEmpty() ? SingleRowCursor.EMPTY
-                    : new SingleRowCursor((Row) (first ? set.first() : set.last()));
+            : new SingleRowCursor((Row) (first ? set.first() : set.last()));
         }
 
         @Override

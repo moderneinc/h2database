@@ -136,8 +136,8 @@ public final class Store {
             }
             mvStore.setVersionsToKeep(0);
             this.transactionStore = new TransactionStore(mvStore,
-                    new MetaType<>(db, mvStore.backgroundExceptionHandler), new ValueDataType(db, null),
-                    db.getLockTimeout());
+            new MetaType<>(db, mvStore.backgroundExceptionHandler), new ValueDataType(db, null),
+            db.getLockTimeout());
         } catch (MVStoreException e) {
             throw convertMVStoreException(e);
         }
@@ -152,22 +152,22 @@ public final class Store {
      */
     DbException convertMVStoreException(MVStoreException e) {
         switch (e.getErrorCode()) {
-        case DataUtils.ERROR_CLOSED:
-            throw DbException.get(ErrorCode.DATABASE_IS_CLOSED, e, fileName);
-        case DataUtils.ERROR_UNSUPPORTED_FORMAT:
-            throw DbException.get(ErrorCode.FILE_VERSION_ERROR_1, e, fileName);
-        case DataUtils.ERROR_FILE_CORRUPT:
-            if (encrypted) {
-                throw DbException.get(ErrorCode.FILE_ENCRYPTION_ERROR_1, e, fileName);
-            }
-            throw DbException.get(ErrorCode.FILE_CORRUPTED_1, e, fileName);
-        case DataUtils.ERROR_FILE_LOCKED:
-            throw DbException.get(ErrorCode.DATABASE_ALREADY_OPEN_1, e, fileName);
-        case DataUtils.ERROR_READING_FAILED:
-        case DataUtils.ERROR_WRITING_FAILED:
-            throw DbException.get(ErrorCode.IO_EXCEPTION_1, e, fileName);
-        default:
-            throw DbException.get(ErrorCode.GENERAL_ERROR_1, e, e.getMessage());
+            case DataUtils.ERROR_CLOSED:
+                throw DbException.get(ErrorCode.DATABASE_IS_CLOSED, e, fileName);
+            case DataUtils.ERROR_UNSUPPORTED_FORMAT:
+                throw DbException.get(ErrorCode.FILE_VERSION_ERROR_1, e, fileName);
+            case DataUtils.ERROR_FILE_CORRUPT:
+                if (encrypted) {
+                    throw DbException.get(ErrorCode.FILE_ENCRYPTION_ERROR_1, e, fileName);
+                }
+                throw DbException.get(ErrorCode.FILE_CORRUPTED_1, e, fileName);
+            case DataUtils.ERROR_FILE_LOCKED:
+                throw DbException.get(ErrorCode.DATABASE_ALREADY_OPEN_1, e, fileName);
+            case DataUtils.ERROR_READING_FAILED:
+            case DataUtils.ERROR_WRITING_FAILED:
+                throw DbException.get(ErrorCode.IO_EXCEPTION_1, e, fileName);
+            default:
+                throw DbException.get(ErrorCode.GENERAL_ERROR_1, e, e.getMessage());
         }
     }
 
@@ -182,7 +182,7 @@ public final class Store {
         TypeInfo type = e.getType();
         if (type.getValueType() == Value.UNKNOWN) {
             return DbException.get(ErrorCode.UNKNOWN_DATA_TYPE_1,
-                                    (e instanceof HasSQL ? (HasSQL) e : type).getTraceSQL());
+            (e instanceof HasSQL ? (HasSQL) e : type).getTraceSQL());
         }
         return DbException.get(ErrorCode.INVALID_VALUE_2, type.getTraceSQL(), param);
     }

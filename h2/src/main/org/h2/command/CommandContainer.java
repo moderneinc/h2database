@@ -131,7 +131,7 @@ public class CommandContainer extends Command {
         if (generatedKeysRequest != null && !Boolean.FALSE.equals(generatedKeysRequest)) {
             if (prepared instanceof DataChangeStatement && prepared.getType() != CommandInterface.DELETE) {
                 result = executeUpdateWithGeneratedKeys((DataChangeStatement) prepared,
-                        generatedKeysRequest);
+                generatedKeysRequest);
             } else {
                 result = new ResultWithGeneratedKeys.WithKeys(prepared.update(), new LocalResult());
             }
@@ -144,7 +144,7 @@ public class CommandContainer extends Command {
     }
 
     private ResultWithGeneratedKeys executeUpdateWithGeneratedKeys(DataChangeStatement statement,
-            Object generatedKeysRequest) {
+    Object generatedKeysRequest) {
         Database db = getDatabase();
         Table table = statement.getTable();
         ArrayList<ExpressionColumn> expressionColumns;
@@ -155,8 +155,8 @@ public class CommandContainer extends Command {
             for (Column column : columns) {
                 Expression e;
                 if (column.isIdentity()
-                        || ((e = column.getEffectiveDefaultExpression()) != null && !e.isConstant())
-                        || (primaryKey != null && primaryKey.getColumnIndex(column) >= 0)) {
+                || ((e = column.getEffectiveDefaultExpression()) != null && !e.isConstant())
+                || (primaryKey != null && primaryKey.getColumnIndex(column) >= 0)) {
                     expressionColumns.add(new ExpressionColumn(db, column));
                 }
             }
@@ -209,7 +209,7 @@ public class CommandContainer extends Command {
         }
         LocalResult result = new LocalResult(session, expressions, columnCount, columnCount);
         return new ResultWithGeneratedKeys.WithKeys(
-                statement.update(new GeneratedKeysCollector(indexes, result), ResultOption.FINAL), result);
+        statement.update(new GeneratedKeysCollector(indexes, result), ResultOption.FINAL), result);
     }
 
     @Override

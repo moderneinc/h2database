@@ -85,21 +85,21 @@ public class TestLobApi extends TestDb {
         assertTrue(clob.toString().endsWith("<closed>"));
 
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, clob).
-                truncate(0);
+        truncate(0);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, clob).
-                setAsciiStream(1);
+        setAsciiStream(1);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, clob).
-                position("", 0);
+        position("", 0);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, clob).
-                position((Clob) null, 0);
+        position((Clob) null, 0);
 
         Blob blob = rs.getBlob(3);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, blob).
-                truncate(0);
+        truncate(0);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, blob).
-                position(new byte[1], 0);
+        position(new byte[1], 0);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, blob).
-                position((Blob) null, 0);
+        position((Blob) null, 0);
         assertTrue(blob.toString().endsWith("X'00'"));
         blob.free();
         assertTrue(blob.toString().endsWith("<closed>"));
@@ -117,7 +117,7 @@ public class TestLobApi extends TestDb {
         stat = conn.createStatement();
         stat.execute("create table test(id identity, c clob, b blob)");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test(c, b) values(?, ?)");
+        "insert into test(c, b) values(?, ?)");
         prep.setString(1, "");
         prep.setBytes(2, new byte[0]);
         prep.execute();
@@ -176,32 +176,34 @@ public class TestLobApi extends TestDb {
     }
 
     private void testInputStreamThrowsException(final boolean ioException)
-            throws Exception {
+    throws Exception {
         Connection conn = getConnection(getTestName());
         stat = conn.createStatement();
         stat.execute("create table test(id identity, c clob, b blob)");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test(c, b) values(?, ?)");
+        "insert into test(c, b) values(?, ?)");
 
         assertThrows(ErrorCode.IO_EXCEPTION_1, prep).
-                setCharacterStream(1, new Reader() {
-                    int pos;
-                    @Override
-                    public int read(char[] buff, int off, int len) throws IOException {
-                        pos += len;
-                        if (pos > 100001) {
-                            if (ioException) {
-                                throw new IOException("");
-                            }
-                            throw new IllegalStateException();
-                        }
-                        return len;
+        setCharacterStream(1, new Reader() {
+            int pos;
+
+            @Override
+            public int read(char[] buff, int off, int len) throws IOException {
+                pos += len;
+                if (pos > 100001) {
+                    if (ioException) {
+                        throw new IOException("");
                     }
-                    @Override
-                    public void close() throws IOException {
-                        // nothing to do
-                    }
-                }, -1);
+                    throw new IllegalStateException();
+                }
+                return len;
+            }
+
+            @Override
+            public void close() throws IOException {
+                // nothing to do
+            }
+        }, -1);
 
         prep.setString(1, new String(new char[10000]));
         prep.setBytes(2, new byte[0]);
@@ -209,20 +211,21 @@ public class TestLobApi extends TestDb {
         prep.setString(1, "");
 
         assertThrows(ErrorCode.IO_EXCEPTION_1, prep).
-                setBinaryStream(2, new InputStream() {
-                    int pos;
-                    @Override
-                    public int read() throws IOException {
-                        pos++;
-                        if (pos > 100001) {
-                            if (ioException) {
-                                throw new IOException("");
-                            }
-                            throw new IllegalStateException();
-                        }
-                        return 0;
+        setBinaryStream(2, new InputStream() {
+            int pos;
+
+            @Override
+            public int read() throws IOException {
+                pos++;
+                if (pos > 100001) {
+                    if (ioException) {
+                        throw new IOException("");
                     }
-                }, -1);
+                    throw new IllegalStateException();
+                }
+                return 0;
+            }
+        }, -1);
 
         prep.setBytes(2, new byte[10000]);
         prep.execute();

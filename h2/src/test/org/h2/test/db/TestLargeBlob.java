@@ -44,15 +44,17 @@ public class TestLargeBlob extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create table test(x blob)");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test values(?)");
+        "insert into test values(?)");
         prep.setBinaryStream(1, new InputStream() {
             long remaining = testLength;
             int p;
             byte[] oneByte = { 0 };
+
             @Override
             public void close() {
                 // ignore
             }
+
             @Override
             public int read(byte[] buff, int off, int len) {
                 len = (int) Math.min(remaining, len);
@@ -62,6 +64,7 @@ public class TestLargeBlob extends TestDb {
                 }
                 return len == 0 ? -1 : len;
             }
+
             @Override
             public int read() {
                 return read(oneByte, 0, 1) < 0 ? -1 : oneByte[0];
@@ -69,7 +72,7 @@ public class TestLargeBlob extends TestDb {
         }, -1);
         prep.executeUpdate();
         ResultSet rs = stat.executeQuery(
-                "select length(x) from test");
+        "select length(x) from test");
         rs.next();
         assertEquals(testLength, rs.getLong(1));
         rs = stat.executeQuery("select x from test");

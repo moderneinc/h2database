@@ -55,7 +55,7 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      */
     @Override
     public DataSource createDataSource(Properties properties)
-            throws SQLException {
+    throws SQLException {
         // Make copy of properties
         Properties propertiesCopy = new Properties();
         if (properties != null) {
@@ -85,7 +85,7 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      */
     @Override
     public ConnectionPoolDataSource createConnectionPoolDataSource(
-            Properties properties) throws SQLException {
+    Properties properties) throws SQLException {
         // Make copy of properties
         Properties propertiesCopy = new Properties();
         if (properties != null) {
@@ -115,7 +115,7 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      */
     @Override
     public XADataSource createXADataSource(Properties properties)
-            throws SQLException {
+    throws SQLException {
         // Make copy of properties
         Properties propertiesCopy = new Properties();
         if (properties != null) {
@@ -144,7 +144,7 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      */
     @Override
     public java.sql.Driver createDriver(Properties properties)
-            throws SQLException {
+    throws SQLException {
         if (properties != null && !properties.isEmpty()) {
             // No properties supported
             throw new SQLException();
@@ -161,17 +161,17 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      *             present
      */
     private static void rejectUnsupportedOptions(Properties p)
-            throws SQLFeatureNotSupportedException {
+    throws SQLFeatureNotSupportedException {
         // Unsupported standard properties in OSGi
         if (p.containsKey(DataSourceFactory.JDBC_ROLE_NAME)) {
             throw new SQLFeatureNotSupportedException("The " +
-                    DataSourceFactory.JDBC_ROLE_NAME +
-                    " property is not supported by H2");
+            DataSourceFactory.JDBC_ROLE_NAME +
+            " property is not supported by H2");
         }
         if (p.containsKey(DataSourceFactory.JDBC_DATASOURCE_NAME)) {
             throw new SQLFeatureNotSupportedException("The " +
-                    DataSourceFactory.JDBC_DATASOURCE_NAME +
-                    " property is not supported by H2");
+            DataSourceFactory.JDBC_DATASOURCE_NAME +
+            " property is not supported by H2");
         }
     }
 
@@ -183,20 +183,20 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      * @param p the properties to apply to the data source
      */
     private static void setupH2DataSource(JdbcDataSource dataSource,
-            Properties p) {
+    Properties p) {
         // Setting user and password
         if (p.containsKey(DataSourceFactory.JDBC_USER)) {
             dataSource.setUser((String) p.remove(DataSourceFactory.JDBC_USER));
         }
         if (p.containsKey(DataSourceFactory.JDBC_PASSWORD)) {
             dataSource.setPassword((String) p
-                    .remove(DataSourceFactory.JDBC_PASSWORD));
+            .remove(DataSourceFactory.JDBC_PASSWORD));
         }
 
         // Setting description
         if (p.containsKey(DataSourceFactory.JDBC_DESCRIPTION)) {
             dataSource.setDescription((String) p
-                    .remove(DataSourceFactory.JDBC_DESCRIPTION));
+            .remove(DataSourceFactory.JDBC_DESCRIPTION));
         }
 
         // Setting URL
@@ -223,21 +223,21 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
             // Host name and/or port
             if (p.containsKey(DataSourceFactory.JDBC_SERVER_NAME)) {
                 connectionUrl.append("//").append(
-                        p.remove(DataSourceFactory.JDBC_SERVER_NAME));
+                p.remove(DataSourceFactory.JDBC_SERVER_NAME));
 
                 if (p.containsKey(DataSourceFactory.JDBC_PORT_NUMBER)) {
                     connectionUrl.append(":").append(
-                            p.remove(DataSourceFactory.JDBC_PORT_NUMBER));
+                    p.remove(DataSourceFactory.JDBC_PORT_NUMBER));
                 }
 
                 connectionUrl.append("/");
             } else if (p.containsKey(
-                    DataSourceFactory.JDBC_PORT_NUMBER)) {
+            DataSourceFactory.JDBC_PORT_NUMBER)) {
                 // Assume local host if only port was set
                 connectionUrl
-                        .append("//localhost:")
-                        .append(p.remove(DataSourceFactory.JDBC_PORT_NUMBER))
-                        .append("/");
+                .append("//localhost:")
+                .append(p.remove(DataSourceFactory.JDBC_PORT_NUMBER))
+                .append("/");
             } else if (protocol.equals("tcp") || protocol.equals("ssl")) {
                 // Assume local host if network protocol is set, but no host or
                 // port is set
@@ -247,14 +247,14 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
             // DB path and name
             if (p.containsKey(DataSourceFactory.JDBC_DATABASE_NAME)) {
                 connectionUrl.append(
-                        p.remove(DataSourceFactory.JDBC_DATABASE_NAME));
+                p.remove(DataSourceFactory.JDBC_DATABASE_NAME));
             }
         }
 
         // Add remaining properties as options
         for (Object option : p.keySet()) {
             connectionUrl.append(";").append(option).append("=")
-                    .append(p.get(option));
+            .append(p.get(option));
         }
 
         if (connectionUrl.length() > Constants.START_URL.length()) {
@@ -271,15 +271,15 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      *             present
      */
     private static void rejectPoolingOptions(Properties p)
-            throws SQLFeatureNotSupportedException {
+    throws SQLFeatureNotSupportedException {
         if (p.containsKey(DataSourceFactory.JDBC_INITIAL_POOL_SIZE) ||
-                p.containsKey(DataSourceFactory.JDBC_MAX_IDLE_TIME) ||
-                p.containsKey(DataSourceFactory.JDBC_MAX_POOL_SIZE) ||
-                p.containsKey(DataSourceFactory.JDBC_MAX_STATEMENTS) ||
-                p.containsKey(DataSourceFactory.JDBC_MIN_POOL_SIZE) ||
-                p.containsKey(DataSourceFactory.JDBC_PROPERTY_CYCLE)) {
+        p.containsKey(DataSourceFactory.JDBC_MAX_IDLE_TIME) ||
+        p.containsKey(DataSourceFactory.JDBC_MAX_POOL_SIZE) ||
+        p.containsKey(DataSourceFactory.JDBC_MAX_STATEMENTS) ||
+        p.containsKey(DataSourceFactory.JDBC_MIN_POOL_SIZE) ||
+        p.containsKey(DataSourceFactory.JDBC_PROPERTY_CYCLE)) {
             throw new SQLFeatureNotSupportedException(
-                    "Pooling properties are not supported by H2");
+            "Pooling properties are not supported by H2");
         }
     }
 
@@ -290,25 +290,25 @@ public class OsgiDataSourceFactory implements DataSourceFactory {
      * @param driver the driver
      */
     static void registerService(BundleContext bundleContext,
-            Driver driver) {
+    Driver driver) {
         Hashtable<String, Object> properties = new Hashtable<>();
         properties.put(
-                DataSourceFactory.OSGI_JDBC_DRIVER_CLASS,
-                Driver.class.getName());
+        DataSourceFactory.OSGI_JDBC_DRIVER_CLASS,
+        Driver.class.getName());
         properties.put(
-                DataSourceFactory.OSGI_JDBC_DRIVER_NAME,
-                "H2 JDBC Driver");
+        DataSourceFactory.OSGI_JDBC_DRIVER_NAME,
+        "H2 JDBC Driver");
         properties.put(
-                DataSourceFactory.OSGI_JDBC_DRIVER_VERSION,
-                Constants.FULL_VERSION);
+        DataSourceFactory.OSGI_JDBC_DRIVER_VERSION,
+        Constants.FULL_VERSION);
         properties.put(DataSourceFactory.OSGI_JDBC_CAPABILITY, new String[] {
-                DataSourceFactory.OSGI_JDBC_CAPABILITY_DRIVER,
-                DataSourceFactory.OSGI_JDBC_CAPABILITY_DATASOURCE,
-                DataSourceFactory.OSGI_JDBC_CAPABILITY_CONNECTIONPOOLDATASOURCE,
-                DataSourceFactory.OSGI_JDBC_CAPABILITY_XADATASOURCE
+        DataSourceFactory.OSGI_JDBC_CAPABILITY_DRIVER,
+        DataSourceFactory.OSGI_JDBC_CAPABILITY_DATASOURCE,
+        DataSourceFactory.OSGI_JDBC_CAPABILITY_CONNECTIONPOOLDATASOURCE,
+        DataSourceFactory.OSGI_JDBC_CAPABILITY_XADATASOURCE
         });
         bundleContext.registerService(
-                DataSourceFactory.class.getName(),
-                new OsgiDataSourceFactory(driver), properties);
+        DataSourceFactory.class.getName(),
+        new OsgiDataSourceFactory(driver), properties);
     }
 }

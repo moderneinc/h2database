@@ -67,20 +67,20 @@ public final class SequenceValue extends Operation0 {
     @Override
     public boolean isEverything(ExpressionVisitor visitor) {
         switch (visitor.getType()) {
-        case ExpressionVisitor.DETERMINISTIC:
-        case ExpressionVisitor.INDEPENDENT:
-        case ExpressionVisitor.QUERY_COMPARABLE:
-            return false;
-        case ExpressionVisitor.SET_MAX_DATA_MODIFICATION_ID:
-            visitor.addDataModificationId(sequence.getModificationId());
-            return true;
-        case ExpressionVisitor.GET_DEPENDENCIES:
-            visitor.addDependency(sequence);
-            return true;
-        case ExpressionVisitor.READONLY:
-            return current;
-        default:
-            return true;
+            case ExpressionVisitor.DETERMINISTIC:
+            case ExpressionVisitor.INDEPENDENT:
+            case ExpressionVisitor.QUERY_COMPARABLE:
+                return false;
+            case ExpressionVisitor.SET_MAX_DATA_MODIFICATION_ID:
+                visitor.addDataModificationId(sequence.getModificationId());
+                return true;
+            case ExpressionVisitor.GET_DEPENDENCIES:
+                visitor.addDependency(sequence);
+                return true;
+            case ExpressionVisitor.READONLY:
+                return current;
+            default:
+                return true;
         }
     }
 

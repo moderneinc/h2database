@@ -79,7 +79,7 @@ public final class Subquery extends Expression {
         Value[] values = result.currentRow();
         int visible = result.getVisibleColumnCount();
         return visible == 1 ? values[0]
-                : ValueRow.get(getType(), visible == values.length ? values : Arrays.copyOf(values, visible));
+        : ValueRow.get(getType(), visible == values.length ? values : Arrays.copyOf(values, visible));
     }
 
     @Override

@@ -64,7 +64,7 @@ import org.h2.message.DbException;
  * @author Thomas Mueller
  */
 public final class JdbcConnectionPool
-        implements DataSource, ConnectionEventListener, JdbcConnectionPoolBackwardsCompat {
+implements DataSource, ConnectionEventListener, JdbcConnectionPoolBackwardsCompat {
 
     private static final int DEFAULT_TIMEOUT = 30;
     private static final int DEFAULT_MAX_CONNECTIONS = 10;
@@ -107,7 +107,7 @@ public final class JdbcConnectionPool
      * @return the connection pool
      */
     public static JdbcConnectionPool create(String url, String user,
-            String password) {
+    String password) {
         JdbcDataSource ds = new JdbcDataSource();
         ds.setURL(url);
         ds.setUser(user);

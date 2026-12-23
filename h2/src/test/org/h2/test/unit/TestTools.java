@@ -151,9 +151,9 @@ public class TestTools extends TestDb {
             // start including browser
             lastUrl = "-";
             System.setProperty(SysProperties.H2_BROWSER, "call:" +
-                    TestTools.class.getName() + ".openBrowser");
+            TestTools.class.getName() + ".openBrowser");
             c.runTool("-web", "-webPort", "9002", "-tool", "-browser", "-tcp",
-                    "-tcpPort", "9003", "-pg", "-pgPort", "9004");
+            "-tcpPort", "9003", "-pg", "-pgPort", "9004");
             assertContains(lastUrl, ":9002");
             shutdownConsole(c);
 
@@ -167,7 +167,7 @@ public class TestTools extends TestDb {
             Thread.sleep(200);
             try {
                 MouseEvent me = new MouseEvent(new Button(), 0, 0, 0, 0, 0, 0,
-                        false, MouseEvent.BUTTON1);
+                false, MouseEvent.BUTTON1);
                 c.mouseClicked(me);
                 assertContains(lastUrl, ":9002");
                 lastUrl = "-";
@@ -190,7 +190,7 @@ public class TestTools extends TestDb {
             // trying to use the same port for two services should fail,
             // but also stop the first service
             assertThrows(ErrorCode.EXCEPTION_OPENING_PORT_2,
-                    () -> c.runTool("-web", "-webPort", "9002", "-tcp", "-tcpPort", "9002"));
+            () -> c.runTool("-web", "-webPort", "9002", "-tcp", "-tcpPort", "9002"));
             c.runTool("-web", "-webPort", "9002");
 
         } finally {
@@ -241,8 +241,8 @@ public class TestTools extends TestDb {
         assertEquals("C1", rs.getMetaData().getColumnLabel(1));
         assertEquals("C1", rs.getColumnName(1));
         assertEquals(
-                ResultSetMetaData.columnNullableUnknown,
-                rs.getMetaData().isNullable(1));
+        ResultSetMetaData.columnNullableUnknown,
+        rs.getMetaData().isNullable(1));
         assertFalse(rs.getMetaData().isAutoIncrement(1));
         assertTrue(rs.getMetaData().isCaseSensitive(1));
         assertFalse(rs.getMetaData().isCurrency(1));
@@ -276,12 +276,12 @@ public class TestTools extends TestDb {
         rs.addColumn("l", Types.BLOB, 0, 0);
 
         Date d = Date.valueOf("2001-02-03");
-        byte[] b = {(byte) 0xab};
-        Object[] a = {1, 2};
+        byte[] b = { (byte) 0xab };
+        Object[] a = { 1, 2 };
         Time t = Time.valueOf("10:20:30");
         Timestamp ts = Timestamp.valueOf("2002-03-04 10:20:30");
         Clob clob = new SimpleClob("Hello World");
-        Blob blob = new SimpleBlob(new byte[]{(byte) 1, (byte) 2});
+        Blob blob = new SimpleBlob(new byte[] { (byte) 1, (byte) 2 });
         rs.addRow(1, b, true, d, "10.3", Math.PI, "-3", a, t, ts, clob, blob);
         rs.addRow(BigInteger.ONE, null, true, null, BigDecimal.ONE, 1d, null, null, null, null, null);
         rs.addRow(BigInteger.ZERO, null, false, null, BigDecimal.ZERO, 0d, null, null, null, null, null);
@@ -351,9 +351,9 @@ public class TestTools extends TestDb {
         assertTrue(blob == rs.getBlob(12));
 
         assertThrows(ErrorCode.INVALID_VALUE_2, (ResultSet) rs).
-                getString(13);
+        getString(13);
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, (ResultSet) rs).
-                getString("NOT_FOUND");
+        getString("NOT_FOUND");
 
         rs.next();
 
@@ -411,7 +411,7 @@ public class TestTools extends TestDb {
         assertTrue(rs.wasNull());
 
         // all updateX methods
-        for (Method m: rs.getClass().getMethods()) {
+        for (Method m : rs.getClass().getMethods()) {
             if (m.getName().startsWith("update")) {
                 if (m.getName().equals("updateRow")) {
                     continue;
@@ -485,10 +485,10 @@ public class TestTools extends TestDb {
                     SQLException e2 = (SQLException) e.getTargetException();
                     if (invalidColumn instanceof String) {
                         assertEquals(ErrorCode.COLUMN_NOT_FOUND_1,
-                                e2.getErrorCode());
+                        e2.getErrorCode());
                     } else {
                         assertEquals(ErrorCode.INVALID_VALUE_2,
-                                e2.getErrorCode());
+                        e2.getErrorCode());
                     }
                 }
             }
@@ -510,7 +510,7 @@ public class TestTools extends TestDb {
         assertTrue(rs.next());
         assertFalse(rs.next());
         assertThrows(ErrorCode.NO_DATA_AVAILABLE, (ResultSet) rs).
-                getInt(1);
+        getInt(1);
         assertEquals(0, rs.getRow());
         assertFalse(rs.isClosed());
         rs.close();
@@ -620,23 +620,23 @@ public class TestTools extends TestDb {
         Connection conn;
 
         try {
-            result = runServer(0, new String[]{"-?"});
+            result = runServer(0, new String[] { "-?" });
             assertContains(result, "Starts the H2 Console");
             assertTrue(result.indexOf("Unknown option") < 0);
 
-            result = runServer(1, new String[]{"-xy"});
+            result = runServer(1, new String[] { "-xy" });
             assertContains(result, "Starts the H2 Console");
             assertContains(result, "Feature not supported");
-            result = runServer(0, new String[]{"-ifNotExists", "-tcp",
-                    "-tcpPort", "9001", "-tcpPassword", "abc"});
+            result = runServer(0, new String[] { "-ifNotExists", "-tcp",
+            "-tcpPort", "9001", "-tcpPassword", "abc" });
             assertContains(result, "tcp://");
             assertContains(result, ":9001");
             assertContains(result, "only local");
             assertTrue(result.indexOf("Starts the H2 Console") < 0);
             conn = getConnection("jdbc:h2:tcp://localhost:9001/mem:", "sa", "sa");
             conn.close();
-            result = runServer(0, new String[]{"-tcpShutdown",
-                    "tcp://localhost:9001", "-tcpPassword", "abc", "-tcpShutdownForce"});
+            result = runServer(0, new String[] { "-tcpShutdown",
+            "tcp://localhost:9001", "-tcpPassword", "abc", "-tcpShutdownForce" });
             assertContains(result, "Shutting down");
         } finally {
             shutdownServers();
@@ -648,8 +648,8 @@ public class TestTools extends TestDb {
         Connection conn;
 
         try {
-            result = runServer(0, new String[]{"-ifNotExists", "-tcp",
-                    "-tcpAllowOthers", "-tcpPort", "9001", "-tcpPassword", "abcdef", "-tcpSSL"});
+            result = runServer(0, new String[] { "-ifNotExists", "-tcp",
+            "-tcpAllowOthers", "-tcpPort", "9001", "-tcpPassword", "abcdef", "-tcpSSL" });
             assertContains(result, "ssl://");
             assertContains(result, ":9001");
             assertContains(result, "others can");
@@ -657,16 +657,16 @@ public class TestTools extends TestDb {
             conn = getConnection("jdbc:h2:ssl://localhost:9001/mem:", "sa", "sa");
             conn.close();
 
-            result = runServer(0, new String[]{"-tcpShutdown",
-                    "ssl://localhost:9001", "-tcpPassword", "abcdef"});
+            result = runServer(0, new String[] { "-tcpShutdown",
+            "ssl://localhost:9001", "-tcpPassword", "abcdef" });
             assertContains(result, "Shutting down");
             assertThrows(ErrorCode.CONNECTION_BROKEN_1,
-                    () -> getConnection("jdbc:h2:ssl://localhost:9001/mem:", "sa", "sa"));
+            () -> getConnection("jdbc:h2:ssl://localhost:9001/mem:", "sa", "sa"));
 
-            result = runServer(0, new String[]{
-                    "-ifNotExists", "-web", "-webPort", "9002", "-webAllowOthers", "-webSSL",
-                    "-pg", "-pgAllowOthers", "-pgPort", "9003",
-                    "-tcp", "-tcpAllowOthers", "-tcpPort", "9006", "-tcpPassword", "abc"});
+            result = runServer(0, new String[] {
+            "-ifNotExists", "-web", "-webPort", "9002", "-webAllowOthers", "-webSSL",
+            "-pg", "-pgAllowOthers", "-pgPort", "9003",
+            "-tcp", "-tcpAllowOthers", "-tcpPort", "9006", "-tcpPassword", "abc" });
             Server stop = server;
             assertContains(result, "https://");
             assertContains(result, ":9002");
@@ -680,12 +680,12 @@ public class TestTools extends TestDb {
             conn = getConnection("jdbc:h2:tcp://localhost:9006/mem:", "sa", "sa");
             conn.close();
 
-            result = runServer(0, new String[]{"-tcpShutdown",
-                    "tcp://localhost:9006", "-tcpPassword", "abc", "-tcpShutdownForce"});
+            result = runServer(0, new String[] { "-tcpShutdown",
+            "tcp://localhost:9006", "-tcpPassword", "abc", "-tcpShutdownForce" });
             assertContains(result, "Shutting down");
             stop.shutdown();
             assertThrows(ErrorCode.CONNECTION_BROKEN_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:9006/mem:", "sa", "sa"));
+            () -> getConnection("jdbc:h2:tcp://localhost:9006/mem:", "sa", "sa"));
         } finally {
             shutdownServers();
         }
@@ -731,19 +731,19 @@ public class TestTools extends TestDb {
         Connection conn = getConnection(url + ";TRACE_LEVEL_FILE=3", "sa", "sa");
         Statement stat = conn.createStatement();
         stat.execute(
-                "create table test(id int primary key, name varchar, amount decimal(4, 2))");
+        "create table test(id int primary key, name varchar, amount decimal(4, 2))");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test values(?, ?, ?)");
+        "insert into test values(?, ?, ?)");
         prep.setInt(1, 1);
         prep.setString(2, "Hello \\'Joe\n\\'");
         prep.setBigDecimal(3, new BigDecimal("10.20"));
         prep.executeUpdate();
         stat.execute("create table test2(id int primary key,\n" +
-                "a real, b double, c bigint,\n" +
-                "d smallint, e boolean, f varbinary, g date, h time, i timestamp)",
-                Statement.NO_GENERATED_KEYS);
+        "a real, b double, c bigint,\n" +
+        "d smallint, e boolean, f varbinary, g date, h time, i timestamp)",
+        Statement.NO_GENERATED_KEYS);
         prep = conn.prepareStatement(
-                "insert into test2 values(1, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        "insert into test2 values(1, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         prep.setFloat(1, Float.MIN_VALUE);
         prep.setDouble(2, Double.MIN_VALUE);
         prep.setLong(3, Long.MIN_VALUE);
@@ -757,8 +757,8 @@ public class TestTools extends TestDb {
         conn.close();
 
         ConvertTraceFile.main("-traceFile", getBaseDir() +
-                "/toolsConvertTraceFile.trace.db", "-javaClass", getBaseDir() +
-                "/Test", "-script", getBaseDir() + "/test.sql");
+        "/toolsConvertTraceFile.trace.db", "-javaClass", getBaseDir() +
+        "/Test", "-script", getBaseDir() + "/test.sql");
         FileUtils.delete(getBaseDir() + "/Test.java");
 
         String trace = getBaseDir() + "/toolsConvertTraceFile.trace.db";
@@ -773,7 +773,7 @@ public class TestTools extends TestDb {
 
         deleteDb("toolsConvertTraceFile");
         RunScript.main("-url", url, "-user", "sa", "-script", getBaseDir() +
-                "/test.sql");
+        "/test.sql");
         testTraceFile(url);
 
         deleteDb("toolsConvertTraceFile");
@@ -818,11 +818,11 @@ public class TestTools extends TestDb {
         Connection conn = getConnection(url, "sa", "sa");
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key, " +
-                "name varchar, b blob, c clob)");
+        "name varchar, b blob, c clob)");
         stat.execute("create table \"test 2\"(id int primary key, name varchar)");
         stat.execute("comment on table test is ';-)'");
         stat.execute("insert into test values" +
-                "(1, 'Hello', SECURE_RAND(4100), '\u00e4' || space(4100))");
+        "(1, 'Hello', SECURE_RAND(4100), '\u00e4' || space(4100))");
         ResultSet rs;
         rs = stat.executeQuery("select * from test");
         rs.next();
@@ -835,7 +835,7 @@ public class TestTools extends TestDb {
         // deleteDb would delete the .lob.db directory as well
         // deleteDb("toolsRecover");
         ArrayList<String> list = FileLister.getDatabaseFiles(getBaseDir(),
-                "toolsRecover", true);
+        "toolsRecover", true);
         for (String fileName : list) {
             if (!FileUtils.isDirectory(fileName)) {
                 FileUtils.delete(fileName);
@@ -846,7 +846,7 @@ public class TestTools extends TestDb {
         stat = conn.createStatement();
         String suffix = ".h2.sql";
         stat.execute("runscript from '" + getBaseDir() + "/toolsRecover" +
-                suffix + "'");
+        suffix + "'");
         rs = stat.executeQuery("select * from \"test 2\"");
         assertFalse(rs.next());
         rs = stat.executeQuery("select * from test");
@@ -872,7 +872,7 @@ public class TestTools extends TestDb {
         int count = getSize(2, 10);
         for (int i = 0; i < count; i++) {
             Server tcpServer = Server.
-                    createTcpServer().start();
+            createTcpServer().start();
             tcpServer.stop();
             tcpServer = Server.createTcpServer("-tcpPassword", "abc").start();
             tcpServer.stop();
@@ -881,14 +881,14 @@ public class TestTools extends TestDb {
 
     private void testScriptRunscriptLob() throws Exception {
         String url = getURL("jdbc:h2:" + getBaseDir() +
-                "/testScriptRunscriptLob", true);
+        "/testScriptRunscriptLob", true);
         String user = "sa", password = "abc";
         String fileName = getBaseDir() + "/b2.sql";
         Connection conn = getConnection(url, user, password);
         conn.createStatement().execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY, BDATA BLOB, CDATA CLOB)");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY, BDATA BLOB, CDATA CLOB)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?, ?)");
+        "INSERT INTO TEST VALUES(?, ?, ?)");
 
         prep.setInt(1, 1);
         prep.setNull(2, Types.BLOB);
@@ -911,7 +911,7 @@ public class TestTools extends TestDb {
 
         for (int i = 0; i < 2; i++) {
             ResultSet rs = conn.createStatement().executeQuery(
-                    "SELECT * FROM TEST ORDER BY ID");
+            "SELECT * FROM TEST ORDER BY ID");
             rs.next();
             assertEquals(1, rs.getInt(1));
             assertNull(rs.getString(2));
@@ -928,13 +928,13 @@ public class TestTools extends TestDb {
 
             conn.close();
             Script.main("-url", url, "-user", user, "-password", password,
-                    "-script", fileName);
+            "-script", fileName);
             DeleteDbFiles.main("-dir", getBaseDir(), "-db",
-                    "testScriptRunscriptLob", "-quiet");
+            "testScriptRunscriptLob", "-quiet");
             RunScript.main("-url", url, "-user", user, "-password", password,
-                    "-script", fileName);
+            "-script", fileName);
             conn = getConnection("jdbc:h2:" + getBaseDir() +
-                    "/testScriptRunscriptLob", "sa", "abc");
+            "/testScriptRunscriptLob", "sa", "abc");
         }
         conn.close();
 
@@ -942,57 +942,57 @@ public class TestTools extends TestDb {
 
     private void testScriptRunscript() throws Exception {
         String url = getURL("jdbc:h2:" + getBaseDir() + "/testScriptRunscript",
-                true);
+        true);
         String user = "sa", password = "abc";
         String fileName = getBaseDir() + "/b2.sql";
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testScriptRunscript",
-                "-quiet");
+        "-quiet");
         Connection conn = getConnection(url, user, password);
         conn.createStatement().execute("CREATE TABLE \u00f6()");
         conn.createStatement().execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         conn.createStatement().execute("INSERT INTO TEST VALUES(1, 'Hello')");
         conn.close();
         Script.main("-url", url, "-user", user, "-password", password,
-                "-script", fileName, "-options", "nodata", "compression",
-                "lzf", "cipher", "aes", "password", "'123'", "charset",
-                "'utf-8'");
+        "-script", fileName, "-options", "nodata", "compression",
+        "lzf", "cipher", "aes", "password", "'123'", "charset",
+        "'utf-8'");
         Script.main("-url", url, "-user", user, "-password", password,
-                "-script", fileName + ".txt");
+        "-script", fileName + ".txt");
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testScriptRunscript",
-                "-quiet");
+        "-quiet");
         RunScript.main("-url", url, "-user", user, "-password", password,
-                "-script", fileName, "-options", "compression", "lzf",
-                "cipher", "aes", "password", "'123'", "charset", "'utf-8'");
+        "-script", fileName, "-options", "compression", "lzf",
+        "cipher", "aes", "password", "'123'", "charset", "'utf-8'");
         conn = getConnection(
-                "jdbc:h2:" + getBaseDir() + "/testScriptRunscript", "sa", "abc");
+        "jdbc:h2:" + getBaseDir() + "/testScriptRunscript", "sa", "abc");
         ResultSet rs = conn.createStatement()
-                .executeQuery("SELECT * FROM TEST");
+        .executeQuery("SELECT * FROM TEST");
         assertFalse(rs.next());
         rs = conn.createStatement().executeQuery("SELECT * FROM \u00f6");
         assertFalse(rs.next());
         conn.close();
 
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testScriptRunscript",
-                "-quiet");
+        "-quiet");
         RunScript tool = new RunScript();
         ByteArrayOutputStream buff = new ByteArrayOutputStream();
         tool.setOut(new PrintStream(buff, false, "UTF-8"));
         tool.runTool("-url", url, "-user", user, "-password", password,
-                "-script", fileName + ".txt", "-showResults");
+        "-script", fileName + ".txt", "-showResults");
         assertContains(buff.toString(StandardCharsets.UTF_8), "Hello");
 
 
         // test parsing of BLOCKSIZE option
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testScriptRunscript",
-                "-quiet");
+        "-quiet");
         conn = getConnection(url, user, password);
         conn.createStatement().execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         conn.close();
         Script.main("-url", url, "-user", user, "-password", password,
-                "-script", fileName, "-options", "simple", "blocksize",
-                "8192");
+        "-script", fileName, "-options", "simple", "blocksize",
+        "8192");
     }
 
     private void testBackupRestore() throws SQLException {
@@ -1001,30 +1001,30 @@ public class TestTools extends TestDb {
         String user = "sa", password = "abc";
         final String fileName = getBaseDir() + "/b2.zip";
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testBackupRestore",
-                "-quiet");
+        "-quiet");
         Connection conn = getConnection(url, user, password);
         conn.createStatement().execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         conn.createStatement().execute("INSERT INTO TEST VALUES(1, 'Hello')");
         conn.close();
         Backup.main("-file", fileName, "-dir", getBaseDir(), "-db",
-                "testBackupRestore", "-quiet");
+        "testBackupRestore", "-quiet");
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testBackupRestore",
-                "-quiet");
+        "-quiet");
         Restore.main("-file", fileName, "-dir", getBaseDir(), "-db",
-                "testBackupRestore", "-quiet");
+        "testBackupRestore", "-quiet");
         conn = getConnection("jdbc:h2:" + getBaseDir() + "/testBackupRestore",
-                "sa", "abc");
+        "sa", "abc");
         ResultSet rs = conn.createStatement()
-                .executeQuery("SELECT * FROM TEST");
+        .executeQuery("SELECT * FROM TEST");
         assertTrue(rs.next());
         assertFalse(rs.next());
         // must fail when the database is in use
         assertThrows(ErrorCode.CANNOT_CHANGE_SETTING_WHEN_OPEN_1,
-                () -> Backup.main("-file", fileName, "-dir", getBaseDir(), "-db", "testBackupRestore"));
+        () -> Backup.main("-file", fileName, "-dir", getBaseDir(), "-db", "testBackupRestore"));
         conn.close();
         DeleteDbFiles.main("-dir", getBaseDir(), "-db", "testBackupRestore",
-                "-quiet");
+        "-quiet");
     }
 
     private void testChangeFileEncryption(boolean split) throws SQLException {
@@ -1035,23 +1035,23 @@ public class TestTools extends TestDb {
         Connection conn = getConnection(url, "sa", "abc 123");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, DATA CLOB) "
-                + "AS SELECT X, SPACE(3000) FROM SYSTEM_RANGE(1, 300)");
+        + "AS SELECT X, SPACE(3000) FROM SYSTEM_RANGE(1, 300)");
         conn.close();
         String[] args = { "-dir", dir, "-db", "testChangeFileEncryption",
-                "-cipher", "AES", "-decrypt", "abc", "-quiet" };
+        "-cipher", "AES", "-decrypt", "abc", "-quiet" };
         new ChangeFileEncryption().runTool(args);
         args = new String[] { "-dir", dir, "-db", "testChangeFileEncryption",
-                "-cipher", "AES", "-encrypt", "def", "-quiet" };
+        "-cipher", "AES", "-encrypt", "def", "-quiet" };
         new ChangeFileEncryption().runTool(args);
         conn = getConnection(url, "sa", "def 123");
         stat = conn.createStatement();
         stat.execute("SELECT * FROM TEST");
         assertThrows(ErrorCode.CANNOT_CHANGE_SETTING_WHEN_OPEN_1,
-                () -> new ChangeFileEncryption().runTool(new String[] { "-dir", dir, "-db", "testChangeFileEncryption",
-                        "-cipher", "AES", "-decrypt", "def", "-quiet" }));
+        () -> new ChangeFileEncryption().runTool(new String[] { "-dir", dir, "-db", "testChangeFileEncryption",
+        "-cipher", "AES", "-decrypt", "def", "-quiet" }));
         conn.close();
         args = new String[] { "-dir", dir, "-db", "testChangeFileEncryption",
-                "-quiet" };
+        "-quiet" };
         DeleteDbFiles.main(args);
     }
 
@@ -1063,15 +1063,15 @@ public class TestTools extends TestDb {
         Connection conn = getConnection(url, "sa", "abc 123");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, DATA CLOB) "
-                + "AS SELECT X, SPACE(3000) FROM SYSTEM_RANGE(1, 300)");
+        + "AS SELECT X, SPACE(3000) FROM SYSTEM_RANGE(1, 300)");
         conn.close();
         // try with wrong password, this used to have a bug where it kept the
         // file handle open
         assertThrows(SQLException.class, () -> ChangeFileEncryption.execute(dir, "testChangeFileEncryption", "AES",
-                "wrong".toCharArray(), "def".toCharArray(), true));
+        "wrong".toCharArray(), "def".toCharArray(), true));
         ChangeFileEncryption.execute(dir, "testChangeFileEncryption",
-                "AES", "abc".toCharArray(), "def".toCharArray(),
-                true);
+        "AES", "abc".toCharArray(), "def".toCharArray(),
+        true);
 
         conn = getConnection(url, "sa", "def 123");
         stat = conn.createStatement();
@@ -1086,35 +1086,35 @@ public class TestTools extends TestDb {
         try {
             deleteDb("test");
             Server tcpServer = Server.createTcpServer("-ifNotExists",
-                            "-baseDir", getBaseDir(),
-                            "-tcpAllowOthers").start();
+            "-baseDir", getBaseDir(),
+            "-tcpAllowOthers").start();
             remainingServers.add(tcpServer);
             final int port = tcpServer.getPort();
             conn = getConnection("jdbc:h2:tcp://localhost:" + port + "/test", "sa", "");
             conn.close();
             // must not be able to use a different base dir
             assertThrows(ErrorCode.IO_EXCEPTION_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:" + port + "/../test", "sa", ""));
+            () -> getConnection("jdbc:h2:tcp://localhost:" + port + "/../test", "sa", ""));
             assertThrows(ErrorCode.IO_EXCEPTION_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:" + port + "/../test2/test", "sa", ""));
+            () -> getConnection("jdbc:h2:tcp://localhost:" + port + "/../test2/test", "sa", ""));
             assertThrows(ErrorCode.WRONG_USER_OR_PASSWORD,
-                    () -> Server.shutdownTcpServer("tcp://localhost:" + port, "", true, false));
+            () -> Server.shutdownTcpServer("tcp://localhost:" + port, "", true, false));
             tcpServer.stop();
             Server tcpServerWithPassword = Server.createTcpServer(
-                            "-ifExists",
-                            "-tcpPassword", "abc",
-                            "-baseDir", getBaseDir()).start();
+            "-ifExists",
+            "-tcpPassword", "abc",
+            "-baseDir", getBaseDir()).start();
             final int prt = tcpServerWithPassword.getPort();
             remainingServers.add(tcpServerWithPassword);
             // must not be able to create new db
             assertThrows(ErrorCode.REMOTE_DATABASE_NOT_FOUND_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:" + prt + "/test2", "sa", ""));
+            () -> getConnection("jdbc:h2:tcp://localhost:" + prt + "/test2", "sa", ""));
             assertThrows(ErrorCode.REMOTE_DATABASE_NOT_FOUND_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:" + prt + "/test2;ifexists=false", "sa", ""));
+            () -> getConnection("jdbc:h2:tcp://localhost:" + prt + "/test2;ifexists=false", "sa", ""));
             conn = getConnection("jdbc:h2:tcp://localhost:" + prt + "/test", "sa", "");
             conn.close();
             assertThrows(ErrorCode.WRONG_USER_OR_PASSWORD,
-                    () -> Server.shutdownTcpServer("tcp://localhost:" + prt, "", true, false));
+            () -> Server.shutdownTcpServer("tcp://localhost:" + prt, "", true, false));
             conn = getConnection("jdbc:h2:tcp://localhost:" + prt + "/test", "sa", "");
             // conn.close();
             Server.shutdownTcpServer("tcp://localhost:" + prt, "abc", true, false);
@@ -1122,19 +1122,19 @@ public class TestTools extends TestDb {
             deleteDb("test");
             // server must have been closed
             assertThrows(ErrorCode.CONNECTION_BROKEN_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:" + prt + "/test", "sa", ""));
+            () -> getConnection("jdbc:h2:tcp://localhost:" + prt + "/test", "sa", ""));
             JdbcUtils.closeSilently(conn);
             // Test filesystem prefix and escape from baseDir
             deleteDb("testSplit");
             server = Server.createTcpServer("-ifNotExists",
-                            "-baseDir", getBaseDir(),
-                            "-tcpAllowOthers").start();
+            "-baseDir", getBaseDir(),
+            "-tcpAllowOthers").start();
             final int p = server.getPort();
             conn = getConnection("jdbc:h2:tcp://localhost:" + p + "/split:testSplit", "sa", "");
             conn.close();
 
             assertThrows(ErrorCode.IO_EXCEPTION_1,
-                    () -> getConnection("jdbc:h2:tcp://localhost:" + p + "/../test", "sa", ""));
+            () -> getConnection("jdbc:h2:tcp://localhost:" + p + "/../test", "sa", ""));
 
             server.stop();
             deleteDb("testSplit");
@@ -1181,7 +1181,7 @@ public class TestTools extends TestDb {
          */
         @Override
         public Reader getCharacterStream(long pos, long length)
-                throws SQLException {
+        throws SQLException {
             throw new UnsupportedOperationException();
         }
 
@@ -1222,7 +1222,7 @@ public class TestTools extends TestDb {
 
         @Override
         public int setString(long pos, String str, int offset, int len)
-                throws SQLException {
+        throws SQLException {
             throw new UnsupportedOperationException();
         }
 
@@ -1266,7 +1266,7 @@ public class TestTools extends TestDb {
          */
         @Override
         public InputStream getBinaryStream(long pos, long length)
-                throws SQLException {
+        throws SQLException {
             throw new UnsupportedOperationException();
         }
 
@@ -1302,7 +1302,7 @@ public class TestTools extends TestDb {
 
         @Override
         public int setBytes(long pos, byte[] bytes, int offset, int len)
-                throws SQLException {
+        throws SQLException {
             throw new UnsupportedOperationException();
         }
 

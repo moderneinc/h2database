@@ -44,7 +44,9 @@ public class CreateSynonym extends SchemaOwnerCommand {
         this.ifNotExists = ifNotExists;
     }
 
-    public void setOrReplace(boolean orReplace) { this.orReplace = orReplace; }
+    public void setOrReplace(boolean orReplace) {
+        this.orReplace = orReplace;
+    }
 
     @Override
     long update(Schema schema) {
@@ -61,7 +63,7 @@ public class CreateSynonym extends SchemaOwnerCommand {
         }
 
         throw DbException.get(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1,
-                data.synonymForSchema.getName() + "." + data.synonymFor);
+        data.synonymForSchema.getName() + "." + data.synonymFor);
 
     }
 

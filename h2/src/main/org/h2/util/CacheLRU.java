@@ -75,7 +75,7 @@ public class CacheLRU implements Cache {
      * @return the cache object
      */
     public static Cache getCache(CacheWriter writer, String cacheType,
-            int cacheSize) {
+    int cacheSize) {
         Map<Integer, CacheObject> secondLevel = null;
         if (cacheType.startsWith("SOFT_")) {
             secondLevel = new SoftValuesHashMap<>();
@@ -102,7 +102,7 @@ public class CacheLRU implements Cache {
         values = null;
         values = new CacheObject[len];
         recordCount = 0;
-        memory = len * (long)Constants.MEMORY_POINTER;
+        memory = len * (long) Constants.MEMORY_POINTER;
     }
 
     @Override
@@ -180,8 +180,8 @@ public class CacheLRU implements Cache {
                     // removed hopefully this does not happen frequently, but it
                     // can happen
                     writer.getTrace()
-                            .info("cannot remove records, cache size too small? records:" +
-                                    recordCount + " memory:" + memory);
+                    .info("cannot remove records, cache size too small? records:" +
+                    recordCount + " memory:" + memory);
                     break;
                 }
             }

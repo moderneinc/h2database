@@ -72,7 +72,7 @@ public final class JsonConstructorUtils {
             } catch (RuntimeException ex) {
                 String s = JSONBytesSource.parse(result, new JSONStringTarget());
                 throw DbException.getInvalidValueException("JSON WITH UNIQUE KEYS",
-                        s.length() < 128 ? result : s.substring(0, 128) + "...");
+                s.length() < 128 ? result : s.substring(0, 128) + "...");
             }
         }
         return ValueJson.getInternal(result);

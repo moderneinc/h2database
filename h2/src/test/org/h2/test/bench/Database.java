@@ -123,7 +123,7 @@ class Database {
             Thread.sleep(100);
         } else if (url.startsWith("jdbc:derby://")) {
             serverDerby = Class.forName(
-                    "org.apache.derby.drda.NetworkServerControl").getDeclaredConstructor().newInstance();
+            "org.apache.derby.drda.NetworkServerControl").getDeclaredConstructor().newInstance();
             Method m = serverDerby.getClass().getMethod("start", PrintWriter.class);
             m.invoke(serverDerby, new Object[] { null });
             // serverDerby = new NetworkServerControl();
@@ -139,8 +139,8 @@ class Database {
                 }
                 Method m = c.getMethod("main", String[].class);
                 m.invoke(null, new Object[] { new String[] { "-database.0",
-                        "data/mydb;hsqldb.default_table_type=cached;hsqldb.write_delay_millis=1000",
-                        "-dbname.0", "xdb" } });
+                "data/mydb;hsqldb.default_table_type=cached;hsqldb.write_delay_millis=1000",
+                "-dbname.0", "xdb" } });
                 // org.hsqldb.Server.main(new String[]{"-database.0", "mydb", "-dbname.0", "xdb"});
                 serverHSQLDB = true;
                 Thread.sleep(100);
@@ -279,7 +279,7 @@ class Database {
                 pattern = pattern.replace('_', ' ');
                 pattern = StringUtils.toUpperEnglish(pattern);
                 String replacement = prop.getProperty(key);
-                replace.add(new String[]{pattern, replacement});
+                replace.add(new String[] { pattern, replacement });
             }
         }
     }
@@ -334,7 +334,7 @@ class Database {
         long totalGCTime = 0;
         for (GarbageCollectorMXBean gcMXBean : ManagementFactory.getGarbageCollectorMXBeans()) {
             long collectionTime = gcMXBean.getCollectionTime();
-            if(collectionTime > 0) {
+            if (collectionTime > 0) {
                 totalGCTime += collectionTime;
             }
         }

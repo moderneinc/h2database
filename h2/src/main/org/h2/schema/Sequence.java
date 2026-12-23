@@ -90,12 +90,12 @@ public final class Sequence extends SchemaObject {
      *            columns)
      */
     public Sequence(SessionLocal session, Schema schema, int id, String name, SequenceOptions options,
-            boolean belongsToTable) {
+    boolean belongsToTable) {
         super(schema, id, name, Trace.SEQUENCE);
         dataType = options.getDataType();
         if (dataType == null) {
             options.setDataType(dataType = session.getMode().decimalSequences ? TypeInfo.TYPE_NUMERIC_BIGINT
-                    : TypeInfo.TYPE_BIGINT);
+            : TypeInfo.TYPE_BIGINT);
         }
         long bounds[] = options.getBounds();
         Long t = options.getIncrement(session);
@@ -157,7 +157,7 @@ public final class Sequence extends SchemaObject {
      *            the new cache size ({@code null} if no change)
      */
     public synchronized void modify(Long baseValue, Long startValue, Long minValue, Long maxValue, Long increment,
-            Cycle cycle, Long cacheSize) {
+    Cycle cycle, Long cacheSize) {
         long baseValueAsLong = baseValue != null ? baseValue : this.baseValue;
         long startValueAsLong = startValue != null ? startValue : this.startValue;
         long minValueAsLong = minValue != null ? minValue : this.minValue;
@@ -173,7 +173,7 @@ public final class Sequence extends SchemaObject {
             mayAdjustCacheSize = true;
         }
         cacheSizeAsLong = checkOptions(baseValueAsLong, startValueAsLong, minValueAsLong, maxValueAsLong,
-                incrementAsLong, cacheSizeAsLong, mayAdjustCacheSize);
+        incrementAsLong, cacheSizeAsLong, mayAdjustCacheSize);
         if (cycle == null) {
             cycle = this.cycle;
             if (cycle == Cycle.EXHAUSTED && baseValue != null) {
@@ -215,10 +215,10 @@ public final class Sequence extends SchemaObject {
      * @return the prospective or adjusted cache size
      */
     private long checkOptions(long baseValue, long startValue, long minValue, long maxValue, long increment,
-            long cacheSize, boolean mayAdjustCacheSize) {
+    long cacheSize, boolean mayAdjustCacheSize) {
         if (minValue <= baseValue && baseValue <= maxValue //
-                && minValue <= startValue && startValue <= maxValue //
-                && minValue < maxValue && increment != 0L) {
+        && minValue <= startValue && startValue <= maxValue //
+        && minValue < maxValue && increment != 0L) {
             long range = maxValue - minValue;
             if (Long.compareUnsigned(Math.abs(increment), range) <= 0 && cacheSize >= 0L) {
                 if (cacheSize <= 1L) {
@@ -234,8 +234,8 @@ public final class Sequence extends SchemaObject {
             }
         }
         throw DbException.get(ErrorCode.SEQUENCE_ATTRIBUTES_INVALID_7, getName(), Long.toString(baseValue),
-                Long.toString(startValue), Long.toString(minValue), Long.toString(maxValue), Long.toString(increment),
-                Long.toString(cacheSize));
+        Long.toString(startValue), Long.toString(minValue), Long.toString(maxValue), Long.toString(increment),
+        Long.toString(cacheSize));
     }
 
     private static long getMaxCacheSize(long range, long increment) {
@@ -305,18 +305,18 @@ public final class Sequence extends SchemaObject {
     public int getEffectivePrecision() {
         TypeInfo dataType = this.dataType;
         switch (dataType.getValueType()) {
-        case Value.NUMERIC: {
-            int p = (int) dataType.getPrecision();
-            int s = dataType.getScale();
-            if (p - s > ValueBigint.DECIMAL_PRECISION) {
-                return ValueBigint.DECIMAL_PRECISION + s;
+            case Value.NUMERIC: {
+                int p = (int) dataType.getPrecision();
+                int s = dataType.getScale();
+                if (p - s > ValueBigint.DECIMAL_PRECISION) {
+                    return ValueBigint.DECIMAL_PRECISION + s;
+                }
+                return p;
             }
-            return p;
-        }
-        case Value.DECFLOAT:
-            return Math.min((int) dataType.getPrecision(), ValueBigint.DECIMAL_PRECISION);
-        default:
-            return (int) dataType.getPrecision();
+            case Value.DECFLOAT:
+                return Math.min((int) dataType.getPrecision(), ValueBigint.DECIMAL_PRECISION);
+            default:
+                return (int) dataType.getPrecision();
         }
     }
 
@@ -399,7 +399,7 @@ public final class Sequence extends SchemaObject {
             if (cacheSize == 1) {
                 builder.append(" NO CACHE");
             } else if (cacheSize > DEFAULT_CACHE_SIZE //
-                    || cacheSize != getMaxCacheSize(maxValue - minValue, increment)) {
+            || cacheSize != getMaxCacheSize(maxValue - minValue, increment)) {
                 builder.append(" CACHE ").append(cacheSize);
             }
         }

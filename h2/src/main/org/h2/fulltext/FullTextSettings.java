@@ -161,7 +161,7 @@ final class FullTextSettings {
      * @throws SQLException on failure
      */
     static FullTextSettings getInstance(Connection conn)
-            throws SQLException {
+    throws SQLException {
         String path = getIndexPath(conn);
         FullTextSettings setting;
         synchronized (SETTINGS) {
@@ -183,13 +183,13 @@ final class FullTextSettings {
     private static String getIndexPath(Connection conn) throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "CALL COALESCE(DATABASE_PATH(), 'MEM:' || DATABASE())");
+        "CALL COALESCE(DATABASE_PATH(), 'MEM:' || DATABASE())");
         rs.next();
         String path = rs.getString(1);
         if ("MEM:UNNAMED".equals(path)) {
             throw FullText.throwException(
-                    "Fulltext search for private (unnamed) " +
-                    "in-memory databases is not supported.");
+            "Fulltext search for private (unnamed) " +
+            "in-memory databases is not supported.");
         }
         rs.close();
         return path;

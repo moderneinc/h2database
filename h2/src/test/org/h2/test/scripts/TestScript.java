@@ -139,101 +139,101 @@ public class TestScript extends TestDb {
         testScript("altertable-fk.sql");
         testScript("default-and-on_update.sql");
 
-        for (String s : new String[] { "add_months", "compatibility", "group_by", "strict_and_legacy"}) {
+        for (String s : new String[] { "add_months", "compatibility", "group_by", "strict_and_legacy" }) {
             testScript("compatibility/" + s + ".sql");
         }
         for (String s : new String[] { "array", "bigint", "binary", "blob",
-                "boolean", "char", "clob", "date", "decfloat", "double_precision", "enum",
-                "geometry", "identity", "int", "interval", "java_object", "json", "numeric", "real", "row", "smallint",
-                "time-with-time-zone", "time", "timestamp-with-time-zone", "timestamp", "tinyint",
-                "uuid", "varbinary", "varchar", "varchar-ignorecase" }) {
+        "boolean", "char", "clob", "date", "decfloat", "double_precision", "enum",
+        "geometry", "identity", "int", "interval", "java_object", "json", "numeric", "real", "row", "smallint",
+        "time-with-time-zone", "time", "timestamp-with-time-zone", "timestamp", "tinyint",
+        "uuid", "varbinary", "varchar", "varchar-ignorecase" }) {
             testScript("datatypes/" + s + ".sql");
         }
         for (String s : new String[] { "alterDomain", "alterTableAdd", "alterTableAlterColumn", "alterTableDropColumn",
-                "alterTableDropConstraint",
-                "alterTableRename", "alterTableRenameConstraint",
-                "analyze", "commentOn", "createAlias", "createConstant", "createDomain",
-                "createIndex", "createSchema", "createSequence", "createSynonym",
-                "createTable", "createTrigger", "createView", "dropAllObjects", "dropDomain", "dropIndex",
-                "dropSchema", "dropTable", "grant", "truncateTable" }) {
+        "alterTableDropConstraint",
+        "alterTableRename", "alterTableRenameConstraint",
+        "analyze", "commentOn", "createAlias", "createConstant", "createDomain",
+        "createIndex", "createSchema", "createSequence", "createSynonym",
+        "createTable", "createTrigger", "createView", "dropAllObjects", "dropDomain", "dropIndex",
+        "dropSchema", "dropTable", "grant", "truncateTable" }) {
             testScript("ddl/" + s + ".sql");
         }
         for (String s : new String[] { "delete", "error_reporting", "execute_immediate", "insert", "insertIgnore",
-                "merge", "mergeUsing", "replace", "script", "show", "update", "with" }) {
+        "merge", "mergeUsing", "replace", "script", "show", "update", "with" }) {
             testScript("dml/" + s + ".sql");
         }
         for (String s : new String[] { "any_value", "any", "array_agg", "avg",
-                "bit_and_agg", "bit_or_agg", "bit_xor_agg",
-                "corr",
-                "count",
-                "covar_pop", "covar_samp",
-                "envelope", "every", "histogram",
-                "json_arrayagg", "json_objectagg",
-                "listagg", "max", "min", "mode", "percentile", "rank",
-                "regr_avgx", "regr_avgy", "regr_count", "regr_intercept", "regr_r2", "regr_slope",
-                "regr_sxx", "regr_sxy", "regr_syy",
-                "stddev_pop", "stddev_samp", "sum", "var_pop", "var_samp" }) {
+        "bit_and_agg", "bit_or_agg", "bit_xor_agg",
+        "corr",
+        "count",
+        "covar_pop", "covar_samp",
+        "envelope", "every", "histogram",
+        "json_arrayagg", "json_objectagg",
+        "listagg", "max", "min", "mode", "percentile", "rank",
+        "regr_avgx", "regr_avgy", "regr_count", "regr_intercept", "regr_r2", "regr_slope",
+        "regr_sxx", "regr_sxy", "regr_syy",
+        "stddev_pop", "stddev_samp", "sum", "var_pop", "var_samp" }) {
             testScript("functions/aggregate/" + s + ".sql");
         }
         for (String s : new String[] { "json_array", "json_object" }) {
             testScript("functions/json/" + s + ".sql");
         }
         for (String s : new String[] { "abs", "acos", "asin", "atan", "atan2",
-                "bitand", "bitcount", "bitget", "bitnot", "bitor", "bitxor", "ceil", "compress",
-                "cos", "cosh", "cot", "decrypt", "degrees", "encrypt", "exp",
-                "expand", "floor", "hash", "length", "log", "lshift", "mod", "ora-hash", "pi",
-                "power", "radians", "rand", "random-uuid", "rotate", "round",
-                "roundmagic", "rshift", "secure-rand", "sign", "sin", "sinh", "sqrt",
-                "tan", "tanh", "truncate", "zero" }) {
+        "bitand", "bitcount", "bitget", "bitnot", "bitor", "bitxor", "ceil", "compress",
+        "cos", "cosh", "cot", "decrypt", "degrees", "encrypt", "exp",
+        "expand", "floor", "hash", "length", "log", "lshift", "mod", "ora-hash", "pi",
+        "power", "radians", "rand", "random-uuid", "rotate", "round",
+        "roundmagic", "rshift", "secure-rand", "sign", "sin", "sinh", "sqrt",
+        "tan", "tanh", "truncate", "zero" }) {
             testScript("functions/numeric/" + s + ".sql");
         }
         for (String s : new String[] { "array-to-string",
-                "ascii", "bit-length", "btrim", "char", "concat",
-                "concat-ws", "difference", "hextoraw", "insert",
-                "left", "length", "locate", "lower", "lpad", "ltrim",
-                "octet-length", "quote_ident", "rawtohex", "regexp-like",
-                "regex-replace", "regexp-substr", "repeat", "replace", "right", "rpad", "rtrim",
-                "soundex", "space", "stringdecode", "stringencode",
-                "stringtoutf8", "substring", "to-char", "translate", "trim",
-                "upper", "utf8tostring", "xmlattr", "xmlcdata", "xmlcomment",
-                "xmlnode", "xmlstartdoc", "xmltext" }) {
+        "ascii", "bit-length", "btrim", "char", "concat",
+        "concat-ws", "difference", "hextoraw", "insert",
+        "left", "length", "locate", "lower", "lpad", "ltrim",
+        "octet-length", "quote_ident", "rawtohex", "regexp-like",
+        "regex-replace", "regexp-substr", "repeat", "replace", "right", "rpad", "rtrim",
+        "soundex", "space", "stringdecode", "stringencode",
+        "stringtoutf8", "substring", "to-char", "translate", "trim",
+        "upper", "utf8tostring", "xmlattr", "xmlcdata", "xmlcomment",
+        "xmlnode", "xmlstartdoc", "xmltext" }) {
             testScript("functions/string/" + s + ".sql");
         }
         for (String s : new String[] { "array-cat", "array-contains", "array-get",
-                "array-slice", "autocommit", "cancel-session", "casewhen",
-                "cardinality", "cast", "coalesce", "convert", "csvread", "csvwrite", "current_catalog",
-                "current_schema", "current_user", "currval", "data_type_sql",
-                "database-path", "db_object", "decode", "disk-space-used",
-                "file-read", "file-write", "greatest", "h2version", "identity",
-                "ifnull", "last-insert-id", "least", "link-schema", "lock-mode", "lock-timeout",
-                "memory-free", "memory-used", "nextval", "nullif", "nvl2",
-                "readonly", "rownum", "session-id",
-                "table", "transaction-id", "trim_array", "truncate-value", "unnest" }) {
+        "array-slice", "autocommit", "cancel-session", "casewhen",
+        "cardinality", "cast", "coalesce", "convert", "csvread", "csvwrite", "current_catalog",
+        "current_schema", "current_user", "currval", "data_type_sql",
+        "database-path", "db_object", "decode", "disk-space-used",
+        "file-read", "file-write", "greatest", "h2version", "identity",
+        "ifnull", "last-insert-id", "least", "link-schema", "lock-mode", "lock-timeout",
+        "memory-free", "memory-used", "nextval", "nullif", "nvl2",
+        "readonly", "rownum", "session-id",
+        "table", "transaction-id", "trim_array", "truncate-value", "unnest" }) {
             testScript("functions/system/" + s + ".sql");
         }
         for (String s : new String[] { "current_date", "current_timestamp",
-                "current-time", "dateadd", "datediff", "dayname",
-                "day-of-month", "day-of-week", "day-of-year", "extract",
-                "formatdatetime", "hour", "last_day", "minute", "month", "monthname",
-                "parsedatetime", "quarter", "second", "truncate", "week", "year", "date_trunc" }) {
+        "current-time", "dateadd", "datediff", "dayname",
+        "day-of-month", "day-of-week", "day-of-year", "extract",
+        "formatdatetime", "hour", "last_day", "minute", "month", "monthname",
+        "parsedatetime", "quarter", "second", "truncate", "week", "year", "date_trunc" }) {
             testScript("functions/timeanddate/" + s + ".sql");
         }
         for (String s : new String[] { "lead", "nth_value", "ntile", "ratio_to_report", "row_number" }) {
             testScript("functions/window/" + s + ".sql");
         }
         for (String s : new String[] { "at-time-zone", "boolean-test", "case", "concatenation", "conditions",
-                "data-change-delta-table", "field-reference", "help", "invisible", "sequence", "set" }) {
+        "data-change-delta-table", "field-reference", "help", "invisible", "sequence", "set" }) {
             testScript("other/" + s + ".sql");
         }
         for (String s : new String[] { "comments", "identifiers" }) {
             testScript("parser/" + s + ".sql");
         }
         for (String s : new String[] { "between", "distinct", "in", "like", "null", "quantified-comparison-with-array",
-                "type", "unique" }) {
+        "type", "unique" }) {
             testScript("predicates/" + s + ".sql");
         }
         for (String s : new String[] { "derived-column-names", "distinct", "joins", "query-optimisations", "select",
-                "table", "values", "window" }) {
+        "table", "values", "window" }) {
             testScript("queries/" + s + ".sql");
         }
         testScript("other/two_phase_commit.sql");
@@ -340,7 +340,7 @@ public class TestScript extends TestDb {
         in = new LineNumberReader(new InputStreamReader(is, StandardCharsets.UTF_8));
         StringBuilder buff = new StringBuilder();
         boolean allowReconnect = true;
-        for (String sql; (sql = readLine()) != null;) {
+        for (String sql; (sql = readLine()) != null; ) {
             if (sql.startsWith("--")) {
                 write(sql);
             } else if (sql.startsWith(">")) {
@@ -356,31 +356,31 @@ public class TestScript extends TestDb {
                     addWriteResultError("<command>", sql);
                 } else {
                     switch (sql) {
-                    case "@reconnect":
-                        write(sql);
-                        write("");
-                        if (!config.memory) {
-                            reconnect(conn.getAutoCommit());
-                        }
-                        break;
-                    case "@reconnect on":
-                        write(sql);
-                        write("");
-                        allowReconnect = true;
-                        break;
-                    case "@reconnect off":
-                        write(sql);
-                        write("");
-                        allowReconnect = false;
-                        break;
-                    case "@autocommit on":
-                        conn.setAutoCommit(true);
-                        break;
-                    case "@autocommit off":
-                        conn.setAutoCommit(false);
-                        break;
-                    default:
-                        addWriteResultError("<command>", sql);
+                        case "@reconnect":
+                            write(sql);
+                            write("");
+                            if (!config.memory) {
+                                reconnect(conn.getAutoCommit());
+                            }
+                            break;
+                        case "@reconnect on":
+                            write(sql);
+                            write("");
+                            allowReconnect = true;
+                            break;
+                        case "@reconnect off":
+                            write(sql);
+                            write("");
+                            allowReconnect = false;
+                            break;
+                        case "@autocommit on":
+                            conn.setAutoCommit(true);
+                            break;
+                        case "@autocommit off":
+                            conn.setAutoCommit(false);
+                            break;
+                        default:
+                            addWriteResultError("<command>", sql);
                     }
                 }
             } else {
@@ -393,7 +393,7 @@ public class TestScript extends TestDb {
 
     private boolean containsTempTables() throws SQLException {
         ResultSet rs = conn.getMetaData().getTables(null, null, null,
-                new String[] { "TABLE" });
+        new String[] { "TABLE" });
         while (rs.next()) {
             String sql = rs.getString("SQL");
             if (sql != null) {
@@ -408,8 +408,8 @@ public class TestScript extends TestDb {
     private void process(String sql, boolean allowReconnect) throws Exception {
         if (allowReconnect && reconnectOften) {
             if (!containsTempTables()
-                    && ((JdbcConnection) conn).getMode().getEnum() == ModeEnum.REGULAR
-                    && conn.getSchema().equals("PUBLIC")) {
+            && ((JdbcConnection) conn).getMode().getEnum() == ModeEnum.REGULAR
+            && conn.getSchema().equals("PUBLIC")) {
                 boolean autocommit = conn.getAutoCommit();
                 if (autocommit && random.nextInt(10) < 1) {
                     // reconnect 10% of the time
@@ -449,7 +449,7 @@ public class TestScript extends TestDb {
 
     private static boolean hasParameters(String sql) {
         int index = 0;
-        for (;;) {
+        for (; ; ) {
             index = sql.indexOf('?', index);
             if (index < 0) {
                 return false;
@@ -470,7 +470,7 @@ public class TestScript extends TestDb {
     }
 
     private static void setParameter(PreparedStatement prep, int i, String param)
-            throws SQLException {
+    throws SQLException {
         if (param.equalsIgnoreCase("null")) {
             param = null;
         }
@@ -478,7 +478,7 @@ public class TestScript extends TestDb {
     }
 
     private int processPrepared(String sql, PreparedStatement prep, String param)
-            throws Exception {
+    throws Exception {
         try {
             StringBuilder buff = new StringBuilder();
             int index = 0;
@@ -603,24 +603,24 @@ public class TestScript extends TestDb {
         putBack(line);
         if (line != null && line.startsWith(">> ")) {
             switch (result.size()) {
-            case 0:
-                writeResult(sql, "<no result>", null, ">> ");
-                return;
-            case 1:
-                String[] row = result.get(0);
-                if (row.length == 1) {
-                    writeResult(sql, row[0], null, ">> ");
-                } else {
-                    writeResult(sql, "<row with " + row.length + " values>", null, ">> ");
-                }
-                return;
-            default:
-                writeResult(sql, "<" + result.size() + " rows>", null, ">> ");
-                return;
+                case 0:
+                    writeResult(sql, "<no result>", null, ">> ");
+                    return;
+                case 1:
+                    String[] row = result.get(0);
+                    if (row.length == 1) {
+                        writeResult(sql, row[0], null, ">> ");
+                    } else {
+                        writeResult(sql, "<row with " + row.length + " values>", null, ">> ");
+                    }
+                    return;
+                default:
+                    writeResult(sql, "<" + result.size() + " rows>", null, ">> ");
+                    return;
             }
         }
         Boolean ordered;
-        for (;;) {
+        for (; ; ) {
             line = readNextLine();
             if (line == null) {
                 addWriteResultError("<row count>", "<eof>");
@@ -663,13 +663,13 @@ public class TestScript extends TestDb {
             writeResult(sql, array[i], null);
         }
         writeResult(sql,
-                (ordered != null ? ordered ? "rows (ordered): " : "rows: " : "rows (partially ordered): ") + i,
-                null);
+        (ordered != null ? ordered ? "rows (ordered): " : "rows: " : "rows (partially ordered): ") + i,
+        null);
     }
 
     private static String readValue(ResultSet rs, ResultSetMetaData meta, int column) throws SQLException {
         return DataType.isBinaryColumn(meta, column) ? formatBinary(rs.getBytes(column))
-                : formatString(rs.getString(column));
+        : formatString(rs.getString(column));
     }
 
     private static String format(String[] row, int[] max) {
@@ -698,11 +698,12 @@ public class TestScript extends TestDb {
 
     /** Convert the error code to a symbolic name from ErrorCode. */
     private static final Map<Integer, String> ERROR_CODE_TO_NAME = new HashMap<>(256);
+
     static {
         try {
             for (Field field : ErrorCode.class.getDeclaredFields()) {
                 if (field.getModifiers() == (Modifier.PUBLIC | Modifier.STATIC | Modifier.FINAL)
-                        && field.getAnnotation(Deprecated.class) == null) {
+                && field.getAnnotation(Deprecated.class) == null) {
                     ERROR_CODE_TO_NAME.put(field.getInt(null), field.getName());
                 }
             }
@@ -749,9 +750,9 @@ public class TestScript extends TestDb {
     private void addWriteResultError(String expected, String got) {
         foundErrors = true;
         final String msg = fileName + '\n' + //
-                "line: " + in.getLineNumber() + '\n' + //
-                "exp: " + expected + '\n' + //
-                "got: " + got + '\n';
+        "line: " + in.getLineNumber() + '\n' + //
+        "exp: " + expected + '\n' + //
+        "got: " + got + '\n';
         TestBase.logErrorMessage(msg);
     }
 

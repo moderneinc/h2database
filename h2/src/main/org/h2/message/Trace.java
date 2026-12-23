@@ -95,21 +95,21 @@ public final class Trace {
      * Module names by their ids as array indexes.
      */
     static final String[] MODULE_NAMES = {
-        "command",
-        "constraint",
-        "database",
-        "function",
-        "fileLock",
-        "index",
-        "jdbc",
-        "lock",
-        "schema",
-        "sequence",
-        "setting",
-        "table",
-        "trigger",
-        "user",
-        "JDBCX"
+    "command",
+    "constraint",
+    "database",
+    "function",
+    "fileLock",
+    "index",
+    "jdbc",
+    "lock",
+    "schema",
+    "sequence",
+    "setting",
+    "table",
+    "trigger",
+    "user",
+    "JDBCX"
     };
 
     private final TraceWriter traceWriter;
@@ -239,8 +239,8 @@ public final class Trace {
         for (ParameterInterface p : parameters) {
             if (p.isValueSet()) {
                 builder.append(i == 0 ? " {" : ", ") //
-                        .append(++i).append(": ") //
-                        .append(p.getParamValue().getTraceSQL());
+                .append(++i).append(": ") //
+                .append(p.getParamValue().getTraceSQL());
             }
         }
         if (i != 0) {
@@ -337,7 +337,7 @@ public final class Trace {
     public void infoCode(String java) {
         if (isEnabled(TraceSystem.INFO)) {
             traceWriter.write(TraceSystem.INFO, module, lineSeparator +
-                    "/**/" + java, null);
+            "/**/" + java, null);
         }
     }
 
@@ -349,7 +349,7 @@ public final class Trace {
     void debugCode(String java) {
         if (isEnabled(TraceSystem.DEBUG)) {
             traceWriter.write(TraceSystem.DEBUG, module, lineSeparator +
-                    "/**/" + java, null);
+            "/**/" + java, null);
         }
     }
 

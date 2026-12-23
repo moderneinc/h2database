@@ -65,7 +65,7 @@ class FileMem extends FileBaseDefault {
         }
         data.touch(readOnly);
         data.readWrite(position, src.array(),
-                src.arrayOffset() + src.position(), len, true);
+        src.arrayOffset() + src.position(), len, true);
         src.position(src.position() + len);
         return len;
     }
@@ -80,7 +80,7 @@ class FileMem extends FileBaseDefault {
             return 0;
         }
         long newPos = data.readWrite(position, dst.array(),
-                dst.arrayOffset() + dst.position(), len, false);
+        dst.arrayOffset() + dst.position(), len, false);
         len = (int) (newPos - position);
         if (len <= 0) {
             return -1;
@@ -101,7 +101,7 @@ class FileMem extends FileBaseDefault {
 
     @Override
     public FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         if (closed) {
             throw new ClosedChannelException();
         }

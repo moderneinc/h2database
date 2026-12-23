@@ -44,7 +44,7 @@ public final class ValueClob extends ValueLob {
      */
     public static ValueClob createSmall(byte[] data) {
         return new ValueClob(new LobDataInMemory(data), data.length,
-                new String(data, StandardCharsets.UTF_8).length());
+        new String(data, StandardCharsets.UTF_8).length());
     }
 
     /**
@@ -248,7 +248,7 @@ public final class ValueClob extends ValueLob {
             char[] buf2 = new char[BLOCK_COMPARISON_SIZE];
             for (; minPrec >= BLOCK_COMPARISON_SIZE; minPrec -= BLOCK_COMPARISON_SIZE) {
                 if (IOUtils.readFully(reader1, buf1, BLOCK_COMPARISON_SIZE) != BLOCK_COMPARISON_SIZE
-                        || IOUtils.readFully(reader2, buf2, BLOCK_COMPARISON_SIZE) != BLOCK_COMPARISON_SIZE) {
+                || IOUtils.readFully(reader2, buf2, BLOCK_COMPARISON_SIZE) != BLOCK_COMPARISON_SIZE) {
                     throw DbException.getUnsupportedException("Invalid LOB");
                 }
                 int cmp = Integer.signum(Arrays.compare(buf1, buf2));
@@ -256,7 +256,7 @@ public final class ValueClob extends ValueLob {
                     return cmp;
                 }
             }
-            for (;;) {
+            for (; ; ) {
                 int c1 = reader1.read(), c2 = reader2.read();
                 if (c1 < 0) {
                     return c2 < 0 ? 0 : -1;
@@ -276,13 +276,13 @@ public final class ValueClob extends ValueLob {
     @Override
     public StringBuilder getSQL(StringBuilder builder, int sqlFlags) {
         if ((sqlFlags & REPLACE_LOBS_FOR_TRACE) != 0
-                && (!(lobData instanceof LobDataInMemory) || charLength > SysProperties.MAX_TRACE_DATA_LENGTH)) {
+        && (!(lobData instanceof LobDataInMemory) || charLength > SysProperties.MAX_TRACE_DATA_LENGTH)) {
             builder.append("SPACE(").append(charLength);
             formatLobDataComment(builder);
         } else {
             if ((sqlFlags & (REPLACE_LOBS_FOR_TRACE | NO_CASTS)) == 0) {
                 StringUtils.quoteStringSQL(builder.append("CAST("), getString()).append(" AS CHARACTER LARGE OBJECT(")
-                        .append(charLength).append("))");
+                .append(charLength).append("))");
             } else {
                 StringUtils.quoteStringSQL(builder, getString());
             }
@@ -348,7 +348,7 @@ public final class ValueClob extends ValueLob {
             } else {
                 try (InputStream is = getInputStream()) {
                     p = 0L;
-                    for (;;) {
+                    for (; ; ) {
                         p += is.skip(Long.MAX_VALUE);
                         if (is.read() < 0) {
                             break;

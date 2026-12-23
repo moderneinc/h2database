@@ -52,52 +52,52 @@ import org.locationtech.jts.io.WKTWriter;
 public class TestGeometryUtils extends TestBase {
 
     private static final byte[][] NON_FINITE = { //
-            // XY
-            StringUtils.convertHexToBytes("0000000001" //
-                    + "0000000000000000" //
-                    + "7ff8000000000000"), //
-            // XY
-            StringUtils.convertHexToBytes("0000000001" //
-                    + "7ff8000000000000" //
-                    + "0000000000000000"), //
-            // XYZ
-            StringUtils.convertHexToBytes("0080000001" //
-                    + "0000000000000000" //
-                    + "0000000000000000" //
-                    + "7ff8000000000000"), //
-            // XYM
-            StringUtils.convertHexToBytes("0040000001" //
-                    + "0000000000000000" //
-                    + "0000000000000000" //
-                    + "7ff8000000000000") };
+    // XY
+    StringUtils.convertHexToBytes("0000000001" //
+    + "0000000000000000" //
+    + "7ff8000000000000"), //
+    // XY
+    StringUtils.convertHexToBytes("0000000001" //
+    + "7ff8000000000000" //
+    + "0000000000000000"), //
+    // XYZ
+    StringUtils.convertHexToBytes("0080000001" //
+    + "0000000000000000" //
+    + "0000000000000000" //
+    + "7ff8000000000000"), //
+    // XYM
+    StringUtils.convertHexToBytes("0040000001" //
+    + "0000000000000000" //
+    + "0000000000000000" //
+    + "7ff8000000000000") };
 
     private static final int[] NON_FINITE_DIMENSIONS = { //
-            DIMENSION_SYSTEM_XY, //
-            DIMENSION_SYSTEM_XY, //
-            DIMENSION_SYSTEM_XYZ, //
-            DIMENSION_SYSTEM_XYM };
+    DIMENSION_SYSTEM_XY, //
+    DIMENSION_SYSTEM_XY, //
+    DIMENSION_SYSTEM_XYZ, //
+    DIMENSION_SYSTEM_XYM };
 
     private static final String MIXED_WKT = "LINESTRING (1 2, 3 4 5)";
 
     private static final byte[] MIXED_WKB = StringUtils.convertHexToBytes(""
-            // BOM (BigEndian)
-            + "00"
-            // Z | LINESTRING
-            + "80000002"
-            // 2 items
-            + "00000002"
-            // 1.0
-            + "3ff0000000000000"
-            // 2.0
-            + "4000000000000000"
-            // NaN
-            + "7ff8000000000000"
-            // 3.0
-            + "4008000000000000"
-            // 4.0
-            + "4010000000000000"
-            // 5.0
-            + "4014000000000000");
+    // BOM (BigEndian)
+    + "00"
+    // Z | LINESTRING
+    + "80000002"
+    // 2 items
+    + "00000002"
+    // 1.0
+    + "3ff0000000000000"
+    // 2.0
+    + "4000000000000000"
+    // NaN
+    + "7ff8000000000000"
+    // 3.0
+    + "4008000000000000"
+    // 4.0
+    + "4010000000000000"
+    // 5.0
+    + "4014000000000000");
 
     /**
      * Run just this test.
@@ -133,7 +133,7 @@ public class TestGeometryUtils extends TestBase {
         testGeometry("POINT (1 2)", 2);
         testGeometry("POINT (-1.3 15)", 2);
         testGeometry("POINT (-1E32 1.000001)", "POINT (-1E32 1.000001)",
-                "POINT (-100000000000000000000000000000000 1.000001)", 2, true);
+        "POINT (-100000000000000000000000000000000 1.000001)", 2, true);
         testGeometry("POINT Z (2.7 -3 34)", 3);
         assertEquals("POINT Z (1 2 3)", EWKTUtils.ewkb2ewkt(EWKTUtils.ewkt2ewkb("POINTZ(1 2 3)")));
         assertEquals("POINT Z (1 2 3)", EWKTUtils.ewkb2ewkt(EWKTUtils.ewkt2ewkb("pointz(1 2 3)")));
@@ -183,12 +183,12 @@ public class TestGeometryUtils extends TestBase {
     private void testGeometryCollection() throws Exception {
         testGeometry("GEOMETRYCOLLECTION (POINT (1 2))", 2);
         testGeometry("GEOMETRYCOLLECTION (POINT (1 2), " //
-                + "MULTILINESTRING ((1 2, 3 4, 5 7), (-1 -1, 0 0, 2 2, 4 6.01)), " //
-                + "POINT (100 130))", 2);
+        + "MULTILINESTRING ((1 2, 3 4, 5 7), (-1 -1, 0 0, 2 2, 4 6.01)), " //
+        + "POINT (100 130))", 2);
         testGeometry("GEOMETRYCOLLECTION EMPTY", 2);
         testGeometry(
-                "GEOMETRYCOLLECTION (GEOMETRYCOLLECTION (POINT (1 3)), MULTIPOINT ((4 8)), GEOMETRYCOLLECTION EMPTY)",
-                2);
+        "GEOMETRYCOLLECTION (GEOMETRYCOLLECTION (POINT (1 3)), MULTIPOINT ((4 8)), GEOMETRYCOLLECTION EMPTY)",
+        2);
         testGeometry("GEOMETRYCOLLECTION Z (POINT Z (1 2 3))", 3);
     }
 
@@ -197,7 +197,7 @@ public class TestGeometryUtils extends TestBase {
     }
 
     private void testGeometry(String wkt, String h2Wkt, String jtsWkt, int numOfDimensions, boolean withEWKB)
-            throws Exception {
+    throws Exception {
         Geometry geometryFromJTS = readWKT(wkt);
         byte[] wkbFromJTS = new WKBWriter(numOfDimensions).write(geometryFromJTS);
 
@@ -233,7 +233,7 @@ public class TestGeometryUtils extends TestBase {
 
         // Test dimensions
         int expectedDimensionSystem = numOfDimensions > 2 ? GeometryUtils.DIMENSION_SYSTEM_XYZ
-                : GeometryUtils.DIMENSION_SYSTEM_XY;
+        : GeometryUtils.DIMENSION_SYSTEM_XY;
         testDimensions(expectedDimensionSystem, wkbFromJTS);
 
         testValueGeometryProperties(wkbFromJTS);
@@ -249,7 +249,7 @@ public class TestGeometryUtils extends TestBase {
             assertEquals(envelopeFromJTS.getMinY(), envelopeFromH2[2]);
             assertEquals(envelopeFromJTS.getMaxY(), envelopeFromH2[3]);
             assertEquals(new WKBWriter(2).write(new GeometryFactory().toGeometry(envelopeFromJTS)),
-                    EWKBUtils.envelope2wkb(envelopeFromH2));
+            EWKBUtils.envelope2wkb(envelopeFromH2));
         }
     }
 
@@ -395,21 +395,21 @@ public class TestGeometryUtils extends TestBase {
         int dimensionSystem = target.getDimensionSystem();
         assertEquals(dimensionSystem, vg.getDimensionSystem());
         String formattedType = EWKTUtils
-                .formatGeometryTypeAndDimensionSystem(new StringBuilder(), vg.getTypeAndDimensionSystem()).toString();
+        .formatGeometryTypeAndDimensionSystem(new StringBuilder(), vg.getTypeAndDimensionSystem()).toString();
         assertTrue(EWKTUtils.ewkb2ewkt(ewkb).startsWith(formattedType));
         switch (dimensionSystem) {
-        case DIMENSION_SYSTEM_XY:
-            assertTrue(formattedType.indexOf(' ') < 0);
-            break;
-        case DIMENSION_SYSTEM_XYZ:
-            assertTrue(formattedType.endsWith(" Z"));
-            break;
-        case DIMENSION_SYSTEM_XYM:
-            assertTrue(formattedType.endsWith(" M"));
-            break;
-        case DIMENSION_SYSTEM_XYZM:
-            assertTrue(formattedType.endsWith(" ZM"));
-            break;
+            case DIMENSION_SYSTEM_XY:
+                assertTrue(formattedType.indexOf(' ') < 0);
+                break;
+            case DIMENSION_SYSTEM_XYZ:
+                assertTrue(formattedType.endsWith(" Z"));
+                break;
+            case DIMENSION_SYSTEM_XYM:
+                assertTrue(formattedType.endsWith(" M"));
+                break;
+            case DIMENSION_SYSTEM_XYZM:
+                assertTrue(formattedType.endsWith(" ZM"));
+                break;
         }
         assertEquals(vg.getTypeAndDimensionSystem(), vg.getGeometryType() + vg.getDimensionSystem() * 1_000);
         assertEquals(0, vg.getSRID());
@@ -434,25 +434,25 @@ public class TestGeometryUtils extends TestBase {
     private void testSRID() throws Exception {
         byte[] ewkb = EWKTUtils.ewkt2ewkb("SRID=10;GEOMETRYCOLLECTION (POINT (1 2))");
         assertEquals(StringUtils.convertHexToBytes(""
-                // ******** Geometry collection ********
-                // BOM (BigEndian)
-                + "00"
-                // Only top-level object has a SRID
-                // type (SRID | POINT)
-                + "20000007"
-                // SRID = 10
-                + "0000000a"
-                // 1 item
-                + "00000001"
-                // ******** Point ********
-                // BOM (BigEndian)
-                + "00"
-                // type (POINT)
-                + "00000001"
-                // 1.0
-                + "3ff0000000000000"
-                // 2.0
-                + "4000000000000000"), ewkb);
+        // ******** Geometry collection ********
+        // BOM (BigEndian)
+        + "00"
+        // Only top-level object has a SRID
+        // type (SRID | POINT)
+        + "20000007"
+        // SRID = 10
+        + "0000000a"
+        // 1 item
+        + "00000001"
+        // ******** Point ********
+        // BOM (BigEndian)
+        + "00"
+        // type (POINT)
+        + "00000001"
+        // 1.0
+        + "3ff0000000000000"
+        // 2.0
+        + "4000000000000000"), ewkb);
         assertEquals("SRID=10;GEOMETRYCOLLECTION (POINT (1 2))", EWKTUtils.ewkb2ewkt(ewkb));
         GeometryCollection gc = (GeometryCollection) JTSUtils.ewkb2geometry(ewkb);
         assertEquals(10, gc.getSRID());

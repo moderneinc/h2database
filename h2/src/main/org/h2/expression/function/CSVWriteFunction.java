@@ -51,7 +51,7 @@ public final class CSVWriteFunction extends FunctionN {
         }
         try {
             return ValueInteger.get(csv.write(conn, args[0].getValue(session).getString(),
-                    args[1].getValue(session).getString(), charset));
+            args[1].getValue(session).getString(), charset));
         } catch (SQLException e) {
             throw DbException.convert(e);
         }
@@ -74,7 +74,7 @@ public final class CSVWriteFunction extends FunctionN {
      *            the escape character
      */
     public static void setCsvDelimiterEscape(Csv csv, String fieldSeparator, String fieldDelimiter,
-            String escapeCharacter) {
+    String escapeCharacter) {
         if (fieldSeparator != null) {
             csv.setFieldSeparatorWrite(fieldSeparator);
             if (!fieldSeparator.isEmpty()) {
@@ -114,12 +114,12 @@ public final class CSVWriteFunction extends FunctionN {
             return false;
         }
         switch (visitor.getType()) {
-        case ExpressionVisitor.DETERMINISTIC:
-        case ExpressionVisitor.QUERY_COMPARABLE:
-        case ExpressionVisitor.READONLY:
-            return false;
-        default:
-            return true;
+            case ExpressionVisitor.DETERMINISTIC:
+            case ExpressionVisitor.QUERY_COMPARABLE:
+            case ExpressionVisitor.READONLY:
+                return false;
+            default:
+                return true;
         }
     }
 

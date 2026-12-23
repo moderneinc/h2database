@@ -44,7 +44,7 @@ public class TempFileDeleter {
             throw DbException.getUnsupportedException("Unsupported resource " + resource);
         }
         IOUtils.trace("TempFileDeleter.addFile",
-                resource instanceof String ? (String) resource : "-", monitor);
+        resource instanceof String ? (String) resource : "-", monitor);
         PhantomReference<?> ref = new PhantomReference<>(monitor, queue);
         refMap.put(ref, resource);
         deleteUnused();
@@ -120,7 +120,7 @@ public class TempFileDeleter {
      */
     public void stopAutoDelete(Reference<?> ref, Object resource) {
         IOUtils.trace("TempFileDeleter.stopAutoDelete",
-                resource instanceof String ? (String) resource : "-", ref);
+        resource instanceof String ? (String) resource : "-", ref);
         if (ref != null) {
             Object f2 = refMap.remove(ref);
             if (SysProperties.CHECK) {

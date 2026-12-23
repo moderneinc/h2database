@@ -75,7 +75,7 @@ public class TestSynonymForTable extends TestDb {
         conn.close();
     }
 
-    private void testDropTable() throws SQLException  {
+    private void testDropTable() throws SQLException {
         Connection conn = getConnection("synonym");
         createTableWithSynonym(conn);
         Statement stat = conn.createStatement();
@@ -86,7 +86,7 @@ public class TestSynonymForTable extends TestDb {
 
         // Synonym should be dropped as well
         ResultSet synonyms = conn.createStatement().executeQuery(
-                "SELECT * FROM INFORMATION_SCHEMA.SYNONYMS WHERE SYNONYM_NAME='TESTSYNONYM'");
+        "SELECT * FROM INFORMATION_SCHEMA.SYNONYMS WHERE SYNONYM_NAME='TESTSYNONYM'");
         assertFalse(synonyms.next());
         conn.close();
 
@@ -133,7 +133,7 @@ public class TestSynonymForTable extends TestDb {
         stat.execute("CREATE TABLE IF NOT EXISTS backingtable(id INT PRIMARY KEY)");
 
         assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat)
-                .execute("CREATE OR REPLACE SYNONYM backingtable FOR backingtable");
+        .execute("CREATE OR REPLACE SYNONYM backingtable FOR backingtable");
         conn.close();
     }
 
@@ -166,7 +166,7 @@ public class TestSynonymForTable extends TestDb {
         createTableWithSynonym(conn);
 
         ResultSet tables = conn.getMetaData().getTables(null, Constants.SCHEMA_MAIN, null,
-                new String[]{"SYNONYM"});
+        new String[] { "SYNONYM" });
         assertTrue(tables.next());
         assertEquals(tables.getString("TABLE_NAME"), "TESTSYNONYM");
         assertEquals(tables.getString("TABLE_TYPE"), "SYNONYM");
@@ -195,7 +195,7 @@ public class TestSynonymForTable extends TestDb {
         Statement stat = conn.createStatement();
 
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat)
-                .execute("CREATE SYNONYM someSynonym FOR nonexistingTable");
+        .execute("CREATE SYNONYM someSynonym FOR nonexistingTable");
         conn.close();
     }
 
@@ -205,7 +205,7 @@ public class TestSynonymForTable extends TestDb {
         stat.execute("CREATE TABLE IF NOT EXISTS backingtable(id INT PRIMARY KEY)");
 
         assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat)
-                .execute("CREATE SYNONYM backingtable FOR backingtable");
+        .execute("CREATE SYNONYM backingtable FOR backingtable");
         conn.close();
     }
 
@@ -213,7 +213,7 @@ public class TestSynonymForTable extends TestDb {
      * Make sure, that the schema changes are persisted when reopening the database
      */
     private void testReopenDatabase() throws SQLException {
-        if(!config.memory) {
+        if (!config.memory) {
             deleteDb("synonym");
             Connection conn = getConnection("synonym");
             createTableWithSynonym(conn);
@@ -252,7 +252,7 @@ public class TestSynonymForTable extends TestDb {
 
     private static void deleteFromSynonym(Connection conn, int id) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "DELETE FROM testsynonym WHERE id = ?");
+        "DELETE FROM testsynonym WHERE id = ?");
         prep.setInt(1, id);
         prep.execute();
     }
@@ -277,7 +277,7 @@ public class TestSynonymForTable extends TestDb {
         createTableWithSynonym(conn);
 
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO testsynonym (id) VALUES(?)");
+        "INSERT INTO testsynonym (id) VALUES(?)");
         prep.setInt(1, 55);
         prep.execute();
         assertBackingTableContains(conn, 55);
@@ -311,14 +311,14 @@ public class TestSynonymForTable extends TestDb {
 
     private static void insertIntoSynonym(Connection conn, int id) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO testsynonym VALUES(?)");
+        "INSERT INTO testsynonym VALUES(?)");
         prep.setInt(1, id);
         prep.execute();
     }
 
     private static void insertIntoBackingTable(Connection conn, int id) throws SQLException {
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO backingtable VALUES(?)");
+        "INSERT INTO backingtable VALUES(?)");
         prep.setInt(1, id);
         prep.execute();
     }

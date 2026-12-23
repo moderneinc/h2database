@@ -65,7 +65,7 @@ public class Expression {
     }
 
     private static Expression getRandomExpression(TestSynth config,
-            Command command) {
+    Command command) {
         Expression expression = new Expression(config, command);
         String alias = command.getRandomTableAlias();
         Column column = command.getTable(alias).getRandomConditionColumn();
@@ -91,7 +91,7 @@ public class Expression {
      * @return the join condition
      */
     static Expression getRandomJoinOn(TestSynth config, Command command,
-            String alias) {
+    String alias) {
         Expression expression = new Expression(config, command);
         expression.createJoinComparison(alias);
         return expression;
@@ -269,10 +269,10 @@ public class Expression {
         } else {
             if (column.getType() == Types.VARCHAR) {
                 oneOf(new String[] { "=", "=", "=", "<", ">",
-                        "<=", ">=", "<>", "LIKE", "NOT LIKE" });
+                "<=", ">=", "<>", "LIKE", "NOT LIKE" });
             } else {
                 oneOf(new String[] { "=", "=", "=", "<", ">",
-                        "<=", ">=", "<>" });
+                "<=", ">=", "<>" });
             }
             if (columnFirst) {
                 Value v = column.getRandomValue();
@@ -292,27 +292,27 @@ public class Expression {
         createTerm(alias, type, true);
         if (op) {
             switch (type.getType()) {
-            case Types.INTEGER:
-                if (config.is(TestSynth.POSTGRESQL)) {
-                    oneOf(new String[] { "+", "-", "/" });
-                } else {
-                    oneOf(new String[] { "+", "-", "*", "/" });
-                }
-                createTerm(alias, type, allowNull);
-                break;
-            case Types.DECIMAL:
-                oneOf(new String[] { "+", "-", "*" });
-                createTerm(alias, type, allowNull);
-                break;
-            case Types.VARCHAR:
-                sql += " || ";
-                createTerm(alias, type, allowNull);
-                break;
-            case Types.BLOB:
-            case Types.CLOB:
-            case Types.DATE:
-                break;
-            default:
+                case Types.INTEGER:
+                    if (config.is(TestSynth.POSTGRESQL)) {
+                        oneOf(new String[] { "+", "-", "/" });
+                    } else {
+                        oneOf(new String[] { "+", "-", "*", "/" });
+                    }
+                    createTerm(alias, type, allowNull);
+                    break;
+                case Types.DECIMAL:
+                    oneOf(new String[] { "+", "-", "*" });
+                    createTerm(alias, type, allowNull);
+                    break;
+                case Types.VARCHAR:
+                    sql += " || ";
+                    createTerm(alias, type, allowNull);
+                    break;
+                case Types.BLOB:
+                case Types.CLOB:
+                case Types.DATE:
+                    break;
+                default:
             }
         }
     }
@@ -341,20 +341,20 @@ public class Expression {
             // return;
             // }
             switch (dt) {
-            // case Types.INTEGER:
-            // String function = oneOf(new String[] { "LENGTH" /*, "MOD" */ });
-            // sql += "(";
-            // createTerm(alias, type, allowNull);
-            // sql += ")";
-            // break;
-            case Types.VARCHAR:
-                oneOf(new String[] { "LOWER", "UPPER" });
-                sql += "(";
-                createTerm(alias, type, allowNull);
-                sql += ")";
-                break;
-            default:
-                createTerm(alias, type, allowNull);
+                // case Types.INTEGER:
+                // String function = oneOf(new String[] { "LENGTH" /*, "MOD" */ });
+                // sql += "(";
+                // createTerm(alias, type, allowNull);
+                // sql += ")";
+                // break;
+                case Types.VARCHAR:
+                    oneOf(new String[] { "LOWER", "UPPER" });
+                    sql += "(";
+                    createTerm(alias, type, allowNull);
+                    sql += ")";
+                    break;
+                default:
+                    createTerm(alias, type, allowNull);
             }
             return;
         }

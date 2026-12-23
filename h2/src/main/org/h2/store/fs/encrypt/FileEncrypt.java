@@ -88,7 +88,7 @@ public class FileEncrypt extends FileBaseDefault {
             source.init();
         } catch (IOException e) {
             throw DataUtils.newMVStoreException(DataUtils.ERROR_INTERNAL,
-                                        "Can not open {0} using encryption of {1}", name, source.name);
+            "Can not open {0} using encryption of {1}", name, source.name);
         }
     }
 

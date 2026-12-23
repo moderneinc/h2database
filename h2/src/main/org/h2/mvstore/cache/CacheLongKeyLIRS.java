@@ -70,8 +70,8 @@ public class CacheLongKeyLIRS<V> {
         this.nonResidentQueueSize = config.nonResidentQueueSize;
         this.nonResidentQueueSizeHigh = config.nonResidentQueueSizeHigh;
         DataUtils.checkArgument(
-                Integer.bitCount(config.segmentCount) == 1,
-                "The segment count must be a power of 2, is {0}", config.segmentCount);
+        Integer.bitCount(config.segmentCount) == 1,
+        "The segment count must be a power of 2, is {0}", config.segmentCount);
         this.segmentCount = config.segmentCount;
         this.segmentMask = segmentCount - 1;
         this.stackMoveDistance = config.stackMoveDistance;
@@ -88,7 +88,7 @@ public class CacheLongKeyLIRS<V> {
         long max = getMaxItemSize();
         for (int i = 0; i < segmentCount; i++) {
             segments[i] = new Segment<>(max, stackMoveDistance, 8, nonResidentQueueSize,
-                                        nonResidentQueueSizeHigh);
+            nonResidentQueueSizeHigh);
         }
     }
 
@@ -153,7 +153,7 @@ public class CacheLongKeyLIRS<V> {
     public V put(long key, V value, long memory) {
         if (value == null) {
             throw DataUtils.newIllegalArgumentException(
-                    "The value may not be null");
+            "The value may not be null");
         }
         int hash = getHash(key);
         int segmentIndex = getSegmentIndex(hash);
@@ -296,8 +296,8 @@ public class CacheLongKeyLIRS<V> {
      */
     public void setMaxMemory(long maxMemory) {
         DataUtils.checkArgument(
-                maxMemory > 0,
-                "Max memory must be larger than 0, is {0}", maxMemory);
+        maxMemory > 0,
+        "Max memory must be larger than 0, is {0}", maxMemory);
         this.maxMemory = maxMemory;
         if (segments != null) {
             long max = 1 + maxMemory / segments.length;
@@ -621,7 +621,7 @@ public class CacheLongKeyLIRS<V> {
          * @param nonResidentQueueSizeHigh  the non-resident queue size high watermark factor
          */
         Segment(long maxMemory, int stackMoveDistance, int len,
-                int nonResidentQueueSize, int nonResidentQueueSizeHigh) {
+        int nonResidentQueueSize, int nonResidentQueueSizeHigh) {
             setMaxMemory(maxMemory);
             this.stackMoveDistance = stackMoveDistance;
             this.nonResidentQueueSize = nonResidentQueueSize;
@@ -653,7 +653,7 @@ public class CacheLongKeyLIRS<V> {
          */
         Segment(Segment<V> old, int len) {
             this(old.maxMemory, old.stackMoveDistance, len,
-                    old.nonResidentQueueSize, old.nonResidentQueueSizeHigh);
+            old.nonResidentQueueSize, old.nonResidentQueueSizeHigh);
             hits = old.hits;
             misses = old.misses;
             Entry<V> s = old.stack.stackPrev;
@@ -1045,12 +1045,12 @@ public class CacheLongKeyLIRS<V> {
             if (cold) {
                 Entry<V> start = nonResident ? queue2 : queue;
                 for (Entry<V> e = start.queueNext; e != start;
-                        e = e.queueNext) {
+                     e = e.queueNext) {
                     keys.add(e.key);
                 }
             } else {
                 for (Entry<V> e = stack.stackNext; e != stack;
-                        e = e.stackNext) {
+                     e = e.stackNext) {
                     keys.add(e.key);
                 }
             }

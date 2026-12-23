@@ -152,11 +152,11 @@ class WebThread extends WebApp implements Runnable {
         }
         parseBodyAttributes();
         file = processRequest(file,
-                new NetworkConnectionInfo(
-                        NetUtils.ipToShortForm(new StringBuilder(server.getSSL() ? "https://" : "http://"),
-                                socket.getLocalAddress().getAddress(), true) //
-                                .append(':').append(socket.getLocalPort()).toString(), //
-                        socket.getInetAddress().getAddress(), socket.getPort(), null));
+        new NetworkConnectionInfo(
+        NetUtils.ipToShortForm(new StringBuilder(server.getSSL() ? "https://" : "http://"),
+        socket.getLocalAddress().getAddress(), true) //
+        .append(':').append(socket.getLocalPort()).toString(), //
+        socket.getInetAddress().getAddress(), socket.getPort(), null));
         if (file.length() == 0) {
             // asynchronous request
             return true;
@@ -260,9 +260,9 @@ class WebThread extends WebApp implements Runnable {
         }
         host = StringUtils.toLowerEnglish(host);
         if (host.equals(server.getHost()) ||
-                host.equals("localhost") ||
-                host.equals("127.0.0.1") ||
-                host.equals("[::1]")) {
+        host.equals("localhost") ||
+        host.equals("127.0.0.1") ||
+        host.equals("[::1]")) {
             return true;
         }
         String externalNames = server.getExternalNames();
@@ -298,7 +298,7 @@ class WebThread extends WebApp implements Runnable {
     private void parseBodyAttributes() throws IOException {
         if (dataLength > 0) {
             byte[] bytes = Utils.newBytes(dataLength);
-            for (int pos = 0; pos < dataLength;) {
+            for (int pos = 0; pos < dataLength; ) {
                 pos += input.read(bytes, pos, dataLength - pos);
             }
             String s = new String(bytes, StandardCharsets.UTF_8);
@@ -337,7 +337,7 @@ class WebThread extends WebApp implements Runnable {
         host = null;
         ifModifiedSince = null;
         boolean multipart = false;
-        for (String line; (line = readHeaderLine()) != null;) {
+        for (String line; (line = readHeaderLine()) != null; ) {
             trace(" " + line);
             String lower = StringUtils.toLowerEnglish(line);
             if (lower.startsWith("host")) {

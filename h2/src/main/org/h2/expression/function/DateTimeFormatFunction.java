@@ -74,7 +74,7 @@ public final class DateTimeFormatFunction extends FunctionN {
             }
             CacheKey other = (CacheKey) obj;
             return format.equals(other.format) && Objects.equals(locale, other.locale)
-                    && Objects.equals(timeZone, other.timeZone);
+            && Objects.equals(timeZone, other.timeZone);
         }
 
     }
@@ -103,7 +103,7 @@ public final class DateTimeFormatFunction extends FunctionN {
     public static final int PARSEDATETIME = FORMATDATETIME + 1;
 
     private static final String[] NAMES = { //
-            "FORMATDATETIME", "PARSEDATETIME" //
+    "FORMATDATETIME", "PARSEDATETIME" //
     };
 
     private static final SmallLRUCache<CacheKey, CacheValue> CACHE = SmallLRUCache.newInstance(100);
@@ -125,14 +125,14 @@ public final class DateTimeFormatFunction extends FunctionN {
             tz = locale = null;
         }
         switch (function) {
-        case FORMATDATETIME:
-            v1 = ValueVarchar.get(formatDateTime(session, v1, format, locale, tz));
-            break;
-        case PARSEDATETIME:
-            v1 = parseDateTime(session, v1.getString(), format, locale, tz);
-            break;
-        default:
-            throw DbException.getInternalError("function=" + function);
+            case FORMATDATETIME:
+                v1 = ValueVarchar.get(formatDateTime(session, v1, format, locale, tz));
+                break;
+            case PARSEDATETIME:
+                v1 = parseDateTime(session, v1.getString(), format, locale, tz);
+                break;
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         return v1;
     }
@@ -153,40 +153,40 @@ public final class DateTimeFormatFunction extends FunctionN {
      * @return the formatted date
      */
     public static String formatDateTime(SessionLocal session, Value date, String format, String locale,
-            String timeZone) {
+    String timeZone) {
         CacheValue formatAndZone = getDateFormat(format, locale, timeZone);
         ZoneId zoneId = formatAndZone.zoneId;
         TemporalAccessor value;
         switch (date.getValueType()) {
-        case Value.DATE:
-        case Value.TIMESTAMP:
-            value = JSR310Utils.valueToLocalDateTime(date, session)
-                    .atZone(zoneId != null ? zoneId : ZoneId.of(session.currentTimeZone().getId()));
-            break;
-        case Value.TIME: {
-            LocalTime time = JSR310Utils.valueToLocalTime(date, session);
-            value = zoneId != null ? time.atOffset(getTimeOffset(zoneId, timeZone)) : time;
-            break;
-        }
-        case Value.TIME_TZ: {
-            OffsetTime time = JSR310Utils.valueToOffsetTime(date, session);
-            value = zoneId != null ? time.withOffsetSameInstant(getTimeOffset(zoneId, timeZone)) : time;
-            break;
-        }
-        case Value.TIMESTAMP_TZ: {
-            OffsetDateTime dateTime = JSR310Utils.valueToOffsetDateTime(date, session);
-            ZoneId zoneToSet;
-            if (zoneId != null) {
-                zoneToSet = zoneId;
-            } else {
-                ZoneOffset offset = dateTime.getOffset();
-                zoneToSet = ZoneId.ofOffset(offset.getTotalSeconds() == 0 ? "UTC" : "GMT", offset);
+            case Value.DATE:
+            case Value.TIMESTAMP:
+                value = JSR310Utils.valueToLocalDateTime(date, session)
+                .atZone(zoneId != null ? zoneId : ZoneId.of(session.currentTimeZone().getId()));
+                break;
+            case Value.TIME: {
+                LocalTime time = JSR310Utils.valueToLocalTime(date, session);
+                value = zoneId != null ? time.atOffset(getTimeOffset(zoneId, timeZone)) : time;
+                break;
             }
-            value = dateTime.atZoneSameInstant(zoneToSet);
-            break;
-        }
-        default:
-            throw DbException.getInvalidValueException("dateTime", date.getTraceSQL());
+            case Value.TIME_TZ: {
+                OffsetTime time = JSR310Utils.valueToOffsetTime(date, session);
+                value = zoneId != null ? time.withOffsetSameInstant(getTimeOffset(zoneId, timeZone)) : time;
+                break;
+            }
+            case Value.TIMESTAMP_TZ: {
+                OffsetDateTime dateTime = JSR310Utils.valueToOffsetDateTime(date, session);
+                ZoneId zoneToSet;
+                if (zoneId != null) {
+                    zoneToSet = zoneId;
+                } else {
+                    ZoneOffset offset = dateTime.getOffset();
+                    zoneToSet = ZoneId.ofOffset(offset.getTotalSeconds() == 0 ? "UTC" : "GMT", offset);
+                }
+                value = dateTime.atZoneSameInstant(zoneToSet);
+                break;
+            }
+            default:
+                throw DbException.getInvalidValueException("dateTime", date.getTraceSQL());
         }
         try {
             return formatAndZone.formatter.format(value);
@@ -222,7 +222,7 @@ public final class DateTimeFormatFunction extends FunctionN {
      * @return the parsed date
      */
     public static ValueTimestampTimeZone parseDateTime(SessionLocal session, String date, String format, String locale,
-            String timeZone) {
+    String timeZone) {
         CacheValue formatAndZone = getDateFormat(format, locale, timeZone);
         try {
             ValueTimestampTimeZone result;
@@ -240,7 +240,7 @@ public final class DateTimeFormatFunction extends FunctionN {
                         result = JSR310Utils.zonedDateTimeToValue(instant.atZone(parsedZoneId));
                     } else {
                         result = JSR310Utils.offsetDateTimeToValue(instant.atOffset(ZoneOffset.ofTotalSeconds( //
-                                session.currentTimeZone().getTimeZoneOffsetUTC(instant.getEpochSecond()))));
+                        session.currentTimeZone().getTimeZoneOffsetUTC(instant.getEpochSecond()))));
                     }
                 } else {
                     LocalDate localDate = parsed.query(TemporalQueries.localDate());
@@ -250,18 +250,18 @@ public final class DateTimeFormatFunction extends FunctionN {
                     }
                     if (localDate != null) {
                         LocalDateTime localDateTime = localTime != null ? LocalDateTime.of(localDate, localTime)
-                                : localDate.atStartOfDay();
+                        : localDate.atStartOfDay();
                         result = parsedZoneId != null
-                                ? JSR310Utils.zonedDateTimeToValue(localDateTime.atZone(parsedZoneId))
-                                : (ValueTimestampTimeZone) JSR310Utils.localDateTimeToValue(localDateTime)
-                                        .convertTo(Value.TIMESTAMP_TZ, session);
+                        ? JSR310Utils.zonedDateTimeToValue(localDateTime.atZone(parsedZoneId))
+                        : (ValueTimestampTimeZone) JSR310Utils.localDateTimeToValue(localDateTime)
+                        .convertTo(Value.TIMESTAMP_TZ, session);
                     } else {
                         result = parsedZoneId != null
-                                ? JSR310Utils.zonedDateTimeToValue(
-                                        JSR310Utils.valueToInstant(session.currentTimestamp(), session)
-                                                .atZone(parsedZoneId).with(localTime))
-                                : (ValueTimestampTimeZone) ValueTime.fromNanos(localTime.toNanoOfDay())
-                                        .convertTo(Value.TIMESTAMP_TZ, session);
+                        ? JSR310Utils.zonedDateTimeToValue(
+                        JSR310Utils.valueToInstant(session.currentTimestamp(), session)
+                        .atZone(parsedZoneId).with(localTime))
+                        : (ValueTimestampTimeZone) ValueTime.fromNanos(localTime.toNanoOfDay())
+                        .convertTo(Value.TIMESTAMP_TZ, session);
                     }
                 }
             }
@@ -281,9 +281,9 @@ public final class DateTimeFormatFunction extends FunctionN {
                     value = CACHE.get(key);
                     if (value == null) {
                         DateTimeFormatter df = new DateTimeFormatterBuilder().parseCaseInsensitive()
-                                .appendPattern(format)
-                                .toFormatter(locale == null ? Locale.getDefault(Locale.Category.FORMAT)
-                                        : new Locale(locale));
+                        .appendPattern(format)
+                        .toFormatter(locale == null ? Locale.getDefault(Locale.Category.FORMAT)
+                        : new Locale(locale));
                         ZoneId zoneId;
                         if (timeZone != null) {
                             zoneId = getZoneId(timeZone);
@@ -315,14 +315,14 @@ public final class DateTimeFormatFunction extends FunctionN {
     public Expression optimize(SessionLocal session) {
         boolean allConst = optimizeArguments(session, true);
         switch (function) {
-        case FORMATDATETIME:
-            type = TypeInfo.TYPE_VARCHAR;
-            break;
-        case PARSEDATETIME:
-            type = TypeInfo.TYPE_TIMESTAMP_TZ;
-            break;
-        default:
-            throw DbException.getInternalError("function=" + function);
+            case FORMATDATETIME:
+                type = TypeInfo.TYPE_VARCHAR;
+                break;
+            case PARSEDATETIME:
+                type = TypeInfo.TYPE_TIMESTAMP_TZ;
+                break;
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         if (allConst) {
             return TypedValueExpression.getTypedIfNull(getValue(session), type);

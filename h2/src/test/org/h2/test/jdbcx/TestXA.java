@@ -61,10 +61,12 @@ public class TestXA extends TestDb {
             public int getFormatId() {
                 return 3145;
             }
+
             @Override
             public byte[] getGlobalTransactionId() {
                 return new byte[] { 1, 2, 3, 4, 5, 6, 6, 7, 8 };
             }
+
             @Override
             public byte[] getBranchQualifier() {
                 return new byte[] { 34, 43, 33, 3, 3, 3, 33, 33, 3 };
@@ -84,7 +86,7 @@ public class TestXA extends TestDb {
         Connection connection = c.getConnection();
         xa.start(xid, XAResource.TMJOIN);
         PreparedStatement ps = connection.prepareStatement(
-                "UPDATE TEST SET VAL=? WHERE ID=?");
+        "UPDATE TEST SET VAL=? WHERE ID=?");
         ps.setInt(1, new Random().nextInt());
         ps.setInt(2, 1);
         ps.close();
@@ -103,10 +105,12 @@ public class TestXA extends TestDb {
             public int getFormatId() {
                 return 3145;
             }
+
             @Override
             public byte[] getGlobalTransactionId() {
                 return new byte[] { 1, 2, 3, 4, 5, 6, 6, 7, 8 };
             }
+
             @Override
             public byte[] getBranchQualifier() {
                 return new byte[] { 34, 43, 33, 3, 3, 3, 33, 33, 3 };
@@ -170,14 +174,17 @@ public class TestXA extends TestDb {
     public static class MyXid implements Xid {
         private final byte[] branchQualifier = { 0 };
         private final byte[] globalTransactionId = { 0 };
+
         @Override
         public byte[] getBranchQualifier() {
             return branchQualifier;
         }
+
         @Override
         public int getFormatId() {
             return 0;
         }
+
         @Override
         public byte[] getGlobalTransactionId() {
             return globalTransactionId;
@@ -192,7 +199,7 @@ public class TestXA extends TestDb {
         XAConnection xa = ds.getXAConnection();
         MyXid xid = new MyXid();
         xa.getXAResource().start(xid,
-                XAResource.TMNOFLAGS);
+        XAResource.TMNOFLAGS);
         Connection c = xa.getConnection();
         assertFalse(c.getAutoCommit());
         c.close();
@@ -281,41 +288,41 @@ public class TestXA extends TestDb {
 
             if (useOneDatabase) {
                 trace("stmt1.executeUpdate(\"CREATE TABLE xatest1 " +
-                        "(id INT PRIMARY KEY, value INT)\")");
+                "(id INT PRIMARY KEY, value INT)\")");
                 stat1.executeUpdate("CREATE TABLE xatest1 " +
-                        "(id INT PRIMARY KEY, v INT)");
+                "(id INT PRIMARY KEY, v INT)");
                 trace("stmt2.executeUpdate(\"CREATE TABLE xatest2 " +
-                        "(id INT PRIMARY KEY, v INT)\")");
+                "(id INT PRIMARY KEY, v INT)\")");
                 stat2.executeUpdate("CREATE TABLE xatest2 " +
-                        "(id INT PRIMARY KEY, v INT)");
+                "(id INT PRIMARY KEY, v INT)");
             } else {
                 trace("stmt1.executeUpdate(\"CREATE TABLE xatest " +
-                        "(id INT PRIMARY KEY, value INT)\")");
+                "(id INT PRIMARY KEY, value INT)\")");
                 stat1.executeUpdate("CREATE TABLE xatest " +
-                        "(id INT PRIMARY KEY, v INT)");
+                "(id INT PRIMARY KEY, v INT)");
                 trace("stmt2.executeUpdate(\"CREATE TABLE xatest " +
-                        "(id INT PRIMARY KEY, v INT)\")");
+                "(id INT PRIMARY KEY, v INT)\")");
                 stat2.executeUpdate("CREATE TABLE xatest " +
-                        "(id INT PRIMARY KEY, v INT)");
+                "(id INT PRIMARY KEY, v INT)");
             }
 
             if (useOneDatabase) {
                 trace("stmt1.executeUpdate(\"INSERT INTO xatest1 " +
-                        "VALUES (1, 0)\")");
+                "VALUES (1, 0)\")");
                 stat1.executeUpdate("INSERT INTO xatest1 VALUES (1, 0)");
                 trace("stmt2.executeUpdate(\"INSERT INTO xatest2 " +
-                        "VALUES (2, 0)\")");
+                "VALUES (2, 0)\")");
                 stat2.executeUpdate("INSERT INTO xatest2 " +
-                        "VALUES (2, 0)");
+                "VALUES (2, 0)");
             } else {
                 trace("stmt1.executeUpdate(\"INSERT INTO xatest " +
-                        "VALUES (1, 0)\")");
+                "VALUES (1, 0)\")");
                 stat1.executeUpdate("INSERT INTO xatest " +
-                        "VALUES (1, 0)");
+                "VALUES (1, 0)");
                 trace("stmt2.executeUpdate(\"INSERT INTO xatest " +
-                        "VALUES (2, 0)\")");
+                "VALUES (2, 0)\")");
                 stat2.executeUpdate("INSERT INTO xatest " +
-                        "VALUES (2, 0)");
+                "VALUES (2, 0)");
             }
 
             Xid xid1 = null;
@@ -343,22 +350,22 @@ public class TestXA extends TestDb {
 
             if (useOneDatabase) {
                 trace("stmt1.executeUpdate(\"UPDATE xatest1 " +
-                        "SET v=1 WHERE id=1\")");
+                "SET v=1 WHERE id=1\")");
                 stat1.executeUpdate("UPDATE xatest1 " +
-                        "SET v=1 WHERE id=1");
+                "SET v=1 WHERE id=1");
                 trace("stmt2.executeUpdate(\"UPDATE xatest2 " +
-                        "SET v=1 WHERE id=2\")");
+                "SET v=1 WHERE id=2\")");
                 stat2.executeUpdate("UPDATE xatest2 " +
-                        "SET v=1 WHERE id=2");
+                "SET v=1 WHERE id=2");
             } else {
                 trace("stmt1.executeUpdate(\"UPDATE xatest " +
-                        "SET v=1 WHERE id=1\")");
+                "SET v=1 WHERE id=1\")");
                 stat1.executeUpdate("UPDATE xatest " +
-                        "SET v=1 WHERE id=1");
+                "SET v=1 WHERE id=1");
                 trace("stmt2.executeUpdate(\"UPDATE xatest " +
-                        "SET v=1 WHERE id=2\")");
+                "SET v=1 WHERE id=2\")");
                 stat2.executeUpdate("UPDATE xatest " +
-                        "SET v=1 WHERE id=2");
+                "SET v=1 WHERE id=2");
             }
 
             trace("xares1.end(xid1, XAResource.TMSUCCESS)");
@@ -378,11 +385,11 @@ public class TestXA extends TestDb {
 
             if ((ret1 != XAResource.XA_OK) && (ret1 != XAResource.XA_RDONLY)) {
                 throw new IllegalStateException(
-                        "xares1.prepare(xid1) must return XA_OK or XA_RDONLY");
+                "xares1.prepare(xid1) must return XA_OK or XA_RDONLY");
             }
             if ((ret2 != XAResource.XA_OK) && (ret2 != XAResource.XA_RDONLY)) {
                 throw new IllegalStateException(
-                        "xares2.prepare(xid2) must return XA_OK or XA_RDONLY");
+                "xares2.prepare(xid2) must return XA_OK or XA_RDONLY");
             }
 
             if (ret1 == XAResource.XA_OK) {

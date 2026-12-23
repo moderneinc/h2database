@@ -65,9 +65,9 @@ public final class TimeZoneOperation extends Operation1_2 {
             long timeNanos = v.getTimeNanos();
             int offsetSeconds = v.getTimeZoneOffsetSeconds();
             int newOffset = b != null //
-                    ? parseTimeZone(b, dateValue, timeNanos, offsetSeconds, true)
-                    : session.currentTimeZone()
-                            .getTimeZoneOffsetUTC(DateTimeUtils.getEpochSeconds(dateValue, timeNanos, offsetSeconds));
+            ? parseTimeZone(b, dateValue, timeNanos, offsetSeconds, true)
+            : session.currentTimeZone()
+            .getTimeZoneOffsetUTC(DateTimeUtils.getEpochSeconds(dateValue, timeNanos, offsetSeconds));
             if (offsetSeconds != newOffset) {
                 a = DateTimeUtils.timestampTimeZoneAtOffset(dateValue, timeNanos, offsetSeconds, newOffset);
             }
@@ -76,9 +76,9 @@ public final class TimeZoneOperation extends Operation1_2 {
             long timeNanos = v.getNanos();
             int offsetSeconds = v.getTimeZoneOffsetSeconds();
             int newOffset = b != null
-                    ? parseTimeZone(b, DateTimeUtils.EPOCH_DATE_VALUE, timeNanos, offsetSeconds, false)
-                    : session.currentTimeZone().getTimeZoneOffsetUTC(DateTimeUtils
-                            .getEpochSeconds(session.currentTimestamp().getDateValue(), timeNanos, offsetSeconds));
+            ? parseTimeZone(b, DateTimeUtils.EPOCH_DATE_VALUE, timeNanos, offsetSeconds, false)
+            : session.currentTimeZone().getTimeZoneOffsetUTC(DateTimeUtils
+            .getEpochSeconds(session.currentTimestamp().getDateValue(), timeNanos, offsetSeconds));
             if (offsetSeconds != newOffset) {
                 timeNanos += (newOffset - offsetSeconds) * DateTimeUtils.NANOS_PER_SECOND;
                 a = ValueTimeTimeZone.fromNanos(DateTimeUtils.normalizeNanosOfDay(timeNanos), newOffset);
@@ -88,7 +88,7 @@ public final class TimeZoneOperation extends Operation1_2 {
     }
 
     private static int parseTimeZone(Value b, long dateValue, long timeNanos, int offsetSeconds,
-            boolean allowTimeZoneName) {
+    boolean allowTimeZoneName) {
         if (DataType.isCharacterStringType(b.getValueType())) {
             TimeZoneProvider timeZone;
             try {
@@ -133,29 +133,29 @@ public final class TimeZoneOperation extends Operation1_2 {
         int valueType = Value.TIMESTAMP_TZ, scale = ValueTimestamp.MAXIMUM_SCALE;
         int lType = type.getValueType();
         switch (lType) {
-        case Value.TIMESTAMP:
-        case Value.TIMESTAMP_TZ:
-            scale = type.getScale();
-            break;
-        case Value.TIME:
-        case Value.TIME_TZ:
-            valueType = Value.TIME_TZ;
-            scale = type.getScale();
-            break;
-        default:
-            StringBuilder builder = left.getSQL(new StringBuilder(), TRACE_SQL_FLAGS, AUTO_PARENTHESES);
-            int offset = builder.length();
-            builder.append(" AT ");
-            if (right != null) {
-                right.getSQL(builder.append("TIME ZONE "), TRACE_SQL_FLAGS, AUTO_PARENTHESES);
-            } else {
-                builder.append("LOCAL");
-            }
-            throw DbException.getSyntaxError(builder.toString(), offset, "time, timestamp");
+            case Value.TIMESTAMP:
+            case Value.TIMESTAMP_TZ:
+                scale = type.getScale();
+                break;
+            case Value.TIME:
+            case Value.TIME_TZ:
+                valueType = Value.TIME_TZ;
+                scale = type.getScale();
+                break;
+            default:
+                StringBuilder builder = left.getSQL(new StringBuilder(), TRACE_SQL_FLAGS, AUTO_PARENTHESES);
+                int offset = builder.length();
+                builder.append(" AT ");
+                if (right != null) {
+                    right.getSQL(builder.append("TIME ZONE "), TRACE_SQL_FLAGS, AUTO_PARENTHESES);
+                } else {
+                    builder.append("LOCAL");
+                }
+                throw DbException.getSyntaxError(builder.toString(), offset, "time, timestamp");
         }
         this.type = TypeInfo.getTypeInfo(valueType, -1, scale, null);
         if (left.isConstant() && (lType == Value.TIME_TZ || lType == Value.TIMESTAMP_TZ) && right != null
-                && right.isConstant()) {
+        && right.isConstant()) {
             return ValueExpression.get(getValue(session));
         }
         return this;

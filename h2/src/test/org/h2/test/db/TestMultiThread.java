@@ -114,10 +114,10 @@ public class TestMultiThread extends TestDb implements Runnable {
                     public void call() throws Exception {
                         try (Connection c2 = getConnection(url)) {
                             PreparedStatement p2 = c2
-                                    .prepareStatement("insert into test(data) values(?)");
+                            .prepareStatement("insert into test(data) values(?)");
                             while (!stop) {
                                 p2.setCharacterStream(1, new StringReader(new String(
-                                        new char[10 * 1024])));
+                                new char[10 * 1024])));
                                 p2.execute();
                             }
                         }
@@ -191,7 +191,7 @@ public class TestMultiThread extends TestDb implements Runnable {
                 stmt.execute("SELECT COUNT(*) FROM TEST");
                 stmt.execute("INSERT INTO TEST(NAME) VALUES('Hi')");
                 PreparedStatement prep = conn.prepareStatement(
-                        "UPDATE TEST SET NAME='Hello' WHERE ID=?");
+                "UPDATE TEST SET NAME='Hello' WHERE ID=?");
                 prep.setInt(1, random.nextInt(10000));
                 prep.execute();
                 prep = conn.prepareStatement("SELECT * FROM TEST WHERE ID=?");
@@ -217,14 +217,14 @@ public class TestMultiThread extends TestDb implements Runnable {
         try {
             Statement stat = conn.createStatement();
             stat.execute(
-                    "CREATE TABLE INVOICE(INVOICE_ID INT PRIMARY KEY, AMOUNT DECIMAL)");
+            "CREATE TABLE INVOICE(INVOICE_ID INT PRIMARY KEY, AMOUNT DECIMAL)");
             stat.execute("CREATE VIEW INVOICE_VIEW as SELECT * FROM INVOICE");
 
             stat.execute(
-                    "CREATE TABLE INVOICE_DETAIL(DETAIL_ID INT PRIMARY KEY, " +
-                    "INVOICE_ID INT, DESCRIPTION VARCHAR)");
+            "CREATE TABLE INVOICE_DETAIL(DETAIL_ID INT PRIMARY KEY, " +
+            "INVOICE_ID INT, DESCRIPTION VARCHAR)");
             stat.execute(
-                    "CREATE VIEW INVOICE_DETAIL_VIEW as SELECT * FROM INVOICE_DETAIL");
+            "CREATE VIEW INVOICE_DETAIL_VIEW as SELECT * FROM INVOICE_DETAIL");
 
             stat.close();
 
@@ -237,23 +237,23 @@ public class TestMultiThread extends TestDb implements Runnable {
                         Statement stat2 = conn2.createStatement();
 
                         stat2.execute("CREATE VIEW INVOICE_VIEW" + j
-                                + " as SELECT * FROM INVOICE_VIEW");
+                        + " as SELECT * FROM INVOICE_VIEW");
 
                         // the following query intermittently results in a
                         // NullPointerException
                         stat2.execute("CREATE VIEW INVOICE_DETAIL_VIEW" + j
-                                + " as SELECT DTL.* FROM INVOICE_VIEW" + j
-                                + " INV JOIN INVOICE_DETAIL_VIEW DTL "
-                                + "ON INV.INVOICE_ID = DTL.INVOICE_ID"
-                                + " WHERE DESCRIPTION='TEST'");
+                        + " as SELECT DTL.* FROM INVOICE_VIEW" + j
+                        + " INV JOIN INVOICE_DETAIL_VIEW DTL "
+                        + "ON INV.INVOICE_ID = DTL.INVOICE_ID"
+                        + " WHERE DESCRIPTION='TEST'");
 
                         ResultSet rs = stat2
-                                .executeQuery("SELECT * FROM INVOICE_VIEW" + j);
+                        .executeQuery("SELECT * FROM INVOICE_VIEW" + j);
                         rs.next();
                         rs.close();
 
                         rs = stat2.executeQuery(
-                                "SELECT * FROM INVOICE_DETAIL_VIEW" + j);
+                        "SELECT * FROM INVOICE_DETAIL_VIEW" + j);
                         rs.next();
                         rs.close();
 
@@ -271,7 +271,7 @@ public class TestMultiThread extends TestDb implements Runnable {
                     // machine is really busy and it's not the thing we are
                     // trying to test
                     if (!(ex.getCause() instanceof SQLException)
-                            || ((SQLException) ex.getCause()).getErrorCode() != ErrorCode.LOCK_TIMEOUT_1) {
+                    || ((SQLException) ex.getCause()).getErrorCode() != ErrorCode.LOCK_TIMEOUT_1) {
                         throw ex;
                     }
                 }
@@ -294,7 +294,7 @@ public class TestMultiThread extends TestDb implements Runnable {
         Connection conn = getConnection(url);
         try {
             conn.createStatement().execute(
-                    "CREATE TABLE IF NOT EXISTS TRAN (ID NUMBER(18,0) not null PRIMARY KEY)");
+            "CREATE TABLE IF NOT EXISTS TRAN (ID NUMBER(18,0) not null PRIMARY KEY)");
 
             final ArrayList<Callable<Void>> callables = new ArrayList<>();
             for (int i = 0; i < threadCount; i++) {
@@ -303,7 +303,7 @@ public class TestMultiThread extends TestDb implements Runnable {
                     try (Connection taskConn = getConnection(url)) {
                         taskConn.setAutoCommit(false);
                         PreparedStatement insertTranStmt = taskConn
-                                .prepareStatement("INSERT INTO tran (id) VALUES(?)");
+                        .prepareStatement("INSERT INTO tran (id) VALUES(?)");
                         // to guarantee uniqueness
                         long tranId = initialTransactionId;
                         for (int j = 0; j < 1000; j++) {
@@ -343,10 +343,10 @@ public class TestMultiThread extends TestDb implements Runnable {
         Connection conn = getConnection(url);
         try {
             conn.createStatement().execute(
-                    "CREATE TABLE IF NOT EXISTS ACCOUNT" +
-                    "(ID NUMBER(18,0) not null PRIMARY KEY, BALANCE NUMBER null)");
+            "CREATE TABLE IF NOT EXISTS ACCOUNT" +
+            "(ID NUMBER(18,0) not null PRIMARY KEY, BALANCE NUMBER null)");
             final PreparedStatement mergeAcctStmt = conn
-                    .prepareStatement("MERGE INTO Account(id, balance) key (id) VALUES (?, ?)");
+            .prepareStatement("MERGE INTO Account(id, balance) key (id) VALUES (?, ?)");
             for (int i = 0; i < objectCount; i++) {
                 mergeAcctStmt.setLong(1, i);
                 mergeAcctStmt.setBigDecimal(2, BigDecimal.ZERO);
@@ -359,7 +359,7 @@ public class TestMultiThread extends TestDb implements Runnable {
                     try (Connection taskConn = getConnection(url)) {
                         taskConn.setAutoCommit(false);
                         final PreparedStatement updateAcctStmt = taskConn
-                                .prepareStatement("UPDATE account SET balance = ? WHERE id = ?");
+                        .prepareStatement("UPDATE account SET balance = ? WHERE id = ?");
                         for (int j = 0; j < 1000; j++) {
                             updateAcctStmt.setDouble(1, Math.random());
                             updateAcctStmt.setLong(2, (int) (Math.random() * objectCount));

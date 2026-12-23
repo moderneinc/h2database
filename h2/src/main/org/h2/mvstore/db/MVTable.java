@@ -66,7 +66,7 @@ public class MVTable extends TableBase {
     /**
      * The type of trace lock events
      */
-    private enum TraceLockEvent{
+    private enum TraceLockEvent {
 
         TRACE_LOCK_OK("ok"),
         TRACE_LOCK_WAITING_FOR("waiting for"),
@@ -152,7 +152,7 @@ public class MVTable extends TableBase {
         traceLock = database.getTrace(Trace.LOCK);
 
         primaryIndex = new MVPrimaryIndex(database, this, getId(),
-                IndexColumn.wrap(getColumns()), IndexType.createScan(true));
+        IndexColumn.wrap(getColumns()), IndexType.createScan(true));
         indexes.add(primaryIndex);
     }
 
@@ -213,7 +213,7 @@ public class MVTable extends TableBase {
                 ArrayList<SessionLocal> sessions = checkDeadlock(session, null, null);
                 if (sessions != null) {
                     throw DbException.get(ErrorCode.DEADLOCK_1,
-                            getDeadlockDetails(sessions, lockType));
+                    getDeadlockDetails(sessions, lockType));
                 }
             } else {
                 // check for deadlocks from now on
@@ -225,7 +225,7 @@ public class MVTable extends TableBase {
                 max = Utils.nanoTimePlusMillis(now, session.getLockTimeout());
             } else if (now - max >= 0L) {
                 traceLock(session, lockType,
-                        TraceLockEvent.TRACE_LOCK_TIMEOUT_AFTER, Integer.toString(session.getLockTimeout()));
+                TraceLockEvent.TRACE_LOCK_TIMEOUT_AFTER, Integer.toString(session.getLockTimeout()));
                 throw DbException.get(ErrorCode.LOCK_TIMEOUT_1, getName());
             }
             try {
@@ -244,29 +244,29 @@ public class MVTable extends TableBase {
 
     private boolean doLock2(SessionLocal session, int lockType) {
         switch (lockType) {
-        case Table.EXCLUSIVE_LOCK:
-            int size = lockSharedSessions.size();
-            if (size == 0) {
-                traceLock(session, lockType, TraceLockEvent.TRACE_LOCK_ADDED_FOR, NO_EXTRA_INFO);
-                session.registerTableAsLocked(this);
-            } else if (size == 1 && lockSharedSessions.containsKey(session)) {
-                traceLock(session, lockType, TraceLockEvent.TRACE_LOCK_ADD_UPGRADED_FOR, NO_EXTRA_INFO);
-            } else {
-                return false;
-            }
-            lockExclusiveSession = session;
-            if (SysProperties.THREAD_DEADLOCK_DETECTOR) {
-                addLockToDebugList(EXCLUSIVE_LOCKS);
-            }
-            break;
-        case Table.WRITE_LOCK:
-            if (lockSharedSessions.putIfAbsent(session, session) == null) {
-                traceLock(session, lockType, TraceLockEvent.TRACE_LOCK_OK, NO_EXTRA_INFO);
-                session.registerTableAsLocked(this);
-                if (SysProperties.THREAD_DEADLOCK_DETECTOR) {
-                    addLockToDebugList(SHARED_LOCKS);
+            case Table.EXCLUSIVE_LOCK:
+                int size = lockSharedSessions.size();
+                if (size == 0) {
+                    traceLock(session, lockType, TraceLockEvent.TRACE_LOCK_ADDED_FOR, NO_EXTRA_INFO);
+                    session.registerTableAsLocked(this);
+                } else if (size == 1 && lockSharedSessions.containsKey(session)) {
+                    traceLock(session, lockType, TraceLockEvent.TRACE_LOCK_ADD_UPGRADED_FOR, NO_EXTRA_INFO);
+                } else {
+                    return false;
                 }
-            }
+                lockExclusiveSession = session;
+                if (SysProperties.THREAD_DEADLOCK_DETECTOR) {
+                    addLockToDebugList(EXCLUSIVE_LOCKS);
+                }
+                break;
+            case Table.WRITE_LOCK:
+                if (lockSharedSessions.putIfAbsent(session, session) == null) {
+                    traceLock(session, lockType, TraceLockEvent.TRACE_LOCK_OK, NO_EXTRA_INFO);
+                    session.registerTableAsLocked(this);
+                    if (SysProperties.THREAD_DEADLOCK_DETECTOR) {
+                        addLockToDebugList(SHARED_LOCKS);
+                    }
+                }
         }
         return true;
     }
@@ -283,8 +283,8 @@ public class MVTable extends TableBase {
     private void traceLock(SessionLocal session, int lockType, TraceLockEvent eventEnum, String extraInfo) {
         if (traceLock.isDebugEnabled()) {
             traceLock.debug("{0} {1} {2} {3} {4}", session.getId(),
-                    lockTypeToString(lockType), eventEnum.getEventText(),
-                    getName(), extraInfo);
+            lockTypeToString(lockType), eventEnum.getEventText(),
+            getName(), extraInfo);
         }
     }
 
@@ -332,15 +332,15 @@ public class MVTable extends TableBase {
 
     @Override
     public Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-            int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
+    int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
         cols = prepareColumns(database, cols, indexType);
         boolean isSessionTemporary = isTemporary() && !isGlobalTemporary();
         if (!isSessionTemporary) {
             database.lockMeta(session);
         }
-        MVIndex<?,?> index;
+        MVIndex<?, ?> index;
         int mainIndexColumn = primaryIndex.getMainIndexColumn() != SearchRow.ROWID_INDEX
-                ? SearchRow.ROWID_INDEX : getMainIndexColumn(indexType, cols);
+        ? SearchRow.ROWID_INDEX : getMainIndexColumn(indexType, cols);
         if (database.isStarting()) {
             // if index does exists as a separate map it can't be a delegate
             if (transactionStore.hasMap("index." + indexId)) {
@@ -354,13 +354,13 @@ public class MVTable extends TableBase {
         if (mainIndexColumn != SearchRow.ROWID_INDEX) {
             primaryIndex.setMainIndexColumn(mainIndexColumn);
             index = new MVDelegateIndex(this, indexId, indexName, primaryIndex,
-                    indexType);
+            indexType);
         } else if (indexType.isSpatial()) {
             index = new MVSpatialIndex(session.getDatabase(), this, indexId,
-                    indexName, cols, uniqueColumnCount, indexType);
+            indexName, cols, uniqueColumnCount, indexType);
         } else {
             index = new MVSecondaryIndex(session.getDatabase(), this, indexId,
-                    indexName, cols, uniqueColumnCount, indexType);
+            indexName, cols, uniqueColumnCount, indexType);
         }
         if (index.needRebuild()) {
             rebuildIndex(session, index, indexName);
@@ -379,7 +379,7 @@ public class MVTable extends TableBase {
         return index;
     }
 
-    private void rebuildIndex(SessionLocal session, MVIndex<?,?> index, String indexName) {
+    private void rebuildIndex(SessionLocal session, MVIndex<?, ?> index, String indexName) {
         try {
             if (!session.getDatabase().isPersistent() || index instanceof MVSpatialIndex) {
                 // in-memory
@@ -402,7 +402,7 @@ public class MVTable extends TableBase {
         }
     }
 
-    private void rebuildIndexBlockMerge(SessionLocal session, MVIndex<?,?> index) {
+    private void rebuildIndexBlockMerge(SessionLocal session, MVIndex<?, ?> index) {
         // Read entries in memory, sort them, write to a new map (in sorted
         // order); repeat (using a new map for every block of 1 MB) until all
         // record are read. Merge all maps to the target (using merge sort;
@@ -674,7 +674,7 @@ public class MVTable extends TableBase {
         do {
             currentId = lastModificationId.get();
         } while (nextModificationDataId > currentId &&
-                !lastModificationId.compareAndSet(currentId, nextModificationDataId));
+        !lastModificationId.compareAndSet(currentId, nextModificationDataId));
     }
 
     /**
@@ -702,7 +702,7 @@ public class MVTable extends TableBase {
         int errorCode = e.getErrorCode();
         if (errorCode == DataUtils.ERROR_TRANSACTION_LOCKED) {
             return DbException.get(lockException ? ErrorCode.LOCK_TIMEOUT_1 : ErrorCode.CONCURRENT_UPDATE_1,
-                    e, getName());
+            e, getName());
         }
         if (errorCode == DataUtils.ERROR_TRANSACTIONS_DEADLOCK) {
             return DbException.get(ErrorCode.DEADLOCK_1, e, getName());
@@ -751,8 +751,8 @@ public class MVTable extends TableBase {
             Table lock = s.getWaitForLock();
             Thread thread = s.getWaitForLockThread();
             builder.append("\nSession ").append(s).append(" on thread ").append(thread.getName())
-                    .append(" is waiting to lock ").append(lock.toString())
-                    .append(" (").append(lockTypeToString(lockType)).append(") while locking ");
+            .append(" is waiting to lock ").append(lock.toString())
+            .append(" (").append(lockTypeToString(lockType)).append(") while locking ");
             boolean addComma = false;
             for (Table t : s.getLocks()) {
                 if (addComma) {
@@ -775,7 +775,7 @@ public class MVTable extends TableBase {
 
     private static String lockTypeToString(int lockType) {
         return lockType == Table.READ_LOCK ? "shared read"
-                : lockType == Table.WRITE_LOCK ? "shared write" : "exclusive";
+        : lockType == Table.WRITE_LOCK ? "shared write" : "exclusive";
     }
 
     /**
