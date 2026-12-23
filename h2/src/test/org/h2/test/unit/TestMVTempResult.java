@@ -55,7 +55,7 @@ public class TestMVTempResult extends TestBase {
         try (Connection c = DriverManager.getConnection("jdbc:h2:" + dir + '/' + name)) {
             Statement s = c.createStatement();
             s.execute("CREATE TABLE TEST(I BIGINT, E ENUM('a', 'b'))" //
-                    + " AS SELECT X, 'a' FROM SYSTEM_RANGE(1, " + ROWS + ')');
+            + " AS SELECT X, 'a' FROM SYSTEM_RANGE(1, " + ROWS + ')');
             try (ResultSet rs = s.executeQuery("SELECT I, E FROM TEST ORDER BY I DESC")) {
                 for (int i = ROWS; i > 0; i--) {
                     assertTrue(rs.next());

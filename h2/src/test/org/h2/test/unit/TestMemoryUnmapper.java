@@ -44,7 +44,7 @@ public class TestMemoryUnmapper extends TestBase {
         assertEquals(OK, pb.start().waitFor());
         // Test that it will not be enabled with a security manager
         pb.command(getJVM(), "-cp", getClassPath(), "-ea", "-Djava.security.manager", "-Dh2.nioCleanerHack=true",
-                getClass().getName(), "dummy");
+        getClass().getName(), "dummy");
         assertEquals(UNAVAILABLE, pb.start().waitFor());
     }
 

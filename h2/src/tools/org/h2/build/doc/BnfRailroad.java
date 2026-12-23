@@ -39,7 +39,7 @@ public class BnfRailroad implements BnfVisitor {
         for (String s : syntaxList) {
             bnf.visit(this, s);
             html = StringUtils.replaceAll(html, "</code></td>" +
-                    "<td class=\"d\"><code class=\"c\">", " ");
+            "<td class=\"d\"><code class=\"c\">", " ");
             if (buff.length() > 0) {
                 buff.append("<br />");
             }
@@ -95,42 +95,42 @@ public class BnfRailroad implements BnfVisitor {
      */
     static String getHtmlText(int type) {
         switch (type) {
-        case RuleFixed.YMD:
-            return "2000-01-01";
-        case RuleFixed.HMS:
-            return "12:00:00";
-        case RuleFixed.NANOS:
-            return "000000000";
-        case RuleFixed.ANY_UNTIL_EOL:
-        case RuleFixed.ANY_EXCEPT_SINGLE_QUOTE:
-        case RuleFixed.ANY_EXCEPT_DOUBLE_QUOTE:
-        case RuleFixed.ANY_WORD:
-        case RuleFixed.ANY_EXCEPT_2_DOLLAR:
-        case RuleFixed.ANY_UNTIL_END: {
-            return "anything";
-        }
-        case RuleFixed.HEX_START:
-            return "0x";
-        case RuleFixed.OCTAL_START:
-            return "0o";
-        case RuleFixed.BINARY_START:
-            return "0b";
-        case RuleFixed.CONCAT:
-            return "||";
-        case RuleFixed.AZ_UNDERSCORE:
-            return "A-Z | _";
-        case RuleFixed.AF:
-            return "A-F";
-        case RuleFixed.DIGIT:
-            return "0-9";
-        case RuleFixed.OPEN_BRACKET:
-            return "[";
-        case RuleFixed.CLOSE_BRACKET:
-            return "]";
-        case RuleFixed.JSON_TEXT:
-            return "JSON text";
-        default:
-            throw new AssertionError("type="+type);
+            case RuleFixed.YMD:
+                return "2000-01-01";
+            case RuleFixed.HMS:
+                return "12:00:00";
+            case RuleFixed.NANOS:
+                return "000000000";
+            case RuleFixed.ANY_UNTIL_EOL:
+            case RuleFixed.ANY_EXCEPT_SINGLE_QUOTE:
+            case RuleFixed.ANY_EXCEPT_DOUBLE_QUOTE:
+            case RuleFixed.ANY_WORD:
+            case RuleFixed.ANY_EXCEPT_2_DOLLAR:
+            case RuleFixed.ANY_UNTIL_END: {
+                return "anything";
+            }
+            case RuleFixed.HEX_START:
+                return "0x";
+            case RuleFixed.OCTAL_START:
+                return "0o";
+            case RuleFixed.BINARY_START:
+                return "0b";
+            case RuleFixed.CONCAT:
+                return "||";
+            case RuleFixed.AZ_UNDERSCORE:
+                return "A-Z | _";
+            case RuleFixed.AF:
+                return "A-F";
+            case RuleFixed.DIGIT:
+                return "0-9";
+            case RuleFixed.OPEN_BRACKET:
+                return "[";
+            case RuleFixed.CLOSE_BRACKET:
+                return "]";
+            case RuleFixed.JSON_TEXT:
+                return "JSON text";
+            default:
+                throw new AssertionError("type=" + type);
         }
     }
 
@@ -162,7 +162,7 @@ public class BnfRailroad implements BnfVisitor {
         StringBuilder buff = new StringBuilder();
         writeOptionalStart(buff);
         buff.append("<tr class=\"railroad\">" +
-                "<td class=\"ls\"></td><td class=\"d\">");
+        "<td class=\"ls\"></td><td class=\"d\">");
         rule.accept(this);
         buff.append(html);
         buff.append("</td><td class=\"le\"></td></tr></table>");
@@ -183,7 +183,7 @@ public class BnfRailroad implements BnfVisitor {
     private static void writeOptionalStart(StringBuilder buff) {
         buff.append("<table class=\"railroad\">");
         buff.append("<tr class=\"railroad\"><td class=\"ts\"></td>" +
-                "<td class=\"d\">&nbsp;</td><td class=\"te\"></td></tr>");
+        "<td class=\"d\">&nbsp;</td><td class=\"te\"></td></tr>");
     }
 
     private void visitOrItem(StringBuilder buff, Rule r, String a) {
@@ -196,7 +196,7 @@ public class BnfRailroad implements BnfVisitor {
     @Override
     public void visitRuleExtension(Rule rule, boolean compatibility) {
         StringBuilder buff = new StringBuilder("<div class=\"").append(compatibility ? "ruleCompat" : "ruleH2")
-                .append("\">");
+        .append("\">");
         rule.accept(this);
         html = buff.append(html).append("</div>").toString();
     }

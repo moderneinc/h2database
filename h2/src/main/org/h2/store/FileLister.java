@@ -34,18 +34,18 @@ public class FileLister {
      * @throws SQLException if it failed
      */
     public static void tryUnlockDatabase(List<String> files, String message)
-            throws SQLException {
+    throws SQLException {
         for (String fileName : files) {
             if (fileName.endsWith(Constants.SUFFIX_LOCK_FILE)) {
                 FileLock lock = new FileLock(new TraceSystem(null), fileName,
-                        Constants.LOCK_SLEEP);
+                Constants.LOCK_SLEEP);
                 try {
                     lock.lock(FileLockMethod.FILE);
                     lock.unlock();
                 } catch (DbException e) {
                     throw DbException.getJdbcSQLException(
-                            ErrorCode.CANNOT_CHANGE_SETTING_WHEN_OPEN_1,
-                            message);
+                    ErrorCode.CANNOT_CHANGE_SETTING_WHEN_OPEN_1,
+                    message);
                 }
             } else if (fileName.endsWith(Constants.SUFFIX_MV_FILE)) {
                 try (FileChannel f = FilePath.get(fileName).open("r")) {
@@ -53,8 +53,8 @@ public class FileLister {
                     lock.release();
                 } catch (Exception e) {
                     throw DbException.getJdbcSQLException(
-                            ErrorCode.CANNOT_CHANGE_SETTING_WHEN_OPEN_1, e,
-                            message);
+                    ErrorCode.CANNOT_CHANGE_SETTING_WHEN_OPEN_1, e,
+                    message);
                 }
             }
         }
@@ -84,7 +84,7 @@ public class FileLister {
      * @return the list of files
      */
     public static ArrayList<String> getDatabaseFiles(String dir, String db,
-            boolean all) {
+    boolean all) {
         ArrayList<String> files = new ArrayList<>();
         String start = db == null ? null : db + '.';
         for (FilePath path : FilePath.get(dir).newDirectoryStream()) {

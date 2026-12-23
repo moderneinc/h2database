@@ -74,19 +74,19 @@ public class TestBnf extends TestDb {
     }
 
     private void testProcedures(Connection conn, boolean isMySQLMode)
-            throws Exception {
+    throws Exception {
         // Register a procedure and check if it is present in DbContents
         conn.createStatement().execute(
-                "DROP ALIAS IF EXISTS CUSTOM_PRINT");
+        "DROP ALIAS IF EXISTS CUSTOM_PRINT");
         conn.createStatement().execute(
-                "CREATE ALIAS CUSTOM_PRINT " +
-                "AS $$ void print(String s) { System.out.println(s); } $$");
+        "CREATE ALIAS CUSTOM_PRINT " +
+        "AS $$ void print(String s) { System.out.println(s); } $$");
         conn.createStatement().execute(
-                "DROP TABLE IF EXISTS " +
-                "TABLE_WITH_STRING_FIELD");
+        "DROP TABLE IF EXISTS " +
+        "TABLE_WITH_STRING_FIELD");
         conn.createStatement().execute(
-                "CREATE TABLE " +
-                "TABLE_WITH_STRING_FIELD (STRING_FIELD VARCHAR(50), INT_FIELD integer)");
+        "CREATE TABLE " +
+        "TABLE_WITH_STRING_FIELD (STRING_FIELD VARCHAR(50), INT_FIELD integer)");
         DbContents dbContents = new DbContents();
         dbContents.readContents("jdbc:h2:./test", conn);
         assertTrue(dbContents.isH2());
@@ -127,10 +127,10 @@ public class TestBnf extends TestDb {
         // Test completion
         Bnf bnf = Bnf.getInstance(null);
         DbContextRule columnRule = new
-                DbContextRule(dbContents, DbContextRule.COLUMN);
+        DbContextRule(dbContents, DbContextRule.COLUMN);
         bnf.updateTopic("column_name", columnRule);
         bnf.updateTopic("user_defined_function_name", new
-                DbContextRule(dbContents, DbContextRule.PROCEDURE));
+        DbContextRule(dbContents, DbContextRule.PROCEDURE));
         bnf.linkStatements();
         // Test partial
         Map<String, String> tokens;

@@ -43,7 +43,7 @@ public class NetUtils {
      * @throws IOException on failure
      */
     public static Socket createLoopbackSocket(int port, boolean ssl)
-            throws IOException {
+    throws IOException {
         String local = getLocalAddress();
         try {
             return createSocket(local, port, ssl);
@@ -83,7 +83,7 @@ public class NetUtils {
      * @throws IOException on failure
      */
     public static Socket createSocket(String server, int defaultPort,
-            boolean ssl, int networkTimeout) throws IOException {
+    boolean ssl, int networkTimeout) throws IOException {
         int port = defaultPort;
         // IPv6: RFC 2732 format is '[a:b:c:d:e:f:g:h]' or
         // '[a:b:c:d:e:f:g:h]:port'
@@ -109,9 +109,10 @@ public class NetUtils {
      * @throws IOException on failure
      */
     public static Socket createSocket(InetAddress address, int port, boolean ssl)
-        throws IOException {
+    throws IOException {
         return createSocket(address, port, ssl, 0);
     }
+
     /**
      * Create a client socket that is connected to the given address and port.
      *
@@ -123,9 +124,9 @@ public class NetUtils {
      * @throws IOException on failure
      */
     public static Socket createSocket(InetAddress address, int port, boolean ssl, int networkTimeout)
-            throws IOException {
+    throws IOException {
         long start = System.nanoTime();
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             try {
                 if (ssl) {
                     return CipherFactory.createSocket(address, port);
@@ -133,7 +134,7 @@ public class NetUtils {
                 Socket socket = new Socket();
                 socket.setSoTimeout(networkTimeout);
                 socket.connect(new InetSocketAddress(address, port),
-                        SysProperties.SOCKET_CONNECT_TIMEOUT);
+                SysProperties.SOCKET_CONNECT_TIMEOUT);
                 return socket;
             } catch (IOException e) {
                 if (System.nanoTime() - start >= SysProperties.SOCKET_CONNECT_TIMEOUT * 1_000_000L) {
@@ -204,7 +205,7 @@ public class NetUtils {
             return new ServerSocket(port, 0, bindAddress);
         } catch (BindException be) {
             throw DbException.get(ErrorCode.EXCEPTION_OPENING_PORT_2,
-                    be, Integer.toString(port), be.toString());
+            be, Integer.toString(port), be.toString());
         } catch (IOException e) {
             throw DbException.convertIOException(e, "port: " + port + " ssl: " + ssl);
         }
@@ -218,7 +219,7 @@ public class NetUtils {
      * @throws UnknownHostException on failure
      */
     public static boolean isLocalAddress(Socket socket)
-            throws UnknownHostException {
+    throws UnknownHostException {
         InetAddress test = socket.getInetAddress();
         if (test.isLoopbackAddress()) {
             return true;
@@ -332,61 +333,61 @@ public class NetUtils {
      */
     public static StringBuilder ipToShortForm(StringBuilder builder, byte[] address, boolean addBrackets) {
         switch (address.length) {
-        case 4:
-            if (builder == null) {
-                builder = new StringBuilder(15);
-            }
-            builder //
-                    .append(address[0] & 0xff).append('.') //
-                    .append(address[1] & 0xff).append('.') //
-                    .append(address[2] & 0xff).append('.') //
-                    .append(address[3] & 0xff);
-            break;
-        case 16:
-            short[] a = new short[8];
-            int maxStart = 0, maxLen = 0, currentLen = 0;
-            for (int i = 0, offset = 0; i < 8; i++) {
-                if ((a[i] = (short) ((address[offset++] & 0xff) << 8 | address[offset++] & 0xff)) == 0) {
-                    currentLen++;
-                    if (currentLen > maxLen) {
-                        maxLen = currentLen;
-                        maxStart = i - currentLen + 1;
+            case 4:
+                if (builder == null) {
+                    builder = new StringBuilder(15);
+                }
+                builder //
+                .append(address[0] & 0xff).append('.') //
+                .append(address[1] & 0xff).append('.') //
+                .append(address[2] & 0xff).append('.') //
+                .append(address[3] & 0xff);
+                break;
+            case 16:
+                short[] a = new short[8];
+                int maxStart = 0, maxLen = 0, currentLen = 0;
+                for (int i = 0, offset = 0; i < 8; i++) {
+                    if ((a[i] = (short) ((address[offset++] & 0xff) << 8 | address[offset++] & 0xff)) == 0) {
+                        currentLen++;
+                        if (currentLen > maxLen) {
+                            maxLen = currentLen;
+                            maxStart = i - currentLen + 1;
+                        }
+                    } else {
+                        currentLen = 0;
                     }
+                }
+                if (builder == null) {
+                    builder = new StringBuilder(addBrackets ? 41 : 39);
+                }
+                if (addBrackets) {
+                    builder.append('[');
+                }
+                int start;
+                if (maxLen > 1) {
+                    for (int i = 0; i < maxStart; i++) {
+                        builder.append(Integer.toHexString(a[i] & 0xffff)).append(':');
+                    }
+                    if (maxStart == 0) {
+                        builder.append(':');
+                    }
+                    builder.append(':');
+                    start = maxStart + maxLen;
                 } else {
-                    currentLen = 0;
+                    start = 0;
                 }
-            }
-            if (builder == null) {
-                builder = new StringBuilder(addBrackets ? 41 : 39);
-            }
-            if (addBrackets) {
-                builder.append('[');
-            }
-            int start;
-            if (maxLen > 1) {
-                for (int i = 0; i < maxStart; i++) {
-                    builder.append(Integer.toHexString(a[i] & 0xffff)).append(':');
+                for (int i = start; i < 8; i++) {
+                    builder.append(Integer.toHexString(a[i] & 0xffff));
+                    if (i < 7) {
+                        builder.append(':');
+                    }
                 }
-                if (maxStart == 0) {
-                    builder.append(':');
+                if (addBrackets) {
+                    builder.append(']');
                 }
-                builder.append(':');
-                start = maxStart + maxLen;
-            } else {
-                start = 0;
-            }
-            for (int i = start; i < 8; i++) {
-                builder.append(Integer.toHexString(a[i] & 0xffff));
-                if (i < 7) {
-                    builder.append(':');
-                }
-            }
-            if (addBrackets) {
-                builder.append(']');
-            }
-            break;
-        default:
-            StringUtils.convertBytesToHex(builder, address);
+                break;
+            default:
+                StringUtils.convertBytesToHex(builder, address);
         }
         return builder;
     }

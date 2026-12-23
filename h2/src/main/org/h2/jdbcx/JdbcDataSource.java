@@ -59,7 +59,7 @@ import org.h2.util.StringUtils;
  * well; this may be a security problem in some cases.
  */
 public final class JdbcDataSource extends TraceObject implements XADataSource, DataSource, ConnectionPoolDataSource,
-        Serializable, Referenceable, JdbcDataSourceBackwardsCompat {
+Serializable, Referenceable, JdbcDataSourceBackwardsCompat {
 
     private static final long serialVersionUID = 1288136338451857771L;
 
@@ -67,7 +67,7 @@ public final class JdbcDataSource extends TraceObject implements XADataSource, D
     private transient PrintWriter logWriter;
     private int loginTimeout;
     private String userName = "";
-    private char[] passwordChars = { };
+    private char[] passwordChars = {};
     private String url = "";
     private String description;
 
@@ -88,7 +88,7 @@ public final class JdbcDataSource extends TraceObject implements XADataSource, D
      * @throws ClassNotFoundException on failure
      */
     private void readObject(ObjectInputStream in) throws IOException,
-            ClassNotFoundException {
+    ClassNotFoundException {
         initFactory();
         in.defaultReadObject();
     }
@@ -165,7 +165,7 @@ public final class JdbcDataSource extends TraceObject implements XADataSource, D
      */
     @Override
     public Connection getConnection(String user, String password)
-            throws SQLException {
+    throws SQLException {
         if (isDebugEnabled()) {
             debugCode("getConnection(" + quote(user) + ", \"\")");
         }
@@ -319,7 +319,7 @@ public final class JdbcDataSource extends TraceObject implements XADataSource, D
     public XAConnection getXAConnection() throws SQLException {
         debugCodeCall("getXAConnection");
         return new JdbcXAConnection(factory, getNextId(XA_DATA_SOURCE),
-                new JdbcConnection(url, null, userName, StringUtils.cloneCharArray(passwordChars), false));
+        new JdbcConnection(url, null, userName, StringUtils.cloneCharArray(passwordChars), false));
     }
 
     /**
@@ -332,12 +332,12 @@ public final class JdbcDataSource extends TraceObject implements XADataSource, D
      */
     @Override
     public XAConnection getXAConnection(String user, String password)
-            throws SQLException {
+    throws SQLException {
         if (isDebugEnabled()) {
             debugCode("getXAConnection(" + quote(user) + ", \"\")");
         }
         return new JdbcXAConnection(factory, getNextId(XA_DATA_SOURCE),
-                new JdbcConnection(url, null, user, password, false));
+        new JdbcConnection(url, null, user, password, false));
     }
 
     /**
@@ -362,7 +362,7 @@ public final class JdbcDataSource extends TraceObject implements XADataSource, D
      */
     @Override
     public PooledConnection getPooledConnection(String user, String password)
-            throws SQLException {
+    throws SQLException {
         if (isDebugEnabled()) {
             debugCode("getPooledConnection(" + quote(user) + ", \"\")");
         }

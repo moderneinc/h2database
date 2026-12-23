@@ -34,15 +34,15 @@ public class TestDiskSpaceLeak {
             conn = DriverManager.getConnection("jdbc:h2:data/test");
             ResultSet rs;
             rs = conn.createStatement().executeQuery(
-                    "select count(*) from information_schema.lobs");
+            "select count(*) from information_schema.lobs");
             rs.next();
             System.out.println("lobs: " + rs.getInt(1));
             rs = conn.createStatement().executeQuery(
-                    "select count(*) from information_schema.lob_map");
+            "select count(*) from information_schema.lob_map");
             rs.next();
             System.out.println("lob_map: " + rs.getInt(1));
             rs = conn.createStatement().executeQuery(
-                    "select count(*) from information_schema.lob_data");
+            "select count(*) from information_schema.lob_data");
             rs.next();
             System.out.println("lob_data: " + rs.getInt(1));
             conn.close();

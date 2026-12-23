@@ -52,14 +52,14 @@ public class AlterIndexRename extends DefineCommand {
         if (oldIndex == null) {
             if (!ifExists) {
                 throw DbException.get(ErrorCode.INDEX_NOT_FOUND_1,
-                        newIndexName);
+                newIndexName);
             }
             return 0;
         }
         if (oldSchema.findIndex(session, newIndexName) != null ||
-                newIndexName.equals(oldIndexName)) {
+        newIndexName.equals(oldIndexName)) {
             throw DbException.get(ErrorCode.INDEX_ALREADY_EXISTS_1,
-                    newIndexName);
+            newIndexName);
         }
         session.getUser().checkTableRight(oldIndex.getTable(), Right.SCHEMA_OWNER);
         db.renameSchemaObject(session, oldIndex, newIndexName);

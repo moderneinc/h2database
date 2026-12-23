@@ -89,7 +89,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
     private final Object generatedKeysRequest;
 
     JdbcPreparedStatement(JdbcConnection conn, String sql, int id, int resultSetType, int resultSetConcurrency,
-            Object generatedKeysRequest) {
+    Object generatedKeysRequest) {
         super(conn, id, resultSetType, resultSetConcurrency);
         this.generatedKeysRequest = generatedKeysRequest;
         setTrace(session.getTrace(), TraceObject.PREPARED_STATEMENT, id);
@@ -138,7 +138,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
                     }
                 }
                 resultSet = new JdbcResultSet(conn, this, command, result, id, scrollable, updatable,
-                        cachedColumnLabelMap);
+                cachedColumnLabelMap);
             } finally {
                 session.unlock();
             }
@@ -259,7 +259,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
                         ResultInterface result = command.executeQuery(maxRows, scrollable);
                         lazy = result.isLazy();
                         resultSet = new JdbcResultSet(conn, this, command, result, id, scrollable, updatable,
-                                cachedColumnLabelMap);
+                        cachedColumnLabelMap);
                     } else {
                         returnsResultSet = false;
                         ResultWithGeneratedKeys result = command.executeUpdate(generatedKeysRequest);
@@ -483,7 +483,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
                 debugCode("setTimestamp(" + parameterIndex + ", " + quoteTimestamp(x) + ')');
             }
             setParameter(parameterIndex,
-                    x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTimestamp(conn, null, x));
+            x == null ? ValueNull.INSTANCE : LegacyDateTimeUtils.fromTimestamp(conn, null, x));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -525,7 +525,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setObject(int parameterIndex, Object x, int targetSqlType)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setObject(" + parameterIndex + ", x, " + targetSqlType + ')');
@@ -549,7 +549,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setObject(int parameterIndex, Object x, int targetSqlType,
-            int scale) throws SQLException {
+    int scale) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setObject(" + parameterIndex + ", x, " + targetSqlType + ", " + scale + ')');
@@ -598,7 +598,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
         try {
             if (isDebugEnabled()) {
                 debugCode("setObject(" + parameterIndex + ", x, " + DataType.sqlTypeToString(targetSqlType) + ", "
-                        + scaleOrLength + ')');
+                + scaleOrLength + ')');
             }
             setObjectWithType(parameterIndex, x, DataType.convertSQLTypeToValueType(targetSqlType));
         } catch (Exception e) {
@@ -765,7 +765,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
                 setParameter(parameterIndex, ValueNull.INSTANCE);
             } else {
                 setParameter(parameterIndex,
-                        LegacyDateTimeUtils.fromDate(conn, calendar != null ? calendar.getTimeZone() : null, x));
+                LegacyDateTimeUtils.fromDate(conn, calendar != null ? calendar.getTimeZone() : null, x));
             }
         } catch (Exception e) {
             throw logAndConvert(e);
@@ -797,7 +797,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
                 setParameter(parameterIndex, ValueNull.INSTANCE);
             } else {
                 setParameter(parameterIndex,
-                        LegacyDateTimeUtils.fromTime(conn, calendar != null ? calendar.getTimeZone() : null, x));
+                LegacyDateTimeUtils.fromTime(conn, calendar != null ? calendar.getTimeZone() : null, x));
             }
         } catch (Exception e) {
             throw logAndConvert(e);
@@ -829,7 +829,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
                 setParameter(parameterIndex, ValueNull.INSTANCE);
             } else {
                 setParameter(parameterIndex,
-                        LegacyDateTimeUtils.fromTimestamp(conn, calendar != null ? calendar.getTimeZone() : null, x));
+                LegacyDateTimeUtils.fromTimestamp(conn, calendar != null ? calendar.getTimeZone() : null, x));
             }
         } catch (Exception e) {
             throw logAndConvert(e);
@@ -844,7 +844,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
     @Deprecated
     @Override
     public void setUnicodeStream(int parameterIndex, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("unicodeStream");
     }
 
@@ -858,7 +858,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setNull(int parameterIndex, int sqlType, String typeName)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setNull(" + parameterIndex + ", " + sqlType + ", " + quote(typeName) + ')');
@@ -1029,7 +1029,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setBinaryStream(int parameterIndex, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setBinaryStream(" + parameterIndex + ", x, " + length + "L)");
@@ -1054,7 +1054,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setBinaryStream(int parameterIndex, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         setBinaryStream(parameterIndex, x, (long) length);
     }
 
@@ -1069,7 +1069,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setBinaryStream(int parameterIndex, InputStream x)
-            throws SQLException {
+    throws SQLException {
         setBinaryStream(parameterIndex, x, -1);
     }
 
@@ -1085,7 +1085,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setAsciiStream(int parameterIndex, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         setAsciiStream(parameterIndex, x, (long) length);
     }
 
@@ -1101,7 +1101,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setAsciiStream(int parameterIndex, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setAsciiStream(" + parameterIndex + ", x, " + length + "L)");
@@ -1125,7 +1125,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setAsciiStream(int parameterIndex, InputStream x)
-            throws SQLException {
+    throws SQLException {
         setAsciiStream(parameterIndex, x, -1);
     }
 
@@ -1141,7 +1141,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setCharacterStream(int parameterIndex, Reader x, int length)
-            throws SQLException {
+    throws SQLException {
         setCharacterStream(parameterIndex, x, (long) length);
     }
 
@@ -1156,7 +1156,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setCharacterStream(int parameterIndex, Reader x)
-            throws SQLException {
+    throws SQLException {
         setCharacterStream(parameterIndex, x, -1);
     }
 
@@ -1172,7 +1172,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setCharacterStream(int parameterIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setCharacterStream(" + parameterIndex + ", x, " + length + "L)");
@@ -1354,7 +1354,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
             debugCodeCall("addBatch");
             checkClosed();
             ArrayList<? extends ParameterInterface> parameters =
-                    command.getParameters();
+            command.getParameters();
             int size = parameters.size();
             Value[] set = new Value[size];
             for (int i = 0; i < size; i++) {
@@ -1397,7 +1397,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
         ArrayList<? extends ParameterInterface> parameters = command.getParameters();
         if (parameterIndex < 0 || parameterIndex >= parameters.size()) {
             throw DbException.getInvalidValueException("parameterIndex",
-                    parameterIndex + 1);
+            parameterIndex + 1);
         }
         ParameterInterface param = parameters.get(parameterIndex);
         // can only delete old temp files if they are not in the batch
@@ -1443,7 +1443,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setNCharacterStream(int parameterIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setNCharacterStream(" + parameterIndex + ", x, " + length + "L)");
@@ -1467,7 +1467,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setNCharacterStream(int parameterIndex, Reader x)
-            throws SQLException {
+    throws SQLException {
         setNCharacterStream(parameterIndex, x, -1);
     }
 
@@ -1531,7 +1531,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setClob(int parameterIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setClob(" + parameterIndex + ", x, " + length + "L)");
@@ -1556,7 +1556,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setBlob(int parameterIndex, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setBlob(" + parameterIndex + ", x, " + length + "L)");
@@ -1581,7 +1581,7 @@ public class JdbcPreparedStatement extends JdbcStatement implements PreparedStat
      */
     @Override
     public void setNClob(int parameterIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setNClob(" + parameterIndex + ", x, " + length + "L)");

@@ -84,7 +84,7 @@ public class BuildBase {
          * @param args the list to add
          * @return the new list
          */
-        public StringList plus(String...args) {
+        public StringList plus(String... args) {
             StringList newList = new StringList();
             newList.addAll(this);
             newList.addAll(Arrays.asList(args));
@@ -152,8 +152,8 @@ public class BuildBase {
             }
             if (pattern.indexOf('*') >= 0) {
                 throw new RuntimeException(
-                        "Unsupported pattern, may only start or end with *:"
-                                + pattern);
+                "Unsupported pattern, may only start or end with *:"
+                + pattern);
             }
             // normalize / and \
             pattern = BuildBase.replaceAll(pattern, "/", File.separator);
@@ -184,13 +184,13 @@ public class BuildBase {
      * The full path to the executable of the current JRE.
      */
     protected final String javaExecutable = System.getProperty("java.home") +
-            File.separator + "bin" + File.separator + "java";
+    File.separator + "bin" + File.separator + "java";
 
     /**
      * The full path to the tools jar of the current JDK.
      */
     protected final String javaToolsJar = System.getProperty("java.home") + File.separator + ".." +
-            File.separator + "lib" + File.separator + "tools.jar";
+    File.separator + "lib" + File.separator + "tools.jar";
 
     /**
      * This method should be called by the main method.
@@ -247,7 +247,7 @@ public class BuildBase {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         String last = "", line;
         System.out.println("Shell mode. Type the target, then [Enter]. " +
-                "Just [Enter] repeats the last target.");
+        "Just [Enter] repeats the last target.");
         while (true) {
             System.out.print("build> ");
             try {
@@ -314,10 +314,10 @@ public class BuildBase {
         for (Method m : methods) {
             int mod = m.getModifiers();
             if (!Modifier.isStatic(mod) && Modifier.isPublic(mod)
-                    && m.getParameterTypes().length == 0) {
+            && m.getParameterTypes().length == 0) {
                 if (m.isAnnotationPresent(Description.class)) {
                     description = String.format("%1$-20s %2$s",
-                            m.getName(), m.getAnnotation(Description.class).summary());
+                    m.getName(), m.getAnnotation(Description.class).summary());
                 } else {
                     description = m.getName();
                 }
@@ -431,7 +431,7 @@ public class BuildBase {
             return field.get(null).toString();
         } catch (Exception e) {
             throw new RuntimeException("Can not read field " + className + "."
-                    + fieldName, e);
+            + fieldName, e);
         }
     }
 
@@ -501,25 +501,25 @@ public class BuildBase {
      *
      * @param args the command line arguments to pass
      */
-    protected void javadoc(String...args) {
+    protected void javadoc(String... args) {
         int result;
         PrintStream old = System.out;
         try {
             println("Javadoc");
             if (quiet) {
                 System.setOut(filter(System.out, new String[] {
-                        "Loading source files for package",
-                        "Constructing Javadoc information...",
-                        "Generating ",
-                        "Standard Doclet",
-                        "Building tree for all the packages and classes...",
-                        "Building index for all the packages and classes...",
-                        "Building index for all classes..."
+                "Loading source files for package",
+                "Constructing Javadoc information...",
+                "Generating ",
+                "Standard Doclet",
+                "Building tree for all the packages and classes...",
+                "Building index for all the packages and classes...",
+                "Building index for all classes..."
                 }));
             } else {
                 System.setOut(filter(System.out, new String[] {
-                        "Loading source files for package ",
-                        "Generating ",
+                "Loading source files for package ",
+                "Generating " ,
                 }));
             }
             Class<?> clazz;
@@ -545,7 +545,7 @@ public class BuildBase {
         for (byte c : value) {
             int x = c & 0xff;
             buff.append(Integer.toString(x >> 4, 16)).
-                append(Integer.toString(x & 0xf, 16));
+            append(Integer.toString(x & 0xf, 16));
         }
         return buff.toString();
     }
@@ -578,14 +578,14 @@ public class BuildBase {
      * @param sha1Checksum the SHA-1 checksum or null
      */
     protected void downloadUsingMaven(String target, String group,
-            String artifact, String version, String sha1Checksum) {
+    String artifact, String version, String sha1Checksum) {
         String repoDir = "https://repo1.maven.org/maven2";
         Path targetFile = Paths.get(target);
         if (Files.exists(targetFile)) {
             return;
         }
         String repoFile = group.replace('.', '/') + "/" + artifact + "/" + version + "/"
-                + artifact + "-" + version + ".jar";
+        + artifact + "-" + version + ".jar";
         mkdirs(targetFile.toAbsolutePath().getParent());
         Path localMavenDir = Paths.get(getLocalMavenDir());
         if (Files.isDirectory(localMavenDir)) {
@@ -593,9 +593,9 @@ public class BuildBase {
             if (!Files.exists(f)) {
                 try {
                     execScript("mvn", args(
-                            "org.apache.maven.plugins:maven-dependency-plugin:2.1:get",
-                            "-D" + "repoUrl=" + repoDir,
-                            "-D" + "artifact="+ group +":"+ artifact +":" + version));
+                    "org.apache.maven.plugins:maven-dependency-plugin:2.1:get",
+                    "-D" + "repoUrl=" + repoDir,
+                    "-D" + "artifact=" + group + ":" + artifact + ":" + version));
                 } catch (RuntimeException e) {
                     println("Could not download using Maven: " + e.toString());
                 }
@@ -608,9 +608,9 @@ public class BuildBase {
                 } else {
                     if (!got.equals(sha1Checksum)) {
                         throw new RuntimeException(
-                                "SHA1 checksum mismatch; got: " + got +
-                                        " expected: " + sha1Checksum +
-                                        " for file " + f.toAbsolutePath());
+                        "SHA1 checksum mismatch; got: " + got +
+                        " expected: " + sha1Checksum +
+                        " for file " + f.toAbsolutePath());
                     }
                 }
                 writeFile(targetFile, data);
@@ -671,7 +671,7 @@ public class BuildBase {
         } else {
             if (!got.equals(sha1Checksum)) {
                 throw new RuntimeException("SHA1 checksum mismatch; got: " +
-                        got + " expected: " + sha1Checksum + " for file " + target);
+                got + " expected: " + sha1Checksum + " for file " + target);
 
             }
         }
@@ -696,7 +696,7 @@ public class BuildBase {
      * @param args the arguments
      * @return the string list
      */
-    protected static StringList args(String...args) {
+    protected static StringList args(String... args) {
         return new StringList(args);
     }
 
@@ -783,13 +783,13 @@ public class BuildBase {
      * @param sortBySuffix if the file should be sorted by the file suffix
      */
     protected void zip(String destFile, FileList files, String basePath,
-            boolean storeOnly, boolean sortBySuffix) {
+    boolean storeOnly, boolean sortBySuffix) {
         long kb = zipOrJar(destFile, files, basePath, storeOnly, sortBySuffix, false);
         println("Zip " + destFile + " (" + kb + " KB)");
     }
 
     private static long zipOrJar(String destFile, FileList files,
-            String basePath, boolean storeOnly, boolean sortBySuffix, boolean jar) {
+    String basePath, boolean storeOnly, boolean sortBySuffix, boolean jar) {
         if (sortBySuffix) {
             // for better compressibility, sort by suffix, then name
             files.sort((f1, f2) -> {
@@ -837,8 +837,8 @@ public class BuildBase {
         try {
             if (Files.isDirectory(dest)) {
                 throw new IOException(
-                        "Can't create the file as a directory with this name already exists: "
-                                + destFile);
+                "Can't create the file as a directory with this name already exists: "
+                + destFile);
             }
             OutputStream out = new BufferedOutputStream(Files.newOutputStream(dest));
             ZipOutputStream zipOut;
@@ -920,7 +920,7 @@ public class BuildBase {
             Class<?> clazz = Class.forName("com.sun.tools.javac.Main");
             if (quiet) {
                 System.setErr(filter(System.err, new String[] {
-                        "Note:"
+                "Note:"
                 }));
             }
             Method compile = clazz.getMethod("compile", new Class<?>[] { String[].class });
@@ -969,7 +969,7 @@ public class BuildBase {
             Files.createDirectories(f);
         } catch (FileAlreadyExistsException e) {
             throw new RuntimeException("Can not create directory " + e.getFile()
-                    + " because a file with this name exists");
+            + " because a file with this name exists");
         } catch (IOException e) {
             throw new RuntimeException("Can not create directory " + f.toAbsolutePath());
         }

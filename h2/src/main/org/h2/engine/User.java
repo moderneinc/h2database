@@ -96,9 +96,9 @@ public final class User extends RightOwner {
         if (password) {
             buff.append(" SALT '");
             StringUtils.convertBytesToHex(buff, salt).
-                append("' HASH '");
+            append("' HASH '");
             StringUtils.convertBytesToHex(buff, passwordHash).
-                append('\'');
+            append('\'');
         } else {
             buff.append(" PASSWORD ''");
         }

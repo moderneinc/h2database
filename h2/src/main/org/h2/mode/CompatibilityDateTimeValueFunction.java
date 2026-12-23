@@ -54,13 +54,13 @@ final class CompatibilityDateTimeValueFunction extends Operation0 implements Nam
         long timeNanos = v.getTimeNanos();
         int offsetSeconds = v.getTimeZoneOffsetSeconds();
         int newOffset = TimeZoneProvider.getDefault()
-                .getTimeZoneOffsetUTC(DateTimeUtils.getEpochSeconds(dateValue, timeNanos, offsetSeconds));
+        .getTimeZoneOffsetUTC(DateTimeUtils.getEpochSeconds(dateValue, timeNanos, offsetSeconds));
         if (offsetSeconds != newOffset) {
             v = DateTimeUtils.timestampTimeZoneAtOffset(dateValue, timeNanos, offsetSeconds, newOffset);
         }
         if (function == SYSDATE) {
             return ValueTimestamp.fromDateValueAndNanos(v.getDateValue(),
-                    v.getTimeNanos() / DateTimeUtils.NANOS_PER_SECOND * DateTimeUtils.NANOS_PER_SECOND);
+            v.getTimeNanos() / DateTimeUtils.NANOS_PER_SECOND * DateTimeUtils.NANOS_PER_SECOND);
         }
         return v.castTo(type, session);
     }
@@ -77,8 +77,8 @@ final class CompatibilityDateTimeValueFunction extends Operation0 implements Nam
     @Override
     public boolean isEverything(ExpressionVisitor visitor) {
         switch (visitor.getType()) {
-        case ExpressionVisitor.DETERMINISTIC:
-            return false;
+            case ExpressionVisitor.DETERMINISTIC:
+                return false;
         }
         return true;
     }

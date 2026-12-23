@@ -32,7 +32,7 @@ import org.h2.util.Utils;
  * It is used by the transaction manager internally.
  */
 public final class JdbcXAConnection extends TraceObject implements XAConnection,
-        XAResource {
+XAResource {
 
     private final JdbcDataSourceFactory factory;
 
@@ -46,7 +46,7 @@ public final class JdbcXAConnection extends TraceObject implements XAConnection,
     private boolean prepared;
 
     JdbcXAConnection(JdbcDataSourceFactory factory, int id,
-            JdbcConnection physicalConn) {
+    JdbcConnection physicalConn) {
         this.factory = factory;
         setTrace(factory.getTrace(), TraceObject.XA_DATA_SOURCE, id);
         this.physicalConn = physicalConn;
@@ -263,7 +263,7 @@ public final class JdbcXAConnection extends TraceObject implements XAConnection,
             if (prepared) {
                 try (Statement stat = physicalConn.createStatement()) {
                     stat.execute(JdbcXid.toString( //
-                            new StringBuilder("ROLLBACK TRANSACTION \""), xid).append('"').toString());
+                    new StringBuilder("ROLLBACK TRANSACTION \""), xid).append('"').toString());
                 }
                 prepared = false;
             } else {
@@ -345,7 +345,7 @@ public final class JdbcXAConnection extends TraceObject implements XAConnection,
             } else {
                 try (Statement stat = physicalConn.createStatement()) {
                     stat.execute(
-                            JdbcXid.toString(new StringBuilder("COMMIT TRANSACTION \""), xid).append('"').toString());
+                    JdbcXid.toString(new StringBuilder("COMMIT TRANSACTION \""), xid).append('"').toString());
                     prepared = false;
                 }
             }

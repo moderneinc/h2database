@@ -109,7 +109,7 @@ public class SpatialKey extends Value implements Spatial {
      */
     @Override
     public boolean equalsIgnoringId(Spatial o) {
-        return Arrays.equals(minMax, ((SpatialKey)o).minMax);
+        return Arrays.equals(minMax, ((SpatialKey) o).minMax);
     }
 
     @Override

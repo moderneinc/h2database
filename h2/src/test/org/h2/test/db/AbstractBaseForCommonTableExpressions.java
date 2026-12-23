@@ -37,9 +37,9 @@ public abstract class AbstractBaseForCommonTableExpressions extends TestDb {
      *                 If {@code true}, this method may sort expectedRowData.
      */
     void testRepeatedQueryWithSetup(int maxRetries, String[] expectedRowData, String[] expectedColumnNames,
-            int expectedNumberOfRows, String setupSQL, String withQuery,
-            int closeAndReopenDatabaseConnectionOnIteration, String[] expectedColumnTypes,
-            boolean anyOrder) throws SQLException {
+    int expectedNumberOfRows, String setupSQL, String withQuery,
+    int closeAndReopenDatabaseConnectionOnIteration, String[] expectedColumnTypes,
+    boolean anyOrder) throws SQLException {
 
         deleteDb("commonTableExpressionQueries");
         Connection conn = getConnection("commonTableExpressionQueries");
@@ -73,9 +73,9 @@ public abstract class AbstractBaseForCommonTableExpressions extends TestDb {
                 assertNotNull(rs.getMetaData().getColumnLabel(columnIndex));
                 assertEquals(expectedColumnNames[columnIndex - 1], rs.getMetaData().getColumnLabel(columnIndex));
                 assertEquals(
-                        "wrong type of column " + rs.getMetaData().getColumnLabel(columnIndex) + " on iteration #"
-                                + queryRunTries,
-                        expectedColumnTypes[columnIndex - 1], rs.getMetaData().getColumnTypeName(columnIndex));
+                "wrong type of column " + rs.getMetaData().getColumnLabel(columnIndex) + " on iteration #"
+                + queryRunTries,
+                expectedColumnTypes[columnIndex - 1], rs.getMetaData().getColumnTypeName(columnIndex));
             }
 
             rowData.clear();

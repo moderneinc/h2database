@@ -48,10 +48,10 @@ import org.h2.value.ValueTimestampTimeZone;
 public class JSR310Utils {
 
     private static final long MIN_DATE_VALUE = (-999_999_999L << SHIFT_YEAR)
-            + (1 << SHIFT_MONTH) + 1;
+    + (1 << SHIFT_MONTH) + 1;
 
     private static final long MAX_DATE_VALUE = (999_999_999L << SHIFT_YEAR)
-            + (12 << SHIFT_MONTH) + 31;
+    + (12 << SHIFT_MONTH) + 31;
 
     private static final long MIN_INSTANT_SECOND = -31_557_014_167_219_200L;
 
@@ -80,7 +80,7 @@ public class JSR310Utils {
             return LocalDate.MIN;
         }
         return LocalDate.of(yearFromDateValue(dateValue), monthFromDateValue(dateValue),
-                dayFromDateValue(dateValue));
+        dayFromDateValue(dateValue));
     }
 
     /**
@@ -127,12 +127,12 @@ public class JSR310Utils {
      */
     public static Instant valueToInstant(Value value, CastDataProvider provider) {
         ValueTimestampTimeZone valueTimestampTimeZone = (ValueTimestampTimeZone) value
-                .convertTo(TypeInfo.TYPE_TIMESTAMP_TZ, provider);
+        .convertTo(TypeInfo.TYPE_TIMESTAMP_TZ, provider);
         long timeNanos = valueTimestampTimeZone.getTimeNanos();
         long epochSecond = absoluteDayFromDateValue(valueTimestampTimeZone.getDateValue())
-                * SECONDS_PER_DAY //
-                + timeNanos / NANOS_PER_SECOND //
-                - valueTimestampTimeZone.getTimeZoneOffsetSeconds();
+        * SECONDS_PER_DAY //
+        + timeNanos / NANOS_PER_SECOND //
+        - valueTimestampTimeZone.getTimeZoneOffsetSeconds();
         if (epochSecond > MAX_INSTANT_SECOND) {
             return Instant.MAX;
         } else if (epochSecond < MIN_INSTANT_SECOND) {
@@ -155,7 +155,7 @@ public class JSR310Utils {
     public static OffsetDateTime valueToOffsetDateTime(Value value, CastDataProvider provider) {
         ValueTimestampTimeZone v = (ValueTimestampTimeZone) value.convertTo(TypeInfo.TYPE_TIMESTAMP_TZ, provider);
         return OffsetDateTime.of(localDateTimeFromDateNanos(v.getDateValue(), v.getTimeNanos()),
-                ZoneOffset.ofTotalSeconds(v.getTimeZoneOffsetSeconds()));
+        ZoneOffset.ofTotalSeconds(v.getTimeZoneOffsetSeconds()));
     }
 
     /**
@@ -172,7 +172,7 @@ public class JSR310Utils {
     public static ZonedDateTime valueToZonedDateTime(Value value, CastDataProvider provider) {
         ValueTimestampTimeZone v = (ValueTimestampTimeZone) value.convertTo(TypeInfo.TYPE_TIMESTAMP_TZ, provider);
         return ZonedDateTime.of(localDateTimeFromDateNanos(v.getDateValue(), v.getTimeNanos()),
-                ZoneOffset.ofTotalSeconds(v.getTimeZoneOffsetSeconds()));
+        ZoneOffset.ofTotalSeconds(v.getTimeZoneOffsetSeconds()));
     }
 
     /**
@@ -189,7 +189,7 @@ public class JSR310Utils {
     public static OffsetTime valueToOffsetTime(Value value, CastDataProvider provider) {
         ValueTimeTimeZone valueTimeTimeZone = (ValueTimeTimeZone) value.convertTo(TypeInfo.TYPE_TIME_TZ, provider);
         return OffsetTime.of(LocalTime.ofNanoOfDay(valueTimeTimeZone.getNanos()),
-                ZoneOffset.ofTotalSeconds(valueTimeTimeZone.getTimeZoneOffsetSeconds()));
+        ZoneOffset.ofTotalSeconds(valueTimeTimeZone.getTimeZoneOffsetSeconds()));
     }
 
     /**
@@ -235,7 +235,7 @@ public class JSR310Utils {
             throw DbException.get(ErrorCode.DATA_CONVERSION_ERROR_1, (Throwable) null, value.getString());
         }
         BigInteger[] dr = IntervalUtils.intervalToAbsolute((ValueInterval) value)
-                .divideAndRemainder(BigInteger.valueOf(1_000_000_000));
+        .divideAndRemainder(BigInteger.valueOf(1_000_000_000));
         return Duration.ofSeconds(dr[0].longValue(), dr[1].longValue());
     }
 
@@ -248,7 +248,7 @@ public class JSR310Utils {
      */
     public static ValueDate localDateToValue(LocalDate localDate) {
         return ValueDate.fromDateValue(
-                dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()));
+        dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()));
     }
 
     /**
@@ -272,8 +272,8 @@ public class JSR310Utils {
     public static ValueTimestamp localDateTimeToValue(LocalDateTime localDateTime) {
         LocalDate localDate = localDateTime.toLocalDate();
         return ValueTimestamp.fromDateValueAndNanos(
-                dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
-                localDateTime.toLocalTime().toNanoOfDay());
+        dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
+        localDateTime.toLocalTime().toNanoOfDay());
     }
 
     /**
@@ -293,7 +293,7 @@ public class JSR310Utils {
         }
         long timeNanos = (epochSecond - absoluteDay * 86_400) * 1_000_000_000 + nano;
         return ValueTimestampTimeZone.fromDateValueAndNanos(dateValueFromAbsoluteDay(absoluteDay),
-                timeNanos, 0);
+        timeNanos, 0);
     }
 
     /**
@@ -307,9 +307,9 @@ public class JSR310Utils {
         LocalDateTime localDateTime = offsetDateTime.toLocalDateTime();
         LocalDate localDate = localDateTime.toLocalDate();
         return ValueTimestampTimeZone.fromDateValueAndNanos(
-                dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
-                localDateTime.toLocalTime().toNanoOfDay(), //
-                offsetDateTime.getOffset().getTotalSeconds());
+        dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
+        localDateTime.toLocalTime().toNanoOfDay(), //
+        offsetDateTime.getOffset().getTotalSeconds());
     }
 
     /**
@@ -323,9 +323,9 @@ public class JSR310Utils {
         LocalDateTime localDateTime = zonedDateTime.toLocalDateTime();
         LocalDate localDate = localDateTime.toLocalDate();
         return ValueTimestampTimeZone.fromDateValueAndNanos(
-                dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
-                localDateTime.toLocalTime().toNanoOfDay(), //
-                zonedDateTime.getOffset().getTotalSeconds());
+        dateValue(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
+        localDateTime.toLocalTime().toNanoOfDay(), //
+        zonedDateTime.getOffset().getTotalSeconds());
     }
 
     /**
@@ -337,7 +337,7 @@ public class JSR310Utils {
      */
     public static ValueTimeTimeZone offsetTimeToValue(OffsetTime offsetTime) {
         return ValueTimeTimeZone.fromNanos(offsetTime.toLocalTime().toNanoOfDay(),
-                offsetTime.getOffset().getTotalSeconds());
+        offsetTime.getOffset().getTotalSeconds());
     }
 
     private static LocalDateTime localDateTimeFromDateNanos(long dateValue, long timeNanos) {
@@ -347,8 +347,8 @@ public class JSR310Utils {
             return LocalDateTime.MIN;
         }
         return LocalDateTime.of(LocalDate.of(yearFromDateValue(dateValue),
-                monthFromDateValue(dateValue), dayFromDateValue(dateValue)),
-                LocalTime.ofNanoOfDay(timeNanos));
+        monthFromDateValue(dateValue), dayFromDateValue(dateValue)),
+        LocalTime.ofNanoOfDay(timeNanos));
     }
 
     /**

@@ -135,7 +135,7 @@ public class TestResultSet extends TestDb {
         assertTrue(rs == rs.unwrap(ResultSet.class));
         assertTrue(rs == rs.unwrap(rs.getClass()));
         assertThrows(ErrorCode.INVALID_VALUE_2, rs).
-                unwrap(Integer.class);
+        unwrap(Integer.class);
     }
 
     private void testReuseSimpleResult() throws SQLException {
@@ -159,40 +159,40 @@ public class TestResultSet extends TestDb {
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
         getUnicodeStream("x");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getObject(1, Collections.emptyMap());
+        getObject(1, Collections.emptyMap());
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getObject("x", Collections.emptyMap());
+        getObject("x", Collections.emptyMap());
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getRef(1);
+        getRef(1);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getRef("x");
+        getRef("x");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getURL(1);
+        getURL(1);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getURL("x");
+        getURL("x");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getRowId(1);
+        getRowId(1);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getRowId("x");
+        getRowId("x");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                updateRef(1, (Ref) null);
+        updateRef(1, (Ref) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                updateRef("x", (Ref) null);
+        updateRef("x", (Ref) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                updateRowId(1, (RowId) null);
+        updateRowId(1, (RowId) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                updateRowId("x", (RowId) null);
+        updateRowId("x", (RowId) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                getCursorName();
+        getCursorName();
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, rs).
-                setFetchDirection(ResultSet.FETCH_REVERSE);
+        setFetchDirection(ResultSet.FETCH_REVERSE);
     }
 
     private void testAmbiguousColumnNames() throws SQLException {
         stat.execute("create table test(id int)");
         stat.execute("insert into test values(1)");
         ResultSet rs = stat.executeQuery(
-                "select 1 x, 2 x, 3 x, 4 x, 5 x, 6 x from test");
+        "select 1 x, 2 x, 3 x, 4 x, 5 x, 6 x from test");
         rs.next();
         assertEquals(1, rs.getInt("x"));
         stat.execute("drop table test");
@@ -200,9 +200,9 @@ public class TestResultSet extends TestDb {
 
     private void testInsertRowWithUpdatableResultSetDefault() throws Exception {
         stat.execute("create table test(id int primary key, " +
-                "data varchar(255) default 'Hello')");
+        "data varchar(255) default 'Hello')");
         PreparedStatement prep = conn.prepareStatement("select * from test",
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
         ResultSet rs = prep.executeQuery();
         int idx = 1;
         rs.moveToInsertRow();
@@ -216,13 +216,13 @@ public class TestResultSet extends TestDb {
         assertEquals("Hello", rs.getNString(2));
         assertEquals("Hello", rs.getNString("data"));
         assertEquals("Hello", IOUtils.readStringAndClose(
-                rs.getNCharacterStream(2), -1));
+        rs.getNCharacterStream(2), -1));
         assertEquals("Hello", IOUtils.readStringAndClose(
-                rs.getNCharacterStream("data"), -1));
+        rs.getNCharacterStream("data"), -1));
         assertEquals("Hello", IOUtils.readStringAndClose(
-                rs.getNClob(2).getCharacterStream(), -1));
+        rs.getNClob(2).getCharacterStream(), -1));
         assertEquals("Hello", IOUtils.readStringAndClose(
-                rs.getNClob("data").getCharacterStream(), -1));
+        rs.getNClob("data").getCharacterStream(), -1));
 
         rs = prep.executeQuery();
 
@@ -410,7 +410,7 @@ public class TestResultSet extends TestDb {
         // result set
         stat.execute("INSERT INTO TEST SELECT X FROM SYSTEM_RANGE(1, 200)");
         Statement s2 = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         ResultSet rs = s2.executeQuery("SELECT * FROM TEST ORDER BY ID");
         for (int i = 100; i > 0; i--) {
             rs.absolute(i);
@@ -437,14 +437,14 @@ public class TestResultSet extends TestDb {
         DatabaseMetaData meta = conn.getMetaData();
         for (int i = 0; i < 3; i++) {
             int type = i == 0 ? ResultSet.TYPE_FORWARD_ONLY :
-                i == 1 ? ResultSet.TYPE_SCROLL_INSENSITIVE :
-                ResultSet.TYPE_SCROLL_SENSITIVE;
+            i == 1 ? ResultSet.TYPE_SCROLL_INSENSITIVE :
+            ResultSet.TYPE_SCROLL_SENSITIVE;
             assertTrue(meta.ownUpdatesAreVisible(type));
             assertFalse(meta.ownDeletesAreVisible(type));
             assertFalse(meta.ownInsertsAreVisible(type));
         }
         stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         stat.execute("INSERT INTO TEST VALUES(2, 'World')");
@@ -460,7 +460,7 @@ public class TestResultSet extends TestDb {
 
     private void testUpdatePrimaryKey() throws SQLException {
         stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         ResultSet rs = stat.executeQuery("SELECT * FROM TEST");
@@ -559,7 +559,7 @@ public class TestResultSet extends TestDb {
         assertEquals(Constants.MAX_STRING_LENGTH, meta.getPrecision(1));
 
         rs = stat.executeQuery("select group_concat(table_name) " +
-                "from information_schema.tables");
+        "from information_schema.tables");
         rs.next();
         meta = rs.getMetaData();
         assertEquals(Constants.MAX_STRING_LENGTH, meta.getColumnDisplaySize(1));
@@ -575,7 +575,7 @@ public class TestResultSet extends TestDb {
         ResultSetMetaData md = rs.getMetaData();
         assertEquals(20, md.getPrecision(1));
         rs = stat.executeQuery("SELECT CHAR(10), " +
-                "CONCAT(C,C,C), HEXTORAW(C), RAWTOHEX(C) FROM one");
+        "CONCAT(C,C,C), HEXTORAW(C), RAWTOHEX(C) FROM one");
         ResultSetMetaData meta = rs.getMetaData();
         assertEquals(1, meta.getPrecision(1));
         assertEquals(30, meta.getPrecision(2));
@@ -591,13 +591,13 @@ public class TestResultSet extends TestDb {
         stat.execute("CREATE TABLE TEST(ID IDENTITY NOT NULL, NAME VARCHAR NULL)");
 
         stat.execute("INSERT INTO TEST(NAME) VALUES('Hello')",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         rs = stat.getGeneratedKeys();
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
 
         stat.execute("INSERT INTO TEST(NAME) VALUES('World')",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         rs = stat.getGeneratedKeys();
         assertTrue(rs.next());
         assertEquals(2, rs.getInt(1));
@@ -666,8 +666,8 @@ public class TestResultSet extends TestDb {
 
         assertTrue(rs.getRow() == 0);
         assertResultSetMeta(rs, 3, new String[] { "ID", "VALUE", "N" },
-                new int[] { Types.INTEGER, Types.INTEGER,
-                Types.NULL }, new int[] { 32, 32, 1 }, new int[] { 0, 0, 0 });
+        new int[] { Types.INTEGER, Types.INTEGER,
+        Types.NULL }, new int[] { 32, 32, 1 }, new int[] { 0, 0, 0 });
         rs.next();
         assertEquals(ResultSet.CONCUR_READ_ONLY, rs.getConcurrency());
         assertEquals(ResultSet.FETCH_FORWARD, rs.getFetchDirection());
@@ -795,8 +795,8 @@ public class TestResultSet extends TestDb {
 
         assertTrue(rs.getRow() == 0);
         assertResultSetMeta(rs, 3, new String[] { "ID", "VALUE", "N" },
-                        new int[] { Types.INTEGER, Types.SMALLINT,
-                                Types.NULL }, new int[] { 32, 16, 1 }, new int[] { 0, 0, 0 });
+        new int[] { Types.INTEGER, Types.SMALLINT,
+        Types.NULL }, new int[] { 32, 16, 1 }, new int[] { 0, 0, 0 });
         rs.next();
 
         assertTrue(rs.getRow() == 1);
@@ -918,8 +918,8 @@ public class TestResultSet extends TestDb {
 
         assertTrue(rs.getRow() == 0);
         assertResultSetMeta(rs, 3, new String[] { "ID", "VALUE", "N" },
-                        new int[] { Types.INTEGER, Types.BIGINT,
-                                Types.NULL }, new int[] { 32, 64, 1 }, new int[] { 0, 0, 0 });
+        new int[] { Types.INTEGER, Types.BIGINT,
+        Types.NULL }, new int[] { 32, 64, 1 }, new int[] { 0, 0, 0 });
         rs.next();
 
         assertTrue(rs.getRow() == 1);
@@ -1042,8 +1042,8 @@ public class TestResultSet extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(11,'\\%')");
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 2, new String[] { "ID", "VALUE" },
-                new int[] { Types.INTEGER, Types.VARCHAR }, new int[] {
-                32, 255 }, new int[] { 0, 0 });
+        new int[] { Types.INTEGER, Types.VARCHAR }, new int[] {
+        32, 255 }, new int[] { 0, 0 });
         String value;
         rs.next();
         value = rs.getString(2);
@@ -1127,8 +1127,8 @@ public class TestResultSet extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(8,NULL)");
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 2, new String[] { "ID", "VALUE" },
-                new int[] { Types.INTEGER, Types.DECIMAL }, new int[] {
-                32, 10 }, new int[] { 0, 2 });
+        new int[] { Types.INTEGER, Types.DECIMAL }, new int[] {
+        32, 10 }, new int[] { 0, 2 });
         BigDecimal bd;
 
         rs.next();
@@ -1206,8 +1206,8 @@ public class TestResultSet extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(11, 'NaN', 'NaN', 'NaN')");
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 4, new String[] { "ID", "D", "R", "F" },
-                null,
-                new int[] { 32, 53, 24, 100_000 }, new int[] { 0, 0, 0, 0 });
+        null,
+        new int[] { 32, 53, 24, 100_000 }, new int[] { 0, 0, 0, 0 });
         ResultSetMetaData md = rs.getMetaData();
         assertEquals("INTEGER", md.getColumnTypeName(1));
         assertEquals("DOUBLE PRECISION", md.getColumnTypeName(2));
@@ -1335,14 +1335,14 @@ public class TestResultSet extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(4,TIMESTAMP '9999-12-31 23:59:59')");
         stat.execute("INSERT INTO TEST VALUES(5,NULL)");
         rs = stat.executeQuery("SELECT 0 ID, " +
-                "TIMESTAMP '9999-12-31 23:59:59' \"VALUE\" FROM TEST ORDER BY ID");
+        "TIMESTAMP '9999-12-31 23:59:59' \"VALUE\" FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 2, new String[] { "ID", "VALUE" },
-                new int[] { Types.INTEGER, Types.TIMESTAMP },
-                new int[] { 32, 29 }, new int[] { 0, 9 });
+        new int[] { Types.INTEGER, Types.TIMESTAMP },
+        new int[] { 32, 29 }, new int[] { 0, 9 });
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 2, new String[] { "ID", "VALUE" },
-                new int[] { Types.INTEGER, Types.TIMESTAMP },
-                new int[] { 32, 26 }, new int[] { 0, 6 });
+        new int[] { Types.INTEGER, Types.TIMESTAMP },
+        new int[] { 32, 26 }, new int[] { 0, 6 });
         rs.next();
         Date date;
         Time time;
@@ -1354,44 +1354,44 @@ public class TestResultSet extends TestDb {
         ts = rs.getTimestamp(2);
         assertFalse(rs.wasNull());
         trace("Date: " + date.toString() + " Time:" + time.toString() +
-                " Timestamp:" + ts.toString());
+        " Timestamp:" + ts.toString());
         trace("Date ms: " + date.getTime() + " Time ms:" + time.getTime() +
-                " Timestamp ms:" + ts.getTime());
+        " Timestamp ms:" + ts.getTime());
         trace("1970 ms: " + Timestamp.valueOf(
-                "1970-01-01 00:00:00.0").getTime());
+        "1970-01-01 00:00:00.0").getTime());
         assertEquals(Timestamp.valueOf(
-                "2011-11-11 00:00:00.0").getTime(), date.getTime());
+        "2011-11-11 00:00:00.0").getTime(), date.getTime());
         assertEquals(Timestamp.valueOf(
-                "1970-01-01 00:00:00.0").getTime(), time.getTime());
+        "1970-01-01 00:00:00.0").getTime(), time.getTime());
         assertEquals(Timestamp.valueOf(
-                "2011-11-11 00:00:00.0").getTime(), ts.getTime());
+        "2011-11-11 00:00:00.0").getTime(), ts.getTime());
         assertTrue(date.equals(
-                Date.valueOf("2011-11-11")));
+        Date.valueOf("2011-11-11")));
         assertTrue(time.equals(
-                Time.valueOf("00:00:00")));
+        Time.valueOf("00:00:00")));
         assertTrue(ts.equals(
-                Timestamp.valueOf("2011-11-11 00:00:00.0")));
+        Timestamp.valueOf("2011-11-11 00:00:00.0")));
         assertFalse(rs.wasNull());
         o = rs.getObject(2);
         trace(o.getClass().getName());
         assertTrue(o instanceof Timestamp);
         assertTrue(((Timestamp) o).equals(
-                Timestamp.valueOf("2011-11-11 00:00:00.0")));
+        Timestamp.valueOf("2011-11-11 00:00:00.0")));
         assertFalse(rs.wasNull());
         o = rs.getObject(2, Timestamp.class);
         trace(o.getClass().getName());
         assertTrue(o instanceof Timestamp);
         assertTrue(((Timestamp) o).equals(
-                        Timestamp.valueOf("2011-11-11 00:00:00.0")));
+        Timestamp.valueOf("2011-11-11 00:00:00.0")));
         assertFalse(rs.wasNull());
         o = rs.getObject(2, java.util.Date.class);
         assertTrue(o.getClass() == java.util.Date.class);
         assertEquals(((java.util.Date) o).getTime(),
-                        Timestamp.valueOf("2011-11-11 00:00:00.0").getTime());
+        Timestamp.valueOf("2011-11-11 00:00:00.0").getTime());
         o = rs.getObject(2, Calendar.class);
         assertTrue(o instanceof Calendar);
         assertEquals(((Calendar) o).getTimeInMillis(),
-                        Timestamp.valueOf("2011-11-11 00:00:00.0").getTime());
+        Timestamp.valueOf("2011-11-11 00:00:00.0").getTime());
         rs.next();
 
         date = rs.getDate("VALUE");
@@ -1401,7 +1401,7 @@ public class TestResultSet extends TestDb {
         ts = rs.getTimestamp("VALUE");
         assertFalse(rs.wasNull());
         trace("Date: " + date.toString() +
-                " Time:" + time.toString() + " Timestamp:" + ts.toString());
+        " Time:" + time.toString() + " Timestamp:" + ts.toString());
         assertEquals("2002-02-02", date.toString());
         assertEquals("02:02:02", time.toString());
         assertEquals("2002-02-02 02:02:02.0", ts.toString());
@@ -1428,8 +1428,8 @@ public class TestResultSet extends TestDb {
         assertFalse(rs.next());
 
         rs = stat.executeQuery("SELECT DATE '2001-02-03' D, " +
-                "TIME '14:15:16', " +
-                "TIMESTAMP '2007-08-09 10:11:12.141516171' TS FROM TEST");
+        "TIME '14:15:16', " +
+        "TIMESTAMP '2007-08-09 10:11:12.141516171' TS FROM TEST");
         rs.next();
 
         date = (Date) rs.getObject(1);
@@ -1463,15 +1463,15 @@ public class TestResultSet extends TestDb {
         assertEquals("+999999999-12-31", rs.getObject(2, LocalDate.class).toString());
 
         rs = stat.executeQuery("SELECT TIMESTAMP '-1000000000-01-01 00:00:00', "
-                + "TIMESTAMP '1000000000-12-31 23:59:59.999999999'");
+        + "TIMESTAMP '1000000000-12-31 23:59:59.999999999'");
         rs.next();
         assertEquals("-999999999-01-01T00:00", rs.getObject(1, LocalDateTime.class).toString());
         assertEquals("+999999999-12-31T23:59:59.999999999", rs.getObject(2, LocalDateTime.class).toString());
 
         rs = stat.executeQuery("SELECT TIMESTAMP WITH TIME ZONE '-1000000000-01-01 00:00:00Z', "
-                + "TIMESTAMP WITH TIME ZONE '1000000000-12-31 23:59:59.999999999Z', "
-                + "TIMESTAMP WITH TIME ZONE '-1000000000-01-01 00:00:00+18', "
-                + "TIMESTAMP WITH TIME ZONE '1000000000-12-31 23:59:59.999999999-18'");
+        + "TIMESTAMP WITH TIME ZONE '1000000000-12-31 23:59:59.999999999Z', "
+        + "TIMESTAMP WITH TIME ZONE '-1000000000-01-01 00:00:00+18', "
+        + "TIMESTAMP WITH TIME ZONE '1000000000-12-31 23:59:59.999999999-18'");
         rs.next();
         assertEquals("-999999999-01-01T00:00Z", rs.getObject(1, OffsetDateTime.class).toString());
         assertEquals("+999999999-12-31T23:59:59.999999999Z", rs.getObject(2, OffsetDateTime.class).toString());
@@ -1501,9 +1501,9 @@ public class TestResultSet extends TestDb {
         ResultSet rs;
 
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, " +
-                "D DATE, T TIME, TS TIMESTAMP(9))");
+        "D DATE, T TIME, TS TIMESTAMP(9))");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?, ?, ?)");
+        "INSERT INTO TEST VALUES(?, ?, ?, ?)");
         GregorianCalendar regular = new GregorianCalendar();
         GregorianCalendar other = null;
         // search a locale that has a _different_ raw offset
@@ -1511,12 +1511,12 @@ public class TestResultSet extends TestDb {
         for (String s : TimeZone.getAvailableIDs()) {
             TimeZone zone = TimeZone.getTimeZone(s);
             long rawOffsetDiff = regular.getTimeZone().getRawOffset() -
-                    zone.getRawOffset();
+            zone.getRawOffset();
             // must not be the same timezone (not 0 h and not 24 h difference
             // as for Pacific/Auckland and Etc/GMT+12)
             if (rawOffsetDiff != 0 && rawOffsetDiff != 1000 * 60 * 60 * 24) {
                 if (regular.getTimeZone().getOffset(testTime) !=
-                        zone.getOffset(testTime)) {
+                zone.getOffset(testTime)) {
                     other = new GregorianCalendar(zone);
                     break;
                 }
@@ -1524,7 +1524,7 @@ public class TestResultSet extends TestDb {
         }
 
         trace("regular offset = " + regular.getTimeZone().getRawOffset() +
-                " other = " + other.getTimeZone().getRawOffset());
+        " other = " + other.getTimeZone().getRawOffset());
 
         prep.setInt(1, 0);
         prep.setDate(2, null, regular);
@@ -1542,21 +1542,21 @@ public class TestResultSet extends TestDb {
         prep.setDate(2, Date.valueOf("2001-02-03"), regular);
         prep.setTime(3, Time.valueOf("04:05:06"), regular);
         prep.setTimestamp(4,
-                Timestamp.valueOf("2007-08-09 10:11:12.131415"), regular);
+        Timestamp.valueOf("2007-08-09 10:11:12.131415"), regular);
         prep.execute();
 
         prep.setInt(1, 3);
         prep.setDate(2, Date.valueOf("2101-02-03"), other);
         prep.setTime(3, Time.valueOf("14:05:06"), other);
         prep.setTimestamp(4,
-                Timestamp.valueOf("2107-08-09 10:11:12.131415"), other);
+        Timestamp.valueOf("2107-08-09 10:11:12.131415"), other);
         prep.execute();
 
         prep.setInt(1, 4);
         prep.setDate(2, Date.valueOf("2101-02-03"));
         prep.setTime(3, Time.valueOf("14:05:06"));
         prep.setTimestamp(4,
-                Timestamp.valueOf("2107-08-09 10:11:12.131415"));
+        Timestamp.valueOf("2107-08-09 10:11:12.131415"));
         prep.execute();
 
         prep.setInt(1, 5);
@@ -1567,10 +1567,10 @@ public class TestResultSet extends TestDb {
 
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 4,
-                new String[] { "ID", "D", "T", "TS" },
-                new int[] { Types.INTEGER, Types.DATE,
-                Types.TIME, Types.TIMESTAMP },
-                new int[] { 32, 10, 8, 29 }, new int[] { 0, 0, 0, 9 });
+        new String[] { "ID", "D", "T", "TS" },
+        new int[] { Types.INTEGER, Types.DATE,
+        Types.TIME, Types.TIMESTAMP },
+        new int[] { 32, 10, 8, 29 }, new int[] { 0, 0, 0, 9 });
 
         rs.next();
         assertEquals(0, rs.getInt(1));
@@ -1590,33 +1590,33 @@ public class TestResultSet extends TestDb {
         assertEquals("04:05:06", rs.getTime(3, regular).toString());
         assertFalse(rs.getTime(3, other).toString().equals("04:05:06"));
         assertEquals("2007-08-09 10:11:12.131415",
-                rs.getTimestamp(4, regular).toString());
+        rs.getTimestamp(4, regular).toString());
         assertFalse(rs.getTimestamp(4, other).toString().
-                equals("2007-08-09 10:11:12.131415"));
+        equals("2007-08-09 10:11:12.131415"));
 
         rs.next();
         assertEquals(3, rs.getInt("ID"));
         assertFalse(rs.getTimestamp("TS", regular).toString().
-                equals("2107-08-09 10:11:12.131415"));
+        equals("2107-08-09 10:11:12.131415"));
         assertEquals("2107-08-09 10:11:12.131415",
-                rs.getTimestamp("TS", other).toString());
+        rs.getTimestamp("TS", other).toString());
         assertFalse(rs.getTime("T", regular).toString().equals("14:05:06"));
         assertEquals("14:05:06",
-                rs.getTime("T", other).toString());
+        rs.getTime("T", other).toString());
         // checkFalse(rs.getDate(2, regular).toString(), "2101-02-03");
         // check(rs.getDate("D", other).toString(), "2101-02-03");
 
         rs.next();
         assertEquals(4, rs.getInt("ID"));
         assertEquals("2107-08-09 10:11:12.131415",
-                rs.getTimestamp("TS").toString());
+        rs.getTimestamp("TS").toString());
         assertEquals("14:05:06", rs.getTime("T").toString());
         assertEquals("2101-02-03", rs.getDate("D").toString());
 
         rs.next();
         assertEquals(5, rs.getInt("ID"));
         assertEquals("2107-08-09 10:11:12.131415",
-                rs.getTimestamp("TS").toString());
+        rs.getTimestamp("TS").toString());
         assertEquals("14:05:06", rs.getTime("T").toString());
         assertEquals("2101-02-03", rs.getDate("D").toString());
 
@@ -1677,37 +1677,37 @@ public class TestResultSet extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(8, X'" + StringUtils.convertBytesToHex(random) + "')");
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 2, new String[] { "ID", "VALUE" },
-                new int[] { Types.INTEGER, Types.BLOB }, new int[] {
-                32, Integer.MAX_VALUE }, new int[] { 0, 0 });
+        new int[] { Types.INTEGER, Types.BLOB }, new int[] {
+        32, Integer.MAX_VALUE }, new int[] { 0, 0 });
         rs.next();
 
         assertEqualsWithNull(new byte[] { (byte) 0x01, (byte) 0x01,
-                (byte) 0x01, (byte) 0x01 },
-                rs.getBytes(2));
+        (byte) 0x01, (byte) 0x01 },
+        rs.getBytes(2));
         assertFalse(rs.wasNull());
         assertEqualsWithNull(new byte[] { (byte) 0x01, (byte) 0x01,
-                (byte) 0x01, (byte) 0x01 },
-                rs.getObject(2, byte[].class));
+        (byte) 0x01, (byte) 0x01 },
+        rs.getObject(2, byte[].class));
         assertFalse(rs.wasNull());
         rs.next();
 
         assertEqualsWithNull(new byte[] { (byte) 0x02, (byte) 0x02,
-                (byte) 0x02, (byte) 0x02 },
-                rs.getBytes("value"));
+        (byte) 0x02, (byte) 0x02 },
+        rs.getBytes("value"));
         assertFalse(rs.wasNull());
         assertEqualsWithNull(new byte[] { (byte) 0x02, (byte) 0x02,
-                (byte) 0x02, (byte) 0x02 },
-                rs.getObject("value", byte[].class));
+        (byte) 0x02, (byte) 0x02 },
+        rs.getObject("value", byte[].class));
         assertFalse(rs.wasNull());
         rs.next();
 
         assertEqualsWithNull(new byte[] { (byte) 0x00 },
-                readAllBytes(rs.getBinaryStream(2)));
+        readAllBytes(rs.getBinaryStream(2)));
         assertFalse(rs.wasNull());
         rs.next();
 
         assertEqualsWithNull(new byte[] { (byte) 0xff, (byte) 0xff, (byte) 0xff },
-                readAllBytes(rs.getBinaryStream("VaLuE")));
+        readAllBytes(rs.getBinaryStream("VaLuE")));
         assertFalse(rs.wasNull());
         rs.next();
 
@@ -1718,9 +1718,9 @@ public class TestResultSet extends TestDb {
         try {
             assertNotNull(blob);
             assertEqualsWithNull(new byte[] { (byte) 0x0b, (byte) 0xce, (byte) 0xc1 },
-                    readAllBytes(blob.getBinaryStream()));
+            readAllBytes(blob.getBinaryStream()));
             assertEqualsWithNull(new byte[] { (byte) 0xce,
-                    (byte) 0xc1 }, readAllBytes(blob.getBinaryStream(2, 2)));
+            (byte) 0xc1 }, readAllBytes(blob.getBinaryStream(2, 2)));
             assertFalse(rs.wasNull());
         } finally {
             blob.free();
@@ -1732,9 +1732,9 @@ public class TestResultSet extends TestDb {
         try {
             assertNotNull(blob);
             assertEqualsWithNull(new byte[] { (byte) 0x03, (byte) 0x03,
-                    (byte) 0x03, (byte) 0x03 }, readAllBytes(blob.getBinaryStream()));
+            (byte) 0x03, (byte) 0x03 }, readAllBytes(blob.getBinaryStream()));
             assertEqualsWithNull(new byte[] { (byte) 0x03,
-                    (byte) 0x03 }, readAllBytes(blob.getBinaryStream(2, 2)));
+            (byte) 0x03 }, readAllBytes(blob.getBinaryStream(2, 2)));
             assertFalse(rs.wasNull());
             assertThrows(ErrorCode.INVALID_VALUE_2, blob).getBinaryStream(5, 1);
         } finally {
@@ -1769,7 +1769,7 @@ public class TestResultSet extends TestDb {
         ResultSet rs;
         String string;
         stat = conn.createStatement(ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_UPDATABLE);
+        ResultSet.CONCUR_UPDATABLE);
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY,\"VALUE\" CLOB)");
         stat.execute("INSERT INTO TEST VALUES(1,'Test')");
         stat.execute("INSERT INTO TEST VALUES(2,'Hello')");
@@ -1781,8 +1781,8 @@ public class TestResultSet extends TestDb {
         stat.execute("INSERT INTO TEST VALUES(8,NULL)");
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertResultSetMeta(rs, 2, new String[] { "ID", "VALUE" },
-                new int[] { Types.INTEGER, Types.CLOB }, new int[] {
-                32, Integer.MAX_VALUE }, new int[] { 0, 0 });
+        new int[] { Types.INTEGER, Types.CLOB }, new int[] {
+        32, Integer.MAX_VALUE }, new int[] { 0, 0 });
         rs.next();
         Object obj = rs.getObject(2);
         assertTrue(obj instanceof Clob);
@@ -1946,10 +1946,10 @@ public class TestResultSet extends TestDb {
             rs = s.executeQuery("SELECT * FROM TEST ORDER BY ID");
             assertTrue(rs.next());
             assertEquals(1, rs.getInt(1));
-            rs.updateArray(2, conn.createArrayOf("INT", new Object[] {10, 20}));
+            rs.updateArray(2, conn.createArrayOf("INT", new Object[] { 10, 20 }));
             rs.updateRow();
             assertTrue(rs.next());
-            rs.updateArray("VALUE", conn.createArrayOf("INT", new Object[] {11, 22}));
+            rs.updateArray("VALUE", conn.createArrayOf("INT", new Object[] { 11, 22 }));
             rs.updateRow();
             assertTrue(rs.next());
             assertFalse(rs.next());
@@ -1962,10 +1962,10 @@ public class TestResultSet extends TestDb {
         rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
-        assertEquals(new Object[] {10, 20}, (Object[]) ((Array) rs.getObject(2)).getArray());
+        assertEquals(new Object[] { 10, 20 }, (Object[]) ((Array) rs.getObject(2)).getArray());
         assertTrue(rs.next());
         assertEquals(2, rs.getInt(1));
-        assertEquals(new Object[] {11, 22}, (Object[]) ((Array) rs.getObject(2)).getArray());
+        assertEquals(new Object[] { 11, 22 }, (Object[]) ((Array) rs.getObject(2)).getArray());
         assertTrue(rs.next());
         assertEquals(3, rs.getInt(1));
         assertEquals(new Object[0], (Object[]) ((Array) rs.getObject(2)).getArray());
@@ -2083,7 +2083,7 @@ public class TestResultSet extends TestDb {
     }
 
     private void checkColumnBigDecimal(ResultSet rs, int column, int i,
-            String bd) throws SQLException {
+    String bd) throws SQLException {
         BigDecimal bd1 = rs.getBigDecimal(column);
         int i1 = rs.getInt(column);
         if (bd == null) {

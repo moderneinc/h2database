@@ -46,7 +46,7 @@ public abstract class RowFactory {
      * @return the (possibly new) row factory
      */
     public RowFactory createRowFactory(CastDataProvider provider, CompareMode compareMode, DataHandler handler,
-            Typed[] columns, IndexColumn[] indexColumns, boolean storeKeys) {
+    Typed[] columns, IndexColumn[] indexColumns, boolean storeKeys) {
         return this;
     }
 
@@ -82,10 +82,10 @@ public abstract class RowFactory {
      */
     public static final class DefaultRowFactory extends RowFactory {
         private final RowDataType dataType;
-        private final int         columnCount;
-        private final int[]       indexes;
-        private TypeInfo[]        columnTypes;
-        private final int[]       map;
+        private final int columnCount;
+        private final int[] indexes;
+        private TypeInfo[] columnTypes;
+        private final int[] map;
 
         public static final DefaultRowFactory INSTANCE = new DefaultRowFactory();
 
@@ -101,7 +101,7 @@ public abstract class RowFactory {
                 map = null;
             } else {
                 map = new int[columnCount];
-                for (int i = 0, l = indexes.length; i < l;) {
+                for (int i = 0, l = indexes.length; i < l; ) {
                     map[indexes[i]] = ++i;
                 }
             }
@@ -110,7 +110,7 @@ public abstract class RowFactory {
 
         @Override
         public RowFactory createRowFactory(CastDataProvider provider, CompareMode compareMode, DataHandler handler,
-                Typed[] columns, IndexColumn[] indexColumns, boolean storeKeys) {
+        Typed[] columns, IndexColumn[] indexColumns, boolean storeKeys) {
             int[] indexes = null;
             int[] sortTypes = null;
             TypeInfo[] columnTypes = null;
@@ -138,7 +138,7 @@ public abstract class RowFactory {
                 }
             }
             return createRowFactory(provider, compareMode, handler, sortTypes, indexes, columnTypes, columnCount,
-                    storeKeys);
+            storeKeys);
         }
 
         /**
@@ -155,9 +155,9 @@ public abstract class RowFactory {
          * @return the (possibly new) row factory
          */
         public RowFactory createRowFactory(CastDataProvider provider, CompareMode compareMode, DataHandler handler,
-                int[] sortTypes, int[] indexes, TypeInfo[] columnTypes, int columnCount, boolean storeKeys) {
+        int[] sortTypes, int[] indexes, TypeInfo[] columnTypes, int columnCount, boolean storeKeys) {
             RowDataType rowDataType = new RowDataType(provider, compareMode, handler, sortTypes, indexes, columnCount,
-                    storeKeys);
+            storeKeys);
             RowFactory rowFactory = new DefaultRowFactory(rowDataType, columnCount, indexes, columnTypes);
             rowDataType.setRowFactory(rowFactory);
             return rowFactory;

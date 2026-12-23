@@ -119,14 +119,14 @@ public final class EWKBUtils {
         private void writeHeader(int type) {
             this.type = type;
             switch (dimensionSystem) {
-            case DIMENSION_SYSTEM_XYZ:
-                type |= EWKB_Z;
-                break;
-            case DIMENSION_SYSTEM_XYZM:
-                type |= EWKB_Z;
+                case DIMENSION_SYSTEM_XYZ:
+                    type |= EWKB_Z;
+                    break;
+                case DIMENSION_SYSTEM_XYZM:
+                    type |= EWKB_Z;
                 //$FALL-THROUGH$
-            case DIMENSION_SYSTEM_XYM:
-                type |= EWKB_M;
+                case DIMENSION_SYSTEM_XYM:
+                    type |= EWKB_M;
             }
             if (srid != 0) {
                 type |= EWKB_SRID;
@@ -148,7 +148,7 @@ public final class EWKBUtils {
         @Override
         protected void addCoordinate(double x, double y, double z, double m, int index, int total) {
             boolean check = type != POINT || !Double.isNaN(x) || !Double.isNaN(y) || !Double.isNaN(z)
-                    || !Double.isNaN(m);
+            || !Double.isNaN(m);
             if (check) {
                 checkFinite(x);
                 checkFinite(y);
@@ -239,7 +239,7 @@ public final class EWKBUtils {
             String s = StringUtils.convertBytesToHex(ewkb);
             int idx = offset * 2;
             return new StringBuilder(s.length() + 3).append(s, 0, idx).append("<*>").append(s, idx, s.length())
-                    .toString();
+            .toString();
         }
 
     }
@@ -320,14 +320,14 @@ public final class EWKBUtils {
         // OGC 06-103r4
         type &= 0xffff;
         switch (type / 1_000) {
-        case DIMENSION_SYSTEM_XYZ:
-            useZ = true;
-            break;
-        case DIMENSION_SYSTEM_XYZM:
-            useZ = true;
+            case DIMENSION_SYSTEM_XYZ:
+                useZ = true;
+                break;
+            case DIMENSION_SYSTEM_XYZM:
+                useZ = true;
             //$FALL-THROUGH$
-        case DIMENSION_SYSTEM_XYM:
-            useM = true;
+            case DIMENSION_SYSTEM_XYM:
+                useM = true;
         }
         return (useZ ? DIMENSION_SYSTEM_XYZ : 0) | (useM ? DIMENSION_SYSTEM_XYM : 0);
     }
@@ -345,14 +345,14 @@ public final class EWKBUtils {
     private static void parseEWKB(EWKBSource source, Target target, int parentType) {
         // Read byte order of a next geometry
         switch (source.readByte()) {
-        case 0:
-            source.bigEndian = true;
-            break;
-        case 1:
-            source.bigEndian = false;
-            break;
-        default:
-            throw new IllegalArgumentException();
+            case 0:
+                source.bigEndian = true;
+                break;
+            case 1:
+                source.bigEndian = false;
+                break;
+            default:
+                throw new IllegalArgumentException();
         }
         // Type contains type of a geometry and additional flags
         int type = source.readInt();
@@ -367,96 +367,96 @@ public final class EWKBUtils {
         // OGC 06-103r4
         type &= 0xffff;
         switch (type / 1_000) {
-        case DIMENSION_SYSTEM_XYZ:
-            useZ = true;
-            break;
-        case DIMENSION_SYSTEM_XYZM:
-            useZ = true;
+            case DIMENSION_SYSTEM_XYZ:
+                useZ = true;
+                break;
+            case DIMENSION_SYSTEM_XYZM:
+                useZ = true;
             //$FALL-THROUGH$
-        case DIMENSION_SYSTEM_XYM:
-            useM = true;
+            case DIMENSION_SYSTEM_XYM:
+                useM = true;
         }
         target.dimensionSystem((useZ ? DIMENSION_SYSTEM_XYZ : 0) | (useM ? DIMENSION_SYSTEM_XYM : 0));
         type %= 1_000;
         switch (type) {
-        case POINT:
-            if (parentType != 0 && parentType != MULTI_POINT && parentType != GEOMETRY_COLLECTION) {
-                throw new IllegalArgumentException();
-            }
-            target.startPoint();
-            addCoordinate(source, target, useZ, useM, 0, 1);
-            break;
-        case LINE_STRING: {
-            if (parentType != 0 && parentType != MULTI_LINE_STRING && parentType != GEOMETRY_COLLECTION) {
-                throw new IllegalArgumentException();
-            }
-            int numPoints = source.readInt();
-            if (numPoints < 0 || numPoints == 1) {
-                throw new IllegalArgumentException();
-            }
-            target.startLineString(numPoints);
-            for (int i = 0; i < numPoints; i++) {
-                addCoordinate(source, target, useZ, useM, i, numPoints);
-            }
-            break;
-        }
-        case POLYGON: {
-            if (parentType != 0 && parentType != MULTI_POLYGON && parentType != GEOMETRY_COLLECTION) {
-                throw new IllegalArgumentException();
-            }
-            int numRings = source.readInt();
-            if (numRings == 0) {
-                target.startPolygon(0, 0);
-                break;
-            } else if (numRings < 0) {
-                throw new IllegalArgumentException();
-            }
-            numRings--;
-            int size = source.readInt();
-            // Size may be 0 (EMPTY) or 4+
-            if (size < 0 || size >= 1 && size <= 3) {
-                throw new IllegalArgumentException();
-            }
-            if (size == 0 && numRings > 0) {
-                throw new IllegalArgumentException();
-            }
-            target.startPolygon(numRings, size);
-            if (size > 0) {
-                addRing(source, target, useZ, useM, size);
-                for (int i = 0; i < numRings; i++) {
-                    size = source.readInt();
-                    // Size may be 0 (EMPTY) or 4+
-                    if (size < 0 || size >= 1 && size <= 3) {
-                        throw new IllegalArgumentException();
-                    }
-                    target.startPolygonInner(size);
-                    addRing(source, target, useZ, useM, size);
+            case POINT:
+                if (parentType != 0 && parentType != MULTI_POINT && parentType != GEOMETRY_COLLECTION) {
+                    throw new IllegalArgumentException();
                 }
-                target.endNonEmptyPolygon();
+                target.startPoint();
+                addCoordinate(source, target, useZ, useM, 0, 1);
+                break;
+            case LINE_STRING: {
+                if (parentType != 0 && parentType != MULTI_LINE_STRING && parentType != GEOMETRY_COLLECTION) {
+                    throw new IllegalArgumentException();
+                }
+                int numPoints = source.readInt();
+                if (numPoints < 0 || numPoints == 1) {
+                    throw new IllegalArgumentException();
+                }
+                target.startLineString(numPoints);
+                for (int i = 0; i < numPoints; i++) {
+                    addCoordinate(source, target, useZ, useM, i, numPoints);
+                }
+                break;
             }
-            break;
-        }
-        case MULTI_POINT:
-        case MULTI_LINE_STRING:
-        case MULTI_POLYGON:
-        case GEOMETRY_COLLECTION: {
-            if (parentType != 0 && parentType != GEOMETRY_COLLECTION) {
+            case POLYGON: {
+                if (parentType != 0 && parentType != MULTI_POLYGON && parentType != GEOMETRY_COLLECTION) {
+                    throw new IllegalArgumentException();
+                }
+                int numRings = source.readInt();
+                if (numRings == 0) {
+                    target.startPolygon(0, 0);
+                    break;
+                } else if (numRings < 0) {
+                    throw new IllegalArgumentException();
+                }
+                numRings--;
+                int size = source.readInt();
+                // Size may be 0 (EMPTY) or 4+
+                if (size < 0 || size >= 1 && size <= 3) {
+                    throw new IllegalArgumentException();
+                }
+                if (size == 0 && numRings > 0) {
+                    throw new IllegalArgumentException();
+                }
+                target.startPolygon(numRings, size);
+                if (size > 0) {
+                    addRing(source, target, useZ, useM, size);
+                    for (int i = 0; i < numRings; i++) {
+                        size = source.readInt();
+                        // Size may be 0 (EMPTY) or 4+
+                        if (size < 0 || size >= 1 && size <= 3) {
+                            throw new IllegalArgumentException();
+                        }
+                        target.startPolygonInner(size);
+                        addRing(source, target, useZ, useM, size);
+                    }
+                    target.endNonEmptyPolygon();
+                }
+                break;
+            }
+            case MULTI_POINT:
+            case MULTI_LINE_STRING:
+            case MULTI_POLYGON:
+            case GEOMETRY_COLLECTION: {
+                if (parentType != 0 && parentType != GEOMETRY_COLLECTION) {
+                    throw new IllegalArgumentException();
+                }
+                int numItems = source.readInt();
+                if (numItems < 0) {
+                    throw new IllegalArgumentException();
+                }
+                target.startCollection(type, numItems);
+                for (int i = 0; i < numItems; i++) {
+                    Target innerTarget = target.startCollectionItem(i, numItems);
+                    parseEWKB(source, innerTarget, type);
+                    target.endCollectionItem(innerTarget, type, i, numItems);
+                }
+                break;
+            }
+            default:
                 throw new IllegalArgumentException();
-            }
-            int numItems = source.readInt();
-            if (numItems < 0) {
-                throw new IllegalArgumentException();
-            }
-            target.startCollection(type, numItems);
-            for (int i = 0; i < numItems; i++) {
-                Target innerTarget = target.startCollectionItem(i, numItems);
-                parseEWKB(source, innerTarget, type);
-                target.endCollectionItem(innerTarget, type, i, numItems);
-            }
-            break;
-        }
-        default:
-            throw new IllegalArgumentException();
         }
         target.endObject(type);
     }
@@ -466,8 +466,8 @@ public final class EWKBUtils {
         if (size >= 4) {
             double startX = source.readCoordinate(), startY = source.readCoordinate();
             target.addCoordinate(startX, startY, //
-                    useZ ? source.readCoordinate() : Double.NaN, useM ? source.readCoordinate() : Double.NaN, //
-                    0, size);
+            useZ ? source.readCoordinate() : Double.NaN, useM ? source.readCoordinate() : Double.NaN, //
+            0, size);
             for (int i = 1; i < size - 1; i++) {
                 addCoordinate(source, target, useZ, useM, i, size);
             }
@@ -480,16 +480,16 @@ public final class EWKBUtils {
                 throw new IllegalArgumentException();
             }
             target.addCoordinate(endX, endY, //
-                    useZ ? source.readCoordinate() : Double.NaN, useM ? source.readCoordinate() : Double.NaN, //
-                    size - 1, size);
+            useZ ? source.readCoordinate() : Double.NaN, useM ? source.readCoordinate() : Double.NaN, //
+            size - 1, size);
         }
     }
 
     private static void addCoordinate(EWKBSource source, Target target, boolean useZ, boolean useM, int index,
-            int total) {
+    int total) {
         target.addCoordinate(source.readCoordinate(), source.readCoordinate(),
-                useZ ? source.readCoordinate() : Double.NaN, useM ? source.readCoordinate() : Double.NaN, //
-                index, total);
+        useZ ? source.readCoordinate() : Double.NaN, useM ? source.readCoordinate() : Double.NaN, //
+        index, total);
     }
 
     /**
@@ -503,14 +503,14 @@ public final class EWKBUtils {
         EWKBSource source = new EWKBSource(ewkb);
         // Read byte order of a next geometry
         switch (source.readByte()) {
-        case 0:
-            source.bigEndian = true;
-            break;
-        case 1:
-            source.bigEndian = false;
-            break;
-        default:
-            throw new IllegalArgumentException();
+            case 0:
+                source.bigEndian = true;
+                break;
+            case 1:
+                source.bigEndian = false;
+                break;
+            default:
+                throw new IllegalArgumentException();
         }
         return type2dimensionSystem(source.readInt());
     }

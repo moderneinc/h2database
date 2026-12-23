@@ -102,45 +102,45 @@ public class TestSynth extends TestDb {
 
     private void addRandomCommands() throws Exception {
         switch (random.getInt(20)) {
-        case 0: {
-            add(Command.getDisconnect(this));
-            add(Command.getConnect(this));
-            break;
-        }
-        case 1: {
-            Table table = Table.newRandomTable(this);
-            add(Command.getCreateTable(this, table));
-            break;
-        }
-        case 2: {
-            Table table = randomTable();
-            add(Command.getCreateIndex(this, table.newRandomIndex()));
-            break;
-        }
-        case 3:
-        case 4:
-        case 5: {
-            Table table = randomTable();
-            add(Command.getRandomInsert(this, table));
-            break;
-        }
-        case 6:
-        case 7:
-        case 8: {
-            Table table = randomTable();
-            add(Command.getRandomUpdate(this, table));
-            break;
-        }
-        case 9:
-        case 10: {
-            Table table = randomTable();
-            add(Command.getRandomDelete(this, table));
-            break;
-        }
-        default: {
-            Table table = randomTable();
-            add(Command.getRandomSelect(this, table));
-        }
+            case 0: {
+                add(Command.getDisconnect(this));
+                add(Command.getConnect(this));
+                break;
+            }
+            case 1: {
+                Table table = Table.newRandomTable(this);
+                add(Command.getCreateTable(this, table));
+                break;
+            }
+            case 2: {
+                Table table = randomTable();
+                add(Command.getCreateIndex(this, table.newRandomIndex()));
+                break;
+            }
+            case 3:
+            case 4:
+            case 5: {
+                Table table = randomTable();
+                add(Command.getRandomInsert(this, table));
+                break;
+            }
+            case 6:
+            case 7:
+            case 8: {
+                Table table = randomTable();
+                add(Command.getRandomUpdate(this, table));
+                break;
+            }
+            case 9:
+            case 10: {
+                Table table = randomTable();
+                add(Command.getRandomDelete(this, table));
+                break;
+            }
+            default: {
+                Table table = randomTable();
+                add(Command.getRandomSelect(this, table));
+            }
         }
     }
 
@@ -219,7 +219,7 @@ public class TestSynth extends TestDb {
                 TestBase.logError("synth", e);
             }
             System.out.println("new TestSynth().init(test).testCase(" + seed +
-                    "); // id=" + id + " " + e.toString());
+            "); // id=" + id + " " + e.toString());
             if (stopImmediately) {
                 System.exit(0);
             }
@@ -235,8 +235,8 @@ public class TestSynth extends TestDb {
             if (original.compareTo(copy) != 0) {
                 if (showError) {
                     throw new AssertionError(
-                            "Results don't match: original (0): \r\n" +
-                                    original + "\r\n" + "other:\r\n" + copy);
+                    "Results don't match: original (0): \r\n" +
+                    original + "\r\n" + "other:\r\n" + copy);
                 }
                 throw new AssertionError("Results don't match");
             }
@@ -269,9 +269,9 @@ public class TestSynth extends TestDb {
     }
 
     private void addDatabase(String className, String url, String user,
-            String password, boolean useSentinel) {
+    String password, boolean useSentinel) {
         DbConnection db = new DbConnection(this, className, url, user,
-                password, databases.size(), useSentinel);
+        password, databases.size(), useSentinel);
         databases.add(db);
     }
 
@@ -295,7 +295,7 @@ public class TestSynth extends TestDb {
         Driver.load();
         addDatabase("org.h2.Driver", "jdbc:h2:mem:synth", "sa", "", true);
         addDatabase("org.h2.Driver", "jdbc:h2:" +
-                getBaseDir() + "/synth/synth", "sa", "", false);
+        getBaseDir() + "/synth/synth", "sa", "", false);
 
         // addDatabase("com.mysql.cj.jdbc.Driver", "jdbc:mysql://localhost/test",
         // "sa", "");

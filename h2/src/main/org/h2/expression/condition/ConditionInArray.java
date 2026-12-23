@@ -202,7 +202,7 @@ public class ConditionInArray extends Condition {
                 if (arrayType.getValueType() == Value.ARRAY) {
                     TypeInfo colType = l.getType();
                     if (TypeInfo.haveSameOrdering(colType,
-                            TypeInfo.getHigherType(colType, (TypeInfo) arrayType.getExtTypeInfo()))) {
+                    TypeInfo.getHigherType(colType, (TypeInfo) arrayType.getExtTypeInfo()))) {
                         filter.addIndexCondition(IndexCondition.getInArray(l, right));
                     }
                 }
@@ -229,8 +229,8 @@ public class ConditionInArray extends Condition {
     @Override
     public StringBuilder getWhenSQL(StringBuilder builder, int sqlFlags) {
         return right.getSQL(
-                builder.append(' ').append(Comparison.COMPARE_TYPES[compareType]).append(all ? " ALL(" : " ANY("),
-                sqlFlags).append(')');
+        builder.append(' ').append(Comparison.COMPARE_TYPES[compareType]).append(all ? " ALL(" : " ANY("),
+        sqlFlags).append(')');
     }
 
     @Override

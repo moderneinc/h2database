@@ -29,14 +29,14 @@ public class CheckTextFiles {
     private static final String COPYRIGHT1 = "Copyright 2004-2024";
     private static final String COPYRIGHT2 = "H2 Group.";
     private static final String LICENSE = "Multiple-Licensed " +
-            "under the MPL 2.0";
+    "under the MPL 2.0";
 
     private static final String[] SUFFIX_CHECK = { "html", "jsp", "js", "css",
-            "bat", "nsi", "java", "txt", "properties", "sql", "xml", "csv",
-            "Driver", "Processor", "prefs" };
+    "bat", "nsi", "java", "txt", "properties", "sql", "xml", "csv",
+    "Driver", "Processor", "prefs" };
     private static final String[] SUFFIX_IGNORE = { "gif", "png", "odg", "ico",
-            "sxd", "layout", "res", "win", "jar", "task", "svg", "MF", "mf",
-            "sh", "DS_Store", "prop", "class", "json" };
+    "sxd", "layout", "res", "win", "jar", "task", "svg", "MF", "mf",
+    "sh", "DS_Store", "prop", "class", "json" };
     private static final String[] SUFFIX_CRLF = { "bat" };
 
     private static final boolean ALLOW_TAB = false;
@@ -48,8 +48,8 @@ public class CheckTextFiles {
     private boolean failOnError;
     private boolean useCRLF;
     private final String[] suffixIgnoreLicense = {
-            "bat", "nsi", "txt", "properties", "xml",
-            "java.sql.Driver", "task", "sh", "prefs" };
+    "bat", "nsi", "txt", "properties", "xml",
+    "java.sql.Driver", "task", "sh", "prefs" };
     private boolean hasError;
 
     /**
@@ -102,7 +102,7 @@ public class CheckTextFiles {
         }
         if (ignore == check) {
             throw new RuntimeException("Unknown suffix: " + suffix
-                    + " for file: " + file.toAbsolutePath());
+            + " for file: " + file.toAbsolutePath());
         }
         useCRLF = false;
         for (String s : SUFFIX_CRLF) {
@@ -161,7 +161,7 @@ public class CheckTextFiles {
             boolean isWhitespace = Character.isWhitespace(ch);
             if (ch > 127) {
                 fail(file, "contains character " + (int) ch + " at "
-                        + new String(data, i - 10, 20), line);
+                + new String(data, i - 10, 20), line);
                 return;
             } else if (ch < 32) {
                 if (ch == '\n') {
@@ -265,7 +265,7 @@ public class CheckTextFiles {
                         int mod = (j - i - 1) & 3;
                         if (mod != 0 && (mod != 1 || data[j] != '*')) {
                             fail(file, "contains wrong number " +
-                                    "of heading spaces: " + (j - i - 1), line);
+                            "of heading spaces: " + (j - i - 1), line);
                         }
                         break;
                     }

@@ -28,7 +28,7 @@ public class DropSchema extends DefineCommand {
     public DropSchema(SessionLocal session) {
         super(session);
         dropAction = getDatabase().getSettings().dropRestrict ?
-                ConstraintActionType.RESTRICT : ConstraintActionType.CASCADE;
+        ConstraintActionType.RESTRICT : ConstraintActionType.CASCADE;
     }
 
     public void setSchemaName(String name) {

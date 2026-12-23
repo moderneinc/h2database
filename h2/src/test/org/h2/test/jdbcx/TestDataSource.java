@@ -93,7 +93,7 @@ public class TestDataSource extends TestDb {
         ref.add(new StringRefAddr("loginTimeout", "1"));
         ref.add(new StringRefAddr("description", "test"));
         JdbcDataSource ds = (JdbcDataSource) factory.getObjectInstance(
-                ref, null, null, null);
+        ref, null, null, null);
         assertEquals(1, ds.getLoginTimeout());
         assertEquals("test", ds.getDescription());
         assertEquals("jdbc:h2:mem:", ds.getURL());
@@ -102,15 +102,15 @@ public class TestDataSource extends TestDb {
         Reference ref2 = ds.getReference();
         assertEquals(ref.size(), ref2.size());
         assertEquals(ref.get("url").getContent().toString(),
-                ref2.get("url").getContent().toString());
+        ref2.get("url").getContent().toString());
         assertEquals(ref.get("user").getContent().toString(),
-                ref2.get("user").getContent().toString());
+        ref2.get("user").getContent().toString());
         assertEquals(ref.get("password").getContent().toString(),
-                ref2.get("password").getContent().toString());
+        ref2.get("password").getContent().toString());
         assertEquals(ref.get("loginTimeout").getContent().toString(),
-                ref2.get("loginTimeout").getContent().toString());
+        ref2.get("loginTimeout").getContent().toString());
         assertEquals(ref.get("description").getContent().toString(),
-                ref2.get("description").getContent().toString());
+        ref2.get("description").getContent().toString());
         ds.setPasswordChars("abc".toCharArray());
         assertEquals("abc", ds.getPassword());
     }
@@ -132,10 +132,10 @@ public class TestDataSource extends TestDb {
         }
         if (userInDataSource) {
             assertEquals("ds" + ds.getTraceId() + ": url=" + url +
-                    " user=" + user, ds.toString());
+            " user=" + user, ds.toString());
         } else {
             assertEquals("ds" + ds.getTraceId() + ": url=" + url +
-                    " user=", ds.toString());
+            " user=", ds.toString());
         }
         XAConnection xaConn;
         if (userInDataSource) {

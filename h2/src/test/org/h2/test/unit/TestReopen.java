@@ -36,7 +36,7 @@ public class TestReopen extends TestBase implements Recorder {
     private int writeCount = Utils.getProperty("h2.reopenOffset", 0);
     private final int testEvery = 1 << Utils.getProperty("h2.reopenShift", 6);
     private final long maxFileSize = Utils.getProperty("h2.reopenMaxFileSize",
-            Integer.MAX_VALUE) * 1024L * 1024;
+    Integer.MAX_VALUE) * 1024L * 1024;
     private int verifyCount;
     private final HashSet<String> knownErrors = new HashSet<>();
     private volatile boolean testing;
@@ -99,11 +99,11 @@ public class TestReopen extends TestBase implements Recorder {
 
         try {
             IOUtils.copyFiles(fileName, testDatabase +
-                    Constants.SUFFIX_MV_FILE);
+            Constants.SUFFIX_MV_FILE);
             verifyCount++;
             // avoid using the Engine class to avoid deadlocks
             String url = "jdbc:h2:" + testDatabase +
-                    ";FILE_LOCK=NO;TRACE_LEVEL_FILE=0";
+            ";FILE_LOCK=NO;TRACE_LEVEL_FILE=0";
             ConnectionInfo ci = new ConnectionInfo(url, null, getUser(), getPassword());
             Database database = new Database(ci, null);
             // close the database
@@ -137,7 +137,7 @@ public class TestReopen extends TestBase implements Recorder {
             e.printStackTrace(System.out);
         }
         System.out.println(
-                "begin ------------------------------ " + writeCount);
+        "begin ------------------------------ " + writeCount);
         try {
             Recover.execute(fileName.substring(0, fileName.lastIndexOf('/')), null);
         } catch (SQLException e) {
@@ -146,7 +146,7 @@ public class TestReopen extends TestBase implements Recorder {
         testDatabase += "X";
         try {
             IOUtils.copyFiles(fileName, testDatabase +
-                    Constants.SUFFIX_MV_FILE);
+            Constants.SUFFIX_MV_FILE);
             // avoid using the Engine class to avoid deadlocks
             String url = "jdbc:h2:" + testDatabase + ";FILE_LOCK=NO";
             ConnectionInfo ci = new ConnectionInfo(url, null, null, null);
@@ -172,7 +172,7 @@ public class TestReopen extends TestBase implements Recorder {
             String s = buff.toString();
             if (!knownErrors.contains(s)) {
                 System.out.println(writeCount + " code: " + errorCode + " " +
-                        e.toString());
+                e.toString());
                 e.printStackTrace(System.out);
                 knownErrors.add(s);
             } else {

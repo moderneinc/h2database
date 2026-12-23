@@ -85,7 +85,7 @@ public class TableValueConstructor extends Query {
      *            the rows with data
      */
     public static void getVisibleResult(SessionLocal session, ResultTarget result, Column[] columns,
-            ArrayList<ArrayList<Expression>> rows) {
+    ArrayList<ArrayList<Expression>> rows) {
         int count = columns.length;
         for (ArrayList<Expression> row : rows) {
             Value[] values = new Value[count];
@@ -230,7 +230,7 @@ public class TableValueConstructor extends Query {
             }
         }
         Column[] columns = new Column[columnCount];
-        for (int c = 0; c < columnCount;) {
+        for (int c = 0; c < columnCount; ) {
             TypeInfo type = types[c];
             columns[c] = new Column("C" + ++c, type);
         }
@@ -327,7 +327,7 @@ public class TableValueConstructor extends Query {
 
     @Override
     public Table toTable(String alias, Column[] columnTemplates, ArrayList<Parameter> parameters,
-            boolean forCreateView, Query topQuery) {
+    boolean forCreateView, Query topQuery) {
         if (!hasOrder() && offsetExpr == null && fetchExpr == null && table != null) {
             return table;
         }

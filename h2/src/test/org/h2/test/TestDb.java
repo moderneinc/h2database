@@ -30,7 +30,7 @@ public abstract class TestDb extends TestBase {
      */
     public Connection getConnection(String name) throws SQLException {
         return getConnectionInternal(getURL(name, true), getUser(),
-                getPassword());
+        getPassword());
     }
 
     /**
@@ -42,7 +42,7 @@ public abstract class TestDb extends TestBase {
      * @return the connection
      */
     public Connection getConnection(String name, String user, String password)
-            throws SQLException {
+    throws SQLException {
         return getConnectionInternal(getURL(name, false), user, password);
     }
 
@@ -75,13 +75,13 @@ public abstract class TestDb extends TestBase {
         }
         if (config.networked) {
             if (config.ssl) {
-                url = "ssl://localhost:"+config.getPort()+"/" + name;
+                url = "ssl://localhost:" + config.getPort() + "/" + name;
             } else {
-                url = "tcp://localhost:"+config.getPort()+"/" + name;
+                url = "tcp://localhost:" + config.getPort() + "/" + name;
             }
         } else if (config.googleAppEngine) {
             url = "gae://" + name +
-                    ";FILE_LOCK=NO;AUTO_SERVER=FALSE;DB_CLOSE_ON_EXIT=FALSE";
+            ";FILE_LOCK=NO;AUTO_SERVER=FALSE;DB_CLOSE_ON_EXIT=FALSE";
         } else {
             url = name;
         }
@@ -139,7 +139,7 @@ public abstract class TestDb extends TestBase {
     }
 
     private static Connection getConnectionInternal(String url, String user,
-            String password) throws SQLException {
+    String password) throws SQLException {
         Driver.load();
         // url += ";DEFAULT_TABLE_TYPE=1";
         // Class.forName("org.hsqldb.jdbcDriver");
@@ -180,21 +180,21 @@ public abstract class TestDb extends TestBase {
      * @return the process builder
      */
     public ProcessBuilder buildChild(String name, Class<? extends TestDb> childClass,
-            String... jvmArgs) {
+    String... jvmArgs) {
         List<String> args = new ArrayList<>(16);
         args.add(getJVM());
         Collections.addAll(args, jvmArgs);
         Collections.addAll(args, "-cp", getClassPath(),
-                        SelfDestructor.getPropertyString(1),
-                        childClass.getName(),
-                        "-url", getURL(name, true),
-                        "-user", getUser(),
-                        "-password", getPassword());
+        SelfDestructor.getPropertyString(1),
+        childClass.getName(),
+        "-url", getURL(name, true),
+        "-user", getUser(),
+        "-password", getPassword());
         ProcessBuilder processBuilder = new ProcessBuilder()
 //                            .redirectError(ProcessBuilder.Redirect.INHERIT)
-                            .redirectErrorStream(true)
-                            .redirectOutput(ProcessBuilder.Redirect.INHERIT)
-                            .command(args);
+        .redirectErrorStream(true)
+        .redirectOutput(ProcessBuilder.Redirect.INHERIT)
+        .command(args);
         return processBuilder;
     }
 

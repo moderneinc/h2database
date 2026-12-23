@@ -42,21 +42,21 @@ public class FileUtils {
      * {@link StandardOpenOption#CREATE}.
      */
     public static final Set<? extends OpenOption> RW = Collections
-            .unmodifiableSet(EnumSet.of(StandardOpenOption.READ, StandardOpenOption.WRITE, StandardOpenOption.CREATE));
+    .unmodifiableSet(EnumSet.of(StandardOpenOption.READ, StandardOpenOption.WRITE, StandardOpenOption.CREATE));
 
     /**
      * {@link StandardOpenOption#READ}, {@link StandardOpenOption#WRITE},
      * {@link StandardOpenOption#CREATE}, and {@link StandardOpenOption#SYNC}.
      */
     public static final Set<? extends OpenOption> RWS = Collections.unmodifiableSet(EnumSet.of(StandardOpenOption.READ,
-            StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.SYNC));
+    StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.SYNC));
 
     /**
      * {@link StandardOpenOption#READ}, {@link StandardOpenOption#WRITE},
      * {@link StandardOpenOption#CREATE}, and {@link StandardOpenOption#DSYNC}.
      */
     public static final Set<? extends OpenOption> RWD = Collections.unmodifiableSet(EnumSet.of(StandardOpenOption.READ,
-            StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.DSYNC));
+    StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.DSYNC));
 
     /**
      * No file attributes.
@@ -142,11 +142,11 @@ public class FileUtils {
      */
     public static boolean isAbsolute(String fileName) {
         return FilePath.get(fileName).isAbsolute()
-                // Allows Windows to recognize "/path" as absolute.
-                // Makes the same configuration work on all platforms.
-                || fileName.startsWith(File.separator)
-                // Just in case of non-normalized path on Windows
-                || fileName.startsWith("/");
+        // Allows Windows to recognize "/path" as absolute.
+        // Makes the same configuration work on all platforms.
+        || fileName.startsWith(File.separator)
+        // Just in case of non-normalized path on Windows
+        || fileName.startsWith("/");
     }
 
     /**
@@ -260,7 +260,7 @@ public class FileUtils {
      * @throws IOException on failure
      */
     public static FileChannel open(String fileName, String mode)
-            throws IOException {
+    throws IOException {
         return FilePath.get(fileName).open(mode);
     }
 
@@ -410,7 +410,7 @@ public class FileUtils {
      * @throws IOException on failure
      */
     public static String createTempFile(String prefix, String suffix,
-            boolean inTempDir) throws IOException {
+    boolean inTempDir) throws IOException {
         return FilePath.get(prefix).createTempFile(suffix, inTempDir).toString();
     }
 
@@ -423,7 +423,7 @@ public class FileUtils {
      * @throws IOException on failure
      */
     public static void readFully(FileChannel channel, ByteBuffer dst)
-            throws IOException {
+    throws IOException {
         do {
             int r = channel.read(dst);
             if (r < 0) {
@@ -440,7 +440,7 @@ public class FileUtils {
      * @throws IOException on failure
      */
     public static void writeFully(FileChannel channel, ByteBuffer src)
-            throws IOException {
+    throws IOException {
         do {
             channel.write(src);
         } while (src.remaining() > 0);
@@ -455,20 +455,20 @@ public class FileUtils {
     public static Set<? extends OpenOption> modeToOptions(String mode) {
         Set<? extends OpenOption> options;
         switch (mode) {
-        case "r":
-            options = R;
-            break;
-        case "rw":
-            options = RW;
-            break;
-        case "rws":
-            options = RWS;
-            break;
-        case "rwd":
-            options = RWD;
-            break;
-        default:
-            throw new IllegalArgumentException(mode);
+            case "r":
+                options = R;
+                break;
+            case "rw":
+                options = RW;
+                break;
+            case "rws":
+                options = RWS;
+                break;
+            case "rwd":
+                options = RWD;
+                break;
+            default:
+                throw new IllegalArgumentException(mode);
         }
         return options;
     }

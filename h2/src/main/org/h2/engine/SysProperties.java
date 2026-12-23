@@ -47,21 +47,21 @@ public class SysProperties {
      * names.
      */
     public static final String USER_HOME =
-            Utils.getProperty("user.home", "");
+    Utils.getProperty("user.home", "");
 
     /**
      * System property <code>h2.allowedClasses</code> (default: *).
      * Comma separated list of class names or prefixes.
      */
     public static final String ALLOWED_CLASSES =
-            Utils.getProperty("h2.allowedClasses", "*");
+    Utils.getProperty("h2.allowedClasses", "*");
 
     /**
      * System property <code>h2.bindAddress</code> (default: null).
      * The bind address to use.
      */
     public static final String BIND_ADDRESS =
-            Utils.getProperty("h2.bindAddress", null);
+    Utils.getProperty("h2.bindAddress", null);
 
     /**
      * System property <code>h2.check</code>
@@ -69,7 +69,7 @@ public class SysProperties {
      * Optional additional checks in the database engine.
      */
     public static final boolean CHECK =
-            Utils.getProperty("h2.check", !"0.9".equals(Utils.getProperty("java.specification.version", null)));
+    Utils.getProperty("h2.check", !"0.9".equals(Utils.getProperty("java.specification.version", null)));
 
     /**
      * System property <code>h2.clientTraceDirectory</code> (default:
@@ -78,7 +78,7 @@ public class SysProperties {
      * client / server).
      */
     public static final String CLIENT_TRACE_DIRECTORY =
-            Utils.getProperty("h2.clientTraceDirectory", "trace.db/");
+    Utils.getProperty("h2.clientTraceDirectory", "trace.db/");
 
     /**
      * System property <code>h2.collatorCacheSize</code> (default: 3
@@ -87,7 +87,7 @@ public class SysProperties {
      * been set for the database.
      */
     public static final int COLLATOR_CACHE_SIZE =
-            Utils.getProperty("h2.collatorCacheSize", 32_000);
+    Utils.getProperty("h2.collatorCacheSize", 32_000);
 
     /**
      * System property <code>h2.consoleTableIndexes</code>
@@ -95,7 +95,7 @@ public class SysProperties {
      * Up to this many tables, the column type and indexes are listed.
      */
     public static final int CONSOLE_MAX_TABLES_LIST_INDEXES =
-            Utils.getProperty("h2.consoleTableIndexes", 100);
+    Utils.getProperty("h2.consoleTableIndexes", 100);
 
     /**
      * System property <code>h2.consoleTableColumns</code>
@@ -103,7 +103,7 @@ public class SysProperties {
      * Up to this many tables, the column names are listed.
      */
     public static final int CONSOLE_MAX_TABLES_LIST_COLUMNS =
-            Utils.getProperty("h2.consoleTableColumns", 500);
+    Utils.getProperty("h2.consoleTableColumns", 500);
 
     /**
      * System property <code>h2.consoleProcedureColumns</code>
@@ -111,21 +111,21 @@ public class SysProperties {
      * Up to this many procedures, the column names are listed.
      */
     public static final int CONSOLE_MAX_PROCEDURES_LIST_COLUMNS =
-            Utils.getProperty("h2.consoleProcedureColumns", 300);
+    Utils.getProperty("h2.consoleProcedureColumns", 300);
 
     /**
      * System property <code>h2.consoleStream</code> (default: true).
      * H2 Console: stream query results.
      */
     public static final boolean CONSOLE_STREAM =
-            Utils.getProperty("h2.consoleStream", true);
+    Utils.getProperty("h2.consoleStream", true);
 
     /**
      * System property <code>h2.consoleTimeout</code> (default: 1800000).
      * H2 Console: session timeout in milliseconds. The default is 30 minutes.
      */
     public static final int CONSOLE_TIMEOUT =
-            Utils.getProperty("h2.consoleTimeout", 30 * 60 * 1000);
+    Utils.getProperty("h2.consoleTimeout", 30 * 60 * 1000);
 
     /**
      * System property <code>h2.dataSourceTraceLevel</code> (default: 1).
@@ -133,7 +133,7 @@ public class SysProperties {
      * error.
      */
     public static final int DATASOURCE_TRACE_LEVEL =
-            Utils.getProperty("h2.dataSourceTraceLevel", 1);
+    Utils.getProperty("h2.dataSourceTraceLevel", 1);
 
     /**
      * System property <code>h2.delayWrongPasswordMin</code>
@@ -145,7 +145,7 @@ public class SysProperties {
      * To disable the delay, set this system property to 0.
      */
     public static final int DELAY_WRONG_PASSWORD_MIN =
-            Utils.getProperty("h2.delayWrongPasswordMin", 250);
+    Utils.getProperty("h2.delayWrongPasswordMin", 250);
 
     /**
      * System property <code>h2.delayWrongPasswordMax</code>
@@ -156,7 +156,7 @@ public class SysProperties {
      * maximum delay.
      */
     public static final int DELAY_WRONG_PASSWORD_MAX =
-            Utils.getProperty("h2.delayWrongPasswordMax", 4000);
+    Utils.getProperty("h2.delayWrongPasswordMax", 4000);
 
     /**
      * System property <code>h2.javaSystemCompiler</code> (default: true).
@@ -167,7 +167,7 @@ public class SysProperties {
      * "javac" (as an external process) is used if not.
      */
     public static final boolean JAVA_SYSTEM_COMPILER =
-            Utils.getProperty("h2.javaSystemCompiler", true);
+    Utils.getProperty("h2.javaSystemCompiler", true);
 
     /**
      * System property <code>h2.lobCloseBetweenReads</code>
@@ -175,7 +175,7 @@ public class SysProperties {
      * Close LOB files between read operations.
      */
     public static boolean lobCloseBetweenReads =
-            Utils.getProperty("h2.lobCloseBetweenReads", false);
+    Utils.getProperty("h2.lobCloseBetweenReads", false);
 
     /**
      * System property <code>h2.lobClientMaxSizeMemory</code> (default:
@@ -184,7 +184,7 @@ public class SysProperties {
      * when using the server mode.
      */
     public static final int LOB_CLIENT_MAX_SIZE_MEMORY =
-            Utils.getProperty("h2.lobClientMaxSizeMemory", 1024 * 1024);
+    Utils.getProperty("h2.lobClientMaxSizeMemory", 1024 * 1024);
 
     /**
      * System property <code>h2.maxFileRetry</code> (default: 16).
@@ -195,14 +195,14 @@ public class SysProperties {
      * Connection.close() or InputStream.close().
      */
     public static final int MAX_FILE_RETRY =
-            Math.max(1, Utils.getProperty("h2.maxFileRetry", 16));
+    Math.max(1, Utils.getProperty("h2.maxFileRetry", 16));
 
     /**
      * System property <code>h2.maxReconnect</code> (default: 3).
      * The maximum number of tries to reconnect in a row.
      */
     public static final int MAX_RECONNECT =
-            Utils.getProperty("h2.maxReconnect", 3);
+    Utils.getProperty("h2.maxReconnect", 3);
 
     /**
      * System property <code>h2.maxMemoryRows</code>
@@ -210,7 +210,7 @@ public class SysProperties {
      * The default maximum number of rows to be kept in memory in a result set.
      */
     public static final int MAX_MEMORY_ROWS =
-            getAutoScaledForMemoryProperty("h2.maxMemoryRows", 40_000);
+    getAutoScaledForMemoryProperty("h2.maxMemoryRows", 40_000);
 
     /**
      * System property <code>h2.maxTraceDataLength</code>
@@ -219,7 +219,7 @@ public class SysProperties {
      * system.
      */
     public static final long MAX_TRACE_DATA_LENGTH =
-            Utils.getProperty("h2.maxTraceDataLength", 65535);
+    Utils.getProperty("h2.maxTraceDataLength", 65535);
 
     /**
      * System property <code>h2.nioLoadMapped</code> (default: false).
@@ -227,7 +227,7 @@ public class SysProperties {
      * This can improve performance.
      */
     public static final boolean NIO_LOAD_MAPPED =
-            Utils.getProperty("h2.nioLoadMapped", false);
+    Utils.getProperty("h2.nioLoadMapped", false);
 
     /**
      * System property <code>h2.nioCleanerHack</code> (default: false).
@@ -237,7 +237,7 @@ public class SysProperties {
      * https://bugs.openjdk.java.net/browse/JDK-4724038
      */
     public static final boolean NIO_CLEANER_HACK =
-            Utils.getProperty("h2.nioCleanerHack", false);
+    Utils.getProperty("h2.nioCleanerHack", false);
 
     /**
      * System property <code>h2.objectCache</code> (default: true).
@@ -245,7 +245,7 @@ public class SysProperties {
      * for all values.
      */
     public static final boolean OBJECT_CACHE =
-            Utils.getProperty("h2.objectCache", true);
+    Utils.getProperty("h2.objectCache", true);
 
     /**
      * System property <code>h2.objectCacheMaxPerElementSize</code> (default:
@@ -253,7 +253,7 @@ public class SysProperties {
      * The maximum size (precision) of an object in the cache.
      */
     public static final int OBJECT_CACHE_MAX_PER_ELEMENT_SIZE =
-            Utils.getProperty("h2.objectCacheMaxPerElementSize", 4096);
+    Utils.getProperty("h2.objectCacheMaxPerElementSize", 4096);
 
     /**
      * System property <code>h2.objectCacheSize</code> (default: 1024).
@@ -261,10 +261,11 @@ public class SysProperties {
      * This value must be a power of 2.
      */
     public static final int OBJECT_CACHE_SIZE;
+
     static {
         try {
             OBJECT_CACHE_SIZE = MathUtils.nextPowerOf2(
-                    Utils.getProperty("h2.objectCacheSize", 1024));
+            Utils.getProperty("h2.objectCacheSize", 1024));
         } catch (IllegalArgumentException e) {
             throw new IllegalStateException("Invalid h2.objectCacheSize", e);
         }
@@ -276,28 +277,28 @@ public class SysProperties {
      * sends his encoding.
      */
     public static final String PG_DEFAULT_CLIENT_ENCODING =
-            Utils.getProperty("h2.pgClientEncoding", "UTF-8");
+    Utils.getProperty("h2.pgClientEncoding", "UTF-8");
 
     /**
      * System property <code>h2.prefixTempFile</code> (default: h2.temp).
      * The prefix for temporary files in the temp directory.
      */
     public static final String PREFIX_TEMP_FILE =
-            Utils.getProperty("h2.prefixTempFile", "h2.temp");
+    Utils.getProperty("h2.prefixTempFile", "h2.temp");
 
     /**
      * System property <code>h2.forceAutoCommitOffOnCommit</code> (default: false).
      * Throw error if transaction's auto-commit property is true when a commit is executed.
      */
     public static boolean FORCE_AUTOCOMMIT_OFF_ON_COMMIT =
-            Utils.getProperty("h2.forceAutoCommitOffOnCommit", false);
+    Utils.getProperty("h2.forceAutoCommitOffOnCommit", false);
 
     /**
      * System property <code>h2.serverCachedObjects</code> (default: 64).
      * TCP Server: number of cached objects per session.
      */
     public static final int SERVER_CACHED_OBJECTS =
-            Utils.getProperty("h2.serverCachedObjects", 64);
+    Utils.getProperty("h2.serverCachedObjects", 64);
 
     /**
      * System property <code>h2.serverResultSetFetchSize</code>
@@ -305,7 +306,7 @@ public class SysProperties {
      * The default result set fetch size when using the server mode.
      */
     public static final int SERVER_RESULT_SET_FETCH_SIZE =
-            Utils.getProperty("h2.serverResultSetFetchSize", 100);
+    Utils.getProperty("h2.serverResultSetFetchSize", 100);
 
     /**
      * System property <code>h2.socketConnectRetry</code> (default: 16).
@@ -314,7 +315,7 @@ public class SysProperties {
      * https://bugs.openjdk.java.net/browse/JDK-6213296
      */
     public static final int SOCKET_CONNECT_RETRY =
-            Utils.getProperty("h2.socketConnectRetry", 16);
+    Utils.getProperty("h2.socketConnectRetry", 16);
 
     /**
      * System property <code>h2.socketConnectTimeout</code>
@@ -322,21 +323,21 @@ public class SysProperties {
      * The timeout in milliseconds to connect to a server.
      */
     public static final int SOCKET_CONNECT_TIMEOUT =
-            Utils.getProperty("h2.socketConnectTimeout", 2000);
+    Utils.getProperty("h2.socketConnectTimeout", 2000);
 
     /**
      * System property <code>h2.splitFileSizeShift</code> (default: 30).
      * The maximum file size of a split file is 1L &lt;&lt; x.
      */
     public static final long SPLIT_FILE_SIZE_SHIFT =
-            Utils.getProperty("h2.splitFileSizeShift", 30);
+    Utils.getProperty("h2.splitFileSizeShift", 30);
 
     /**
      * System property <code>h2.traceIO</code> (default: false).
      * Trace all I/O operations.
      */
     public static final boolean TRACE_IO =
-            Utils.getProperty("h2.traceIO", false);
+    Utils.getProperty("h2.traceIO", false);
 
     /**
      * System property <code>h2.threadDeadlockDetector</code>
@@ -344,7 +345,7 @@ public class SysProperties {
      * Detect thread deadlocks in a background thread.
      */
     public static final boolean THREAD_DEADLOCK_DETECTOR =
-            Utils.getProperty("h2.threadDeadlockDetector", false);
+    Utils.getProperty("h2.threadDeadlockDetector", false);
 
     /**
      * System property <code>h2.urlMap</code> (default: null).
@@ -353,7 +354,7 @@ public class SysProperties {
      * redirection is used for the given URL.
      */
     public static final String URL_MAP =
-            Utils.getProperty("h2.urlMap", null);
+    Utils.getProperty("h2.urlMap", null);
 
     /**
      * System property <code>h2.useThreadContextClassLoader</code>
@@ -362,7 +363,7 @@ public class SysProperties {
      * current thread-context class loader will be used.
      */
     public static final boolean USE_THREAD_CONTEXT_CLASS_LOADER =
-        Utils.getProperty("h2.useThreadContextClassLoader", false);
+    Utils.getProperty("h2.useThreadContextClassLoader", false);
 
     /**
      * System property <code>h2.javaObjectSerializer</code>
@@ -372,7 +373,7 @@ public class SysProperties {
      * correctly.
      */
     public static final String JAVA_OBJECT_SERIALIZER =
-            Utils.getProperty("h2.javaObjectSerializer", null);
+    Utils.getProperty("h2.javaObjectSerializer", null);
 
     /**
      * System property <code>h2.authConfigFile</code>
@@ -382,7 +383,7 @@ public class SysProperties {
      *
      */
     public static final String AUTH_CONFIG_FILE =
-            Utils.getProperty("h2.authConfigFile", null);
+    Utils.getProperty("h2.authConfigFile", null);
 
     private static final String H2_BASE_DIR = "h2.baseDir";
 

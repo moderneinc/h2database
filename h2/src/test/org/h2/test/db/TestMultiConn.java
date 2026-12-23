@@ -134,16 +134,16 @@ public class TestMultiConn extends TestDb {
         deleteDb("multiConn");
         Connection conn = getConnection("multiConn");
         conn.createStatement().execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         conn.createStatement().execute(
-                "INSERT INTO TEST VALUES(0, 'Hello'), (1, 'World')");
+        "INSERT INTO TEST VALUES(0, 'Hello'), (1, 'World')");
         conn.createStatement().execute("SHUTDOWN");
         conn.close();
         final String listener = MyDatabaseEventListener.class.getName();
         Runnable r = () -> {
             try {
                 Connection c1 = getConnection("multiConn;DATABASE_EVENT_LISTENER='" + listener
-                        + "';file_lock=socket");
+                + "';file_lock=socket");
                 c1.close();
             } catch (Exception e) {
                 TestBase.logError("connect", e);

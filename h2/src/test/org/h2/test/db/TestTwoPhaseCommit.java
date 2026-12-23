@@ -117,7 +117,7 @@ public class TestTwoPhaseCommit extends TestDb {
         conn = getConnection("twoPhaseCommit");
         stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "SELECT TRANSACTION_NAME, TRANSACTION_STATE FROM INFORMATION_SCHEMA.IN_DOUBT");
+        "SELECT TRANSACTION_NAME, TRANSACTION_STATE FROM INFORMATION_SCHEMA.IN_DOUBT");
         assertFalse(rs.next());
         rs = stat.executeQuery("SELECT ID FROM TEST");
         assertTrue(rs.next());

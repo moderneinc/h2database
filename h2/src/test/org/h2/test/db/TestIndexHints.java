@@ -58,7 +58,7 @@ public class TestIndexHints extends TestDb {
     private void testQuotedIdentifier() throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("explain analyze select * " +
-                "from test use index(\"Idx3\") where x=1 and y=1");
+        "from test use index(\"Idx3\") where x=1 and y=1");
         assertTrue(rs.next());
         String plan = rs.getString(1);
         rs.close();
@@ -74,7 +74,7 @@ public class TestIndexHints extends TestDb {
     private void testWithSingleIndexName() throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("explain analyze select * " +
-                "from test use index(idx1) where x=1 and y=1");
+        "from test use index(idx1) where x=1 and y=1");
         rs.next();
         String result = rs.getString(1);
         assertTrue(result.contains("/* PUBLIC.IDX1:"));
@@ -83,7 +83,7 @@ public class TestIndexHints extends TestDb {
     private void testWithTableAlias() throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("explain analyze select * " +
-                "from test t use index(idx2) where x=1 and y=1");
+        "from test t use index(idx2) where x=1 and y=1");
         rs.next();
         String result = rs.getString(1);
         assertTrue(result.contains("/* PUBLIC.IDX2:"));
@@ -94,13 +94,13 @@ public class TestIndexHints extends TestDb {
         // that uses "USE" as a table alias still works
         Statement stat = conn.createStatement();
         stat.executeQuery("explain analyze select * " +
-                "from test use where use.x=1 and use.y=1");
+        "from test use where use.x=1 and use.y=1");
     }
 
     private void testWithMultipleIndexNames() throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("explain analyze select * " +
-                "from test use index(idx1, idx2) where x=1 and y=1");
+        "from test use index(idx1, idx2) where x=1 and y=1");
         rs.next();
         String result = rs.getString(1);
         assertTrue(result.contains("/* PUBLIC.IDX2:"));
@@ -108,12 +108,12 @@ public class TestIndexHints extends TestDb {
 
     private void testPlanSqlHasIndexesInCorrectOrder() throws SQLException {
         ResultSet rs = conn.createStatement().executeQuery("explain analyze select * " +
-                "from test use index(idx1, idx2) where x=1 and y=1");
+        "from test use index(idx1, idx2) where x=1 and y=1");
         rs.next();
         assertTrue(rs.getString(1).contains("USE INDEX (\"IDX1\", \"IDX2\")"));
 
         ResultSet rs2 = conn.createStatement().executeQuery("explain analyze select * " +
-                "from test use index(idx2, idx1) where x=1 and y=1");
+        "from test use index(idx2, idx1) where x=1 and y=1");
         rs2.next();
         assertTrue(rs2.getString(1).contains("USE INDEX (\"IDX2\", \"IDX1\")"));
     }
@@ -121,7 +121,7 @@ public class TestIndexHints extends TestDb {
     private void testWithEmptyIndexHintsList() throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("explain analyze select * " +
-                "from test use index () where x=1 and y=1");
+        "from test use index () where x=1 and y=1");
         rs.next();
         String result = rs.getString(1);
         assertTrue(result.contains("/* PUBLIC.TEST.tableScan"));
@@ -130,7 +130,7 @@ public class TestIndexHints extends TestDb {
     private void testWithInvalidIndexName() throws SQLException {
         Statement stat = conn.createStatement();
         assertThrows(ErrorCode.INDEX_NOT_FOUND_1, stat).executeQuery("explain analyze select * " +
-                "from test use index(idx_doesnt_exist) where x=1 and y=1");
+        "from test use index(idx_doesnt_exist) where x=1 and y=1");
     }
 
 }

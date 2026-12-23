@@ -72,7 +72,7 @@ public class TestTransaction extends TestDb {
         stat.execute("create table test(id int unique, p int)");
         stat.execute("insert into test values(1, 2)");
         assertThrows(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1, stat).execute(
-                "alter table test add constraint fail foreign key(p) references test(id)");
+        "alter table test add constraint fail foreign key(p) references test(id)");
         stat.execute("insert into test values(2, 3)");
         stat.execute("drop table test");
         conn.close();
@@ -132,19 +132,19 @@ public class TestTransaction extends TestDb {
         conn2 = getConnection("transaction");
         conn2.setAutoCommit(false);
         assertThrows(ErrorCode.LOCK_TIMEOUT_1, conn2.createStatement()).
-                execute("select " + expressions + " from test for update");
+        execute("select " + expressions + " from test for update");
         conn2.close();
         conn.commit();
 
         prep = conn.prepareStatement("select " + expressions
-                + " from test join test2 on test.id = test2.id for update");
+        + " from test join test2 on test.id = test2.id for update");
         prep.execute();
         conn2 = getConnection("transaction");
         conn2.setAutoCommit(false);
         assertThrows(ErrorCode.LOCK_TIMEOUT_1, conn2.createStatement()).
-                execute("select * from test for update");
+        execute("select * from test for update");
         assertThrows(ErrorCode.LOCK_TIMEOUT_1, conn2.createStatement()).
-                execute("select * from test2 for update");
+        execute("select * from test2 for update");
         conn2.close();
         conn.commit();
     }
@@ -158,7 +158,7 @@ public class TestTransaction extends TestDb {
         stat.execute("insert into test values(1, 'Hello'), (2, 'World')");
         conn.commit();
         PreparedStatement prep = conn.prepareStatement(
-                "select * from test where id = 1 for update");
+        "select * from test where id = 1 for update");
         prep.execute();
         // releases the lock
         conn.commit();
@@ -168,7 +168,7 @@ public class TestTransaction extends TestDb {
         Statement stat2 = conn2.createStatement();
         stat2.execute("update test set name = 'Welt' where id = 2");
         assertThrows(ErrorCode.LOCK_TIMEOUT_1, stat2).
-                execute("update test set name = 'Hallo' where id = 1");
+        execute("update test set name = 'Hallo' where id = 1");
         conn2.close();
         conn.close();
     }
@@ -192,20 +192,20 @@ public class TestTransaction extends TestDb {
     }
 
     private void testForUpdate2(Connection conn1, Statement stat1, Connection conn2, boolean forUpdate)
-            throws Exception {
+    throws Exception {
         testForUpdate2(conn1, stat1, conn2, forUpdate, false);
         testForUpdate2(conn1, stat1, conn2, forUpdate, true);
     }
 
     private void testForUpdate2(Connection conn1, Statement stat1, Connection conn2, boolean forUpdate,
-            boolean window) throws Exception {
+    boolean window) throws Exception {
         testForUpdate2(conn1, stat1, conn2, forUpdate, window, false, false);
         testForUpdate2(conn1, stat1, conn2, forUpdate, window, false, true);
         testForUpdate2(conn1, stat1, conn2, forUpdate, window, true, false);
     }
 
     private void testForUpdate2(Connection conn1, Statement stat1, final Connection conn2, boolean forUpdate,
-            boolean window, boolean deleted, boolean excluded) throws Exception {
+    boolean window, boolean deleted, boolean excluded) throws Exception {
         stat1.execute("MERGE INTO TEST KEY(ID) VALUES (1, 1)");
         conn1.commit();
         stat1.execute(deleted ? "DELETE FROM TEST WHERE ID = 1" : "UPDATE TEST SET V = 2 WHERE ID = 1");
@@ -342,7 +342,7 @@ public class TestTransaction extends TestDb {
         Statement stat1 = conn1.createStatement();
         Statement stat2 = conn2.createStatement();
         stat1.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, \"VALUE\" BOOLEAN) AS "
-                + "SELECT X, FALSE FROM GENERATE_SERIES(1, " + count + ')');
+        + "SELECT X, FALSE FROM GENERATE_SERIES(1, " + count + ')');
         conn1.commit();
         stat1.executeQuery("SELECT * FROM TEST").close();
         stat2.executeQuery("SELECT * FROM TEST").close();
@@ -353,7 +353,7 @@ public class TestTransaction extends TestDb {
                 int sum = 0;
                 try {
                     PreparedStatement prep = conn1.prepareStatement(
-                            "UPDATE TEST SET \"VALUE\" = TRUE WHERE ID = ? AND NOT \"VALUE\"");
+                    "UPDATE TEST SET \"VALUE\" = TRUE WHERE ID = ? AND NOT \"VALUE\"");
                     for (int i = 1; i <= count; i++) {
                         prep.setInt(1, i);
                         prep.addBatch();
@@ -372,7 +372,7 @@ public class TestTransaction extends TestDb {
         t.start();
         int sum = 0;
         PreparedStatement prep = conn2.prepareStatement(
-                "UPDATE TEST SET \"VALUE\" = TRUE WHERE ID = ? AND NOT \"VALUE\"");
+        "UPDATE TEST SET \"VALUE\" = TRUE WHERE ID = ? AND NOT \"VALUE\"");
         for (int i = 1; i <= count; i++) {
             prep.setInt(1, i);
             prep.addBatch();
@@ -398,7 +398,7 @@ public class TestTransaction extends TestDb {
         Statement stat1 = conn1.createStatement();
         Statement stat2 = conn2.createStatement();
         stat1.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, \"VALUE\" BOOLEAN) AS "
-                + "SELECT X, FALSE FROM GENERATE_SERIES(1, " + count + ')');
+        + "SELECT X, FALSE FROM GENERATE_SERIES(1, " + count + ')');
         conn1.commit();
         stat1.executeQuery("SELECT * FROM TEST").close();
         stat2.executeQuery("SELECT * FROM TEST").close();
@@ -409,9 +409,9 @@ public class TestTransaction extends TestDb {
                 int sum = 0;
                 try {
                     PreparedStatement prep = conn1.prepareStatement(
-                            "MERGE INTO TEST T USING (SELECT ?1::INT X) S ON T.ID = S.X AND NOT T.\"VALUE\""
-                            + " WHEN MATCHED THEN UPDATE SET T.\"VALUE\" = TRUE"
-                            + " WHEN NOT MATCHED THEN INSERT VALUES (10000 + ?1, FALSE)");
+                    "MERGE INTO TEST T USING (SELECT ?1::INT X) S ON T.ID = S.X AND NOT T.\"VALUE\""
+                    + " WHEN MATCHED THEN UPDATE SET T.\"VALUE\" = TRUE"
+                    + " WHEN NOT MATCHED THEN INSERT VALUES (10000 + ?1, FALSE)");
                     for (int i = 1; i <= count; i++) {
                         prep.setInt(1, i);
                         prep.addBatch();
@@ -430,9 +430,9 @@ public class TestTransaction extends TestDb {
         t.start();
         int sum = 0;
         PreparedStatement prep = conn2.prepareStatement(
-                "MERGE INTO TEST T USING (SELECT ?1::INT X) S ON T.ID = S.X AND NOT T.\"VALUE\""
-                + " WHEN MATCHED THEN UPDATE SET T.\"VALUE\" = TRUE"
-                + " WHEN NOT MATCHED THEN INSERT VALUES (10000 + ?1, FALSE)");
+        "MERGE INTO TEST T USING (SELECT ?1::INT X) S ON T.ID = S.X AND NOT T.\"VALUE\""
+        + " WHEN MATCHED THEN UPDATE SET T.\"VALUE\" = TRUE"
+        + " WHEN NOT MATCHED THEN INSERT VALUES (10000 + ?1, FALSE)");
         for (int i = 1; i <= count; i++) {
             prep.setInt(1, i);
             prep.addBatch();
@@ -465,7 +465,7 @@ public class TestTransaction extends TestDb {
         Statement stat1 = conn1.createStatement();
         Statement stat2 = conn2.createStatement();
         stat1.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, \"VALUE\" BOOLEAN) AS "
-                + "SELECT X, FALSE FROM GENERATE_SERIES(1, " + count + ')');
+        + "SELECT X, FALSE FROM GENERATE_SERIES(1, " + count + ')');
         conn1.commit();
         stat1.executeQuery("SELECT * FROM TEST").close();
         stat2.executeQuery("SELECT * FROM TEST").close();
@@ -494,7 +494,7 @@ public class TestTransaction extends TestDb {
         t.start();
         int sum = 0;
         PreparedStatement prep = conn2.prepareStatement(
-                sql2);
+        sql2);
         for (int i = 1; i <= count; i++) {
             prep.setInt(1, i);
             prep.addBatch();
@@ -536,7 +536,7 @@ public class TestTransaction extends TestDb {
         stat = conn.createStatement();
         stat.execute("create table master(id int primary key) as select 1");
         stat.execute("create table child1(id int references master(id) " +
-                "on delete cascade)");
+        "on delete cascade)");
         stat.execute("insert into child1 values(1), (1), (1)");
         stat.execute("create table child2(id int references master(id)) as select 1");
         if (!config.memory) {
@@ -545,8 +545,8 @@ public class TestTransaction extends TestDb {
         }
         stat = conn.createStatement();
         assertThrows(
-                ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_CHILD_EXISTS_1, stat).
-                execute("delete from master");
+        ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_CHILD_EXISTS_1, stat).
+        execute("delete from master");
         conn.rollback();
         rs = stat.executeQuery("select * from master where id=1");
         assertResultRowCount(1, rs);
@@ -581,7 +581,7 @@ public class TestTransaction extends TestDb {
         stat = conn.createStatement();
         stat.execute("create table master(id int primary key) as select 1");
         stat.execute("create table child1(id int references master(id) " +
-                "on delete cascade)");
+        "on delete cascade)");
         stat.execute("insert into child1 values(1), (1)");
         stat.execute("create table child2(id int references master(id)) as select 1");
         if (!config.memory) {
@@ -590,8 +590,8 @@ public class TestTransaction extends TestDb {
         }
         stat = conn.createStatement();
         assertThrows(
-                ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_CHILD_EXISTS_1, stat).
-                execute("delete from master");
+        ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_CHILD_EXISTS_1, stat).
+        execute("delete from master");
         rs = stat.executeQuery("select * from master where id=1");
         assertResultRowCount(1, rs);
         rs = stat.executeQuery("select * from child1 where id=1");
@@ -628,16 +628,16 @@ public class TestTransaction extends TestDb {
         s1.execute("drop table if exists a");
         s1.execute("drop table if exists b");
         s1.execute("create table a (id integer generated by default as identity, " +
-                "code varchar(10) not null, primary key(id))");
+        "code varchar(10) not null, primary key(id))");
         s1.execute("create table b (name varchar(100) not null, a integer, " +
-                "primary key(name), foreign key(a) references a(id))");
+        "primary key(name), foreign key(a) references a(id))");
         Connection c2 = getConnection("transaction");
         c2.setAutoCommit(false);
         s1.executeUpdate("insert into A(code) values('one')");
         Statement s2 = c2.createStatement();
         assertThrows(
-                ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1, s2).
-                executeUpdate("insert into B values('two', 1)");
+        ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1, s2).
+        executeUpdate("insert into B values('two', 1)");
         c2.commit();
         c1.rollback();
         c1.close();
@@ -653,7 +653,7 @@ public class TestTransaction extends TestDb {
 
         Statement s1 = c1.createStatement();
         s1.execute("create table a (id integer generated by default as identity, " +
-                "code varchar(10) not null, primary key(id))");
+        "code varchar(10) not null, primary key(id))");
         s1.executeUpdate("insert into a(code) values('one')");
         c1.commit();
         s1.executeQuery("select * from a for update");
@@ -687,7 +687,7 @@ public class TestTransaction extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST0(ID IDENTITY, NAME VARCHAR)");
         stat.execute("CREATE TABLE TEST1(NAME VARCHAR, " +
-                "ID IDENTITY, X TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+        "ID IDENTITY, X TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
         conn.setAutoCommit(false);
         int[] count = new int[2];
         int[] countCommitted = new int[2];
@@ -700,44 +700,44 @@ public class TestTransaction extends TestDb {
             String table = "TEST" + tableId;
             int op = random.nextInt(6);
             switch (op) {
-            case 0:
-                stat.execute("INSERT INTO " + table + "(NAME) VALUES('op" + i + "')");
-                count[tableId]++;
-                break;
-            case 1:
-                if (count[tableId] > 0) {
-                    int updateCount = stat.executeUpdate(
-                            "DELETE FROM " + table +
-                            " WHERE ID=SELECT MIN(ID) FROM " + table);
-                    assertEquals(1, updateCount);
-                    count[tableId]--;
-                }
-                break;
-            case 2:
-                sp = conn.setSavepoint();
-                countSave[0] = count[0];
-                countSave[1] = count[1];
-                break;
-            case 3:
-                if (sp != null) {
-                    conn.rollback(sp);
-                    count[0] = countSave[0];
-                    count[1] = countSave[1];
-                }
-                break;
-            case 4:
-                conn.commit();
-                sp = null;
-                countCommitted[0] = count[0];
-                countCommitted[1] = count[1];
-                break;
-            case 5:
-                conn.rollback();
-                sp = null;
-                count[0] = countCommitted[0];
-                count[1] = countCommitted[1];
-                break;
-            default:
+                case 0:
+                    stat.execute("INSERT INTO " + table + "(NAME) VALUES('op" + i + "')");
+                    count[tableId]++;
+                    break;
+                case 1:
+                    if (count[tableId] > 0) {
+                        int updateCount = stat.executeUpdate(
+                        "DELETE FROM " + table +
+                        " WHERE ID=SELECT MIN(ID) FROM " + table);
+                        assertEquals(1, updateCount);
+                        count[tableId]--;
+                    }
+                    break;
+                case 2:
+                    sp = conn.setSavepoint();
+                    countSave[0] = count[0];
+                    countSave[1] = count[1];
+                    break;
+                case 3:
+                    if (sp != null) {
+                        conn.rollback(sp);
+                        count[0] = countSave[0];
+                        count[1] = countSave[1];
+                    }
+                    break;
+                case 4:
+                    conn.commit();
+                    sp = null;
+                    countCommitted[0] = count[0];
+                    countCommitted[1] = count[1];
+                    break;
+                case 5:
+                    conn.rollback();
+                    sp = null;
+                    count[0] = countCommitted[0];
+                    count[1] = countCommitted[1];
+                    break;
+                default:
             }
             checkTableCount(stat, "TEST0", count[0]);
             checkTableCount(stat, "TEST1", count[1]);
@@ -746,7 +746,7 @@ public class TestTransaction extends TestDb {
     }
 
     private void checkTableCount(Statement stat, String tableName, int count)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs;
         rs = stat.executeQuery("SELECT COUNT(*) FROM " + tableName);
         rs.next();
@@ -786,10 +786,10 @@ public class TestTransaction extends TestDb {
 
     private void testIsolationLevels() throws SQLException {
         for (int isolationLevel : new int[] { Connection.TRANSACTION_REPEATABLE_READ, Constants.TRANSACTION_SNAPSHOT,
-                Connection.TRANSACTION_SERIALIZABLE }) {
+        Connection.TRANSACTION_SERIALIZABLE }) {
             deleteDb("transaction");
             try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction");
-                    Connection conn3 = getConnection("transaction")) {
+                 Connection conn3 = getConnection("transaction")) {
                 conn3.setTransactionIsolation(Connection.TRANSACTION_READ_UNCOMMITTED);
                 Statement stat1 = conn1.createStatement();
                 Statement stat2 = conn2.createStatement();
@@ -889,13 +889,13 @@ public class TestTransaction extends TestDb {
     }
 
     private void testIsolationLevelsCheckRowsAndCount(Statement stat, int table, int expected)
-            throws SQLException {
+    throws SQLException {
         try (ResultSet rs = stat.executeQuery("SELECT COUNT(*) FROM TEST" + table)) {
             rs.next();
             assertEquals(expected, rs.getLong(1));
         }
         try (ResultSet rs = stat.executeQuery("SELECT ID FROM TEST" + table + " ORDER BY ID")) {
-            for (int i = 0; ++i <= expected;) {
+            for (int i = 0; ++i <= expected; ) {
                 assertTrue(rs.next());
                 assertEquals(i, rs.getInt(1));
             }
@@ -904,7 +904,7 @@ public class TestTransaction extends TestDb {
     }
 
     private void testIsolationLevelsCheckRowsAndCount2(Statement stat, int table, int... values)
-            throws SQLException {
+    throws SQLException {
         try (ResultSet rs = stat.executeQuery("SELECT COUNT(*) FROM TEST" + table)) {
             rs.next();
             assertEquals(values.length, rs.getLong(1));
@@ -972,7 +972,7 @@ public class TestTransaction extends TestDb {
     }
 
     private void testValue(Statement stat, String sql, String data)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = stat.executeQuery(sql);
         rs.next();
         String s = rs.getString(1);
@@ -986,8 +986,8 @@ public class TestTransaction extends TestDb {
 
     private void testIsolationLevels2() throws SQLException {
         for (int isolationLevel : new int[] { Connection.TRANSACTION_READ_UNCOMMITTED,
-                Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
-                Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
+        Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
+        Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
             deleteDb("transaction");
             try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction")) {
                 conn1.setTransactionIsolation(isolationLevel);
@@ -1014,11 +1014,11 @@ public class TestTransaction extends TestDb {
                     assertEquals(isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 2 : 1, rs.getInt(2));
                 }
                 assertThrows(ErrorCode.LOCK_TIMEOUT_1, stat1)
-                        .executeQuery("SELECT * FROM TEST WHERE ID = '1' FOR UPDATE");
+                .executeQuery("SELECT * FROM TEST WHERE ID = '1' FOR UPDATE");
                 conn2.commit();
                 if (isolationLevel >= Connection.TRANSACTION_REPEATABLE_READ) {
                     assertThrows(ErrorCode.DEADLOCK_1, stat1)
-                            .executeQuery("SELECT * FROM TEST WHERE ID = '1' FOR UPDATE");
+                    .executeQuery("SELECT * FROM TEST WHERE ID = '1' FOR UPDATE");
                 } else {
                     try (ResultSet rs = stat1.executeQuery("SELECT * FROM TEST WHERE ID = '1' FOR UPDATE")) {
                         rs.next();
@@ -1040,8 +1040,8 @@ public class TestTransaction extends TestDb {
 
     private void testIsolationLevels3() throws SQLException {
         for (int isolationLevel : new int[] { Connection.TRANSACTION_READ_UNCOMMITTED,
-                Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
-                Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
+        Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
+        Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
             deleteDb("transaction");
             try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction")) {
                 conn1.setTransactionIsolation(isolationLevel);
@@ -1073,16 +1073,16 @@ public class TestTransaction extends TestDb {
                 if (isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED) {
                     assertFalse(stat1.executeQuery("SELECT * FROM TEST WHERE ID2 = 2 FOR UPDATE").next());
                     assertThrows(ErrorCode.LOCK_TIMEOUT_1, stat1)
-                            .executeQuery("SELECT * FROM TEST WHERE ID2 = 4 FOR UPDATE");
+                    .executeQuery("SELECT * FROM TEST WHERE ID2 = 4 FOR UPDATE");
                 } else {
                     assertThrows(ErrorCode.LOCK_TIMEOUT_1, stat1)
-                            .executeQuery("SELECT * FROM TEST WHERE ID2 = 2 FOR UPDATE");
+                    .executeQuery("SELECT * FROM TEST WHERE ID2 = 2 FOR UPDATE");
                     assertFalse(stat1.executeQuery("SELECT * FROM TEST WHERE ID2 = 4 FOR UPDATE").next());
                 }
                 stat2.executeUpdate("UPDATE TEST SET \"VALUE\" = 6 WHERE ID2 = 3");
                 conn2.commit();
                 if (isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED
-                        || isolationLevel == Connection.TRANSACTION_READ_COMMITTED) {
+                || isolationLevel == Connection.TRANSACTION_READ_COMMITTED) {
                     try (ResultSet rs = stat1.executeQuery("SELECT * FROM TEST WHERE ID2 = 4 FOR UPDATE")) {
                         rs.next();
                         assertEquals(5, rs.getInt(3));
@@ -1105,7 +1105,7 @@ public class TestTransaction extends TestDb {
                         assertEquals(3, rs.getInt(3));
                     }
                     assertThrows(ErrorCode.DEADLOCK_1, stat1)
-                            .executeQuery("SELECT * FROM TEST WHERE ID2 = 3 FOR UPDATE");
+                    .executeQuery("SELECT * FROM TEST WHERE ID2 = 3 FOR UPDATE");
                 }
             }
         }
@@ -1119,13 +1119,13 @@ public class TestTransaction extends TestDb {
 
     private void testIsolationLevels4(boolean primaryKey) throws SQLException {
         for (int isolationLevel : new int[] { Connection.TRANSACTION_READ_UNCOMMITTED,
-                Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
-                Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
+        Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
+        Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
             deleteDb("transaction");
             try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction")) {
                 Statement stat1 = conn1.createStatement();
                 stat1.execute("CREATE TABLE TEST(ID INT " + (primaryKey ? "PRIMARY KEY" : "UNIQUE")
-                        + ", V INT) AS VALUES (1, 2)");
+                + ", V INT) AS VALUES (1, 2)");
                 conn2.setAutoCommit(false);
                 conn2.setTransactionIsolation(isolationLevel);
                 Statement stat2 = conn2.createStatement();
@@ -1198,7 +1198,7 @@ public class TestTransaction extends TestDb {
     }
 
     private void testIsolationLevelsCountAggregate(int isolationLevel, long uncommitted1, long uncommitted2,
-            long committed, long committedOther) throws SQLException {
+    long committed, long committedOther) throws SQLException {
         deleteDb("transaction");
         try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction")) {
             Statement stat1 = conn1.createStatement();
@@ -1228,7 +1228,7 @@ public class TestTransaction extends TestDb {
     }
 
     private void testIsolationLevelsCountAggregate(PreparedStatement all, PreparedStatement simple, long expected)
-            throws SQLException {
+    throws SQLException {
         try (ResultSet rs = all.executeQuery()) {
             rs.next();
             assertEquals(expected, rs.getLong(1));
@@ -1248,7 +1248,7 @@ public class TestTransaction extends TestDb {
     }
 
     private void testIsolationLevelsCountAggregate2(int isolationLevel)
-            throws SQLException {
+    throws SQLException {
         deleteDb("transaction");
         try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction")) {
             conn1.setTransactionIsolation(isolationLevel);
@@ -1256,7 +1256,7 @@ public class TestTransaction extends TestDb {
             Statement stat1 = conn1.createStatement();
             Statement stat2 = conn2.createStatement();
             stat1.executeUpdate(
-                    "CREATE TABLE TEST(X INTEGER PRIMARY KEY, Y INTEGER) AS SELECT X, 1 FROM SYSTEM_RANGE(1, 100)");
+            "CREATE TABLE TEST(X INTEGER PRIMARY KEY, Y INTEGER) AS SELECT X, 1 FROM SYSTEM_RANGE(1, 100)");
             conn1.commit();
             conn2.setTransactionIsolation(isolationLevel);
             conn2.setAutoCommit(false);
@@ -1273,11 +1273,11 @@ public class TestTransaction extends TestDb {
             stat2.executeUpdate("UPDATE TEST SET Y = 2 WHERE X BETWEEN 14 AND 17");
             // Own and concurrent uncommitted changes
             testIsolationLevelCountAggregate2(prep,
-                    isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 98L : 99L);
+            isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 98L : 99L);
             conn2.commit();
             // Own uncommitted and concurrent committed changes
             testIsolationLevelCountAggregate2(prep,
-                    isolationLevel <= Connection.TRANSACTION_READ_COMMITTED ? 98L: 99L);
+            isolationLevel <= Connection.TRANSACTION_READ_COMMITTED ? 98L : 99L);
             conn1.commit();
             // Everything is committed
             testIsolationLevelCountAggregate2(prep, 98L);
@@ -1286,11 +1286,11 @@ public class TestTransaction extends TestDb {
             stat2.executeUpdate("UPDATE TEST SET Y = 2 WHERE X BETWEEN 24 AND 27");
             // Concurrent uncommitted changes
             testIsolationLevelCountAggregate2(prep,
-                    isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 97L : 98L);
+            isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 97L : 98L);
             conn2.commit();
             // Concurrent committed changes
             testIsolationLevelCountAggregate2(prep,
-                    isolationLevel <= Connection.TRANSACTION_READ_COMMITTED ? 97L: 98L);
+            isolationLevel <= Connection.TRANSACTION_READ_COMMITTED ? 97L : 98L);
             conn1.commit();
             // Everything is committed again
             testIsolationLevelCountAggregate2(prep, 97L);
@@ -1298,7 +1298,7 @@ public class TestTransaction extends TestDb {
             conn1.commit();
             // Transaction was started with concurrent uncommitted change
             testIsolationLevelCountAggregate2(prep,
-                    isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 98L : 97L);
+            isolationLevel == Connection.TRANSACTION_READ_UNCOMMITTED ? 98L : 97L);
         }
     }
 
@@ -1313,32 +1313,32 @@ public class TestTransaction extends TestDb {
         deleteDb("transaction");
         try (Connection conn1 = getConnection("transaction"); Connection conn2 = getConnection("transaction")) {
             PreparedStatement prep1 = conn1.prepareStatement(
-                    "SELECT ISOLATION_LEVEL, SESSION_ID = SESSION_ID() FROM INFORMATION_SCHEMA.SESSIONS");
+            "SELECT ISOLATION_LEVEL, SESSION_ID = SESSION_ID() FROM INFORMATION_SCHEMA.SESSIONS");
             PreparedStatement prep2 = conn2.prepareStatement(
-                    "SELECT ISOLATION_LEVEL, SESSION_ID = SESSION_ID() FROM INFORMATION_SCHEMA.SESSIONS");
+            "SELECT ISOLATION_LEVEL, SESSION_ID = SESSION_ID() FROM INFORMATION_SCHEMA.SESSIONS");
             for (int isolationLevel : new int[] { Connection.TRANSACTION_READ_UNCOMMITTED,
-                    Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
-                    Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
+            Connection.TRANSACTION_READ_COMMITTED, Connection.TRANSACTION_REPEATABLE_READ,
+            Constants.TRANSACTION_SNAPSHOT, Connection.TRANSACTION_SERIALIZABLE }) {
                 conn2.setTransactionIsolation(isolationLevel);
                 String level;
                 switch (isolationLevel) {
-                case Connection.TRANSACTION_READ_UNCOMMITTED:
-                    level = "READ UNCOMMITTED";
-                    break;
-                case Connection.TRANSACTION_READ_COMMITTED:
-                    level = "READ COMMITTED";
-                    break;
-                case Connection.TRANSACTION_REPEATABLE_READ:
-                    level = "REPEATABLE READ";
-                    break;
-                case Constants.TRANSACTION_SNAPSHOT:
-                    level = "SNAPSHOT";
-                    break;
-                case Connection.TRANSACTION_SERIALIZABLE:
-                    level = "SERIALIZABLE";
-                    break;
-                default:
-                    throw new IllegalArgumentException();
+                    case Connection.TRANSACTION_READ_UNCOMMITTED:
+                        level = "READ UNCOMMITTED";
+                        break;
+                    case Connection.TRANSACTION_READ_COMMITTED:
+                        level = "READ COMMITTED";
+                        break;
+                    case Connection.TRANSACTION_REPEATABLE_READ:
+                        level = "REPEATABLE READ";
+                        break;
+                    case Constants.TRANSACTION_SNAPSHOT:
+                        level = "SNAPSHOT";
+                        break;
+                    case Connection.TRANSACTION_SERIALIZABLE:
+                        level = "SERIALIZABLE";
+                        break;
+                    default:
+                        throw new IllegalArgumentException();
                 }
                 ResultSet rs = prep1.executeQuery();
                 while (rs.next()) {

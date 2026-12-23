@@ -48,7 +48,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create table catalog1.dbo.test(id int primary key, name varchar(255))");
                 assertThrows(ErrorCode.SYNTAX_ERROR_2, stat, "comment on table catalog1..test is 'table comment3'");
                 assertThrows(ErrorCode.SYNTAX_ERROR_2, stat, "create table catalog1..test2(id int primary key, "
-                        + "name varchar(255))");
+                + "name varchar(255))");
                 stat.execute("comment on table catalog1.dbo.test is 'table comment1'");
                 stat.execute("insert into test values(1, 'Hello')");
                 stat.execute("insert into cat.dbo.test values(2, 'Hello2')");
@@ -96,7 +96,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create table test2(id int primary key, name varchar(255))");
                 // expect table already exists
                 assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat,
-                        "create table catalog2.dbo.test(id int primary key, name varchar(255))");
+                "create table catalog2.dbo.test(id int primary key, name varchar(255))");
                 stat.execute("insert into test values(1, 'Hello')");
                 stat.execute("insert into test2 values(1, 'Hello')");
             }
@@ -112,7 +112,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create table catalog1.dbo.test(id int primary key, name varchar(255))");
                 // expect table already exists
                 assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat,
-                        "create table catalog2.dbo.test(id int primary key, name varchar(255))");
+                "create table catalog2.dbo.test(id int primary key, name varchar(255))");
                 stat.execute("insert into dbo.test values(1, 'Hello')");
             }
         } finally {
@@ -129,7 +129,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create table catalog1.dbo.test(id int primary key, name varchar(255))");
                 // expect table already exists
                 assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat,
-                        "create table catalog2.dbo.test(id int primary key, name varchar(255))");
+                "create table catalog2.dbo.test(id int primary key, name varchar(255))");
                 stat.execute("insert into dbo.test values(1, 'Hello')");
             }
         } finally {
@@ -145,7 +145,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create table dbo.dbo.test(id int primary key, name varchar(255))");
                 // expect object already exists
                 assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat,
-                        "create table catalog2.dbo.test(id int primary key, name varchar(255))");
+                "create table catalog2.dbo.test(id int primary key, name varchar(255))");
                 stat.execute("insert into dbo.test values(1, 'Hello')");
             }
         } finally {
@@ -161,7 +161,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create table ignoreCatalogs.dbo.test(id int primary key, name varchar(255))");
                 // schema test_x not found error
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "create table test_x.dbo.test(id int primary key, name varchar(255))");
+                "create table test_x.dbo.test(id int primary key, name varchar(255))");
                 assertThrows(ErrorCode.DATABASE_NOT_FOUND_1, stat, "comment on column db..test.id is 'id'");
             }
         } finally {
@@ -179,7 +179,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("create index dbo.i2 on dbo.dbo.test(id,name)");
                 stat.execute("create index catalog.dbo.i3 on dbo.dbo.test(id,name)");
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "create index dboNotExistent.i4 on dbo.dbo.test(id,name)");
+                "create index dboNotExistent.i4 on dbo.dbo.test(id,name)");
                 // expect object already exists
                 stat.execute("insert into dbo.test values(1, 'Hello')");
             }
@@ -198,7 +198,7 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("insert into dbo.test2 values(1, 'Hello2')");
                 stat.execute("set ignore_catalogs=false");
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "insert into catalog1.dbo.test2 values(2, 'Hello2')");
+                "insert into catalog1.dbo.test2 values(2, 'Hello2')");
                 stat.execute("set ignore_catalogs=true");
                 assertResult("1", stat, "select * from test");
                 assertResult("1", stat, "select * from test2");
@@ -211,15 +211,15 @@ public class TestIgnoreCatalogs extends TestDb {
                 stat.execute("drop table if exists catalog1.dbo.test2");
                 stat.execute("set ignore_catalogs=false");
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "alter table xxx.dbo.test add column (a varchar(200))");
+                "alter table xxx.dbo.test add column (a varchar(200))");
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "alter table xxx..test add column (b varchar(200))");
+                "alter table xxx..test add column (b varchar(200))");
                 assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat,
-                        "alter table test add column (c varchar(200))");
+                "alter table test add column (c varchar(200))");
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "drop table if exists xxx.dbo.test");
+                "drop table if exists xxx.dbo.test");
                 assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, stat,
-                        "drop table if exists xxx2..test");
+                "drop table if exists xxx2..test");
                 assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat, "drop table test");
             }
         } finally {

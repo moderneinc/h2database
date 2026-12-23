@@ -39,7 +39,7 @@ public final class ExtTypeInfoEnum extends ExtTypeInfo {
             return ((ValueEnum) right).getEnumerators();
         } else {
             throw DbException.get(ErrorCode.UNKNOWN_DATA_TYPE_1,
-                    "type1=" + left.getValueType() + ", type2=" + right.getValueType());
+            "type1=" + left.getValueType() + ", type2=" + right.getValueType());
         }
     }
 
@@ -97,7 +97,7 @@ public final class ExtTypeInfoEnum extends ExtTypeInfo {
             for (int j = 0; j < i; j++) {
                 if (l.equals(cleaned[j])) {
                     throw DbException.get(ErrorCode.ENUM_DUPLICATE, //
-                            toSQL(new StringBuilder(), enumerators).toString());
+                    toSQL(new StringBuilder(), enumerators).toString());
                 }
             }
             cleaned[i] = l;
@@ -181,7 +181,7 @@ public final class ExtTypeInfoEnum extends ExtTypeInfo {
         String l = sanitize(label);
         if (l != null) {
             for (int i = 0, ordinal = provider == null || !provider.zeroBasedEnums() ? 1
-                    : 0; i < cleaned.length; i++, ordinal++) {
+            : 0; i < cleaned.length; i++, ordinal++) {
                 if (l.equals(cleaned[i])) {
                     return new ValueEnum(this, enumerators[i], ordinal);
                 }

@@ -80,7 +80,7 @@ public class TestUpgrade extends TestBase {
                 assertFalse(rs.next());
             }
             try (ResultSet rs = stat.executeQuery("SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_OCTET_LENGTH"
-                    + " FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'TEST' ORDER BY ORDINAL_POSITION")) {
+                 + " FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'TEST' ORDER BY ORDINAL_POSITION")) {
                 assertTrue(rs.next());
                 assertEquals("ID", rs.getString(1));
                 assertEquals("BIGINT", rs.getString(2));

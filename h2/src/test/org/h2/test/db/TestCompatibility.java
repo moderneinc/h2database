@@ -72,11 +72,11 @@ public class TestCompatibility extends TestDb {
         Connection c = getConnection("compatibility;DATABASE_TO_UPPER=FALSE;CASE_INSENSITIVE_IDENTIFIERS=TRUE");
         Statement stat = c.createStatement();
         stat.execute("create table test(id int primary key, name varchar) " +
-                "as select 1, 'hello'");
+        "as select 1, 'hello'");
         assertThrows(ErrorCode.TABLE_OR_VIEW_ALREADY_EXISTS_1, stat).
-            execute("create table test(id int primary key, name varchar)");
+        execute("create table test(id int primary key, name varchar)");
         assertThrows(ErrorCode.DUPLICATE_COLUMN_NAME_1, stat).
-            execute("alter table test add column Name varchar");
+        execute("alter table test add column Name varchar");
         ResultSet rs;
 
         DatabaseMetaData meta = c.getMetaData();
@@ -132,7 +132,7 @@ public class TestCompatibility extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key) as select 1");
         assertThrows(ErrorCode.DOMAIN_ALREADY_EXISTS_1, stat).
-                execute("create domain int as varchar");
+        execute("create domain int as varchar");
         conn.close();
         conn = getConnection("compatibility");
         stat = conn.createStatement();
@@ -143,7 +143,7 @@ public class TestCompatibility extends TestDb {
     private void testColumnAlias() throws SQLException {
         Statement stat = conn.createStatement();
         String[] modes = { "PostgreSQL", "MySQL", "HSQLDB", "MSSQLServer",
-                "Derby", "Oracle", "Regular" };
+        "Derby", "Oracle", "Regular" };
         String columnAlias;
         columnAlias = "HSQLDB,MySQL,Regular";
         stat.execute("CREATE TABLE TEST(ID INT)");
@@ -171,7 +171,7 @@ public class TestCompatibility extends TestDb {
     private void testUniqueIndexSingleNull() throws SQLException {
         Statement stat = conn.createStatement();
         String[] modes = { "PostgreSQL", "MySQL", "HSQLDB", "MSSQLServer",
-                "Derby", "Oracle", "Regular" };
+        "Derby", "Oracle", "Regular" };
         String multiNull = "PostgreSQL,MySQL,HSQLDB,Oracle,Regular";
         for (String mode : modes) {
             stat.execute("SET MODE " + mode);
@@ -180,10 +180,10 @@ public class TestCompatibility extends TestDb {
             try {
                 stat.execute("INSERT INTO TEST VALUES(1), (2), (NULL), (NULL)");
                 assertTrue(mode + " mode should not support multiple NULL",
-                        multiNull.contains(mode));
+                multiNull.contains(mode));
             } catch (SQLException e) {
                 assertTrue(mode + " mode should support multiple NULL",
-                        multiNull.indexOf(mode) < 0);
+                multiNull.indexOf(mode) < 0);
             }
             stat.execute("DROP TABLE TEST");
         }
@@ -196,12 +196,12 @@ public class TestCompatibility extends TestDb {
         stat.execute("create unique index i2 on t2(c1, c2)");
         stat.execute("insert into t2 values (null, 1)");
         assertThrows(ErrorCode.DUPLICATE_KEY_1, stat).
-                execute("insert into t2 values (null, 1)");
+        execute("insert into t2 values (null, 1)");
         stat.execute("insert into t2 values (null, null)");
         stat.execute("insert into t2 values (null, null)");
         stat.execute("insert into t2 values (1, null)");
         assertThrows(ErrorCode.DUPLICATE_KEY_1, stat).
-                execute("insert into t2 values (1, null)");
+        execute("insert into t2 values (1, null)");
         stat.execute("DROP TABLE T2");
     }
 
@@ -211,7 +211,7 @@ public class TestCompatibility extends TestDb {
         testLog(Math.log(10), stat);
 
         stat.execute("DROP TABLE TEST IF EXISTS; " +
-                "CREATE TABLE TEST(ID INT PRIMARY KEY); ");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY); ");
         stat.execute("CALL CURRENT_TIME");
         stat.execute("CALL CURRENT_TIMESTAMP");
         stat.execute("CALL CURRENT_DATE");
@@ -273,7 +273,7 @@ public class TestCompatibility extends TestDb {
 
         /* --------- Disallowed column types --------- */
 
-        String[] DISALLOWED_TYPES = {"NUMBER", "IDENTITY", "TINYINT", "BLOB"};
+        String[] DISALLOWED_TYPES = { "NUMBER", "IDENTITY", "TINYINT", "BLOB" };
         for (String type : DISALLOWED_TYPES) {
             stat.execute("DROP TABLE IF EXISTS TEST");
             assertThrows(ErrorCode.UNKNOWN_DATA_TYPE_1, stat).execute("CREATE TABLE TEST(COL " + type + ")");
@@ -380,7 +380,7 @@ public class TestCompatibility extends TestDb {
             assertFalse(meta.storesUpperCaseQuotedIdentifiers());
 
             stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                    ResultSet.CONCUR_UPDATABLE);
+            ResultSet.CONCUR_UPDATABLE);
             assertResult("test", stat, "SHOW TABLES");
             rs = stat.executeQuery("SELECT * FROM TEST");
             rs.next();
@@ -390,31 +390,31 @@ public class TestCompatibility extends TestDb {
             // we used to have an NullPointerException in the MetaTable.checkIndex()
             // method
             rs = stat.executeQuery("SELECT * FROM " +
-                    "INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME > 'aaaa'");
+            "INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME > 'aaaa'");
             rs = stat.executeQuery("SELECT * FROM " +
-                    "INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME < 'aaaa'");
+            "INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME < 'aaaa'");
 
             stat.execute("CREATE TABLE TEST_1" +
-                    "(ID INT PRIMARY KEY) ENGINE=InnoDb");
+            "(ID INT PRIMARY KEY) ENGINE=InnoDb");
             stat.execute("CREATE TABLE TEST_2" +
-                    "(ID INT PRIMARY KEY) ENGINE=MyISAM");
+            "(ID INT PRIMARY KEY) ENGINE=MyISAM");
             stat.execute("CREATE TABLE TEST_3" +
-                    "(ID INT PRIMARY KEY) ENGINE=InnoDb charset=UTF8");
+            "(ID INT PRIMARY KEY) ENGINE=InnoDb charset=UTF8");
             stat.execute("CREATE TABLE TEST_4" +
-                    "(ID INT PRIMARY KEY) charset=UTF8");
+            "(ID INT PRIMARY KEY) charset=UTF8");
             stat.execute("CREATE TABLE TEST_5" +
-                    "(ID INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDb auto_increment=3 default charset=UTF8");
+            "(ID INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDb auto_increment=3 default charset=UTF8");
             stat.execute("CREATE TABLE TEST_6" +
-                    "(ID INT AUTO_INCREMENT PRIMARY KEY) " +
-                    "ENGINE=MyISAM default character set UTF8MB4, auto_increment 3");
+            "(ID INT AUTO_INCREMENT PRIMARY KEY) " +
+            "ENGINE=MyISAM default character set UTF8MB4, auto_increment 3");
             stat.execute("CREATE TABLE TEST_7" +
-                    "(ID INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDb auto_increment=3 charset=UTF8 comment 'text'");
+            "(ID INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDb auto_increment=3 charset=UTF8 comment 'text'");
             stat.execute("CREATE TABLE TEST_8" +
-                    "(ID INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDb auto_increment=3 character set=UTF8");
+            "(ID INT AUTO_INCREMENT PRIMARY KEY) ENGINE=InnoDb auto_increment=3 character set=UTF8");
             stat.execute("CREATE TABLE TEST_9" +
-                    "(ID INT, KEY TEST_7_IDX(ID) USING BTREE)");
+            "(ID INT, KEY TEST_7_IDX(ID) USING BTREE)");
             stat.execute("CREATE TABLE TEST_10" +
-                    "(ID INT, UNIQUE KEY TEST_10_IDX(ID) USING BTREE)");
+            "(ID INT, UNIQUE KEY TEST_10_IDX(ID) USING BTREE)");
             stat.execute("CREATE TABLE TEST_11(ID INT) COLLATE UTF8");
             stat.execute("CREATE TABLE TEST_12(ID INT) DEFAULT COLLATE UTF8");
             stat.execute("CREATE TABLE TEST_13(a VARCHAR(10) COLLATE UTF8MB4)");
@@ -422,11 +422,11 @@ public class TestCompatibility extends TestDb {
             stat.execute("ALTER TABLE TEST_14 CONVERT TO CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI");
             stat.execute("ALTER TABLE TEST_14 MODIFY a VARCHAR(10) NOT NULL CHARACTER SET UTF8MB4 COLLATE UTF8");
             assertThrows(ErrorCode.SYNTAX_ERROR_1, stat).execute("CREATE TABLE TEST_99" +
-                    "(ID INT PRIMARY KEY) CHARSET UTF8,");
+            "(ID INT PRIMARY KEY) CHARSET UTF8,");
             assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).execute("CREATE TABLE TEST_99" +
-                    "(ID INT PRIMARY KEY) AUTO_INCREMENT 100");
+            "(ID INT PRIMARY KEY) AUTO_INCREMENT 100");
             assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).execute("CREATE TABLE TEST_99" +
-                    "(ID INT) AUTO_INCREMENT 100");
+            "(ID INT) AUTO_INCREMENT 100");
 
             // this maps to SET REFERENTIAL_INTEGRITY TRUE/FALSE
             stat.execute("SET foreign_key_checks = 0");
@@ -438,21 +438,21 @@ public class TestCompatibility extends TestDb {
             stat = conn.createStatement();
             stat.execute("DROP TABLE IF EXISTS TEST_NO_COMMENT");
             stat.execute("CREATE table TEST_NO_COMMENT " +
-                    "(ID bigint not null auto_increment, " +
-                    "SOME_STR varchar(255), primary key (ID))");
+            "(ID bigint not null auto_increment, " +
+            "SOME_STR varchar(255), primary key (ID))");
             // now test creating a table with a comment
             stat.execute("DROP TABLE IF EXISTS TEST_COMMENT");
             stat.execute("create table TEST_COMMENT (ID bigint not null auto_increment, " +
-                    "SOME_STR varchar(255), primary key (ID)) comment='Some comment.'");
+            "SOME_STR varchar(255), primary key (ID)) comment='Some comment.'");
             // now test creating a table with a comment and engine
             // and other typical mysql stuff as generated by hibernate
             stat.execute("DROP TABLE IF EXISTS TEST_COMMENT_ENGINE");
             stat.execute("create table TEST_COMMENT_ENGINE " +
-                    "(ID bigint not null auto_increment, " +
-                    "ATTACHMENT_ID varchar(255), " +
-                    "SOME_ITEM_ID bigint not null, primary key (ID), " +
-                    "unique (ATTACHMENT_ID, SOME_ITEM_ID)) " +
-                    "comment='Comment Again' ENGINE=InnoDB");
+            "(ID bigint not null auto_increment, " +
+            "ATTACHMENT_ID varchar(255), " +
+            "SOME_ITEM_ID bigint not null, primary key (ID), " +
+            "unique (ATTACHMENT_ID, SOME_ITEM_ID)) " +
+            "comment='Comment Again' ENGINE=InnoDB");
 
             stat.execute("CREATE TABLE TEST2(ID INT) ROW_FORMAT=DYNAMIC");
 
@@ -535,15 +535,15 @@ public class TestCompatibility extends TestDb {
         assertResult("abcd123", stat, "SELECT 'abc' + 'd123'");
 
         assertResult("Doe, John", stat,
-                "SELECT surname + ', ' + name FROM test " +
-                "WHERE SUBSTRING(NAME,1,1)+SUBSTRING(SURNAME,1,1) = 'JD'");
+        "SELECT surname + ', ' + name FROM test " +
+        "WHERE SUBSTRING(NAME,1,1)+SUBSTRING(SURNAME,1,1) = 'JD'");
 
         stat.execute("ALTER TABLE TEST ADD COLUMN full_name VARCHAR(100)");
         stat.execute("UPDATE TEST SET full_name = name + ', ' + surname");
         assertResult("John, Doe", stat, "SELECT full_name FROM TEST where name='John'");
 
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?, ? + ', ' + ?)");
+        "INSERT INTO TEST VALUES(?, ?, ? + ', ' + ?)");
         int ca = 1;
         prep.setString(ca++, "Paul");
         prep.setString(ca++, "Frank");
@@ -553,7 +553,7 @@ public class TestCompatibility extends TestDb {
         prep.close();
 
         assertResult("Paul, Frank", stat, "SELECT full_name FROM test " +
-                "WHERE name = 'Paul'");
+        "WHERE name = 'Paul'");
 
         prep = conn.prepareStatement("SELECT ? + ?");
         int cb = 1;
@@ -563,7 +563,7 @@ public class TestCompatibility extends TestDb {
         prep.close();
 
         prep = conn.prepareStatement("SELECT full_name FROM test " +
-                "WHERE (SUBSTRING(name, 1, 1) + SUBSTRING(surname, 2, 3)) = ?");
+        "WHERE (SUBSTRING(name, 1, 1) + SUBSTRING(surname, 2, 3)) = ?");
         prep.setString(1, "Joe");
         ResultSet rs = prep.executeQuery();
         assertTrue("Result cannot be empty", rs.next());
@@ -627,13 +627,13 @@ public class TestCompatibility extends TestDb {
         testLog(Math.log(10), stat);
 
         ResultSet res = conn.createStatement().executeQuery(
-                "SELECT 1 FROM sysibm.sysdummy1");
+        "SELECT 1 FROM sysibm.sysdummy1");
         res.next();
         assertEquals("1", res.getString(1));
         conn.close();
         conn = getConnection("compatibility;MODE=MySQL");
         assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, conn.createStatement()).
-                executeQuery("SELECT 1 FROM sysibm.sysdummy1");
+        executeQuery("SELECT 1 FROM sysibm.sysdummy1");
         conn.close();
         conn = getConnection("compatibility;MODE=DB2");
         stat = conn.createStatement();
@@ -641,7 +641,7 @@ public class TestCompatibility extends TestDb {
         stat.execute("create table test(id varchar)");
         stat.execute("insert into test values ('3'),('1'),('2')");
         res = stat.executeQuery("select id from test order by id " +
-                "fetch next 2 rows only");
+        "fetch next 2 rows only");
         res.next();
         assertEquals("1", res.getString(1));
         res.next();
@@ -658,31 +658,31 @@ public class TestCompatibility extends TestDb {
         stat.executeUpdate("insert into test values (1) with ur");
         res = stat.executeQuery("select * from test where id = 1 with rr");
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with rr");
+        "fetch next 2 rows only with rr");
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with rs");
+        "fetch next 2 rows only with rs");
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with cs");
+        "fetch next 2 rows only with cs");
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with ur");
+        "fetch next 2 rows only with ur");
         // test isolation-clause with lock-request-clause
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with rr use and keep share locks");
+        "fetch next 2 rows only with rr use and keep share locks");
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with rs use and keep update locks");
+        "fetch next 2 rows only with rs use and keep update locks");
         res = stat.executeQuery("select * from test order by id " +
-                "fetch next 2 rows only with rr use and keep exclusive locks");
+        "fetch next 2 rows only with rr use and keep exclusive locks");
 
         // Test DB2 TIMESTAMP format with dash separating date and time
         stat.execute("drop table test if exists");
         stat.execute("create table test(date TIMESTAMP)");
         stat.executeUpdate("insert into test (date) values ('2014-04-05-09.48.28.020005')");
         assertResult("2014-04-05 09:48:28.020005", stat,
-                "select date from test"); // <- result is always H2 format timestamp!
+        "select date from test"); // <- result is always H2 format timestamp!
         assertResult("2014-04-05 09:48:28.020005", stat,
-                "select date from test where date = '2014-04-05-09.48.28.020005'");
+        "select date from test where date = '2014-04-05-09.48.28.020005'");
         assertResult("2014-04-05 09:48:28.020005", stat,
-                "select date from test where date = '2014-04-05 09:48:28.020005'");
+        "select date from test where date = '2014-04-05 09:48:28.020005'");
 
         // Test limited support for DB2's special registers
 
@@ -693,7 +693,7 @@ public class TestCompatibility extends TestDb {
         assertResult("TRUE", stat, "SELECT CAST(LOCALTIMESTAMP AS VARCHAR) = CAST(CURRENT TIMESTAMP AS VARCHAR)");
         assertResult("TRUE", stat, "SELECT CURRENT_TIMESTAMP = CURRENT TIMESTAMP WITH TIME ZONE");
         assertResult("TRUE", stat,
-                "SELECT CAST(CURRENT_TIMESTAMP AS VARCHAR) = CAST(CURRENT TIMESTAMP WITH TIME ZONE AS VARCHAR)");
+        "SELECT CAST(CURRENT_TIMESTAMP AS VARCHAR) = CAST(CURRENT TIMESTAMP WITH TIME ZONE AS VARCHAR)");
         assertResult("TRUE", stat, "SELECT CURRENT_TIME = CURRENT TIME");
         assertResult("TRUE", stat, "SELECT CURRENT_DATE = CURRENT DATE");
     }
@@ -705,13 +705,13 @@ public class TestCompatibility extends TestDb {
         testLog(Math.log(10), stat);
 
         ResultSet res = conn.createStatement().executeQuery(
-                "SELECT 1 FROM sysibm.sysdummy1 fetch next 1 row only");
+        "SELECT 1 FROM sysibm.sysdummy1 fetch next 1 row only");
         res.next();
         assertEquals("1", res.getString(1));
         conn.close();
         conn = getConnection("compatibility;MODE=PostgreSQL");
         assertThrows(ErrorCode.SCHEMA_NOT_FOUND_1, conn.createStatement()).
-                executeQuery("SELECT 1 FROM sysibm.sysdummy1");
+        executeQuery("SELECT 1 FROM sysibm.sysdummy1");
         conn.close();
         conn = getConnection("compatibility");
     }
@@ -732,9 +732,9 @@ public class TestCompatibility extends TestDb {
     }
 
     private void testIdentifiers(boolean upper, boolean lower, boolean caseInsensitiveIdentifiers) //
-            throws SQLException {
+    throws SQLException {
         try (Connection conn = getConnection("compatibility;DATABASE_TO_UPPER=" + upper + ";DATABASE_TO_LOWER=" + lower
-                + ";CASE_INSENSITIVE_IDENTIFIERS=" + caseInsensitiveIdentifiers)) {
+             + ";CASE_INSENSITIVE_IDENTIFIERS=" + caseInsensitiveIdentifiers)) {
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE Test(Id INT) AS VALUES 2");
             String schema = "PUBLIC", table = "Test", column = "Id";
@@ -747,7 +747,7 @@ public class TestCompatibility extends TestDb {
                 column = column.toLowerCase(Locale.ROOT);
             }
             try (ResultSet rs = stat.executeQuery("SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME"
-                    + " FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME ILIKE 'Test'")) {
+                 + " FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME ILIKE 'Test'")) {
                 assertTrue(rs.next());
                 assertEquals(schema, rs.getString(1));
                 assertEquals(table, rs.getString(2));
@@ -795,7 +795,7 @@ public class TestCompatibility extends TestDb {
 
     private void testIdentifiersCaseInResultSet() throws SQLException {
         try (Connection conn = getConnection(
-                "compatibility;DATABASE_TO_UPPER=FALSE;CASE_INSENSITIVE_IDENTIFIERS=TRUE")) {
+             "compatibility;DATABASE_TO_UPPER=FALSE;CASE_INSENSITIVE_IDENTIFIERS=TRUE")) {
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE TEST(A INT)");
             ResultSet rs = stat.executeQuery("SELECT a from test");
@@ -822,7 +822,7 @@ public class TestCompatibility extends TestDb {
 
     private void testOldInformationSchema() throws SQLException {
         try (Connection conn = getConnection(
-                "compatibility;OLD_INFORMATION_SCHEMA=TRUE")) {
+             "compatibility;OLD_INFORMATION_SCHEMA=TRUE")) {
             Statement stat = conn.createStatement();
             ResultSet rs = stat.executeQuery("TABLE INFORMATION_SCHEMA.TABLE_TYPES");
             rs.next();

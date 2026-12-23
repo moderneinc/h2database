@@ -83,7 +83,7 @@ public final class LobStorageMap implements LobStorageInterface
      * more entries for the given streamStoreId exist, the data is removed from
      * the stream store.
      */
-    private final MVMap<BlobReference,Value> refMap;
+    private final MVMap<BlobReference, Value> refMap;
 
     private final StreamStore streamStore;
 
@@ -124,7 +124,8 @@ public final class LobStorageMap implements LobStorageInterface
                                 mvStore.panic(e);
                             }
                         });
-                    } catch (RejectedExecutionException ignore) {/**/}
+                    } catch (RejectedExecutionException ignore) {/**/
+                    }
                 }
             });
         } else {
@@ -159,7 +160,7 @@ public final class LobStorageMap implements LobStorageInterface
                 if (id2 != null) {
                     next = Math.max(next, id2 + 1);
                 }
-                nextLobId.set( next );
+                nextLobId.set(next);
             }
         } finally {
             mvStore.deregisterVersionUsage(txCounter);
@@ -171,12 +172,12 @@ public final class LobStorageMap implements LobStorageInterface
         MVStore.TxCounter txCounter = mvStore.registerVersionUsage();
         try {
             if (maxLength != -1
-                    && maxLength <= database.getMaxLengthInplaceLob()) {
+            && maxLength <= database.getMaxLengthInplaceLob()) {
                 byte[] small = new byte[(int) maxLength];
                 int len = IOUtils.readFully(in, small, (int) maxLength);
                 if (len > maxLength) {
                     throw new IllegalStateException(
-                            "len > blobLength, " + len + " > " + maxLength);
+                    "len > blobLength, " + len + " > " + maxLength);
                 }
                 if (len < small.length) {
                     small = Arrays.copyOf(small, len);
@@ -202,19 +203,19 @@ public final class LobStorageMap implements LobStorageInterface
         try {
             // we multiple by 3 here to get the worst-case size in bytes
             if (maxLength != -1
-                    && maxLength * 3 <= database.getMaxLengthInplaceLob()) {
+            && maxLength * 3 <= database.getMaxLengthInplaceLob()) {
                 char[] small = new char[(int) maxLength];
                 int len = IOUtils.readFully(reader, small, (int) maxLength);
                 if (len > maxLength) {
                     throw new IllegalStateException(
-                            "len > blobLength, " + len + " > " + maxLength);
+                    "len > blobLength, " + len + " > " + maxLength);
                 }
                 byte[] utf8 = new String(small, 0, len)
-                        .getBytes(StandardCharsets.UTF_8);
+                .getBytes(StandardCharsets.UTF_8);
                 if (utf8.length > database.getMaxLengthInplaceLob()) {
                     throw new IllegalStateException(
-                            "len > maxinplace, " + utf8.length + " > "
-                                    + database.getMaxLengthInplaceLob());
+                    "len > maxinplace, " + utf8.length + " > "
+                    + database.getMaxLengthInplaceLob());
                 }
                 return ValueClob.createSmall(utf8, len);
             }
@@ -247,7 +248,7 @@ public final class LobStorageMap implements LobStorageInterface
         tempLobMap.put(lobId, streamStoreId);
         BlobReference key = new BlobReference(streamStoreId, lobId);
         refMap.put(key, ValueNull.INSTANCE);
-        ValueBlob lob =  new ValueBlob(new LobDataDatabase(database, tableId, lobId), length);
+        ValueBlob lob = new ValueBlob(new LobDataDatabase(database, tableId, lobId), length);
         if (TRACE) {
             trace("create " + tableId + "/" + lobId);
         }
@@ -285,17 +286,17 @@ public final class LobStorageMap implements LobStorageInterface
                 tempLobMap.put(newLobId, streamStoreId);
             } else {
                 BlobMeta value = new BlobMeta(streamStoreId, tableId,
-                        type == Value.CLOB ? old.charLength() : octetLength, 0);
+                type == Value.CLOB ? old.charLength() : octetLength, 0);
                 lobMap.put(newLobId, value);
             }
             BlobReference refMapKey = new BlobReference(streamStoreId, newLobId);
             refMap.put(refMapKey, ValueNull.INSTANCE);
             LobDataDatabase newLobData = new LobDataDatabase(database, tableId, newLobId);
             ValueLob lob = type == Value.BLOB ? new ValueBlob(newLobData, octetLength)
-                    : new ValueClob(newLobData, octetLength, old.charLength());
+            : new ValueClob(newLobData, octetLength, old.charLength());
             if (TRACE) {
                 trace("copy " + lobData.getTableId() + "/" + lobData.getLobId() +
-                        " > " + tableId + "/" + newLobId);
+                " > " + tableId + "/" + newLobId);
             }
             return lob;
         } finally {
@@ -305,7 +306,7 @@ public final class LobStorageMap implements LobStorageInterface
 
     @Override
     public InputStream getInputStream(long lobId, long byteCount)
-            throws IOException {
+    throws IOException {
         MVStore.TxCounter txCounter = mvStore.registerVersionUsage();
         try {
             byte[] streamStoreId = tempLobMap.get(lobId);
@@ -325,7 +326,7 @@ public final class LobStorageMap implements LobStorageInterface
 
     @Override
     public InputStream getInputStream(long lobId, int tableId, long byteCount)
-            throws IOException {
+    throws IOException {
         MVStore.TxCounter txCounter = mvStore.registerVersionUsage();
         try {
             byte[] streamStoreId;
@@ -439,7 +440,7 @@ public final class LobStorageMap implements LobStorageInterface
         try {
             LobRemovalInfo lobRemovalInfo;
             while ((lobRemovalInfo = pendingLobRemovals.poll()) != null
-                    && lobRemovalInfo.version < oldestVersionToKeep) {
+            && lobRemovalInfo.version < oldestVersionToKeep) {
                 doRemoveLob(lobRemovalInfo.mapId, lobRemovalInfo.lobId);
             }
             if (lobRemovalInfo != null) {
@@ -496,7 +497,7 @@ public final class LobStorageMap implements LobStorageInterface
 
     private static boolean isTemporaryLob(int tableId) {
         return tableId == LobStorageFrontend.TABLE_ID_SESSION_VARIABLE || tableId == LobStorageFrontend.TABLE_TEMP
-                || tableId == LobStorageFrontend.TABLE_RESULT;
+        || tableId == LobStorageFrontend.TABLE_RESULT;
     }
 
     private static void trace(String op) {
@@ -531,7 +532,8 @@ public final class LobStorageMap implements LobStorageInterface
         public static final class Type extends BasicDataType<BlobReference> {
             public static final Type INSTANCE = new Type();
 
-            private Type() {}
+            private Type() {
+            }
 
             @Override
             public int getMemory(BlobReference blobReference) {

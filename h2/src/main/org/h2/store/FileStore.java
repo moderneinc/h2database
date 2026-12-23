@@ -35,7 +35,7 @@ public class FileStore {
      * The magic file header.
      */
     private static final String HEADER =
-            "-- H2 0.5/B --      ".substring(0, Constants.FILE_BLOCK_SIZE - 1) + "\n";
+    "-- H2 0.5/B --      ".substring(0, Constants.FILE_BLOCK_SIZE - 1) + "\n";
 
     private static final boolean ASSERT;
 
@@ -88,7 +88,7 @@ public class FileStore {
             }
         } catch (IOException e) {
             throw DbException.convertIOException(
-                    e, "name: " + name + " mode: " + mode);
+            e, "name: " + name + " mode: " + mode);
         }
         this.mode = mode;
     }
@@ -116,9 +116,9 @@ public class FileStore {
      * @return the created object
      */
     public static FileStore open(DataHandler handler, String name, String mode,
-            String cipher, byte[] key) {
+    String cipher, byte[] key) {
         return open(handler, name, mode, cipher, key,
-                Constants.ENCRYPTION_KEY_HASH_ITERATIONS);
+        Constants.ENCRYPTION_KEY_HASH_ITERATIONS);
     }
 
     /**
@@ -133,13 +133,13 @@ public class FileStore {
      * @return the created object
      */
     public static FileStore open(DataHandler handler, String name, String mode,
-            String cipher, byte[] key, int keyIterations) {
+    String cipher, byte[] key, int keyIterations) {
         FileStore store;
         if (cipher == null) {
             store = new FileStore(handler, name, mode);
         } else {
             store = new SecureFileStore(handler, name, mode,
-                    cipher, key, keyIterations);
+            cipher, key, keyIterations);
         }
         return store;
     }
@@ -381,7 +381,7 @@ public class FileStore {
                 }
                 if (len % Constants.FILE_BLOCK_SIZE != 0) {
                     long newLength = len + Constants.FILE_BLOCK_SIZE -
-                            (len % Constants.FILE_BLOCK_SIZE);
+                    (len % Constants.FILE_BLOCK_SIZE);
                     file.truncate(newLength);
                     fileLength = newLength;
                     throw DbException.getInternalError("unaligned file length " + name + " len " + len);

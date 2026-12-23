@@ -86,22 +86,22 @@ public class TestDataUtils extends TestBase {
         }
         Arrays.fill(data, (byte) 10);
         assertEquals(0x1e1e1414,
-                DataUtils.getFletcher32(data, 0, 10000));
+        DataUtils.getFletcher32(data, 0, 10000));
         assertEquals(0x1e3fa7ed,
-                DataUtils.getFletcher32("Fletcher32".getBytes(), 0, 10));
+        DataUtils.getFletcher32("Fletcher32".getBytes(), 0, 10));
         assertEquals(0x1e3fa7ed,
-                DataUtils.getFletcher32("XFletcher32".getBytes(), 1, 10));
+        DataUtils.getFletcher32("XFletcher32".getBytes(), 1, 10));
     }
 
     private void testMap() {
         StringBuilder buff = new StringBuilder();
-        DataUtils.appendMap(buff,  "", "");
-        DataUtils.appendMap(buff,  "a", "1");
-        DataUtils.appendMap(buff,  "b", ",");
-        DataUtils.appendMap(buff,  "c", "1,2");
-        DataUtils.appendMap(buff,  "d", "\"test\"");
-        DataUtils.appendMap(buff,  "e", "}");
-        DataUtils.appendMap(buff,  "name", "1:1\",");
+        DataUtils.appendMap(buff, "", "");
+        DataUtils.appendMap(buff, "a", "1");
+        DataUtils.appendMap(buff, "b", ",");
+        DataUtils.appendMap(buff, "c", "1,2");
+        DataUtils.appendMap(buff, "d", "\"test\"");
+        DataUtils.appendMap(buff, "e", "}");
+        DataUtils.appendMap(buff, "name", "1:1\",");
         String encoded = buff.toString();
         assertEquals(":,a:1,b:\",\",c:\"1,2\",d:\"\\\"test\\\"\",e:},name:\"1:1\\\",\"", encoded);
 
@@ -117,15 +117,15 @@ public class TestDataUtils extends TestBase {
         assertEquals("1:1\",", DataUtils.getMapName(encoded));
 
         buff.setLength(0);
-        DataUtils.appendMap(buff,  "1", "1");
-        DataUtils.appendMap(buff,  "name", "2");
-        DataUtils.appendMap(buff,  "3", "3");
+        DataUtils.appendMap(buff, "1", "1");
+        DataUtils.appendMap(buff, "name", "2");
+        DataUtils.appendMap(buff, "3", "3");
         encoded = buff.toString();
         assertEquals("2", DataUtils.parseMap(encoded).get("name"));
         assertEquals("2", DataUtils.getMapName(encoded));
 
         buff.setLength(0);
-        DataUtils.appendMap(buff,  "name", "xx");
+        DataUtils.appendMap(buff, "name", "xx");
         encoded = buff.toString();
         assertEquals("xx", DataUtils.parseMap(encoded).get("name"));
         assertEquals("xx", DataUtils.getMapName(encoded));
@@ -284,7 +284,7 @@ public class TestDataUtils extends TestBase {
         assertEquals(1, DataUtils.PAGE_TYPE_NODE);
 
         long max = DataUtils.composePagePos(Chunk.MAX_ID, Integer.MAX_VALUE,
-                    Integer.MAX_VALUE, DataUtils.PAGE_TYPE_NODE);
+        Integer.MAX_VALUE, DataUtils.PAGE_TYPE_NODE);
         String hex = Long.toHexString(max);
         assertEquals(max, DataUtils.parseHexLong(hex));
         assertEquals(Chunk.MAX_ID, DataUtils.getPageChunkId(max));
@@ -293,7 +293,7 @@ public class TestDataUtils extends TestBase {
         assertEquals(DataUtils.PAGE_TYPE_NODE, DataUtils.getPageType(max));
 
         long overflow = DataUtils.composePagePos(Chunk.MAX_ID + 1,
-                Integer.MAX_VALUE, Integer.MAX_VALUE, DataUtils.PAGE_TYPE_NODE);
+        Integer.MAX_VALUE, Integer.MAX_VALUE, DataUtils.PAGE_TYPE_NODE);
         assertTrue(Chunk.MAX_ID + 1 != DataUtils.getPageChunkId(overflow));
 
         for (int i = 0; i < Chunk.MAX_ID; i++) {
@@ -305,12 +305,12 @@ public class TestDataUtils extends TestBase {
         }
         for (int type = 0; type <= 1; type++) {
             for (int chunkId = 0; chunkId < Chunk.MAX_ID;
-                    chunkId += Chunk.MAX_ID / 100) {
+                 chunkId += Chunk.MAX_ID / 100) {
                 for (long offset = 0; offset < Integer.MAX_VALUE;
-                        offset += Integer.MAX_VALUE / 100) {
+                     offset += Integer.MAX_VALUE / 100) {
                     for (int length = 0; length < 2000000; length += 200000) {
                         long pos = DataUtils.composePagePos(
-                                chunkId, (int) offset, length, type);
+                        chunkId, (int) offset, length, type);
                         assertEquals(chunkId, DataUtils.getPageChunkId(pos));
                         assertEquals(offset, DataUtils.getPageOffset(pos));
                         assertTrue(DataUtils.getPageMaxLength(pos) >= length);
@@ -332,11 +332,11 @@ public class TestDataUtils extends TestBase {
         assertEquals(30, DataUtils.encodeLength(1024 * 1024));
         assertEquals(31, DataUtils.encodeLength(1024 * 1024 + 1));
         assertEquals(31, DataUtils.encodeLength(Integer.MAX_VALUE));
-        int[] maxLengthForIndex = {32, 48, 64, 96, 128, 192, 256,
-                384, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144,
-                8192, 12288, 16384, 24576, 32768, 49152, 65536,
-                98304, 131072, 196608, 262144, 393216, 524288,
-                786432, 1048576};
+        int[] maxLengthForIndex = { 32, 48, 64, 96, 128, 192, 256,
+        384, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144,
+        8192, 12288, 16384, 24576, 32768, 49152, 65536,
+        98304, 131072, 196608, 262144, 393216, 524288,
+        786432, 1048576 };
         for (int i = 0; i < maxLengthForIndex.length; i++) {
             assertEquals(i, DataUtils.encodeLength(maxLengthForIndex[i]));
             assertEquals(i + 1, DataUtils.encodeLength(maxLengthForIndex[i] + 1));

@@ -125,13 +125,13 @@ public final class ConditionIn extends Condition {
     }
 
     private Expression optimize2(SessionLocal session, boolean constant, boolean allValuesConstant,
-            boolean allValuesNull, ArrayList<Expression> values) {
+    boolean allValuesNull, ArrayList<Expression> values) {
         if (constant && allValuesConstant) {
             return ValueExpression.getBoolean(getValue(session));
         }
         if (values.size() == 1) {
             return new Comparison(not ? Comparison.NOT_EQUAL : Comparison.EQUAL, left, values.get(0), whenOperand)
-                    .optimize(session);
+            .optimize(session);
         }
         if (allValuesConstant && !allValuesNull) {
             int leftType = left.getType().getValueType();
@@ -233,12 +233,12 @@ public final class ConditionIn extends Condition {
     }
 
     private static void createIndexConditions(TableFilter filter, ExpressionColumn l, //
-            ArrayList<Expression> valueList) {
+    ArrayList<Expression> valueList) {
         ExpressionVisitor visitor = ExpressionVisitor.getNotFromResolverVisitor(filter);
         TypeInfo colType = l.getType();
         for (Expression e : valueList) {
             if (!e.isEverything(visitor)
-                    || !TypeInfo.haveSameOrdering(colType, TypeInfo.getHigherType(colType, e.getType()))) {
+            || !TypeInfo.haveSameOrdering(colType, TypeInfo.getHigherType(colType, e.getType()))) {
                 return;
             }
         }

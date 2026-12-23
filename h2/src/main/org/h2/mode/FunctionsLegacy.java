@@ -27,7 +27,7 @@ public class FunctionsLegacy extends ModeFunction {
     static {
         FUNCTIONS.put("IDENTITY", new FunctionInfo("IDENTITY", IDENTITY, 0, Value.BIGINT, true, false));
         FUNCTIONS.put("SCOPE_IDENTITY",
-                new FunctionInfo("SCOPE_IDENTITY", SCOPE_IDENTITY, 0, Value.BIGINT, true, false));
+        new FunctionInfo("SCOPE_IDENTITY", SCOPE_IDENTITY, 0, Value.BIGINT, true, false));
     }
 
     /**
@@ -52,11 +52,11 @@ public class FunctionsLegacy extends ModeFunction {
     @Override
     public Value getValue(SessionLocal session) {
         switch (info.type) {
-        case IDENTITY:
-        case SCOPE_IDENTITY:
-            return session.getLastIdentity().convertTo(type);
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case IDENTITY:
+            case SCOPE_IDENTITY:
+                return session.getLastIdentity().convertTo(type);
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
     }
 

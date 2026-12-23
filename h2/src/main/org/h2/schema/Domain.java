@@ -101,13 +101,13 @@ public final class Domain extends SchemaObject implements ColumnTemplate {
     @Override
     public Expression getEffectiveDefaultExpression() {
         return defaultExpression != null ? defaultExpression
-                : domain != null ? domain.getEffectiveDefaultExpression() : null;
+        : domain != null ? domain.getEffectiveDefaultExpression() : null;
     }
 
     @Override
     public String getDefaultSQL() {
         return defaultExpression == null ? null
-                : defaultExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
+        : defaultExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
     }
 
     @Override
@@ -130,13 +130,13 @@ public final class Domain extends SchemaObject implements ColumnTemplate {
     @Override
     public Expression getEffectiveOnUpdateExpression() {
         return onUpdateExpression != null ? onUpdateExpression
-                : domain != null ? domain.getEffectiveOnUpdateExpression() : null;
+        : domain != null ? domain.getEffectiveOnUpdateExpression() : null;
     }
 
     @Override
     public String getOnUpdateSQL() {
         return onUpdateExpression == null ? null
-                : onUpdateExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
+        : onUpdateExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
     }
 
     @Override

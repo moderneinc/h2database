@@ -328,11 +328,11 @@ public class Shell extends Tool implements Runnable {
                 prop = new Properties();
             } else {
                 prop = SortedProperties.loadProperties(
-                        serverPropertiesDir + "/" + Constants.SERVER_PROPERTIES_NAME);
+                serverPropertiesDir + "/" + Constants.SERVER_PROPERTIES_NAME);
             }
             String data = null;
             boolean found = false;
-            for (int i = 0;; i++) {
+            for (int i = 0; ; i++) {
                 String d = prop.getProperty(Integer.toString(i));
                 if (d == null) {
                     break;
@@ -364,13 +364,13 @@ public class Shell extends Tool implements Runnable {
         print("User      ");
         user = readLine(user);
         conn = url.startsWith(Constants.START_URL) ? connectH2(driver, url, user)
-                : JdbcUtils.getConnection(driver, url, user, readPassword());
+        : JdbcUtils.getConnection(driver, url, user, readPassword());
         stat = conn.createStatement();
         println("Connected");
     }
 
     private Connection connectH2(String driver, String url, String user) throws IOException, SQLException {
-        for (;;) {
+        for (; ; ) {
             String password = readPassword();
             try {
                 return JdbcUtils.getConnection(driver, url + ";IFEXISTS=TRUE", user, password);
@@ -476,7 +476,7 @@ public class Shell extends Tool implements Runnable {
                     int rowCount = printResult(rs, listMode);
                     time = System.nanoTime() - time;
                     println("(" + rowCount + (rowCount == 1 ?
-                            " row, " : " rows, ") + TimeUnit.NANOSECONDS.toMillis(time) + " ms)");
+                    " row, " : " rows, ") + TimeUnit.NANOSECONDS.toMillis(time) + " ms)");
                 } else {
                     long updateCount;
                     try {
@@ -486,7 +486,7 @@ public class Shell extends Tool implements Runnable {
                     }
                     time = System.nanoTime() - time;
                     println("(Update count: " + updateCount + ", " +
-                            TimeUnit.NANOSECONDS.toMillis(time) + " ms)");
+                    TimeUnit.NANOSECONDS.toMillis(time) + " ms)");
                 }
             } finally {
                 JdbcUtils.closeSilently(rs);
@@ -536,7 +536,7 @@ public class Shell extends Tool implements Runnable {
     }
 
     private boolean loadRow(ResultSet rs, int len, ArrayList<String[]> rows)
-            throws SQLException {
+    throws SQLException {
         boolean truncated = false;
         String[] row = new String[len];
         for (int i = 0; i < len; i++) {

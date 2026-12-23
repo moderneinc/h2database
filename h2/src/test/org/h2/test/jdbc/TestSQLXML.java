@@ -103,7 +103,7 @@ public class TestSQLXML extends TestDb {
         // SAXSource
         SAXSource saxSource = sqlxml.getSource(SAXSource.class);
         assertEquals(XML,
-                IOUtils.readStringAndClose(IOUtils.getReader(saxSource.getInputSource().getByteStream()), -1));
+        IOUtils.readStringAndClose(IOUtils.getReader(saxSource.getInputSource().getByteStream()), -1));
         // StAXSource
         StAXSource staxSource = sqlxml.getSource(StAXSource.class);
         XMLStreamReader stxReader = staxSource.getXMLStreamReader();
@@ -124,7 +124,7 @@ public class TestSQLXML extends TestDb {
     }
 
     private void testSetters() throws SQLException, IOException, SAXException, ParserConfigurationException,
-            TransformerConfigurationException, TransformerException {
+    TransformerConfigurationException, TransformerException {
         // setBinaryStream()
         SQLXML sqlxml = conn.createSQLXML();
         try (OutputStream out = sqlxml.setBinaryStream()) {

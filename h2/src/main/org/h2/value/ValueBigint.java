@@ -96,7 +96,7 @@ public final class ValueBigint extends Value {
 
     private DbException getOverflow() {
         return DbException.get(ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_1,
-                Long.toString(value));
+        Long.toString(value));
     }
 
     @Override
@@ -121,10 +121,10 @@ public final class ValueBigint extends Value {
         long result = x * y;
         // Check whether numbers are large enough to overflow and second value != 0
         if ((Math.abs(x) | Math.abs(y)) >>> 31 != 0 && y != 0
-                // Check with division
-                && (result / y != x
-                // Also check the special condition that is not handled above
-                || x == Long.MIN_VALUE && y == -1)) {
+        // Check with division
+        && (result / y != x
+        // Also check the special condition that is not handled above
+        || x == Long.MIN_VALUE && y == -1)) {
             throw getOverflow();
         }
         return ValueBigint.get(result);

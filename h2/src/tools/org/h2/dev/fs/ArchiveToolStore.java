@@ -75,15 +75,15 @@ public class ArchiveToolStore {
         FileUtils.delete(tempFileName);
         FileUtils.delete(fileName);
         MVStore storeTemp = new MVStore.Builder().
-                fileName(tempFileName).
-                autoCommitDisabled().
-                open();
+        fileName(tempFileName).
+        autoCommitDisabled().
+        open();
         final MVStore store = new MVStore.Builder().
-                fileName(fileName).
-                pageSplitSize(2 * 1024 * 1024).
-                compressHigh().
-                autoCommitDisabled().
-                open();
+        fileName(fileName).
+        pageSplitSize(2 * 1024 * 1024).
+        compressHigh().
+        autoCommitDisabled().
+        open();
         MVMap<String, int[]> filesTemp = storeTemp.openMap("files");
         long currentSize = 0;
         int segmentId = 1;
@@ -117,14 +117,14 @@ public class ArchiveToolStore {
                     }
                     int position = buff.position();
                     int c = getChunkLength(buff.array(), position,
-                            buff.limit()) - position;
+                    buff.limit()) - position;
                     byte[] bytes = Arrays.copyOfRange(buff.array(), position, position + c);
                     buff.position(position + c);
                     int[] key = getKey(bucket, bytes);
                     key[3] = segmentId;
                     while (true) {
                         MVMap<int[], byte[]> data = storeTemp.
-                                openMap("data" + segmentId);
+                        openMap("data" + segmentId);
                         byte[] old = data.get(key);
                         if (old == null) {
                             // new
@@ -158,7 +158,7 @@ public class ArchiveToolStore {
             filesTemp.put(name, posArray);
         }
         storeTemp.commit();
-        ArrayList<Cursor<int[], byte[]>> list = new ArrayList<>(segmentId-1);
+        ArrayList<Cursor<int[], byte[]>> list = new ArrayList<>(segmentId - 1);
         totalSize = 0;
         for (int i = 1; i <= segmentId; i++) {
             MVMap<int[], byte[]> data = storeTemp.openMap("data" + i);
@@ -180,15 +180,15 @@ public class ArchiveToolStore {
                 int[] k2 = o2.getKey();
                 int comp = 0;
                 for (int i = 0; i < k1.length - 1; i++) {
-                long x1 = k1[i];
-                long x2 = k2[i];
-                if (x1 > x2) {
-                    comp = 1;
-                    break;
-                } else if (x1 < x2) {
-                    comp = -1;
-                    break;
-                }
+                    long x1 = k1[i];
+                    long x2 = k2[i];
+                    if (x1 > x2) {
+                        comp = 1;
+                        break;
+                    } else if (x1 < x2) {
+                        comp = -1;
+                        break;
+                    }
                 }
                 return comp;
             });
@@ -261,7 +261,7 @@ public class ArchiveToolStore {
         store.close();
         System.out.println();
         System.out.println("Compressed to " +
-                FileUtils.size(fileName) / MB + " MB");
+        FileUtils.size(fileName) / MB + " MB");
         printDone();
     }
 
@@ -280,8 +280,8 @@ public class ArchiveToolStore {
 
     private void printDone() {
         System.out.println("Done in " +
-                TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - start) +
-                " seconds");
+        TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - start) +
+        " seconds");
     }
 
     private static long addFiles(String dir, ArrayList<String> list) {
@@ -303,14 +303,14 @@ public class ArchiveToolStore {
         String tempFileName = fileName + ".temp";
         FileUtils.createDirectories(targetDir);
         MVStore store = new MVStore.Builder().
-                fileName(fileName).open();
+        fileName(fileName).open();
         MVMap<String, int[]> files = store.openMap("files");
         System.out.println("Extracting " + files.size() + " files");
         MVStore storeTemp = null;
         FileUtils.delete(tempFileName);
         long totalSize = 0;
         int lastSegment = 0;
-        for (int i = 1;; i++) {
+        for (int i = 1; ; i++) {
             if (!store.hasMap("data" + i)) {
                 lastSegment = i - 1;
                 break;
@@ -318,9 +318,9 @@ public class ArchiveToolStore {
         }
 
         storeTemp = new MVStore.Builder().
-                fileName(tempFileName).
-                autoCommitDisabled().
-                open();
+        fileName(tempFileName).
+        autoCommitDisabled().
+        open();
 
         MVMap<Integer, String> fileNames = storeTemp.openMap("fileNames");
 
@@ -371,7 +371,7 @@ public class ArchiveToolStore {
             storeTemp.commit();
         }
 
-        ArrayList<Cursor<int[], byte[]>> list = new ArrayList<>(lastSegment-1);
+        ArrayList<Cursor<int[], byte[]>> list = new ArrayList<>(lastSegment - 1);
         totalSize = 0;
         currentSize = 0;
         for (int i = 1; i <= lastSegment; i++) {

@@ -58,7 +58,7 @@ public final class LegacyDateTimeUtils {
     public static ValueDate fromDate(CastDataProvider provider, TimeZone timeZone, Date date) {
         long ms = date.getTime();
         return ValueDate.fromDateValue(dateValueFromLocalMillis(
-                ms + (timeZone == null ? getTimeZoneOffsetMillis(provider, ms) : timeZone.getOffset(ms))));
+        ms + (timeZone == null ? getTimeZoneOffsetMillis(provider, ms) : timeZone.getOffset(ms))));
     }
 
     /**
@@ -75,7 +75,7 @@ public final class LegacyDateTimeUtils {
     public static ValueTime fromTime(CastDataProvider provider, TimeZone timeZone, Time time) {
         long ms = time.getTime();
         return ValueTime.fromNanos(nanosFromLocalMillis(
-                ms + (timeZone == null ? getTimeZoneOffsetMillis(provider, ms) : timeZone.getOffset(ms))));
+        ms + (timeZone == null ? getTimeZoneOffsetMillis(provider, ms) : timeZone.getOffset(ms))));
     }
 
     /**
@@ -92,8 +92,8 @@ public final class LegacyDateTimeUtils {
     public static ValueTimestamp fromTimestamp(CastDataProvider provider, TimeZone timeZone, Timestamp timestamp) {
         long ms = timestamp.getTime();
         return timestampFromLocalMillis(
-                ms + (timeZone == null ? getTimeZoneOffsetMillis(provider, ms) : timeZone.getOffset(ms)),
-                timestamp.getNanos() % 1_000_000);
+        ms + (timeZone == null ? getTimeZoneOffsetMillis(provider, ms) : timeZone.getOffset(ms)),
+        timestamp.getNanos() % 1_000_000);
     }
 
     /**
@@ -159,7 +159,7 @@ public final class LegacyDateTimeUtils {
      */
     public static Date toDate(CastDataProvider provider, TimeZone timeZone, Value value) {
         return value != ValueNull.INSTANCE
-                ? new Date(getMillis(provider, timeZone, value.convertToDate(provider).getDateValue(), 0)) : null;
+        ? new Date(getMillis(provider, timeZone, value.convertToDate(provider).getDateValue(), 0)) : null;
     }
 
     /**
@@ -172,14 +172,14 @@ public final class LegacyDateTimeUtils {
      */
     public static Time toTime(CastDataProvider provider, TimeZone timeZone, Value value) {
         switch (value.getValueType()) {
-        case Value.NULL:
-            return null;
-        default:
-            value = value.convertTo(TypeInfo.TYPE_TIME, provider);
+            case Value.NULL:
+                return null;
+            default:
+                value = value.convertTo(TypeInfo.TYPE_TIME, provider);
             //$FALL-THROUGH$
-        case Value.TIME:
-            return new Time(
-                    getMillis(provider, timeZone, DateTimeUtils.EPOCH_DATE_VALUE, ((ValueTime) value).getNanos()));
+            case Value.TIME:
+                return new Time(
+                getMillis(provider, timeZone, DateTimeUtils.EPOCH_DATE_VALUE, ((ValueTime) value).getNanos()));
         }
     }
 
@@ -193,26 +193,26 @@ public final class LegacyDateTimeUtils {
      */
     public static Timestamp toTimestamp(CastDataProvider provider, TimeZone timeZone, Value value) {
         switch (value.getValueType()) {
-        case Value.NULL:
-            return null;
-        default:
-            value = value.convertTo(TypeInfo.TYPE_TIMESTAMP, provider);
+            case Value.NULL:
+                return null;
+            default:
+                value = value.convertTo(TypeInfo.TYPE_TIMESTAMP, provider);
             //$FALL-THROUGH$
-        case Value.TIMESTAMP: {
-            ValueTimestamp v = (ValueTimestamp) value;
-            long timeNanos = v.getTimeNanos();
-            Timestamp ts = new Timestamp(getMillis(provider, timeZone, v.getDateValue(), timeNanos));
-            ts.setNanos((int) (timeNanos % NANOS_PER_SECOND));
-            return ts;
-        }
-        case Value.TIMESTAMP_TZ: {
-            ValueTimestampTimeZone v = (ValueTimestampTimeZone) value;
-            long timeNanos = v.getTimeNanos();
-            Timestamp ts = new Timestamp(DateTimeUtils.absoluteDayFromDateValue(v.getDateValue()) * MILLIS_PER_DAY
-                    + timeNanos / 1_000_000 - v.getTimeZoneOffsetSeconds() * 1_000);
-            ts.setNanos((int) (timeNanos % NANOS_PER_SECOND));
-            return ts;
-        }
+            case Value.TIMESTAMP: {
+                ValueTimestamp v = (ValueTimestamp) value;
+                long timeNanos = v.getTimeNanos();
+                Timestamp ts = new Timestamp(getMillis(provider, timeZone, v.getDateValue(), timeNanos));
+                ts.setNanos((int) (timeNanos % NANOS_PER_SECOND));
+                return ts;
+            }
+            case Value.TIMESTAMP_TZ: {
+                ValueTimestampTimeZone v = (ValueTimestampTimeZone) value;
+                long timeNanos = v.getTimeNanos();
+                Timestamp ts = new Timestamp(DateTimeUtils.absoluteDayFromDateValue(v.getDateValue()) * MILLIS_PER_DAY
+                + timeNanos / 1_000_000 - v.getTimeZoneOffsetSeconds() * 1_000);
+                ts.setNanos((int) (timeNanos % NANOS_PER_SECOND));
+                return ts;
+            }
         }
     }
 
@@ -229,8 +229,8 @@ public final class LegacyDateTimeUtils {
      */
     public static long getMillis(CastDataProvider provider, TimeZone tz, long dateValue, long timeNanos) {
         return (tz == null ? provider != null ? provider.currentTimeZone() : DateTimeUtils.getTimeZone()
-                : TimeZoneProvider.ofId(tz.getID())).getEpochSecondsFromLocal(dateValue, timeNanos) * 1_000
-                + timeNanos / 1_000_000 % 1_000;
+        : TimeZoneProvider.ofId(tz.getID())).getEpochSecondsFromLocal(dateValue, timeNanos) * 1_000
+        + timeNanos / 1_000_000 % 1_000;
     }
 
     /**
@@ -247,7 +247,7 @@ public final class LegacyDateTimeUtils {
             seconds--;
         }
         return (provider != null ? provider.currentTimeZone() : DateTimeUtils.getTimeZone())
-                .getTimeZoneOffsetUTC(seconds) * 1_000;
+        .getTimeZoneOffsetUTC(seconds) * 1_000;
     }
 
     /**
@@ -320,7 +320,7 @@ public final class LegacyDateTimeUtils {
             return TypeInfo.TYPE_TIME;
         } else if (java.util.Date.class.isAssignableFrom(clazz) || Calendar.class.isAssignableFrom(clazz)) {
             return TypeInfo.TYPE_TIMESTAMP;
-        } else{
+        } else {
             return null;
         }
     }

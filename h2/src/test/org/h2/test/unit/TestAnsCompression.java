@@ -54,7 +54,7 @@ public class TestAnsCompression extends TestBase {
         o.flush();
         int lenHuff = out.toByteArray().length;
         BinaryArithmeticStream.Huffman aHuff = new BinaryArithmeticStream.Huffman(
-                freq);
+        freq);
         out = new ByteArrayOutputStream();
         BinaryArithmeticStream.Out o2 = new BinaryArithmeticStream.Out(out);
         for (byte x : data) {
@@ -80,7 +80,7 @@ public class TestAnsCompression extends TestBase {
                 AnsCompression.scaleFrequencies(freq, total);
             }
         }
-        int[] freq = new int[]{0, 1, 1, 1000};
+        int[] freq = new int[] { 0, 1, 1, 1000 };
         AnsCompression.scaleFrequencies(freq, 100);
         assertEquals("[0, 1, 1, 98]", Arrays.toString(freq));
     }

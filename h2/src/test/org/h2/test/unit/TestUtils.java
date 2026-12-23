@@ -59,7 +59,7 @@ public class TestUtils extends TestBase {
             assertEquals(0, IOUtils.readFully(in, buffer, -2));
             assertEquals(0, IOUtils.readFully(in, buffer, -1));
             assertEquals(0, IOUtils.readFully(in, buffer, 0));
-            for (int j = 1, off = 0;; j += 1) {
+            for (int j = 1, off = 0; ; j += 1) {
                 int read = Math.max(0, Math.min(i - off, j));
                 int l = IOUtils.readFully(in, buffer, j);
                 assertEquals(read, l);
@@ -77,7 +77,7 @@ public class TestUtils extends TestBase {
             assertEquals(0, IOUtils.readFully(in, buffer, -2));
             assertEquals(0, IOUtils.readFully(in, buffer, -1));
             assertEquals(0, IOUtils.readFully(in, buffer, 0));
-            for (int j = 1, off = 0;; j += 1) {
+            for (int j = 1, off = 0; ; j += 1) {
                 int read = Math.max(0, Math.min(i - off, j));
                 int l = IOUtils.readFully(in, buffer, j);
                 assertEquals(read, l);
@@ -121,7 +121,7 @@ public class TestUtils extends TestBase {
             for (int i = offset, end = offset + limit; i < end; i++) {
                 if (!arr[i].equals(arr2[i])) {
                     fail(offset + " " + end + "\n" + Arrays.toString(arr) +
-                            "\n" + Arrays.toString(arr2));
+                    "\n" + Arrays.toString(arr2));
                 }
             }
         }
@@ -149,7 +149,7 @@ public class TestUtils extends TestBase {
         // Static method call
         long currentTimeNanos1 = System.nanoTime();
         long currentTimeNanos2 = (Long) Utils.callStaticMethod(
-                "java.lang.System.nanoTime");
+        "java.lang.System.nanoTime");
         assertTrue(currentTimeNanos1 <= currentTimeNanos2);
         // New Instance
         Object instance = Utils.newInstance("java.lang.StringBuilder");
@@ -164,7 +164,7 @@ public class TestUtils extends TestBase {
         // Instance fields
         Utils.callStaticMethod("java.lang.String.valueOf", "a");
         Utils.callStaticMethod("java.awt.AWTKeyStroke.getAWTKeyStroke",
-                'x', InputEvent.SHIFT_DOWN_MASK);
+        'x', InputEvent.SHIFT_DOWN_MASK);
     }
 
     private void testParseBooleanCheckFalse(String value) {

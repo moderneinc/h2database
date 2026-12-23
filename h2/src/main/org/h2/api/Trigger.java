@@ -52,7 +52,7 @@ public interface Trigger {
      * @throws SQLException on SQL exception
      */
     default void init(Connection conn, String schemaName, String triggerName,
-            String tableName, boolean before, int type) throws SQLException {
+    String tableName, boolean before, int type) throws SQLException {
         // Does nothing by default
     }
 
@@ -79,7 +79,7 @@ public interface Trigger {
      * @throws SQLException if the operation must be undone
      */
     void fire(Connection conn, Object[] oldRow, Object[] newRow)
-            throws SQLException;
+    throws SQLException;
 
     /**
      * This method is called when the database is closed.

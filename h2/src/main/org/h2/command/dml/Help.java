@@ -41,10 +41,10 @@ public class Help extends Prepared {
         this.conditions = conditions;
         Database db = getDatabase();
         expressions = new Expression[] { //
-                new ExpressionColumn(db, new Column("SECTION", TypeInfo.TYPE_VARCHAR)), //
-                new ExpressionColumn(db, new Column("TOPIC", TypeInfo.TYPE_VARCHAR)), //
-                new ExpressionColumn(db, new Column("SYNTAX", TypeInfo.TYPE_VARCHAR)), //
-                new ExpressionColumn(db, new Column("TEXT", TypeInfo.TYPE_VARCHAR)), //
+        new ExpressionColumn(db, new Column("SECTION", TypeInfo.TYPE_VARCHAR)), //
+        new ExpressionColumn(db, new Column("TOPIC", TypeInfo.TYPE_VARCHAR)), //
+        new ExpressionColumn(db, new Column("SYNTAX", TypeInfo.TYPE_VARCHAR)), //
+        new ExpressionColumn(db, new Column("TEXT", TypeInfo.TYPE_VARCHAR)) , //
         };
     }
 
@@ -68,14 +68,14 @@ public class Help extends Prepared {
                     }
                 }
                 result.addRow(
-                        // SECTION
-                        ValueVarchar.get(rs.getString(1).trim(), session),
-                        // TOPIC
-                        ValueVarchar.get(topic, session),
-                        // SYNTAX
-                        ValueVarchar.get(stripAnnotationsFromSyntax(rs.getString(3)), session),
-                        // TEXT
-                        ValueVarchar.get(processHelpText(rs.getString(4)), session));
+                // SECTION
+                ValueVarchar.get(rs.getString(1).trim(), session),
+                // TOPIC
+                ValueVarchar.get(topic, session),
+                // SYNTAX
+                ValueVarchar.get(stripAnnotationsFromSyntax(rs.getString(3)), session),
+                // TEXT
+                ValueVarchar.get(processHelpText(rs.getString(4)), session));
             }
         } catch (Exception e) {
             throw DbException.convert(e);
@@ -93,7 +93,7 @@ public class Help extends Prepared {
         // SYNTAX column - Strip out the special annotations we use to
         // help build the railroad/BNF diagrams.
         return s.replaceAll("@c@ ", "").replaceAll("@h2@ ", "")
-                .replaceAll("@c@", "").replaceAll("@h2@", "").trim();
+        .replaceAll("@c@", "").replaceAll("@h2@", "").trim();
     }
 
     /**
@@ -129,7 +129,7 @@ public class Help extends Prepared {
      */
     public static ResultSet getTable() throws IOException {
         Reader reader = new InputStreamReader(new ByteArrayInputStream(Utils.getResource("/org/h2/res/help.csv")),
-                StandardCharsets.UTF_8);
+        StandardCharsets.UTF_8);
         Csv csv = new Csv();
         csv.setLineCommentCharacter('#');
         return csv.read(reader, null);

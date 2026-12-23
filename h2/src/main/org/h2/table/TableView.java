@@ -36,7 +36,7 @@ public final class TableView extends QueryExpressionTable {
     private DbException createException;
 
     public TableView(Schema schema, int id, String name, String querySQL, Column[] columnTemplates,
-            SessionLocal session) {
+    SessionLocal session) {
         super(schema, id, name);
         init(querySQL, columnTemplates, session);
     }
@@ -55,7 +55,7 @@ public final class TableView extends QueryExpressionTable {
      * @param session the session
      * @param force if errors should be ignored
      */
-    public void replace(String querySQL,  Column[] newColumnTemplates, SessionLocal session, boolean force) {
+    public void replace(String querySQL, Column[] newColumnTemplates, SessionLocal session, boolean force) {
         String oldQuerySQL = this.querySQL;
         Column[] oldColumnTemplates = this.columnTemplates;
         init(querySQL, newColumnTemplates, session);
@@ -254,8 +254,8 @@ public final class TableView extends QueryExpressionTable {
 
     @Override
     public Index getScanIndex(SessionLocal session, int[] masks,
-            TableFilter[] filters, int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    TableFilter[] filters, int filter, SortOrder sortOrder,
+    AllColumnsForPlan allColumnsSet) {
         if (createException != null) {
             String msg = createException.getMessage();
             throw DbException.get(ErrorCode.VIEW_IS_INVALID_2, createException, getTraceSQL(), msg);

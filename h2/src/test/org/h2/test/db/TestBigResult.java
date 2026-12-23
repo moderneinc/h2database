@@ -65,10 +65,10 @@ public class TestBigResult extends TestDb {
         stat.execute("SET MAX_MEMORY_ROWS " + (len / 10));
         stat.execute("CREATE TABLE RECOVERY(TRANSACTION_ID INT, SQL_STMT VARCHAR)");
         stat.execute("INSERT INTO RECOVERY " + "SELECT X, CASE MOD(X, 2) WHEN 0 THEN 'commit' ELSE 'begin' END "
-                + "FROM SYSTEM_RANGE(1, " + len + ")");
+        + "FROM SYSTEM_RANGE(1, " + len + ")");
         ResultSet rs = stat.executeQuery("SELECT * FROM RECOVERY " + "WHERE SQL_STMT LIKE 'begin%' AND "
-                + "TRANSACTION_ID NOT IN(SELECT TRANSACTION_ID FROM RECOVERY "
-                + "WHERE SQL_STMT='commit' OR SQL_STMT='rollback')");
+        + "TRANSACTION_ID NOT IN(SELECT TRANSACTION_ID FROM RECOVERY "
+        + "WHERE SQL_STMT='commit' OR SQL_STMT='rollback')");
         int count = 0, last = 1;
         while (rs.next()) {
             assertEquals(last, rs.getInt(1));
@@ -216,7 +216,7 @@ public class TestBigResult extends TestDb {
     }
 
     private void testSortingAndDistinct2DistinctOnly(Statement stat, String sql, int maxRows, int partCount)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs;
         stat.execute("SET MAX_MEMORY_ROWS " + maxRows);
         rs = stat.executeQuery(sql);
@@ -243,7 +243,7 @@ public class TestBigResult extends TestDb {
     }
 
     private void testSortingAndDistinct3DistinctOnly(Statement stat, String sql, int maxRows, int partCount)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs;
         stat.execute("SET MAX_MEMORY_ROWS " + maxRows);
         rs = stat.executeQuery(sql);
@@ -270,7 +270,7 @@ public class TestBigResult extends TestDb {
     }
 
     private void testSortingAndDistinct4DistinctOnly(Statement stat, String sql, int maxRows, int count)
-            throws SQLException {
+    throws SQLException {
         stat.execute("SET MAX_MEMORY_ROWS " + maxRows);
         ResultSet rs = stat.executeQuery(sql);
         BitSet set = new BitSet();
@@ -288,7 +288,7 @@ public class TestBigResult extends TestDb {
     }
 
     private void testSortingAndDistinct4SortingOnly(Statement stat, String sql, int maxRows, int count)
-            throws SQLException {
+    throws SQLException {
         stat.execute("SET MAX_MEMORY_ROWS " + maxRows);
         ResultSet rs = stat.executeQuery(sql);
         for (int i = 0; i < count; i++) {
@@ -430,7 +430,7 @@ public class TestBigResult extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(" + "ID INT PRIMARY KEY, " + "Name VARCHAR(255), " + "FirstName VARCHAR(255), "
-                + "Points INT," + "LicenseID INT)");
+        + "Points INT," + "LicenseID INT)");
         int len = getSize(10, 5000);
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST VALUES(?, ?, ?, ?, ?)");
         for (int i = 0; i < len; i++) {

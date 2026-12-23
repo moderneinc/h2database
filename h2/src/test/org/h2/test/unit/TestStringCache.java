@@ -23,7 +23,7 @@ public class TestStringCache extends TestBase {
     volatile boolean stop;
     private final Random random = new Random(1);
     private final String[] some = { null, "", "ABC",
-            "this is a medium sized string", "1", "2" };
+    "this is a medium sized string", "1", "2" };
     private boolean useIntern;
 
     /**
@@ -106,7 +106,7 @@ public class TestStringCache extends TestBase {
             testSingleThread(100000);
             time = System.nanoTime() - time;
             System.out.println(TimeUnit.NANOSECONDS.toMillis(time) +
-                    " ms (useIntern=" + useIntern + ")");
+            " ms (useIntern=" + useIntern + ")");
         }
 
     }
@@ -120,7 +120,7 @@ public class TestStringCache extends TestBase {
             return s;
         }
         int len = random.nextBoolean() ? random.nextInt(1000)
-                : random.nextInt(10);
+        : random.nextInt(10);
         StringBuilder buff = new StringBuilder(len);
         for (int i = 0; i < len; i++) {
             buff.append(random.nextInt(0xfff));

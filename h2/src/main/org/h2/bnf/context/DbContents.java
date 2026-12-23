@@ -142,7 +142,7 @@ public class DbContents {
      * @throws SQLException on failure
      */
     public synchronized void readContents(String url, Connection conn)
-            throws SQLException {
+    throws SQLException {
         isH2 = url.startsWith("jdbc:h2:");
         isDB2 = url.startsWith("jdbc:db2:");
         isSQLite = url.startsWith("jdbc:sqlite:");
@@ -158,7 +158,7 @@ public class DbContents {
             Session.StaticSettings settings = ((JdbcConnection) conn).getStaticSettings();
             databaseToUpper = settings.databaseToUpper;
             databaseToLower = settings.databaseToLower;
-        }else if (isMySQL || isPostgreSQL) {
+        } else if (isMySQL || isPostgreSQL) {
             databaseToUpper = false;
             databaseToLower = true;
         } else {
@@ -172,14 +172,14 @@ public class DbContents {
         for (int i = 0; i < schemaNames.length; i++) {
             String schemaName = schemaNames[i];
             boolean isDefault = defaultSchemaName == null ||
-                    defaultSchemaName.equals(schemaName);
+            defaultSchemaName.equals(schemaName);
             DbSchema schema = new DbSchema(this, schemaName, isDefault);
             if (isDefault) {
                 defaultSchema = schema;
             }
             schemas[i] = schema;
             String[] tableTypes = { "TABLE", "SYSTEM TABLE", "VIEW",
-                    "SYSTEM VIEW", "TABLE LINK", "SYNONYM", "EXTERNAL" };
+            "SYSTEM VIEW", "TABLE LINK", "SYNONYM", "EXTERNAL" };
             schema.readTables(meta, tableTypes);
             if (!isPostgreSQL && !isDB2) {
                 schema.readProcedures(meta);
@@ -194,8 +194,8 @@ public class DbContents {
                     break;
                 }
                 if (defaultSchema == null ||
-                        best == null ||
-                        schema.name.length() < best.length()) {
+                best == null ||
+                schema.name.length() < best.length()) {
                     best = schema.name;
                     defaultSchema = schema;
                 }
@@ -216,21 +216,21 @@ public class DbContents {
             String[] ignoreNames = null;
             if (isOracle) {
                 ignoreNames = new String[] { "CTXSYS", "DIP", "DBSNMP",
-                        "DMSYS", "EXFSYS", "FLOWS_020100", "FLOWS_FILES",
-                        "MDDATA", "MDSYS", "MGMT_VIEW", "OLAPSYS", "ORDSYS",
-                        "ORDPLUGINS", "OUTLN", "SI_INFORMTN_SCHEMA", "SYS",
-                        "SYSMAN", "SYSTEM", "TSMSYS", "WMSYS", "XDB" };
+                "DMSYS", "EXFSYS", "FLOWS_020100", "FLOWS_FILES",
+                "MDDATA", "MDSYS", "MGMT_VIEW", "OLAPSYS", "ORDSYS",
+                "ORDPLUGINS", "OUTLN", "SI_INFORMTN_SCHEMA", "SYS",
+                "SYSMAN", "SYSTEM", "TSMSYS", "WMSYS", "XDB" };
             } else if (isMSSQLServer) {
                 ignoreNames = new String[] { "sys", "db_accessadmin",
-                        "db_backupoperator", "db_datareader", "db_datawriter",
-                        "db_ddladmin", "db_denydatareader",
-                        "db_denydatawriter", "db_owner", "db_securityadmin" };
+                "db_backupoperator", "db_datareader", "db_datawriter",
+                "db_ddladmin", "db_denydatareader",
+                "db_denydatawriter", "db_owner", "db_securityadmin" };
             } else if (isDB2) {
                 ignoreNames = new String[] { "NULLID", "SYSFUN",
-                        "SYSIBMINTERNAL", "SYSIBMTS", "SYSPROC", "SYSPUBLIC",
-                        // not empty, but not sure what they contain
-                        "SYSCAT",  "SYSIBM", "SYSIBMADM",
-                        "SYSSTAT", "SYSTOOLS",
+                "SYSIBMINTERNAL", "SYSIBMTS", "SYSPROC", "SYSPUBLIC",
+                // not empty, but not sure what they contain
+                "SYSCAT", "SYSIBM", "SYSIBMADM",
+                "SYSSTAT", "SYSTOOLS" ,
                 };
 
             }

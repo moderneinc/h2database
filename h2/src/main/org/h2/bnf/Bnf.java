@@ -67,7 +67,7 @@ public class Bnf {
      */
     public void addAlias(String name, String replacement) {
         RuleHead head = ruleMap.get(replacement);
-        ruleMap.put(name,  head);
+        ruleMap.put(name, head);
     }
 
     private void addFixedRule(String name, int fixedType) {
@@ -212,7 +212,7 @@ public class Bnf {
     private Rule parseList() {
         Rule r = parseToken();
         if (firstChar != '|' && firstChar != ']' && firstChar != '}'
-                && firstChar != 0) {
+        && firstChar != 0) {
             r = new RuleList(r, parseList(), false);
         }
         lastRepeat = r;
@@ -244,7 +244,7 @@ public class Bnf {
     private Rule parseToken() {
         Rule r;
         if ((firstChar >= 'A' && firstChar <= 'Z')
-                || (firstChar >= 'a' && firstChar <= 'z')) {
+        || (firstChar >= 'a' && firstChar <= 'z')) {
             // r = new RuleElement(currentToken+ " syntax:" + syntax);
             r = new RuleElement(currentToken, currentTopic);
         } else if (firstChar == '[') {

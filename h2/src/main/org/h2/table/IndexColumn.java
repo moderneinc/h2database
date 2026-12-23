@@ -67,12 +67,12 @@ public class IndexColumn {
      * @return the specified string builder
      */
     public static StringBuilder writeColumns(StringBuilder builder, IndexColumn[] columns, int startOffset,
-            int endOffset, int sqlFlags) {
+    int endOffset, int sqlFlags) {
         for (int i = startOffset; i < endOffset; i++) {
             if (i > startOffset) {
                 builder.append(", ");
             }
-            columns[i].getSQL(builder,  sqlFlags);
+            columns[i].getSQL(builder, sqlFlags);
         }
         return builder;
     }
@@ -93,7 +93,7 @@ public class IndexColumn {
      * @return the specified string builder
      */
     public static StringBuilder writeColumns(StringBuilder builder, IndexColumn[] columns, String separator,
-            String suffix, int sqlFlags) {
+    String suffix, int sqlFlags) {
         for (int i = 0, l = columns.length; i < l; i++) {
             if (i > 0) {
                 builder.append(separator);

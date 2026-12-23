@@ -169,7 +169,7 @@ public abstract class Table extends SchemaObject {
      * @return the index
      */
     public abstract Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-            int uniqueColumnCount, IndexType indexType, boolean create, String indexComment);
+    int uniqueColumnCount, IndexType indexType, boolean create, String indexComment);
 
     /**
      * Get the given row.
@@ -295,8 +295,8 @@ public abstract class Table extends SchemaObject {
      */
     @SuppressWarnings("unused")
     public Index getScanIndex(SessionLocal session, int[] masks,
-            TableFilter[] filters, int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    TableFilter[] filters, int filter, SortOrder sortOrder,
+    AllColumnsForPlan allColumnsSet) {
         return getScanIndex(session);
     }
 
@@ -426,7 +426,7 @@ public abstract class Table extends SchemaObject {
             dependencies.addAll(sequences);
         }
         ExpressionVisitor visitor = ExpressionVisitor.getDependenciesVisitor(
-                dependencies);
+        dependencies);
         for (Column col : columns) {
             col.isEverything(visitor);
         }
@@ -488,7 +488,7 @@ public abstract class Table extends SchemaObject {
             }
         }
         rowFactory = database.getRowFactory().createRowFactory(database, database.getCompareMode(), database, columns,
-                null, false);
+        null, false);
     }
 
     /**
@@ -504,7 +504,7 @@ public abstract class Table extends SchemaObject {
             }
             if (c.getName().equals(newName)) {
                 throw DbException.get(
-                        ErrorCode.DUPLICATE_COLUMN_NAME_1, newName);
+                ErrorCode.DUPLICATE_COLUMN_NAME_1, newName);
             }
         }
         columnMap.remove(column.getName());
@@ -546,7 +546,7 @@ public abstract class Table extends SchemaObject {
                 removeRow(session, o);
             } catch (DbException e) {
                 if (e.getErrorCode() == ErrorCode.CONCURRENT_UPDATE_1
-                        || e.getErrorCode() == ErrorCode.ROW_NOT_FOUND_WHEN_DELETING_1) {
+                || e.getErrorCode() == ErrorCode.ROW_NOT_FOUND_WHEN_DELETING_1) {
                     session.rollbackTo(rollback);
                 }
                 throw e;
@@ -626,7 +626,7 @@ public abstract class Table extends SchemaObject {
      *             constraints or indexes
      */
     public void dropMultipleColumnsConstraintsAndIndexes(SessionLocal session,
-            ArrayList<Column> columnsToDrop) {
+    ArrayList<Column> columnsToDrop) {
         HashSet<Constraint> constraintsToDrop = new HashSet<>();
         if (constraints != null) {
             for (Column col : columnsToDrop) {
@@ -851,15 +851,15 @@ public abstract class Table extends SchemaObject {
      * @return the plan item
      */
     public PlanItem getBestPlanItem(SessionLocal session, int[] masks,
-            TableFilter[] filters, int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    TableFilter[] filters, int filter, SortOrder sortOrder,
+    AllColumnsForPlan allColumnsSet) {
         PlanItem item = new PlanItem();
         item.setIndex(getScanIndex(session));
         item.cost = item.getIndex().getCost(session, null, filters, filter, null, allColumnsSet);
         Trace t = session.getTrace();
         if (t.isDebugEnabled()) {
             t.debug("Table      :     potential plan item cost {0} index {1}",
-                    item.cost, item.getIndex().getPlanSQL());
+            item.cost, item.getIndex().getPlanSQL());
         }
         ArrayList<Index> indexes = getIndexes();
         IndexHints indexHints = getIndexHints(filters, filter);
@@ -873,10 +873,10 @@ public abstract class Table extends SchemaObject {
                 }
 
                 double cost = index.getCost(session, masks, filters, filter,
-                        sortOrder, allColumnsSet);
+                sortOrder, allColumnsSet);
                 if (t.isDebugEnabled()) {
                     t.debug("Table      :     potential plan item cost {0} index {1}",
-                            cost, index.getPlanSQL());
+                    cost, index.getPlanSQL());
                 }
                 if (cost < item.cost) {
                     item.cost = cost;
@@ -918,7 +918,7 @@ public abstract class Table extends SchemaObject {
             return index;
         }
         throw DbException.get(ErrorCode.INDEX_NOT_FOUND_1,
-                Constants.PREFIX_PRIMARY_KEY);
+        Constants.PREFIX_PRIMARY_KEY);
     }
 
     /**
@@ -950,12 +950,12 @@ public abstract class Table extends SchemaObject {
                     }
                 } else if (value != null && column.isGeneratedAlways()) {
                     throw DbException.get(ErrorCode.GENERATED_COLUMN_CANNOT_BE_ASSIGNED_1,
-                            column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
+                    column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
                 }
             } else if (column.isGeneratedAlways()) {
                 if (value != null) {
                     throw DbException.get(ErrorCode.GENERATED_COLUMN_CANNOT_BE_ASSIGNED_1,
-                            column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
+                    column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
                 }
                 generated++;
                 continue;
@@ -995,7 +995,7 @@ public abstract class Table extends SchemaObject {
                 if (value != null) {
                     if (!fromTrigger) {
                         throw DbException.get(ErrorCode.GENERATED_COLUMN_CANNOT_BE_ASSIGNED_1,
-                                column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
+                        column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
                     }
                     row.setValue(i, null);
                 }
@@ -1202,7 +1202,7 @@ public abstract class Table extends SchemaObject {
      */
     public boolean fireRow() {
         return (constraints != null && !constraints.isEmpty()) ||
-                (triggers != null && !triggers.isEmpty());
+        (triggers != null && !triggers.isEmpty());
     }
 
     /**
@@ -1220,7 +1220,7 @@ public abstract class Table extends SchemaObject {
     }
 
     private void fireConstraints(SessionLocal session, Row oldRow, Row newRow,
-            boolean before) {
+    boolean before) {
         if (constraints != null) {
             for (Constraint constraint : constraints) {
                 if (constraint.isBefore() == before) {
@@ -1239,7 +1239,7 @@ public abstract class Table extends SchemaObject {
      *  @param rollback when the operation occurred within a rollback
      */
     public void fireAfterRow(SessionLocal session, Row oldRow, Row newRow,
-            boolean rollback) {
+    boolean rollback) {
         fireRow(session, oldRow, newRow, false, rollback);
         if (!rollback) {
             fireConstraints(session, oldRow, newRow, false);
@@ -1247,7 +1247,7 @@ public abstract class Table extends SchemaObject {
     }
 
     private boolean fireRow(SessionLocal session, Row oldRow, Row newRow,
-            boolean beforeAction, boolean rollback) {
+    boolean beforeAction, boolean rollback) {
         if (triggers != null) {
             for (TriggerObject trigger : triggers) {
                 boolean done = trigger.fireRow(session, this, oldRow, newRow, beforeAction, rollback);
@@ -1312,7 +1312,7 @@ public abstract class Table extends SchemaObject {
      * @return the index or null
      */
     public Index getIndexForColumn(Column column,
-            boolean needGetFirstOrLast, boolean needFindNext) {
+    boolean needGetFirstOrLast, boolean needFindNext) {
         ArrayList<Index> indexes = getIndexes();
         Index result = null;
         if (indexes != null) {
@@ -1328,7 +1328,7 @@ public abstract class Table extends SchemaObject {
                 // column to work consistently with execution plan from
                 // Optimizer
                 if (index.isFirstColumn(column) && (result == null ||
-                        result.getColumns().length > index.getColumns().length)) {
+                result.getColumns().length > index.getColumns().length)) {
                     result = index;
                 }
             }
@@ -1406,7 +1406,7 @@ public abstract class Table extends SchemaObject {
      */
     @SuppressWarnings("unused")
     public ArrayList<SessionLocal> checkDeadlock(SessionLocal session, SessionLocal clash,
-            Set<SessionLocal> visited) {
+    Set<SessionLocal> visited) {
         return null;
     }
 

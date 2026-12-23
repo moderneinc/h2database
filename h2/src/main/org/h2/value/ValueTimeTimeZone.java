@@ -59,7 +59,7 @@ public final class ValueTimeTimeZone extends Value {
     public static ValueTimeTimeZone fromNanos(long nanos, int timeZoneOffsetSeconds) {
         if (nanos < 0L || nanos >= DateTimeUtils.NANOS_PER_DAY) {
             throw DbException.get(ErrorCode.INVALID_DATETIME_CONSTANT_2, "TIME WITH TIME ZONE",
-                    DateTimeUtils.appendTime(new StringBuilder(), nanos).toString());
+            DateTimeUtils.appendTime(new StringBuilder(), nanos).toString());
         }
         /*
          * Some current and historic time zones have offsets larger than 12
@@ -139,7 +139,7 @@ public final class ValueTimeTimeZone extends Value {
     public int compareTypeSafe(Value o, CompareMode mode, CastDataProvider provider) {
         ValueTimeTimeZone t = (ValueTimeTimeZone) o;
         return Long.compare(nanos - timeZoneOffsetSeconds * DateTimeUtils.NANOS_PER_SECOND,
-                t.nanos - t.timeZoneOffsetSeconds * DateTimeUtils.NANOS_PER_SECOND);
+        t.nanos - t.timeZoneOffsetSeconds * DateTimeUtils.NANOS_PER_SECOND);
     }
 
     @Override

@@ -29,9 +29,9 @@ public class MetaRecord implements Comparable<MetaRecord> {
     static final Comparator<Prepared> CONSTRAINTS_COMPARATOR = (o1, o2) -> {
         int t1 = o1.getType(), t2 = o2.getType();
         boolean u1 = t1 == CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY
-                || t1 == CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE;
+        || t1 == CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE;
         boolean u2 = t2 == CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY
-                || t2 == CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE;
+        || t2 == CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE;
         if (u1 == u2) {
             return o1.getPersistedObjectId() - o2.getPersistedObjectId();
         }
@@ -163,40 +163,40 @@ public class MetaRecord implements Comparable<MetaRecord> {
      */
     private int getCreateOrder() {
         switch (objectType) {
-        case DbObject.SETTING:
-            return 0;
-        case DbObject.USER:
-            return 1;
-        case DbObject.SCHEMA:
-            return 2;
-        case DbObject.FUNCTION_ALIAS:
-            return 3;
-        case DbObject.DOMAIN:
-            return 4;
-        case DbObject.SEQUENCE:
-            return 5;
-        case DbObject.CONSTANT:
-            return 6;
-        case DbObject.TABLE_OR_VIEW:
-            return 7;
-        case DbObject.INDEX:
-            return 8;
-        case DbObject.CONSTRAINT:
-            return 9;
-        case DbObject.TRIGGER:
-            return 10;
-        case DbObject.SYNONYM:
-            return 11;
-        case DbObject.ROLE:
-            return 12;
-        case DbObject.RIGHT:
-            return 13;
-        case DbObject.AGGREGATE:
-            return 14;
-        case DbObject.COMMENT:
-            return 15;
-        default:
-            throw DbException.getInternalError("type=" + objectType);
+            case DbObject.SETTING:
+                return 0;
+            case DbObject.USER:
+                return 1;
+            case DbObject.SCHEMA:
+                return 2;
+            case DbObject.FUNCTION_ALIAS:
+                return 3;
+            case DbObject.DOMAIN:
+                return 4;
+            case DbObject.SEQUENCE:
+                return 5;
+            case DbObject.CONSTANT:
+                return 6;
+            case DbObject.TABLE_OR_VIEW:
+                return 7;
+            case DbObject.INDEX:
+                return 8;
+            case DbObject.CONSTRAINT:
+                return 9;
+            case DbObject.TRIGGER:
+                return 10;
+            case DbObject.SYNONYM:
+                return 11;
+            case DbObject.ROLE:
+                return 12;
+            case DbObject.RIGHT:
+                return 13;
+            case DbObject.AGGREGATE:
+                return 14;
+            case DbObject.COMMENT:
+                return 15;
+            default:
+                throw DbException.getInternalError("type=" + objectType);
         }
     }
 

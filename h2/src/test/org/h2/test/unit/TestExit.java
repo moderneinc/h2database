@@ -25,7 +25,7 @@ public class TestExit extends TestDb {
     private static Connection conn;
 
     private static final int OPEN_WITH_CLOSE_ON_EXIT = 1,
-            OPEN_WITHOUT_CLOSE_ON_EXIT = 2;
+    OPEN_WITHOUT_CLOSE_ON_EXIT = 2;
 
     @Override
     public boolean isEnabled() {
@@ -44,7 +44,7 @@ public class TestExit extends TestDb {
         String url = getURL(OPEN_WITH_CLOSE_ON_EXIT);
         String selfDestruct = SelfDestructor.getPropertyString(60);
         String[] procDef = { getJVM(), selfDestruct, "-cp", getClassPath(),
-                getClass().getName(), url };
+        getClass().getName(), url };
         Process proc = Runtime.getRuntime().exec(procDef);
         while (true) {
             int ch = proc.getErrorStream().read();
@@ -67,7 +67,7 @@ public class TestExit extends TestDb {
         }
         url = getURL(OPEN_WITHOUT_CLOSE_ON_EXIT);
         procDef = new String[] { getJVM(), "-cp", getClassPath(),
-                getClass().getName(), url };
+        getClass().getName(), url };
         proc = Runtime.getRuntime().exec(procDef);
         proc.waitFor();
         Thread.sleep(100);
@@ -80,19 +80,19 @@ public class TestExit extends TestDb {
     private String getURL(int action) {
         String url = "";
         switch (action) {
-        case OPEN_WITH_CLOSE_ON_EXIT:
-            url = "jdbc:h2:" + getBaseDir() +
-                    "/exit;database_event_listener='" +
-                    MyDatabaseEventListener.class.getName() +
-                    "';db_close_on_exit=true";
-            break;
-        case OPEN_WITHOUT_CLOSE_ON_EXIT:
-            url = "jdbc:h2:" + getBaseDir() +
-                    "/exit;database_event_listener='" +
-                    MyDatabaseEventListener.class.getName() +
-                    "';db_close_on_exit=false";
-            break;
-        default:
+            case OPEN_WITH_CLOSE_ON_EXIT:
+                url = "jdbc:h2:" + getBaseDir() +
+                "/exit;database_event_listener='" +
+                MyDatabaseEventListener.class.getName() +
+                "';db_close_on_exit=true";
+                break;
+            case OPEN_WITHOUT_CLOSE_ON_EXIT:
+                url = "jdbc:h2:" + getBaseDir() +
+                "/exit;database_event_listener='" +
+                MyDatabaseEventListener.class.getName() +
+                "';db_close_on_exit=false";
+                break;
+            default:
         }
         url = getURL(url, true);
         return url;

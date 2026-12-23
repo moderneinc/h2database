@@ -57,7 +57,7 @@ public final class ValueTinyint extends Value {
     private static ValueTinyint checkRange(int x) {
         if ((byte) x != x) {
             throw DbException.get(ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_1,
-                    Integer.toString(x));
+            Integer.toString(x));
         }
         return ValueTinyint.get((byte) x);
     }

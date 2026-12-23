@@ -119,7 +119,7 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
 
     @Override
     protected void getOrderedResultLoop(SessionLocal session, HashMap<Integer, Value> result,
-            ArrayList<Value[]> ordered, int rowIdColumn) {
+    ArrayList<Value[]> ordered, int rowIdColumn) {
         WindowFrame frame = over.getWindowFrame();
         /*
          * With RANGE (default) or GROUPS units and EXCLUDE GROUP or EXCLUDE NO
@@ -127,7 +127,7 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
          * of window aggregate function.
          */
         boolean grouped = frame == null
-                || frame.getUnits() != WindowFrameUnits.ROWS && frame.getExclusion().isGroupOrNoOthers();
+        || frame.getUnits() != WindowFrameUnits.ROWS && frame.getExclusion().isGroupOrNoOthers();
         if (frame == null) {
             aggregateFastPartition(session, result, ordered, rowIdColumn, grouped);
             return;
@@ -141,7 +141,7 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
         } else if (frame.getExclusion() == WindowFrameExclusion.EXCLUDE_NO_OTHERS) {
             WindowFrameBound following = frame.getFollowing();
             boolean unboundedFollowing = following != null
-                    && following.getType() == WindowFrameBoundType.UNBOUNDED_FOLLOWING;
+            && following.getType() == WindowFrameBoundType.UNBOUNDED_FOLLOWING;
             if (frame.getStarting().getType() == WindowFrameBoundType.UNBOUNDED_PRECEDING) {
                 if (unboundedFollowing) {
                     aggregateWholePartition(session, result, ordered, rowIdColumn);
@@ -157,10 +157,10 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
         }
         // All other types of frames (slow)
         int size = ordered.size();
-        for (int i = 0; i < size;) {
+        for (int i = 0; i < size; ) {
             Object aggregateData = createAggregateData();
             for (Iterator<Value[]> iter = WindowFrame.iterator(over, session, ordered, getOverOrderBySort(), i,
-                    false); iter.hasNext();) {
+            false); iter.hasNext(); ) {
                 updateFromExpressions(session, aggregateData, iter.next());
             }
             Value r = getAggregatedValue(session, aggregateData);
@@ -194,12 +194,12 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
     }
 
     private void aggregateFastPartition(SessionLocal session, HashMap<Integer, Value> result,
-            ArrayList<Value[]> ordered, int rowIdColumn, boolean grouped) {
+    ArrayList<Value[]> ordered, int rowIdColumn, boolean grouped) {
         Object aggregateData = createAggregateData();
         int size = ordered.size();
         int lastIncludedRow = -1;
         Value r = null;
-        for (int i = 0; i < size;) {
+        for (int i = 0; i < size; ) {
             int newLast = WindowFrame.getEndIndex(over, session, ordered, getOverOrderBySort(), i);
             assert newLast >= lastIncludedRow;
             if (newLast > lastIncludedRow) {
@@ -216,11 +216,11 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
     }
 
     private void aggregateFastPartitionInReverse(SessionLocal session, HashMap<Integer, Value> result,
-            ArrayList<Value[]> ordered, int rowIdColumn, boolean grouped) {
+    ArrayList<Value[]> ordered, int rowIdColumn, boolean grouped) {
         Object aggregateData = createAggregateData();
         int firstIncludedRow = ordered.size();
         Value r = null;
-        for (int i = firstIncludedRow - 1; i >= 0;) {
+        for (int i = firstIncludedRow - 1; i >= 0; ) {
             int newLast = over.getWindowFrame().getStartIndex(session, ordered, getOverOrderBySort(), i);
             assert newLast <= firstIncludedRow;
             if (newLast < firstIncludedRow) {
@@ -236,22 +236,22 @@ public abstract class AbstractAggregate extends DataAnalysisOperation {
             do {
                 result.put(currentRowInGroup[rowIdColumn].getInt(), r);
             } while (--i >= 0 && grouped
-                    && overOrderBySort.compare(lastRowInGroup, currentRowInGroup = ordered.get(i)) == 0);
+            && overOrderBySort.compare(lastRowInGroup, currentRowInGroup = ordered.get(i)) == 0);
         }
     }
 
     private int processGroup(HashMap<Integer, Value> result, Value r, ArrayList<Value[]> ordered,
-            int rowIdColumn, int i, int size, boolean grouped) {
+    int rowIdColumn, int i, int size, boolean grouped) {
         Value[] firstRowInGroup = ordered.get(i), currentRowInGroup = firstRowInGroup;
         do {
             result.put(currentRowInGroup[rowIdColumn].getInt(), r);
         } while (++i < size && grouped
-                && overOrderBySort.compare(firstRowInGroup, currentRowInGroup = ordered.get(i)) == 0);
+        && overOrderBySort.compare(firstRowInGroup, currentRowInGroup = ordered.get(i)) == 0);
         return i;
     }
 
     private void aggregateWholePartition(SessionLocal session, HashMap<Integer, Value> result,
-            ArrayList<Value[]> ordered, int rowIdColumn) {
+    ArrayList<Value[]> ordered, int rowIdColumn) {
         // Aggregate values from the whole partition
         Object aggregateData = createAggregateData();
         for (Value[] row : ordered) {

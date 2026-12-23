@@ -27,7 +27,7 @@ public final class JdbcResultSetMetaData extends TraceObject implements ResultSe
     private final int columnCount;
 
     JdbcResultSetMetaData(JdbcResultSet rs, JdbcPreparedStatement prep,
-            ResultInterface result, String catalog, Trace trace, int id) {
+    ResultInterface result, String catalog, Trace trace, int id) {
         setTrace(trace, TraceObject.RESULT_SET_META_DATA, id);
         this.catalog = catalog;
         this.rs = rs;

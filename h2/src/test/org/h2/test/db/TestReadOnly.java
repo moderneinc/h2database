@@ -65,11 +65,11 @@ public class TestReadOnly extends TestDb {
         Connection conn = getConnection("readonlyInZip");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT) AS " +
-                "SELECT X FROM SYSTEM_RANGE(1, 20)");
+        "SELECT X FROM SYSTEM_RANGE(1, 20)");
         conn.close();
         Backup.execute(dir + "/readonly.zip", dir, "readonlyInZip", true);
         conn = getConnection(
-                "jdbc:h2:zip:"+dir+"/readonly.zip!/readonlyInZip", getUser(), getPassword());
+        "jdbc:h2:zip:" + dir + "/readonly.zip!/readonlyInZip", getUser(), getPassword());
         conn.createStatement().execute("select * from test where id=1");
         conn.close();
         Server server = null;
@@ -78,14 +78,14 @@ public class TestReadOnly extends TestDb {
             server.start();
             int port = server.getPort();
             conn = getConnection(
-                    "jdbc:h2:tcp://localhost:" + port + "/zip:readonly.zip!/readonlyInZip",
-                        getUser(), getPassword());
+            "jdbc:h2:tcp://localhost:" + port + "/zip:readonly.zip!/readonlyInZip",
+            getUser(), getPassword());
             conn.createStatement().execute("select * from test where id=1");
             conn.close();
             FilePathZip2.register();
             conn = getConnection(
-                    "jdbc:h2:tcp://localhost:" + port + "/zip2:readonly.zip!/readonlyInZip",
-                        getUser(), getPassword());
+            "jdbc:h2:tcp://localhost:" + port + "/zip2:readonly.zip!/readonlyInZip",
+            getUser(), getPassword());
             conn.createStatement().execute("select * from test where id=1");
             conn.close();
         } finally {
@@ -99,11 +99,11 @@ public class TestReadOnly extends TestDb {
         Connection conn = getConnection("readonlyTemp");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT) AS " +
-                "SELECT X FROM SYSTEM_RANGE(1, 20)");
+        "SELECT X FROM SYSTEM_RANGE(1, 20)");
         conn.close();
         conn = getConnection(
-                "readonlyTemp;ACCESS_MODE_DATA=r;" +
-                "MAX_MEMORY_ROWS=10");
+        "readonlyTemp;ACCESS_MODE_DATA=r;" +
+        "MAX_MEMORY_ROWS=10");
         stat = conn.createStatement();
         stat.execute("SELECT DISTINCT ID FROM TEST");
         conn.close();
@@ -122,11 +122,11 @@ public class TestReadOnly extends TestDb {
         stat.execute("create table if not exists a(id int)");
         stat.execute("create index if not exists ai on a(id)");
         assertThrows(ErrorCode.DATABASE_IS_READ_ONLY, stat).
-                execute("CREATE TABLE TEST(ID INT)");
+        execute("CREATE TABLE TEST(ID INT)");
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat).
-                execute("SELECT * FROM TEST");
+        execute("SELECT * FROM TEST");
         stat.execute("create local temporary linked table test(" +
-                "null, 'jdbc:h2:mem:test3', 'sa', 'sa', 'INFORMATION_SCHEMA.TABLES')");
+        "null, 'jdbc:h2:mem:test3', 'sa', 'sa', 'INFORMATION_SCHEMA.TABLES')");
         ResultSet rs = stat.executeQuery("select * from test");
         assertTrue(rs.next());
         conn.close();
@@ -167,27 +167,27 @@ public class TestReadOnly extends TestDb {
         stat = conn.createStatement();
         stat.execute("SELECT * FROM TEST");
         assertThrows(ErrorCode.DATABASE_IS_READ_ONLY, stat).
-                execute("DELETE FROM TEST");
+        execute("DELETE FROM TEST");
         conn.close();
 
         if (setReadOnly) {
             conn = getConnection(
-                    "readonlyFiles;DB_CLOSE_DELAY=1");
+            "readonlyFiles;DB_CLOSE_DELAY=1");
         } else {
             conn = getConnection(
-                    "readonlyFiles;DB_CLOSE_DELAY=1;ACCESS_MODE_DATA=r");
+            "readonlyFiles;DB_CLOSE_DELAY=1;ACCESS_MODE_DATA=r");
         }
         stat = conn.createStatement();
         stat.execute("SELECT * FROM TEST");
         assertThrows(ErrorCode.DATABASE_IS_READ_ONLY, stat).
-                execute("DELETE FROM TEST");
+        execute("DELETE FROM TEST");
         stat.execute("SET DB_CLOSE_DELAY=0");
         conn.close();
     }
 
     private void setReadOnly() {
         ArrayList<String> list = FileLister.getDatabaseFiles(
-                getBaseDir(), "readonlyFiles", true);
+        getBaseDir(), "readonlyFiles", true);
         for (String fileName : list) {
             FileUtils.setReadOnly(fileName);
         }
@@ -200,7 +200,7 @@ public class TestReadOnly extends TestDb {
         stat.execute("create table test(id identity)");
         stat.execute("insert into test select x from system_range(1, 11)");
         assertThrows(ErrorCode.DATABASE_ALREADY_OPEN_1,
-                () -> getConnection("readonlyConnect;ACCESS_MODE_DATA=r;OPEN_NEW=TRUE"));
+        () -> getConnection("readonlyConnect;ACCESS_MODE_DATA=r;OPEN_NEW=TRUE"));
         conn.close();
         deleteDb("readonlyConnect");
     }

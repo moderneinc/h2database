@@ -197,8 +197,8 @@ public abstract class Chunk<C extends Chunk<C>> {
                 occupancy = BitSet.valueOf(bytes);
                 if (pageCount - pageCountLive != occupancy.cardinality()) {
                     throw DataUtils.newMVStoreException(
-                            DataUtils.ERROR_FILE_CORRUPT, "Inconsistent occupancy info {0} - {1} != {2} {3}",
-                            pageCount, pageCountLive, occupancy.cardinality(), this);
+                    DataUtils.ERROR_FILE_CORRUPT, "Inconsistent occupancy info {0} - {1} != {2} {3}",
+                    pageCount, pageCountLive, occupancy.cardinality(), this);
                 }
             }
         }
@@ -208,7 +208,7 @@ public abstract class Chunk<C extends Chunk<C>> {
         this.id = id;
         if (id < 0 || id > MAX_ID) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_FILE_CORRUPT, "Invalid chunk id {0}", id);
+            DataUtils.ERROR_FILE_CORRUPT, "Invalid chunk id {0}", id);
         }
     }
 
@@ -270,9 +270,9 @@ public abstract class Chunk<C extends Chunk<C>> {
         }
         if (maxLength != 0 && buff.position() > terminatorPosition) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_INTERNAL,
-                    "Chunk metadata too long {0} {1} {2}", terminatorPosition, buff.position(),
-                    getHeader());
+            DataUtils.ERROR_INTERNAL,
+            "Chunk metadata too long {0} {1} {2}", terminatorPosition, buff.position(),
+            getHeader());
         }
         buff.put((byte) '\n');
     }
@@ -357,7 +357,7 @@ public abstract class Chunk<C extends Chunk<C>> {
         }
         if (occupancy != null && !occupancy.isEmpty()) {
             DataUtils.appendMap(buff, ATTR_OCCUPANCY,
-                    StringUtils.convertBytesToHex(occupancy.toByteArray()));
+            StringUtils.convertBytesToHex(occupancy.toByteArray()));
         }
     }
 
@@ -416,9 +416,9 @@ public abstract class Chunk<C extends Chunk<C>> {
 
     boolean isRewritable() {
         return isSaved()
-                && isLive()
-                && pageCountLive < pageCount    // not fully occupied
-                && isEvacuatable();
+        && isLive()
+        && pageCountLive < pageCount    // not fully occupied
+        && isEvacuatable();
     }
 
     private boolean isEvacuatable() {
@@ -443,8 +443,8 @@ public abstract class Chunk<C extends Chunk<C>> {
                 filePos += offset;
                 if (filePos < 0) {
                     throw DataUtils.newMVStoreException(
-                            DataUtils.ERROR_FILE_CORRUPT,
-                            "Negative position {0}; p={1}, c={2}", filePos, pos, toString());
+                    DataUtils.ERROR_FILE_CORRUPT,
+                    "Negative position {0}; p={1}, c={2}", filePos, pos, toString());
                 }
 
                 int length = DataUtils.getPageMaxLength(pos);
@@ -458,7 +458,7 @@ public abstract class Chunk<C extends Chunk<C>> {
                 length = (int) Math.min(maxPos - filePos, length);
                 if (length < 0) {
                     throw DataUtils.newMVStoreException(DataUtils.ERROR_FILE_CORRUPT,
-                            "Illegal page length {0} reading at {1}; max pos {2} ", length, filePos, maxPos);
+                    "Illegal page length {0} reading at {1}; max pos {2} ", length, filePos, maxPos);
                 }
 
                 ByteBuffer buff = buffer;
@@ -530,7 +530,7 @@ public abstract class Chunk<C extends Chunk<C>> {
             pinCount++;
         }
         assert pageCount - pageCountLive == occupancy.cardinality()
-                : pageCount + " - " + pageCountLive + " <> " + occupancy.cardinality() + " : " + occupancy;
+        : pageCount + " - " + pageCountLive + " <> " + occupancy.cardinality() + " : " + occupancy;
     }
 
     /**
@@ -556,10 +556,10 @@ public abstract class Chunk<C extends Chunk<C>> {
         // legacy chunks do not have a table of content,
         // therefore pageNo is not valid, skip
         if (tocPos > 0) {
-            assert pageNo >= 0 && pageNo < pageCount : pageNo + " // " +  pageCount;
+            assert pageNo >= 0 && pageNo < pageCount : pageNo + " // " + pageCount;
             assert !occupancy.get(pageNo) : pageNo + " " + this + " " + occupancy;
             assert pageCount - pageCountLive == occupancy.cardinality()
-                    : pageCount + " - " + pageCountLive + " <> " + occupancy.cardinality() + " : " + occupancy;
+            : pageCount + " - " + pageCountLive + " <> " + occupancy.cardinality() + " : " + occupancy;
             occupancy.set(pageNo);
         }
 
@@ -598,10 +598,11 @@ public abstract class Chunk<C extends Chunk<C>> {
 
         @SuppressWarnings("unchecked")
         public static <C extends Chunk<C>> Comparator<C> instance() {
-            return (Comparator<C>)INSTANCE;
+            return (Comparator<C>) INSTANCE;
         }
 
-        private PositionComparator() {}
+        private PositionComparator() {
+        }
 
         @Override
         public int compare(C one, C two) {

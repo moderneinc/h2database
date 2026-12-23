@@ -54,7 +54,7 @@ public class TestListener extends TestDb implements DatabaseEventListener {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, 'Test' || SPACE(100))");
+        "INSERT INTO TEST VALUES(?, 'Test' || SPACE(100))");
         int len = getSize(100, 100000);
         for (int i = 0; i < len; i++) {
             prep.setInt(1, i);
@@ -63,7 +63,7 @@ public class TestListener extends TestDb implements DatabaseEventListener {
         crash(conn);
 
         conn = getConnection("listener;database_event_listener='" +
-                getClass().getName() + "'");
+        getClass().getName() + "'");
         conn.close();
         deleteDb("listener");
     }
@@ -80,8 +80,8 @@ public class TestListener extends TestDb implements DatabaseEventListener {
             return;
         }
         if (state == STATE_STATEMENT_START ||
-                state == STATE_STATEMENT_END ||
-                state == STATE_STATEMENT_PROGRESS) {
+        state == STATE_STATEMENT_END ||
+        state == STATE_STATEMENT_PROGRESS) {
             return;
         }
         if (name.length() > 30) {
@@ -91,18 +91,18 @@ public class TestListener extends TestDb implements DatabaseEventListener {
         lastState = state;
         String stateName;
         switch (state) {
-        case STATE_SCAN_FILE:
-            stateName = "Scan " + name;
-            break;
-        case STATE_CREATE_INDEX:
-            stateName = "Create Index " + name;
-            break;
-        case STATE_RECOVER:
-            stateName = "Recover";
-            break;
-        default:
-            TestBase.logError("unknown state: " + state, null);
-            stateName = "? " + name;
+            case STATE_SCAN_FILE:
+                stateName = "Scan " + name;
+                break;
+            case STATE_CREATE_INDEX:
+                stateName = "Create Index " + name;
+                break;
+            case STATE_RECOVER:
+                stateName = "Recover";
+                break;
+            default:
+                TestBase.logError("unknown state: " + state, null);
+                stateName = "? " + name;
         }
         try {
             Thread.sleep(1);
@@ -110,7 +110,7 @@ public class TestListener extends TestDb implements DatabaseEventListener {
             // ignore
         }
         printTime("state: " + stateName + " " +
-                (100 * current / max) + " " + TimeUnit.NANOSECONDS.toMillis(time - start));
+        (100 * current / max) + " " + TimeUnit.NANOSECONDS.toMillis(time - start));
     }
 
     @Override
@@ -120,7 +120,7 @@ public class TestListener extends TestDb implements DatabaseEventListener {
         }
 
         try (Connection conn = DriverManager.getConnection(databaseUrl,
-                getUser(), getPassword())) {
+             getUser(), getPassword())) {
             conn.createStatement().execute("DROP TABLE TEST2");
         } catch (SQLException e) {
             e.printStackTrace();
@@ -139,7 +139,7 @@ public class TestListener extends TestDb implements DatabaseEventListener {
         }
 
         try (Connection conn = DriverManager.getConnection(databaseUrl,
-                getUser(), getPassword())) {
+             getUser(), getPassword())) {
             conn.createStatement().execute("CREATE TABLE IF NOT EXISTS TEST2(ID INT)");
         } catch (SQLException e) {
             e.printStackTrace();

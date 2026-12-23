@@ -116,7 +116,7 @@ public final class StreamStore
     }
 
     private boolean put(ByteArrayOutputStream id, InputStream in, int level)
-            throws IOException {
+    throws IOException {
         if (level > 0) {
             ByteArrayOutputStream id2 = new ByteArrayOutputStream();
             while (true) {
@@ -160,7 +160,7 @@ public final class StreamStore
     }
 
     private static byte[] read(InputStream in, byte[] target)
-            throws IOException {
+    throws IOException {
         int copied = 0;
         int remaining = target.length;
         while (remaining > 0) {
@@ -179,7 +179,7 @@ public final class StreamStore
     }
 
     private ByteArrayOutputStream putIndirectId(ByteArrayOutputStream id)
-            throws IOException {
+    throws IOException {
         byte[] data = id.toByteArray();
         id = new ByteArrayOutputStream();
         // indirect: 2, total len (long), blockId (long)
@@ -237,32 +237,32 @@ public final class StreamStore
         ByteBuffer idBuffer = ByteBuffer.wrap(id);
         while (idBuffer.hasRemaining()) {
             switch (idBuffer.get()) {
-            case 0:
-                // in-place: 0, len (int), data
-                int len = DataUtils.readVarInt(idBuffer);
-                idBuffer.position(idBuffer.position() + len);
-                break;
-            case 1:
-                // block: 1, len (int), blockId (long)
-                DataUtils.readVarInt(idBuffer);
-                long k = DataUtils.readVarLong(idBuffer);
-                maxKey = Math.max(maxKey, k);
-                break;
-            case 2:
-                // indirect: 2, total len (long), blockId (long)
-                DataUtils.readVarLong(idBuffer);
-                long k2 = DataUtils.readVarLong(idBuffer);
-                maxKey = k2;
-                byte[] r = map.get(k2);
-                // recurse
-                long m = getMaxBlockKey(r);
-                if (m >= 0) {
-                    maxKey = Math.max(maxKey, m);
-                }
-                break;
-            default:
-                throw DataUtils.newIllegalArgumentException(
-                        "Unsupported id {0}", Arrays.toString(id));
+                case 0:
+                    // in-place: 0, len (int), data
+                    int len = DataUtils.readVarInt(idBuffer);
+                    idBuffer.position(idBuffer.position() + len);
+                    break;
+                case 1:
+                    // block: 1, len (int), blockId (long)
+                    DataUtils.readVarInt(idBuffer);
+                    long k = DataUtils.readVarLong(idBuffer);
+                    maxKey = Math.max(maxKey, k);
+                    break;
+                case 2:
+                    // indirect: 2, total len (long), blockId (long)
+                    DataUtils.readVarLong(idBuffer);
+                    long k2 = DataUtils.readVarLong(idBuffer);
+                    maxKey = k2;
+                    byte[] r = map.get(k2);
+                    // recurse
+                    long m = getMaxBlockKey(r);
+                    if (m >= 0) {
+                        maxKey = Math.max(maxKey, m);
+                    }
+                    break;
+                default:
+                    throw DataUtils.newIllegalArgumentException(
+                    "Unsupported id {0}", Arrays.toString(id));
             }
         }
         return maxKey;
@@ -277,28 +277,28 @@ public final class StreamStore
         ByteBuffer idBuffer = ByteBuffer.wrap(id);
         while (idBuffer.hasRemaining()) {
             switch (idBuffer.get()) {
-            case 0:
-                // in-place: 0, len (int), data
-                int len = DataUtils.readVarInt(idBuffer);
-                idBuffer.position(idBuffer.position() + len);
-                break;
-            case 1:
-                // block: 1, len (int), blockId (long)
-                DataUtils.readVarInt(idBuffer);
-                long k = DataUtils.readVarLong(idBuffer);
-                map.remove(k);
-                break;
-            case 2:
-                // indirect: 2, total len (long), blockId (long)
-                DataUtils.readVarLong(idBuffer);
-                long k2 = DataUtils.readVarLong(idBuffer);
-                // recurse
-                remove(map.get(k2));
-                map.remove(k2);
-                break;
-            default:
-                throw DataUtils.newIllegalArgumentException(
-                        "Unsupported id {0}", Arrays.toString(id));
+                case 0:
+                    // in-place: 0, len (int), data
+                    int len = DataUtils.readVarInt(idBuffer);
+                    idBuffer.position(idBuffer.position() + len);
+                    break;
+                case 1:
+                    // block: 1, len (int), blockId (long)
+                    DataUtils.readVarInt(idBuffer);
+                    long k = DataUtils.readVarLong(idBuffer);
+                    map.remove(k);
+                    break;
+                case 2:
+                    // indirect: 2, total len (long), blockId (long)
+                    DataUtils.readVarLong(idBuffer);
+                    long k2 = DataUtils.readVarLong(idBuffer);
+                    // recurse
+                    remove(map.get(k2));
+                    map.remove(k2);
+                    break;
+                default:
+                    throw DataUtils.newIllegalArgumentException(
+                    "Unsupported id {0}", Arrays.toString(id));
             }
         }
     }
@@ -317,29 +317,29 @@ public final class StreamStore
             long block;
             int len;
             switch (idBuffer.get()) {
-            case 0:
-                // in-place: 0, len (int), data
-                len = DataUtils.readVarInt(idBuffer);
-                idBuffer.position(idBuffer.position() + len);
-                buff.append("data len=").append(len);
-                length += len;
-                break;
-            case 1:
-                // block: 1, len (int), blockId (long)
-                len = DataUtils.readVarInt(idBuffer);
-                length += len;
-                block = DataUtils.readVarLong(idBuffer);
-                buff.append("block ").append(block).append(" len=").append(len);
-                break;
-            case 2:
-                // indirect: 2, total len (long), blockId (long)
-                len = DataUtils.readVarInt(idBuffer);
-                length += DataUtils.readVarLong(idBuffer);
-                block = DataUtils.readVarLong(idBuffer);
-                buff.append("indirect block ").append(block).append(" len=").append(len);
-                break;
-            default:
-                buff.append("error");
+                case 0:
+                    // in-place: 0, len (int), data
+                    len = DataUtils.readVarInt(idBuffer);
+                    idBuffer.position(idBuffer.position() + len);
+                    buff.append("data len=").append(len);
+                    length += len;
+                    break;
+                case 1:
+                    // block: 1, len (int), blockId (long)
+                    len = DataUtils.readVarInt(idBuffer);
+                    length += len;
+                    block = DataUtils.readVarLong(idBuffer);
+                    buff.append("block ").append(block).append(" len=").append(len);
+                    break;
+                case 2:
+                    // indirect: 2, total len (long), blockId (long)
+                    len = DataUtils.readVarInt(idBuffer);
+                    length += DataUtils.readVarLong(idBuffer);
+                    block = DataUtils.readVarLong(idBuffer);
+                    buff.append("indirect block ").append(block).append(" len=").append(len);
+                    break;
+                default:
+                    buff.append("error");
             }
             buff.append(", ");
         }
@@ -359,25 +359,25 @@ public final class StreamStore
         long length = 0;
         while (idBuffer.hasRemaining()) {
             switch (idBuffer.get()) {
-            case 0:
-                // in-place: 0, len (int), data
-                int len = DataUtils.readVarInt(idBuffer);
-                idBuffer.position(idBuffer.position() + len);
-                length += len;
-                break;
-            case 1:
-                // block: 1, len (int), blockId (long)
-                length += DataUtils.readVarInt(idBuffer);
-                DataUtils.readVarLong(idBuffer);
-                break;
-            case 2:
-                // indirect: 2, total len (long), blockId (long)
-                length += DataUtils.readVarLong(idBuffer);
-                DataUtils.readVarLong(idBuffer);
-                break;
-            default:
-                throw DataUtils.newIllegalArgumentException(
-                        "Unsupported id {0}", Arrays.toString(id));
+                case 0:
+                    // in-place: 0, len (int), data
+                    int len = DataUtils.readVarInt(idBuffer);
+                    idBuffer.position(idBuffer.position() + len);
+                    length += len;
+                    break;
+                case 1:
+                    // block: 1, len (int), blockId (long)
+                    length += DataUtils.readVarInt(idBuffer);
+                    DataUtils.readVarLong(idBuffer);
+                    break;
+                case 2:
+                    // indirect: 2, total len (long), blockId (long)
+                    length += DataUtils.readVarLong(idBuffer);
+                    DataUtils.readVarLong(idBuffer);
+                    break;
+                default:
+                    throw DataUtils.newIllegalArgumentException(
+                    "Unsupported id {0}", Arrays.toString(id));
             }
         }
         return length;
@@ -422,8 +422,8 @@ public final class StreamStore
         byte[] data = map.get(key);
         if (data == null) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_BLOCK_NOT_FOUND,
-                    "Block {0} not found",  key);
+            DataUtils.ERROR_BLOCK_NOT_FOUND,
+            "Block {0} not found", key);
         }
         return data;
     }
@@ -496,9 +496,9 @@ public final class StreamStore
                         buffer = nextBuffer();
                     } catch (MVStoreException e) {
                         String msg = DataUtils.formatMessage(
-                                DataUtils.ERROR_BLOCK_NOT_FOUND,
-                                "Block not found in id {0}",
-                                Arrays.toString(idBuffer.array()));
+                        DataUtils.ERROR_BLOCK_NOT_FOUND,
+                        "Block not found in id {0}",
+                        Arrays.toString(idBuffer.array()));
                         throw new IOException(msg, e);
                     }
                     if (buffer == null) {
@@ -517,50 +517,50 @@ public final class StreamStore
         private ByteArrayInputStream nextBuffer() {
             while (idBuffer.hasRemaining()) {
                 switch (idBuffer.get()) {
-                case 0: {
-                    int len = DataUtils.readVarInt(idBuffer);
-                    if (skip >= len) {
-                        skip -= len;
-                        idBuffer.position(idBuffer.position() + len);
-                        continue;
+                    case 0: {
+                        int len = DataUtils.readVarInt(idBuffer);
+                        if (skip >= len) {
+                            skip -= len;
+                            idBuffer.position(idBuffer.position() + len);
+                            continue;
+                        }
+                        int p = (int) (idBuffer.position() + skip);
+                        int l = (int) (len - skip);
+                        idBuffer.position(p + l);
+                        return new ByteArrayInputStream(idBuffer.array(), p, l);
                     }
-                    int p = (int) (idBuffer.position() + skip);
-                    int l = (int) (len - skip);
-                    idBuffer.position(p + l);
-                    return new ByteArrayInputStream(idBuffer.array(), p, l);
-                }
-                case 1: {
-                    int len = DataUtils.readVarInt(idBuffer);
-                    long key = DataUtils.readVarLong(idBuffer);
-                    if (skip >= len) {
-                        skip -= len;
-                        continue;
+                    case 1: {
+                        int len = DataUtils.readVarInt(idBuffer);
+                        long key = DataUtils.readVarLong(idBuffer);
+                        if (skip >= len) {
+                            skip -= len;
+                            continue;
+                        }
+                        byte[] data = store.getBlock(key);
+                        int s = (int) skip;
+                        skip = 0;
+                        return new ByteArrayInputStream(data, s, data.length - s);
                     }
-                    byte[] data = store.getBlock(key);
-                    int s = (int) skip;
-                    skip = 0;
-                    return new ByteArrayInputStream(data, s, data.length - s);
-                }
-                case 2: {
-                    long len = DataUtils.readVarLong(idBuffer);
-                    long key = DataUtils.readVarLong(idBuffer);
-                    if (skip >= len) {
-                        skip -= len;
-                        continue;
+                    case 2: {
+                        long len = DataUtils.readVarLong(idBuffer);
+                        long key = DataUtils.readVarLong(idBuffer);
+                        if (skip >= len) {
+                            skip -= len;
+                            continue;
+                        }
+                        byte[] k = store.getBlock(key);
+                        ByteBuffer newBuffer = ByteBuffer.allocate(k.length
+                        + idBuffer.limit() - idBuffer.position());
+                        newBuffer.put(k);
+                        newBuffer.put(idBuffer);
+                        newBuffer.flip();
+                        idBuffer = newBuffer;
+                        return nextBuffer();
                     }
-                    byte[] k = store.getBlock(key);
-                    ByteBuffer newBuffer = ByteBuffer.allocate(k.length
-                            + idBuffer.limit() - idBuffer.position());
-                    newBuffer.put(k);
-                    newBuffer.put(idBuffer);
-                    newBuffer.flip();
-                    idBuffer = newBuffer;
-                    return nextBuffer();
-                }
-                default:
-                    throw DataUtils.newIllegalArgumentException(
-                            "Unsupported id {0}",
-                            Arrays.toString(idBuffer.array()));
+                    default:
+                        throw DataUtils.newIllegalArgumentException(
+                        "Unsupported id {0}",
+                        Arrays.toString(idBuffer.array()));
                 }
             }
             return null;

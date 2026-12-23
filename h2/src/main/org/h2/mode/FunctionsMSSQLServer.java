@@ -51,10 +51,10 @@ public final class FunctionsMSSQLServer extends ModeFunction {
         FUNCTIONS.put("LEN", new FunctionInfo("LEN", LEN, 1, Value.INTEGER, true, true));
         FUNCTIONS.put("NEWID", new FunctionInfo("NEWID", NEWID, 0, Value.UUID, true, false));
         FUNCTIONS.put("NEWSEQUENTIALID",
-                new FunctionInfo("NEWSEQUENTIALID", NEWSEQUENTIALID, 0, Value.UUID, true, false));
+        new FunctionInfo("NEWSEQUENTIALID", NEWSEQUENTIALID, 0, Value.UUID, true, false));
         FUNCTIONS.put("ISNULL", new FunctionInfo("ISNULL", ISNULL, 2, Value.NULL, false, true));
         FUNCTIONS.put("SCOPE_IDENTITY",
-                new FunctionInfo("SCOPE_IDENTITY", SCOPE_IDENTITY, 0, Value.NUMERIC, true, false));
+        new FunctionInfo("SCOPE_IDENTITY", SCOPE_IDENTITY, 0, Value.NUMERIC, true, false));
     }
 
     /**
@@ -80,12 +80,12 @@ public final class FunctionsMSSQLServer extends ModeFunction {
     protected void checkParameterCount(int len) {
         int min, max;
         switch (info.type) {
-        case CHARINDEX:
-            min = 2;
-            max = 3;
-            break;
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case CHARINDEX:
+                min = 2;
+                max = 3;
+                break;
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
         if (len < min || len > max) {
             throw DbException.get(ErrorCode.INVALID_PARAMETER_COUNT_2, info.name, min + ".." + max);
@@ -100,47 +100,47 @@ public final class FunctionsMSSQLServer extends ModeFunction {
         }
         Value v0 = getNullOrValue(session, args, values, 0);
         switch (info.type) {
-        case LEN: {
-            long len;
-            if (v0.getValueType() == Value.CHAR) {
-                String s = v0.getString();
-                int l = s.length();
-                while (l > 0 && s.charAt(l - 1) == ' ') {
-                    l--;
+            case LEN: {
+                long len;
+                if (v0.getValueType() == Value.CHAR) {
+                    String s = v0.getString();
+                    int l = s.length();
+                    while (l > 0 && s.charAt(l - 1) == ' ') {
+                        l--;
+                    }
+                    len = l;
+                } else {
+                    len = v0.charLength();
                 }
-                len = l;
-            } else {
-                len = v0.charLength();
+                return ValueBigint.get(len);
             }
-            return ValueBigint.get(len);
-        }
-        case SCOPE_IDENTITY:
-            return session.getLastIdentity().convertTo(type);
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case SCOPE_IDENTITY:
+                return session.getLastIdentity().convertTo(type);
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
     }
 
     @Override
     public Expression optimize(SessionLocal session) {
         switch (info.type) {
-        case CHARINDEX:
-            return new StringFunction(args, StringFunction.LOCATE).optimize(session);
-        case GETDATE:
-            return new CurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, 3).optimize(session);
-        case ISNULL:
-            return new CoalesceFunction(CoalesceFunction.COALESCE, args).optimize(session);
-        case NEWID:
-        case NEWSEQUENTIALID:
-            return new RandFunction(null, RandFunction.RANDOM_UUID).optimize(session);
-        case SCOPE_IDENTITY:
-            type = SCOPE_IDENTITY_TYPE;
-            break;
-        default:
-            type = TypeInfo.getTypeInfo(info.returnDataType);
-            if (optimizeArguments(session)) {
-                return TypedValueExpression.getTypedIfNull(getValue(session), type);
-            }
+            case CHARINDEX:
+                return new StringFunction(args, StringFunction.LOCATE).optimize(session);
+            case GETDATE:
+                return new CurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, 3).optimize(session);
+            case ISNULL:
+                return new CoalesceFunction(CoalesceFunction.COALESCE, args).optimize(session);
+            case NEWID:
+            case NEWSEQUENTIALID:
+                return new RandFunction(null, RandFunction.RANDOM_UUID).optimize(session);
+            case SCOPE_IDENTITY:
+                type = SCOPE_IDENTITY_TYPE;
+                break;
+            default:
+                type = TypeInfo.getTypeInfo(info.returnDataType);
+                if (optimizeArguments(session)) {
+                    return TypedValueExpression.getTypedIfNull(getValue(session), type);
+                }
         }
         return this;
     }

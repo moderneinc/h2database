@@ -506,9 +506,9 @@ public final class Parser extends ParserBase {
     }
 
     private CommandList prepareCommandList(CommandContainer command, Prepared p, String sql, String remainingSql,
-            ArrayList<Token> remainingTokens) {
+    ArrayList<Token> remainingTokens) {
         ArrayList<Prepared> list = Utils.newSmallArrayList();
-        for (;;) {
+        for (; ; ) {
             if (p instanceof DefineCommand) {
                 // Next commands may depend on results of this command.
                 return new CommandList(session, sql, command, list, parameters, remainingSql);
@@ -587,165 +587,165 @@ public final class Parser extends ParserBase {
         int start = tokenIndex;
         Prepared c = null;
         switch (currentTokenType) {
-        case END_OF_INPUT:
-        case SEMICOLON:
-            c = new NoOperation(session);
-            setSQL(c, start);
-            return c;
-        case PARAMETER:
-            // read the ? as a parameter
-            // this is an 'out' parameter - set a dummy value
-            readParameter().setValue(ValueNull.INSTANCE);
-            read(EQUAL);
-            start = tokenIndex;
-            read("CALL");
-            c = parseCall();
-            break;
-        case OPEN_PAREN:
-        case SELECT:
-        case TABLE:
-        case VALUES:
-        case WITH:
-            c = parseQuery();
-            break;
-        case SET:
-            read();
-            c = parseSet();
-            break;
-        case IDENTIFIER:
-            if (token.isQuoted()) {
+            case END_OF_INPUT:
+            case SEMICOLON:
+                c = new NoOperation(session);
+                setSQL(c, start);
+                return c;
+            case PARAMETER:
+                // read the ? as a parameter
+                // this is an 'out' parameter - set a dummy value
+                readParameter().setValue(ValueNull.INSTANCE);
+                read(EQUAL);
+                start = tokenIndex;
+                read("CALL");
+                c = parseCall();
                 break;
-            }
-            /*
-             * Convert a-z to A-Z. This method is safe, because only A-Z
-             * characters are considered below.
-             *
-             * Unquoted identifier is never empty.
-             */
-            switch (currentToken.charAt(0) & 0xffdf) {
-            case 'A':
-                if (readIf("ALTER")) {
-                    c = parseAlter();
-                } else if (readIf("ANALYZE")) {
-                    c = parseAnalyze();
+            case OPEN_PAREN:
+            case SELECT:
+            case TABLE:
+            case VALUES:
+            case WITH:
+                c = parseQuery();
+                break;
+            case SET:
+                read();
+                c = parseSet();
+                break;
+            case IDENTIFIER:
+                if (token.isQuoted()) {
+                    break;
                 }
-                break;
-            case 'B':
-                if (readIf("BACKUP")) {
-                    c = parseBackup();
-                } else if (readIf("BEGIN")) {
-                    c = parseBegin();
+                /*
+                 * Convert a-z to A-Z. This method is safe, because only A-Z
+                 * characters are considered below.
+                 *
+                 * Unquoted identifier is never empty.
+                 */
+                switch (currentToken.charAt(0) & 0xffdf) {
+                    case 'A':
+                        if (readIf("ALTER")) {
+                            c = parseAlter();
+                        } else if (readIf("ANALYZE")) {
+                            c = parseAnalyze();
+                        }
+                        break;
+                    case 'B':
+                        if (readIf("BACKUP")) {
+                            c = parseBackup();
+                        } else if (readIf("BEGIN")) {
+                            c = parseBegin();
+                        }
+                        break;
+                    case 'C':
+                        if (readIf("COMMIT")) {
+                            c = parseCommit();
+                        } else if (readIf("CREATE")) {
+                            c = parseCreate();
+                        } else if (readIf("CALL")) {
+                            c = parseCall();
+                        } else if (readIf("CHECKPOINT")) {
+                            c = parseCheckpoint();
+                        } else if (readIf("COMMENT")) {
+                            c = parseComment();
+                        }
+                        break;
+                    case 'D':
+                        if (readIf("DELETE")) {
+                            c = parseDelete(start);
+                        } else if (readIf("DROP")) {
+                            c = parseDrop();
+                        } else if (readIfCompat("DECLARE")) {
+                            // support for DECLARE GLOBAL TEMPORARY TABLE...
+                            c = parseCreate();
+                        } else if (database.getMode().getEnum() != ModeEnum.MSSQLServer && readIfCompat("DEALLOCATE")) {
+                            /*
+                             * PostgreSQL-style DEALLOCATE is disabled in MSSQLServer
+                             * mode because PostgreSQL-style EXECUTE is redefined in
+                             * this mode.
+                             */
+                            c = parseDeallocate();
+                        }
+                        break;
+                    case 'E':
+                        if (readIf("EXPLAIN")) {
+                            c = parseExplain();
+                        } else if (readIf("EXECUTE")) {
+                            if (readIf("IMMEDIATE")) {
+                                c = new ExecuteImmediate(session, readExpression());
+                            } else if (database.getMode().getEnum() == ModeEnum.MSSQLServer) {
+                                c = parseExecuteSQLServer();
+                            } else {
+                                c = parseExecutePostgre();
+                            }
+                        } else if (database.getMode().getEnum() == ModeEnum.MSSQLServer && readIfCompat("EXEC")) {
+                            c = parseExecuteSQLServer();
+                        }
+                        break;
+                    case 'G':
+                        if (readIf("GRANT")) {
+                            c = parseGrantRevoke(CommandInterface.GRANT);
+                        }
+                        break;
+                    case 'H':
+                        if (readIf("HELP")) {
+                            c = parseHelp();
+                        }
+                        break;
+                    case 'I':
+                        if (readIf("INSERT")) {
+                            c = parseInsert(start);
+                        }
+                        break;
+                    case 'M':
+                        if (readIf("MERGE")) {
+                            c = parseMerge(start);
+                        }
+                        break;
+                    case 'P':
+                        if (readIf("PREPARE")) {
+                            c = parsePrepare();
+                        }
+                        break;
+                    case 'R':
+                        if (readIf("ROLLBACK")) {
+                            c = parseRollback();
+                        } else if (readIf("REVOKE")) {
+                            c = parseGrantRevoke(CommandInterface.REVOKE);
+                        } else if (readIf("RUNSCRIPT")) {
+                            c = parseRunScript();
+                        } else if (readIf("RELEASE")) {
+                            c = parseReleaseSavepoint();
+                        } else if (database.getMode().replaceInto && readIfCompat("REPLACE")) {
+                            c = parseReplace(start);
+                        } else if (readIf("REFRESH")) {
+                            c = parseRefresh(start);
+                        }
+                        break;
+                    case 'S':
+                        if (readIf("SAVEPOINT")) {
+                            c = parseSavepoint();
+                        } else if (readIf("SCRIPT")) {
+                            c = parseScript();
+                        } else if (readIf("SHUTDOWN")) {
+                            c = parseShutdown();
+                        } else if (readIfCompat("SHOW")) {
+                            c = parseShow();
+                        }
+                        break;
+                    case 'T':
+                        if (readIf("TRUNCATE")) {
+                            c = parseTruncate();
+                        }
+                        break;
+                    case 'U':
+                        if (readIf("UPDATE")) {
+                            c = parseUpdate(start);
+                        } else if (readIfCompat("USE")) {
+                            c = parseUse();
+                        }
+                        break;
                 }
-                break;
-            case 'C':
-                if (readIf("COMMIT")) {
-                    c = parseCommit();
-                } else if (readIf("CREATE")) {
-                    c = parseCreate();
-                } else if (readIf("CALL")) {
-                    c = parseCall();
-                } else if (readIf("CHECKPOINT")) {
-                    c = parseCheckpoint();
-                } else if (readIf("COMMENT")) {
-                    c = parseComment();
-                }
-                break;
-            case 'D':
-                if (readIf("DELETE")) {
-                    c = parseDelete(start);
-                } else if (readIf("DROP")) {
-                    c = parseDrop();
-                } else if (readIfCompat("DECLARE")) {
-                    // support for DECLARE GLOBAL TEMPORARY TABLE...
-                    c = parseCreate();
-                } else if (database.getMode().getEnum() != ModeEnum.MSSQLServer && readIfCompat("DEALLOCATE")) {
-                    /*
-                     * PostgreSQL-style DEALLOCATE is disabled in MSSQLServer
-                     * mode because PostgreSQL-style EXECUTE is redefined in
-                     * this mode.
-                     */
-                    c = parseDeallocate();
-                }
-                break;
-            case 'E':
-                if (readIf("EXPLAIN")) {
-                    c = parseExplain();
-                } else if (readIf("EXECUTE")) {
-                    if (readIf("IMMEDIATE")) {
-                        c =  new ExecuteImmediate(session, readExpression());
-                    } else if (database.getMode().getEnum() == ModeEnum.MSSQLServer) {
-                        c = parseExecuteSQLServer();
-                    } else {
-                        c = parseExecutePostgre();
-                    }
-                } else if (database.getMode().getEnum() == ModeEnum.MSSQLServer && readIfCompat("EXEC")) {
-                    c = parseExecuteSQLServer();
-                }
-                break;
-            case 'G':
-                if (readIf("GRANT")) {
-                    c = parseGrantRevoke(CommandInterface.GRANT);
-                }
-                break;
-            case 'H':
-                if (readIf("HELP")) {
-                    c = parseHelp();
-                }
-                break;
-            case 'I':
-                if (readIf("INSERT")) {
-                    c = parseInsert(start);
-                }
-                break;
-            case 'M':
-                if (readIf("MERGE")) {
-                    c = parseMerge(start);
-                }
-                break;
-            case 'P':
-                if (readIf("PREPARE")) {
-                    c = parsePrepare();
-                }
-                break;
-            case 'R':
-                if (readIf("ROLLBACK")) {
-                    c = parseRollback();
-                } else if (readIf("REVOKE")) {
-                    c = parseGrantRevoke(CommandInterface.REVOKE);
-                } else if (readIf("RUNSCRIPT")) {
-                    c = parseRunScript();
-                } else if (readIf("RELEASE")) {
-                    c = parseReleaseSavepoint();
-                } else if (database.getMode().replaceInto && readIfCompat("REPLACE")) {
-                    c = parseReplace(start);
-                } else if (readIf("REFRESH")) {
-                    c = parseRefresh(start);
-                }
-                break;
-            case 'S':
-                if (readIf("SAVEPOINT")) {
-                    c = parseSavepoint();
-                } else if (readIf("SCRIPT")) {
-                    c = parseScript();
-                } else if (readIf("SHUTDOWN")) {
-                    c = parseShutdown();
-                } else if (readIfCompat("SHOW")) {
-                    c = parseShow();
-                }
-                break;
-            case 'T':
-                if (readIf("TRUNCATE")) {
-                    c = parseTruncate();
-                }
-                break;
-            case 'U':
-                if (readIf("UPDATE")) {
-                    c = parseUpdate(start);
-                } else if (readIfCompat("USE")) {
-                    c = parseUse();
-                }
-                break;
-            }
         }
         if (c == null) {
             throw getSyntaxError();
@@ -870,7 +870,7 @@ public final class Parser extends ParserBase {
         String procedureName = readIdentifier();
         if (readIf(OPEN_PAREN)) {
             ArrayList<Column> list = Utils.newSmallArrayList();
-            for (int i = 0;; i++) {
+            for (int i = 0; ; i++) {
                 Column column = parseColumnForTable("C" + i, true);
                 list.add(column);
                 if (!readIfMore()) {
@@ -927,6 +927,7 @@ public final class Parser extends ParserBase {
     private Schema getSchema() {
         return getSchema(schemaName);
     }
+
     /*
      * Gets the current schema for scenarios that need a guaranteed, non-null schema object.
      *
@@ -1050,7 +1051,7 @@ public final class Parser extends ParserBase {
                 Expression[] arrayIndexes = readUpdateSetClauseArrayIndexes();
                 read(EQUAL);
                 list.addSingle(column, arrayIndexes,
-                        arrayIndexes == null ? readExpressionOrDefault() : readExpression());
+                arrayIndexes == null ? readExpressionOrDefault() : readExpression());
             }
         } while (readIf(COMMA));
         return list;
@@ -1191,7 +1192,7 @@ public final class Parser extends ParserBase {
             read("ISOLATION");
             read("LEVEL");
             buff.append("LOWER(ISOLATION_LEVEL) TRANSACTION_ISOLATION FROM INFORMATION_SCHEMA.SESSIONS "
-                    + "WHERE SESSION_ID = SESSION_ID()");
+            + "WHERE SESSION_ID = SESSION_ID()");
         } else if (readIf("DATESTYLE")) {
             // for PostgreSQL compatibility
             buff.append("'ISO' DATESTYLE");
@@ -1225,8 +1226,8 @@ public final class Parser extends ParserBase {
                 schema = readIdentifier();
             }
             buff.append("TABLE_NAME, TABLE_SCHEMA FROM "
-                    + "INFORMATION_SCHEMA.TABLES "
-                    + "WHERE TABLE_SCHEMA=");
+            + "INFORMATION_SCHEMA.TABLES "
+            + "WHERE TABLE_SCHEMA=");
             StringUtils.quoteStringSQL(buff, schema).append(" ORDER BY TABLE_NAME");
         } else if (readIf("COLUMNS")) {
             // for MySQL compatibility
@@ -1246,29 +1247,29 @@ public final class Parser extends ParserBase {
                 StringUtils.quoteStringSQL(buff, tableName).append(", 'TABLE', C.DTD_IDENTIFIER)");
             }
             buff.append(" TYPE, "
-                    + "C.IS_NULLABLE \"NULL\", "
-                    + "CASE (SELECT MAX(I.INDEX_TYPE_NAME) FROM "
-                    + "INFORMATION_SCHEMA.INDEXES I ");
+            + "C.IS_NULLABLE \"NULL\", "
+            + "CASE (SELECT MAX(I.INDEX_TYPE_NAME) FROM "
+            + "INFORMATION_SCHEMA.INDEXES I ");
             if (!oldInformationSchema) {
                 buff.append("JOIN INFORMATION_SCHEMA.INDEX_COLUMNS IC ");
             }
             buff.append("WHERE I.TABLE_SCHEMA=C.TABLE_SCHEMA "
-                    + "AND I.TABLE_NAME=C.TABLE_NAME ");
+            + "AND I.TABLE_NAME=C.TABLE_NAME ");
             if (oldInformationSchema) {
                 buff.append("AND I.COLUMN_NAME=C.COLUMN_NAME");
             } else {
                 buff.append("AND IC.TABLE_SCHEMA=C.TABLE_SCHEMA "
-                        + "AND IC.TABLE_NAME=C.TABLE_NAME "
-                        + "AND IC.INDEX_SCHEMA=I.INDEX_SCHEMA "
-                        + "AND IC.INDEX_NAME=I.INDEX_NAME "
-                        + "AND IC.COLUMN_NAME=C.COLUMN_NAME");
+                + "AND IC.TABLE_NAME=C.TABLE_NAME "
+                + "AND IC.INDEX_SCHEMA=I.INDEX_SCHEMA "
+                + "AND IC.INDEX_NAME=I.INDEX_NAME "
+                + "AND IC.COLUMN_NAME=C.COLUMN_NAME");
             }
             buff.append(')'
-                    + "WHEN 'PRIMARY KEY' THEN 'PRI' "
-                    + "WHEN 'UNIQUE INDEX' THEN 'UNI' ELSE '' END `KEY`, "
-                    + "COALESCE(COLUMN_DEFAULT, 'NULL') `DEFAULT` "
-                    + "FROM INFORMATION_SCHEMA.COLUMNS C "
-                    + "WHERE C.TABLE_SCHEMA=");
+            + "WHEN 'PRIMARY KEY' THEN 'PRI' "
+            + "WHEN 'UNIQUE INDEX' THEN 'UNI' ELSE '' END `KEY`, "
+            + "COALESCE(COLUMN_DEFAULT, 'NULL') `DEFAULT` "
+            + "FROM INFORMATION_SCHEMA.COLUMNS C "
+            + "WHERE C.TABLE_SCHEMA=");
             StringUtils.quoteStringSQL(buff, schemaName).append(" AND C.TABLE_NAME=");
             StringUtils.quoteStringSQL(buff, tableName).append(" ORDER BY C.ORDINAL_POSITION");
         } else if (readIf("DATABASES") || readIf("SCHEMAS")) {
@@ -1302,30 +1303,30 @@ public final class Parser extends ParserBase {
                 query = false;
                 break s;
             }
-            for (;;) {
+            for (; ; ) {
                 switch (tokens.get(offset).tokenType()) {
-                case SEMICOLON:
-                case END_OF_INPUT:
-                    query = false;
-                    break s;
-                case OPEN_PAREN:
-                    offset = scanToCloseParen(offset + 1);
-                    if (offset < 0) {
+                    case SEMICOLON:
+                    case END_OF_INPUT:
                         query = false;
                         break s;
-                    }
-                    break;
-                case CLOSE_PAREN:
-                    if (--level == 0) {
+                    case OPEN_PAREN:
+                        offset = scanToCloseParen(offset + 1);
+                        if (offset < 0) {
+                            query = false;
+                            break s;
+                        }
+                        break;
+                    case CLOSE_PAREN:
+                        if (--level == 0) {
+                            break s;
+                        }
+                        offset++;
+                        break;
+                    case JOIN:
+                        query = false;
                         break s;
-                    }
-                    offset++;
-                    break;
-                case JOIN:
-                    query = false;
-                    break s;
-                default:
-                    offset++;
+                    default:
+                        offset++;
                 }
             }
         }
@@ -1349,20 +1350,20 @@ public final class Parser extends ParserBase {
                     break s;
                 }
                 switch (tokens.get(offset).tokenType()) {
-                default:
-                    query = false;
-                    break s;
-                case END_OF_INPUT:
-                case SEMICOLON:
-                case CLOSE_PAREN:
-                case ORDER:
-                case OFFSET:
-                case FETCH:
-                case LIMIT:
-                case UNION:
-                case EXCEPT:
-                case MINUS:
-                case INTERSECT:
+                    default:
+                        query = false;
+                        break s;
+                    case END_OF_INPUT:
+                    case SEMICOLON:
+                    case CLOSE_PAREN:
+                    case ORDER:
+                    case OFFSET:
+                    case FETCH:
+                    case LIMIT:
+                    case UNION:
+                    case EXCEPT:
+                    case MINUS:
+                    case INTERSECT:
                 }
             } while (--level > 0);
         }
@@ -1370,18 +1371,18 @@ public final class Parser extends ParserBase {
     }
 
     private int scanToCloseParen(int offset) {
-        for (int level = 0;;) {
+        for (int level = 0; ; ) {
             switch (tokens.get(offset).tokenType()) {
-            case SEMICOLON:
-            case END_OF_INPUT:
-                return -1;
-            case OPEN_PAREN:
-                level++;
-                break;
-            case CLOSE_PAREN:
-                if (--level < 0) {
-                    return offset + 1;
-                }
+                case SEMICOLON:
+                case END_OF_INPUT:
+                    return -1;
+                case OPEN_PAREN:
+                    level++;
+                    break;
+                case CLOSE_PAREN:
+                    if (--level < 0) {
+                        return offset + 1;
+                    }
             }
             offset++;
         }
@@ -1398,16 +1399,16 @@ public final class Parser extends ParserBase {
     private boolean isDirectQuery(int offset) {
         boolean query;
         switch (tokens.get(offset).tokenType()) {
-        case SELECT:
-        case VALUES:
-        case WITH:
-            query = true;
-            break;
-        case TABLE:
-            query = tokens.get(offset + 1).tokenType() != OPEN_PAREN;
-            break;
-        default:
-            query = false;
+            case SELECT:
+            case VALUES:
+            case WITH:
+                query = true;
+                break;
+            case TABLE:
+                query = tokens.get(offset + 1).tokenType() != OPEN_PAREN;
+                break;
+            default:
+                query = false;
         }
         return query;
     }
@@ -1504,7 +1505,7 @@ public final class Parser extends ParserBase {
             } while (readIfMore());
         }
         MergeUsing.WhenNotMatched when = command.new WhenNotMatched(columns, overridingSystem,
-                values.toArray(new Expression[0]));
+        values.toArray(new Expression[0]));
         when.setAndCondition(and);
         command.addWhen(when);
     }
@@ -1709,7 +1710,7 @@ public final class Parser extends ParserBase {
             TableValueConstructor query = parseValues();
             alias = session.getNextSystemIdentifier(sqlCommand);
             table = query.toTable(alias, null, closeParametersScope(outerUsedParameters), createView != null,
-                    currentSelect);
+            currentSelect);
         } else if (readIf(TABLE, OPEN_PAREN)) {
             // Table function derived table
             ArrayTableFunction function = readTableFunction(ArrayTableFunction.TABLE);
@@ -1749,7 +1750,7 @@ public final class Parser extends ParserBase {
             if (foundLeftParen) {
                 Schema mainSchema = database.getMainSchema();
                 if (equalsToken(tableName, RangeTable.NAME)
-                        || equalsToken(tableName, RangeTable.ALIAS)) {
+                || equalsToken(tableName, RangeTable.ALIAS)) {
                     Expression min = readExpression();
                     read(COMMA);
                     Expression max = readExpression();
@@ -1817,8 +1818,8 @@ public final class Parser extends ParserBase {
                 if (derivedColumnNames != null) {
                     query.init();
                     columnTemplates = QueryExpressionTable.createQueryColumnTemplateList(
-                            derivedColumnNames.toArray(new String[0]), query)
-                            .toArray(new Column[0]);
+                    derivedColumnNames.toArray(new String[0]), query)
+                    .toArray(new Column[0]);
                 }
                 table = query.toTable(alias, columnTemplates, queryParameters, createView != null, currentSelect);
                 if (readIfUseIndex()) {
@@ -1833,7 +1834,7 @@ public final class Parser extends ParserBase {
     }
 
     private TableFilter buildTableFilter(Table table, String alias, ArrayList<String> derivedColumnNames,
-            IndexHints indexHints) {
+    IndexHints indexHints) {
         if (database.getMode().discardWithTableHints) {
             discardWithTableHints();
         }
@@ -1842,7 +1843,7 @@ public final class Parser extends ParserBase {
             alias = table.getName();
         }
         TableFilter filter = new TableFilter(session, table, alias, rightsChecked,
-                currentSelect, orderInFrom++, indexHints);
+        currentSelect, orderInFrom++, indexHints);
         if (derivedColumnNames != null) {
             filter.setDerivedColumns(derivedColumnNames);
         }
@@ -1854,42 +1855,42 @@ public final class Parser extends ParserBase {
         DataChangeStatement statement;
         ResultOption resultOption = ResultOption.FINAL;
         switch (resultOptionName) {
-        case "OLD":
-            resultOption = ResultOption.OLD;
-            if (readIf("UPDATE")) {
-                statement = parseUpdate(start);
-            } else if (readIf("DELETE")) {
-                statement = parseDelete(start);
-            } else if (readIf("MERGE")) {
-                statement = (DataChangeStatement) parseMerge(start);
-            } else if (database.getMode().replaceInto && readIfCompat("REPLACE")) {
-                statement = parseReplace(start);
-            } else {
-                throw getSyntaxError();
-            }
-            break;
-        case "NEW":
-            resultOption = ResultOption.NEW;
+            case "OLD":
+                resultOption = ResultOption.OLD;
+                if (readIf("UPDATE")) {
+                    statement = parseUpdate(start);
+                } else if (readIf("DELETE")) {
+                    statement = parseDelete(start);
+                } else if (readIf("MERGE")) {
+                    statement = (DataChangeStatement) parseMerge(start);
+                } else if (database.getMode().replaceInto && readIfCompat("REPLACE")) {
+                    statement = parseReplace(start);
+                } else {
+                    throw getSyntaxError();
+                }
+                break;
+            case "NEW":
+                resultOption = ResultOption.NEW;
             //$FALL-THROUGH$
-        case "FINAL":
-            if (readIf("INSERT")) {
-                statement = parseInsert(start);
-            } else if (readIf("UPDATE")) {
-                statement = parseUpdate(start);
-            } else if (readIf("MERGE")) {
-                statement = (DataChangeStatement) parseMerge(start);
-            } else if (database.getMode().replaceInto && readIfCompat("REPLACE")) {
-                statement = parseReplace(start);
-            } else {
+            case "FINAL":
+                if (readIf("INSERT")) {
+                    statement = parseInsert(start);
+                } else if (readIf("UPDATE")) {
+                    statement = parseUpdate(start);
+                } else if (readIf("MERGE")) {
+                    statement = (DataChangeStatement) parseMerge(start);
+                } else if (database.getMode().replaceInto && readIfCompat("REPLACE")) {
+                    statement = parseReplace(start);
+                } else {
+                    throw getSyntaxError();
+                }
+                break;
+            default:
+                setTokenIndex(backupIndex);
+                addExpected("OLD TABLE");
+                addExpected("NEW TABLE");
+                addExpected("FINAL TABLE");
                 throw getSyntaxError();
-            }
-            break;
-        default:
-            setTokenIndex(backupIndex);
-            addExpected("OLD TABLE");
-            addExpected("NEW TABLE");
-            addExpected("FINAL TABLE");
-            throw getSyntaxError();
         }
         read(CLOSE_PAREN);
         if (currentSelect != null) {
@@ -1902,16 +1903,16 @@ public final class Parser extends ParserBase {
     private TableFunction readTableFunction(String name, Schema schema) {
         if (schema == null) {
             switch (upperName(name)) {
-            case "UNNEST":
-                return readUnnestFunction();
-            case "TABLE_DISTINCT":
-                return readTableFunction(ArrayTableFunction.TABLE_DISTINCT);
-            case "CSVREAD":
-                recompileAlways = true;
-                return readParameters(new CSVReadFunction());
-            case "LINK_SCHEMA":
-                recompileAlways = true;
-                return readParameters(new LinkSchemaFunction());
+                case "UNNEST":
+                    return readUnnestFunction();
+                case "TABLE_DISTINCT":
+                    return readTableFunction(ArrayTableFunction.TABLE_DISTINCT);
+                case "CSVREAD":
+                    recompileAlways = true;
+                    return readParameters(new CSVReadFunction());
+                case "LINK_SCHEMA":
+                    recompileAlways = true;
+                    return readParameters(new LinkSchemaFunction());
             }
         }
         FunctionAlias functionAlias = getFunctionAliasWithinPath(name, schema);
@@ -2181,7 +2182,7 @@ public final class Parser extends ParserBase {
             boolean ifExists = readIfExists(false);
             String aliasName = readIdentifierWithSchema();
             DropFunctionAlias command = new DropFunctionAlias(session,
-                    getSchema());
+            getSchema());
             command.setAliasName(aliasName);
             ifExists = readIfExists(ifExists);
             command.setIfExists(ifExists);
@@ -2245,73 +2246,73 @@ public final class Parser extends ParserBase {
     }
 
     private TableFilter readTableReference() {
-        for (TableFilter top, last = top = readTablePrimary(), join;; last = join) {
+        for (TableFilter top, last = top = readTablePrimary(), join; ; last = join) {
             switch (currentTokenType) {
-            case RIGHT: {
-                read();
-                readIf("OUTER");
-                read(JOIN);
-                // the right hand side is the 'inner' table usually
-                join = readTableReference();
-                Expression on = readJoinSpecification(top, join, true);
-                addJoin(join, top, true, on);
-                top = join;
-                break;
-            }
-            case LEFT: {
-                read();
-                readIf("OUTER");
-                read(JOIN);
-                join = readTableReference();
-                Expression on = readJoinSpecification(top, join, false);
-                addJoin(top, join, true, on);
-                break;
-            }
-            case FULL:
-                read();
-                throw getSyntaxError();
-            case INNER: {
-                read();
-                read(JOIN);
-                join = readTableReference();
-                Expression on = readJoinSpecification(top, join, false);
-                addJoin(top, join, false, on);
-                break;
-            }
-            case JOIN: {
-                read();
-                join = readTableReference();
-                Expression on = readJoinSpecification(top, join, false);
-                addJoin(top, join, false, on);
-                break;
-            }
-            case CROSS: {
-                read();
-                read(JOIN);
-                join = readTablePrimary();
-                addJoin(top, join, false, null);
-                break;
-            }
-            case NATURAL: {
-                read();
-                read(JOIN);
-                join = readTablePrimary();
-                Expression on = null;
-                for (Column column1 : last.getTable().getColumns()) {
-                    Column column2 = join.getColumn(last.getColumnName(column1), true);
-                    if (column2 != null) {
-                        on = addJoinColumn(on, last, join, column1, column2, false);
+                case RIGHT: {
+                    read();
+                    readIf("OUTER");
+                    read(JOIN);
+                    // the right hand side is the 'inner' table usually
+                    join = readTableReference();
+                    Expression on = readJoinSpecification(top, join, true);
+                    addJoin(join, top, true, on);
+                    top = join;
+                    break;
+                }
+                case LEFT: {
+                    read();
+                    readIf("OUTER");
+                    read(JOIN);
+                    join = readTableReference();
+                    Expression on = readJoinSpecification(top, join, false);
+                    addJoin(top, join, true, on);
+                    break;
+                }
+                case FULL:
+                    read();
+                    throw getSyntaxError();
+                case INNER: {
+                    read();
+                    read(JOIN);
+                    join = readTableReference();
+                    Expression on = readJoinSpecification(top, join, false);
+                    addJoin(top, join, false, on);
+                    break;
+                }
+                case JOIN: {
+                    read();
+                    join = readTableReference();
+                    Expression on = readJoinSpecification(top, join, false);
+                    addJoin(top, join, false, on);
+                    break;
+                }
+                case CROSS: {
+                    read();
+                    read(JOIN);
+                    join = readTablePrimary();
+                    addJoin(top, join, false, null);
+                    break;
+                }
+                case NATURAL: {
+                    read();
+                    read(JOIN);
+                    join = readTablePrimary();
+                    Expression on = null;
+                    for (Column column1 : last.getTable().getColumns()) {
+                        Column column2 = join.getColumn(last.getColumnName(column1), true);
+                        if (column2 != null) {
+                            on = addJoinColumn(on, last, join, column1, column2, false);
+                        }
                     }
+                    addJoin(top, join, false, on);
+                    break;
                 }
-                addJoin(top, join, false, on);
-                break;
-            }
-            default:
-                if (expectedList != null) {
-                    // FULL is intentionally excluded
-                    addMultipleExpected(RIGHT, LEFT, INNER, JOIN, CROSS, NATURAL);
-                }
-                return top;
+                default:
+                    if (expectedList != null) {
+                        // FULL is intentionally excluded
+                        addMultipleExpected(RIGHT, LEFT, INNER, JOIN, CROSS, NATURAL);
+                    }
+                    return top;
             }
         }
     }
@@ -2324,14 +2325,14 @@ public final class Parser extends ParserBase {
             do {
                 String columnName = readIdentifier();
                 on = addJoinColumn(on, filter1, filter2, filter1.getColumn(columnName, false),
-                        filter2.getColumn(columnName, false), rightJoin);
+                filter2.getColumn(columnName, false), rightJoin);
             } while (readIfMore());
         }
         return on;
     }
 
     private Expression addJoinColumn(Expression on, TableFilter filter1, TableFilter filter2, Column column1,
-            Column column2, boolean rightJoin) {
+    Column column2, boolean rightJoin) {
         if (rightJoin) {
             filter1.addCommonJoinColumns(column1, column2, filter2);
             filter2.addCommonJoinColumnToExclude(column2);
@@ -2340,9 +2341,9 @@ public final class Parser extends ParserBase {
             filter2.addCommonJoinColumnToExclude(column2);
         }
         Expression tableExpr = new ExpressionColumn(database, filter1.getSchemaName(), filter1.getTableAlias(),
-                filter1.getColumnName(column1));
+        filter1.getColumnName(column1));
         Expression joinExpr = new ExpressionColumn(database, filter2.getSchemaName(), filter2.getTableAlias(),
-                filter2.getColumnName(column2));
+        filter2.getColumnName(column2));
         Expression equal = new Comparison(Comparison.EQUAL, tableExpr, joinExpr, false);
         if (on == null) {
             on = equal;
@@ -2366,8 +2367,8 @@ public final class Parser extends ParserBase {
         if (join.getJoin() != null) {
             String joinTable = Constants.PREFIX_JOIN + token.start();
             TableFilter n = new TableFilter(session, new DualTable(database),
-                    joinTable, rightsChecked, currentSelect, join.getOrderInFrom(),
-                    null);
+            joinTable, rightsChecked, currentSelect, join.getOrderInFrom(),
+            null);
             n.setNestedJoin(join);
             join = n;
         }
@@ -2380,11 +2381,11 @@ public final class Parser extends ParserBase {
         Procedure p = session.getProcedure(procedureName);
         if (p == null) {
             throw DbException.get(ErrorCode.FUNCTION_ALIAS_NOT_FOUND_1,
-                    procedureName);
+            procedureName);
         }
         command.setProcedure(p);
         if (readIf(OPEN_PAREN)) {
-            for (int i = 0;; i++) {
+            for (int i = 0; ; i++) {
                 command.setExpression(i, readExpression());
                 if (!readIfMore()) {
                     break;
@@ -2409,7 +2410,7 @@ public final class Parser extends ParserBase {
             }
         }
         FunctionAlias functionAlias = getFunctionAliasWithinPath(name,
-                schemaName != null ? database.getSchema(schemaName) : null);
+        schemaName != null ? database.getSchema(schemaName) : null);
         Expression[] args;
         ArrayList<Expression> argList = Utils.newSmallArrayList();
         if (currentTokenType != SEMICOLON && currentTokenType != END_OF_INPUT) {
@@ -2447,28 +2448,28 @@ public final class Parser extends ParserBase {
             }
         }
         switch (currentTokenType) {
-        case SELECT:
-        case TABLE:
-        case VALUES:
-        case WITH:
-        case OPEN_PAREN:
-            Query query = parseQuery();
-            query.setNeverLazy(true);
-            command.setCommand(query);
-            break;
-        default:
-            int start = tokenIndex;
-            if (readIf("DELETE")) {
-                command.setCommand(parseDelete(start));
-            } else if (readIf("UPDATE")) {
-                command.setCommand(parseUpdate(start));
-            } else if (readIf("INSERT")) {
-                command.setCommand(parseInsert(start));
-            } else if (readIf("MERGE")) {
-                command.setCommand(parseMerge(start));
-            } else {
-                throw getSyntaxError();
-            }
+            case SELECT:
+            case TABLE:
+            case VALUES:
+            case WITH:
+            case OPEN_PAREN:
+                Query query = parseQuery();
+                query.setNeverLazy(true);
+                command.setCommand(query);
+                break;
+            default:
+                int start = tokenIndex;
+                if (readIf("DELETE")) {
+                    command.setCommand(parseDelete(start));
+                } else if (readIf("UPDATE")) {
+                    command.setCommand(parseUpdate(start));
+                } else if (readIf("INSERT")) {
+                    command.setCommand(parseInsert(start));
+                } else if (readIf("MERGE")) {
+                    command.setCommand(parseMerge(start));
+                } else {
+                    throw getSyntaxError();
+                }
         }
         return command;
     }
@@ -2523,7 +2524,7 @@ public final class Parser extends ParserBase {
 
     private Query parseQueryExpressionBody() {
         Query command = parseQueryTerm();
-        for (;;) {
+        for (; ; ) {
             SelectUnion.UnionType type;
             if (readIf(UNION)) {
                 if (readIf(ALL)) {
@@ -2638,8 +2639,8 @@ public final class Parser extends ParserBase {
                 } else if (readIf("WAIT")) {
                     BigDecimal timeout;
                     if (currentTokenType != LITERAL || (timeout = token.value(session).getBigDecimal()) == null
-                            || timeout.signum() < 0
-                            || timeout.compareTo(BigDecimal.valueOf(Integer.MAX_VALUE, 3)) > 0) {
+                    || timeout.signum() < 0
+                    || timeout.compareTo(BigDecimal.valueOf(Integer.MAX_VALUE, 3)) > 0) {
                         throw DbException.getSyntaxError(sqlCommand, token.start(), "timeout (0..2147483.647)");
                     }
                     read();
@@ -2668,7 +2669,7 @@ public final class Parser extends ParserBase {
                 // concurrent-access-resolution clause
                 if (readIf("USE", AND, "KEEP")) {
                     if (readIf("SHARE") || readIf("UPDATE") ||
-                            readIf("EXCLUSIVE")) {
+                    readIf("EXCLUSIVE")) {
                         // ignore
                     }
                     read("LOCKS");
@@ -2701,7 +2702,7 @@ public final class Parser extends ParserBase {
             TableFilter top = readTableReference();
             command.addTableFilter(top, true);
             boolean isOuter = false;
-            for (;;) {
+            for (; ; ) {
                 TableFilter n = top.getNestedJoin();
                 if (n != null) {
                     n.visit(f -> command.addTableFilter(f, false));
@@ -2761,33 +2762,33 @@ public final class Parser extends ParserBase {
         }
         ArrayList<Expression> expressions;
         switch (currentTokenType) {
-        case FROM:
-        case WHERE:
-        case GROUP:
-        case HAVING:
-        case WINDOW:
-        case QUALIFY:
-        case ORDER:
-        case OFFSET:
-        case FETCH:
-        case CLOSE_PAREN:
-        case SEMICOLON:
-        case END_OF_INPUT:
-            expressions = new ArrayList<>();
-            break;
-        default:
-            expressions = Utils.newSmallArrayList();
-            do {
-                if (readIf(ASTERISK)) {
-                    expressions.add(parseWildcard(null, null));
-                } else {
-                    Expression expr = readExpression();
-                    if (readIf(AS) || isIdentifier()) {
-                        expr = new Alias(expr, readIdentifier(), database.getMode().aliasColumnName);
+            case FROM:
+            case WHERE:
+            case GROUP:
+            case HAVING:
+            case WINDOW:
+            case QUALIFY:
+            case ORDER:
+            case OFFSET:
+            case FETCH:
+            case CLOSE_PAREN:
+            case SEMICOLON:
+            case END_OF_INPUT:
+                expressions = new ArrayList<>();
+                break;
+            default:
+                expressions = Utils.newSmallArrayList();
+                do {
+                    if (readIf(ASTERISK)) {
+                        expressions.add(parseWildcard(null, null));
+                    } else {
+                        Expression expr = readExpression();
+                        if (readIf(AS) || isIdentifier()) {
+                            expr = new Alias(expr, readIdentifier(), database.getMode().aliasColumnName);
+                        }
+                        expressions.add(expr);
                     }
-                    expressions.add(expr);
-                }
-            } while (readIf(COMMA));
+                } while (readIf(COMMA));
         }
         command.setExpressions(expressions);
     }
@@ -2803,7 +2804,7 @@ public final class Parser extends ParserBase {
         if (!readIf(FROM)) {
             // select without FROM
             TableFilter filter = new TableFilter(session, new DualTable(database), null, rightsChecked,
-                    currentSelect, 0, null);
+            currentSelect, 0, null);
             command.addTableFilter(filter, true);
         } else {
             parseSelectFromPart(command);
@@ -2827,7 +2828,7 @@ public final class Parser extends ParserBase {
                 } else {
                     Expression expr = readExpression();
                     if (database.getMode().groupByColumnIndex && expr instanceof ValueExpression &&
-                            expr.getType().getValueType() == Value.INTEGER) {
+                    expr.getType().getValueType() == Value.INTEGER) {
                         ArrayList<Expression> expressions = command.getExpressions();
                         for (Expression e : expressions) {
                             if (e instanceof Wildcard) {
@@ -2837,7 +2838,7 @@ public final class Parser extends ParserBase {
                         int idx = expr.getValue(session).getInt();
                         if (idx < 1 || idx > expressions.size()) {
                             throw DbException.get(ErrorCode.GROUP_BY_NOT_IN_THE_RESULT, Integer.toString(idx),
-                                    Integer.toString(expressions.size()));
+                            Integer.toString(expressions.size()));
                         }
                         list.add(expressions.get(idx - 1));
                     } else {
@@ -2890,31 +2891,31 @@ public final class Parser extends ParserBase {
             return false;
         }
         switch (tokens.get(offset).tokenType()) {
-        // End of query
-        case CLOSE_PAREN:
-        case SEMICOLON:
-        case END_OF_INPUT:
-        // Next grouping element
-        case COMMA:
-        // Next select clause
-        case HAVING:
-        case WINDOW:
-        case QUALIFY:
-        // Next query expression body clause
-        case UNION:
-        case EXCEPT:
-        case MINUS:
-        case INTERSECT:
-        // Next query expression clause
-        case ORDER:
-        case OFFSET:
-        case FETCH:
-        case LIMIT:
-        case FOR:
-            setTokenIndex(tokenIndex + 1);
-            return true;
-        default:
-            return false;
+            // End of query
+            case CLOSE_PAREN:
+            case SEMICOLON:
+            case END_OF_INPUT:
+            // Next grouping element
+            case COMMA:
+            // Next select clause
+            case HAVING:
+            case WINDOW:
+            case QUALIFY:
+            // Next query expression body clause
+            case UNION:
+            case EXCEPT:
+            case MINUS:
+            case INTERSECT:
+            // Next query expression clause
+            case ORDER:
+            case OFFSET:
+            case FETCH:
+            case LIMIT:
+            case FOR:
+                setTokenIndex(tokenIndex + 1);
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -2922,7 +2923,7 @@ public final class Parser extends ParserBase {
         Table table = readTableOrView();
         Select command = new Select(session, currentSelect);
         TableFilter filter = new TableFilter(session, table, null, rightsChecked,
-                command, orderInFrom++, null);
+        command, orderInFrom++, null);
         command.addTableFilter(filter, true);
         command.setExplicitTable();
         setSQL(command, start);
@@ -3028,38 +3029,38 @@ public final class Parser extends ParserBase {
 
     private Expression readCondition() {
         switch (currentTokenType) {
-        case NOT:
-            read();
-            return new ConditionNot(readCondition());
-        case EXISTS: {
-            read();
-            read(OPEN_PAREN);
-            Query query = parseQuery();
-            // can not reduce expression because it might be a union except
-            // query with distinct
-            read(CLOSE_PAREN);
-            return new ExistsPredicate(query);
-        }
-        case UNIQUE: {
-            read();
-            NullsDistinct nullsDistinct = readNullsDistinct(NullsDistinct.DISTINCT);
-            read(OPEN_PAREN);
-            Query query = parseQuery();
-            read(CLOSE_PAREN);
-            return new UniquePredicate(query, nullsDistinct);
-        }
-        default:
-            if (readIf("INTERSECTS", OPEN_PAREN)) {
-                Expression r1 = readConcat();
-                read(COMMA);
-                Expression r2 = readConcat();
+            case NOT:
+                read();
+                return new ConditionNot(readCondition());
+            case EXISTS: {
+                read();
+                read(OPEN_PAREN);
+                Query query = parseQuery();
+                // can not reduce expression because it might be a union except
+                // query with distinct
                 read(CLOSE_PAREN);
-                return new Comparison(Comparison.SPATIAL_INTERSECTS, r1, r2, false);
+                return new ExistsPredicate(query);
             }
-            if (expectedList != null) {
-                addMultipleExpected(NOT, EXISTS, UNIQUE);
-                addExpected("INTERSECTS");
+            case UNIQUE: {
+                read();
+                NullsDistinct nullsDistinct = readNullsDistinct(NullsDistinct.DISTINCT);
+                read(OPEN_PAREN);
+                Query query = parseQuery();
+                read(CLOSE_PAREN);
+                return new UniquePredicate(query, nullsDistinct);
             }
+            default:
+                if (readIf("INTERSECTS", OPEN_PAREN)) {
+                    Expression r1 = readConcat();
+                    read(COMMA);
+                    Expression r2 = readConcat();
+                    read(CLOSE_PAREN);
+                    return new Comparison(Comparison.SPATIAL_INTERSECTS, r1, r2, false);
+                }
+                if (expectedList != null) {
+                    addMultipleExpected(NOT, EXISTS, UNIQUE);
+                    addExpected("INTERSECTS");
+                }
         }
         Expression l, c = readConcat();
         do {
@@ -3083,49 +3084,49 @@ public final class Parser extends ParserBase {
             r = readConditionIs(r, whenOperand);
         } else {
             switch (currentTokenType) {
-            case BETWEEN: {
-                read();
-                boolean symmetric = readIf(SYMMETRIC);
-                if (!symmetric) {
-                    readIf(ASYMMETRIC);
-                }
-                Expression a = readConcat();
-                read(AND);
-                r = new BetweenPredicate(r, not, whenOperand, symmetric, a, readConcat());
-                break;
-            }
-            case IN:
-                read();
-                r = readInPredicate(r, not, whenOperand);
-                break;
-            case LIKE: {
-                read();
-                r = readLikePredicate(r, LikeType.LIKE, not, whenOperand);
-                break;
-            }
-            default:
-                if (readIf("ILIKE")) {
-                    r = readLikePredicate(r, LikeType.ILIKE, not, whenOperand);
-                } else if (readIf("REGEXP")) {
-                    Expression b = readConcat();
-                    recompileAlways = true;
-                    r = new CompareLike(database, r, not, whenOperand, b, null, LikeType.REGEXP);
-                } else if (not) {
-                    if (whenOperand) {
-                        return null;
-                    }
-                    if (expectedList != null) {
-                        addMultipleExpected(BETWEEN, IN, LIKE);
-                    }
-                    throw getSyntaxError();
-                } else {
-                    int compareType = getCompareType(currentTokenType);
-                    if (compareType < 0) {
-                        return null;
-                    }
+                case BETWEEN: {
                     read();
-                    r = readComparison(r, compareType, whenOperand);
+                    boolean symmetric = readIf(SYMMETRIC);
+                    if (!symmetric) {
+                        readIf(ASYMMETRIC);
+                    }
+                    Expression a = readConcat();
+                    read(AND);
+                    r = new BetweenPredicate(r, not, whenOperand, symmetric, a, readConcat());
+                    break;
                 }
+                case IN:
+                    read();
+                    r = readInPredicate(r, not, whenOperand);
+                    break;
+                case LIKE: {
+                    read();
+                    r = readLikePredicate(r, LikeType.LIKE, not, whenOperand);
+                    break;
+                }
+                default:
+                    if (readIf("ILIKE")) {
+                        r = readLikePredicate(r, LikeType.ILIKE, not, whenOperand);
+                    } else if (readIf("REGEXP")) {
+                        Expression b = readConcat();
+                        recompileAlways = true;
+                        r = new CompareLike(database, r, not, whenOperand, b, null, LikeType.REGEXP);
+                    } else if (not) {
+                        if (whenOperand) {
+                            return null;
+                        }
+                        if (expectedList != null) {
+                            addMultipleExpected(BETWEEN, IN, LIKE);
+                        }
+                        throw getSyntaxError();
+                    } else {
+                        int compareType = getCompareType(currentTokenType);
+                        if (compareType < 0) {
+                            return null;
+                        }
+                        read();
+                        r = readComparison(r, compareType, whenOperand);
+                    }
             }
         }
         return r;
@@ -3134,48 +3135,48 @@ public final class Parser extends ParserBase {
     private Expression readConditionIs(Expression left, boolean whenOperand) {
         boolean isNot = readIf(NOT);
         switch (currentTokenType) {
-        case NULL:
-            read();
-            left = new NullPredicate(left, isNot, whenOperand);
-            break;
-        case DISTINCT:
-            read();
-            read(FROM);
-            left = readComparison(left, isNot ? Comparison.EQUAL_NULL_SAFE : Comparison.NOT_EQUAL_NULL_SAFE,
-                    whenOperand);
-            break;
-        case TRUE:
-            read();
-            left = new BooleanTest(left, isNot, whenOperand, true);
-            break;
-        case FALSE:
-            read();
-            left = new BooleanTest(left, isNot, whenOperand, false);
-            break;
-        case UNKNOWN:
-            read();
-            left = new BooleanTest(left, isNot, whenOperand, null);
-            break;
-        default:
-            if (readIf("OF")) {
-                left = readTypePredicate(left, isNot, whenOperand);
-            } else if (readIf("JSON")) {
-                left = readJsonPredicate(left, isNot, whenOperand);
-            } else {
-                if (expectedList != null) {
-                    addMultipleExpected(NULL, DISTINCT, TRUE, FALSE, UNKNOWN);
+            case NULL:
+                read();
+                left = new NullPredicate(left, isNot, whenOperand);
+                break;
+            case DISTINCT:
+                read();
+                read(FROM);
+                left = readComparison(left, isNot ? Comparison.EQUAL_NULL_SAFE : Comparison.NOT_EQUAL_NULL_SAFE,
+                whenOperand);
+                break;
+            case TRUE:
+                read();
+                left = new BooleanTest(left, isNot, whenOperand, true);
+                break;
+            case FALSE:
+                read();
+                left = new BooleanTest(left, isNot, whenOperand, false);
+                break;
+            case UNKNOWN:
+                read();
+                left = new BooleanTest(left, isNot, whenOperand, null);
+                break;
+            default:
+                if (readIf("OF")) {
+                    left = readTypePredicate(left, isNot, whenOperand);
+                } else if (readIf("JSON")) {
+                    left = readJsonPredicate(left, isNot, whenOperand);
+                } else {
+                    if (expectedList != null) {
+                        addMultipleExpected(NULL, DISTINCT, TRUE, FALSE, UNKNOWN);
+                    }
+                    /*
+                     * Databases that were created in 1.4.199 and older
+                     * versions can contain invalid generated IS [ NOT ]
+                     * expressions.
+                     */
+                    if (whenOperand || !session.isQuirksMode()) {
+                        throw getSyntaxError();
+                    }
+                    left = new Comparison(isNot ? Comparison.NOT_EQUAL_NULL_SAFE : Comparison.EQUAL_NULL_SAFE, left,
+                    readConcat(), false);
                 }
-                /*
-                 * Databases that were created in 1.4.199 and older
-                 * versions can contain invalid generated IS [ NOT ]
-                 * expressions.
-                 */
-                if (whenOperand || !session.isQuirksMode()) {
-                    throw getSyntaxError();
-                }
-                left = new Comparison(isNot ? Comparison.NOT_EQUAL_NULL_SAFE : Comparison.EQUAL_NULL_SAFE, left,
-                        readConcat(), false);
-            }
         }
         return left;
     }
@@ -3272,35 +3273,35 @@ public final class Parser extends ParserBase {
 
     private Expression readConcat() {
         Expression op1 = readSum();
-        for (;;) {
+        for (; ; ) {
             switch (currentTokenType) {
-            case CONCATENATION: {
-                read();
-                Expression op2 = readSum();
-                if (readIf(CONCATENATION)) {
-                    ConcatenationOperation c = new ConcatenationOperation();
-                    c.addParameter(op1);
-                    c.addParameter(op2);
-                    do {
-                        c.addParameter(readSum());
-                    } while (readIf(CONCATENATION));
-                    c.doneWithParameters();
-                    op1 = c;
-                } else {
-                    op1 = new ConcatenationOperation(op1, op2);
+                case CONCATENATION: {
+                    read();
+                    Expression op2 = readSum();
+                    if (readIf(CONCATENATION)) {
+                        ConcatenationOperation c = new ConcatenationOperation();
+                        c.addParameter(op1);
+                        c.addParameter(op2);
+                        do {
+                            c.addParameter(readSum());
+                        } while (readIf(CONCATENATION));
+                        c.doneWithParameters();
+                        op1 = c;
+                    } else {
+                        op1 = new ConcatenationOperation(op1, op2);
+                    }
+                    break;
                 }
-                break;
-            }
-            case TILDE: // PostgreSQL compatibility
-                op1 = readTildeCondition(op1, false);
-                break;
-            case NOT_TILDE: // PostgreSQL compatibility
-                op1 = readTildeCondition(op1, true);
-                break;
-            default:
-                // Don't add compatibility operators
-                addExpected(CONCATENATION);
-                return op1;
+                case TILDE: // PostgreSQL compatibility
+                    op1 = readTildeCondition(op1, false);
+                    break;
+                case NOT_TILDE: // PostgreSQL compatibility
+                    op1 = readTildeCondition(op1, true);
+                    break;
+                default:
+                    // Don't add compatibility operators
+                    addExpected(CONCATENATION);
+                    return op1;
             }
         }
     }
@@ -3348,164 +3349,164 @@ public final class Parser extends ParserBase {
         }
         Aggregate r;
         switch (aggregateType) {
-        case COUNT:
-            if (readIf(ASTERISK)) {
-                r = new Aggregate(AggregateType.COUNT_ALL, new Expression[0], currentSelect, false);
-            } else {
-                boolean distinct = readDistinctAgg();
-                Expression on = readExpression();
-                if (on instanceof Wildcard && !distinct) {
-                    // PostgreSQL compatibility: count(t.*)
+            case COUNT:
+                if (readIf(ASTERISK)) {
                     r = new Aggregate(AggregateType.COUNT_ALL, new Expression[0], currentSelect, false);
                 } else {
-                    r = new Aggregate(AggregateType.COUNT, new Expression[] { on }, currentSelect, distinct);
-                }
-            }
-            break;
-        case COVAR_POP:
-        case COVAR_SAMP:
-        case CORR:
-        case REGR_SLOPE:
-        case REGR_INTERCEPT:
-        case REGR_COUNT:
-        case REGR_R2:
-        case REGR_AVGX:
-        case REGR_AVGY:
-        case REGR_SXX:
-        case REGR_SYY:
-        case REGR_SXY:
-            r = new Aggregate(aggregateType, new Expression[] { readExpression(), readNextArgument() },
-                    currentSelect, false);
-            break;
-        case HISTOGRAM:
-            r = new Aggregate(aggregateType, new Expression[] { readExpression() }, currentSelect, false);
-            break;
-        case LISTAGG: {
-            boolean distinct = readDistinctAgg();
-            Expression arg = readExpression();
-            ListaggArguments extraArguments = new ListaggArguments();
-            ArrayList<QueryOrderBy> orderByList;
-            if ("STRING_AGG".equals(aggregateName)) {
-                // PostgreSQL compatibility: string_agg(expression, delimiter)
-                read(COMMA);
-                extraArguments.setSeparator(readStringOrParameter());
-                orderByList = readIfOrderBy();
-            } else if ("GROUP_CONCAT".equals(aggregateName)) {
-                orderByList = readIfOrderBy();
-                if (readIf("SEPARATOR")) {
-                    extraArguments.setSeparator(readStringOrParameter());
-                }
-            } else {
-                if (readIf(COMMA)) {
-                    extraArguments.setSeparator(readStringOrParameter());
-                }
-                if (readIf(ON)) {
-                    read("OVERFLOW");
-                    if (readIf("TRUNCATE")) {
-                        extraArguments.setOnOverflowTruncate(true);
-                        if (currentTokenType == LITERAL) {
-                            extraArguments.setFilter(readStringOrParameter());
-                        }
-                        if (!readIf(WITH)) {
-                            read("WITHOUT");
-                            extraArguments.setWithoutCount(true);
-                        }
-                        read("COUNT");
+                    boolean distinct = readDistinctAgg();
+                    Expression on = readExpression();
+                    if (on instanceof Wildcard && !distinct) {
+                        // PostgreSQL compatibility: count(t.*)
+                        r = new Aggregate(AggregateType.COUNT_ALL, new Expression[0], currentSelect, false);
                     } else {
-                        read("ERROR");
+                        r = new Aggregate(AggregateType.COUNT, new Expression[] { on }, currentSelect, distinct);
                     }
                 }
-                orderByList = null;
-            }
-            Expression[] args = new Expression[] { arg };
-            int index = tokenIndex;
-            read(CLOSE_PAREN);
-            if (orderByList == null && isToken("WITHIN")) {
-                r = readWithinGroup(aggregateType, args, distinct, extraArguments, false, false);
-            } else {
-                setTokenIndex(index);
-                r = new Aggregate(AggregateType.LISTAGG, args, currentSelect, distinct);
-                r.setExtraArguments(extraArguments);
-                if (orderByList != null) {
-                    r.setOrderByList(orderByList);
-                }
-            }
-            break;
-        }
-        case ARRAY_AGG: {
-            boolean distinct = readDistinctAgg();
-            r = new Aggregate(AggregateType.ARRAY_AGG, new Expression[] { readExpression() }, currentSelect, distinct);
-            r.setOrderByList(readIfOrderBy());
-            break;
-        }
-        case RANK:
-        case DENSE_RANK:
-        case PERCENT_RANK:
-        case CUME_DIST: {
-            if (isToken(CLOSE_PAREN)) {
-                return readWindowFunction(aggregateName);
-            }
-            ArrayList<Expression> expressions = Utils.newSmallArrayList();
-            do {
-                expressions.add(readExpression());
-            } while (readIfMore());
-            r = readWithinGroup(aggregateType, expressions.toArray(new Expression[0]), false, null, true, false);
-            break;
-        }
-        case PERCENTILE_CONT:
-        case PERCENTILE_DISC: {
-            Expression num = readExpression();
-            read(CLOSE_PAREN);
-            r = readWithinGroup(aggregateType, new Expression[] { num }, false, null, false, true);
-            break;
-        }
-        case MODE: {
-            if (readIf(CLOSE_PAREN)) {
-                r = readWithinGroup(AggregateType.MODE, new Expression[0], false, null, false, true);
-            } else {
-                Expression expr = readExpression();
-                r = new Aggregate(AggregateType.MODE, new Expression[0], currentSelect, false);
-                if (readIf(ORDER)) {
-                    read("BY");
-                    Expression expr2 = readExpression();
-                    String sql = expr.getSQL(DEFAULT_SQL_FLAGS), sql2 = expr2.getSQL(DEFAULT_SQL_FLAGS);
-                    if (!sql.equals(sql2)) {
-                        throw DbException.getSyntaxError(ErrorCode.IDENTICAL_EXPRESSIONS_SHOULD_BE_USED, sqlCommand,
-                                token.start(), sql, sql2);
+                break;
+            case COVAR_POP:
+            case COVAR_SAMP:
+            case CORR:
+            case REGR_SLOPE:
+            case REGR_INTERCEPT:
+            case REGR_COUNT:
+            case REGR_R2:
+            case REGR_AVGX:
+            case REGR_AVGY:
+            case REGR_SXX:
+            case REGR_SYY:
+            case REGR_SXY:
+                r = new Aggregate(aggregateType, new Expression[] { readExpression(), readNextArgument() },
+                currentSelect, false);
+                break;
+            case HISTOGRAM:
+                r = new Aggregate(aggregateType, new Expression[] { readExpression() }, currentSelect, false);
+                break;
+            case LISTAGG: {
+                boolean distinct = readDistinctAgg();
+                Expression arg = readExpression();
+                ListaggArguments extraArguments = new ListaggArguments();
+                ArrayList<QueryOrderBy> orderByList;
+                if ("STRING_AGG".equals(aggregateName)) {
+                    // PostgreSQL compatibility: string_agg(expression, delimiter)
+                    read(COMMA);
+                    extraArguments.setSeparator(readStringOrParameter());
+                    orderByList = readIfOrderBy();
+                } else if ("GROUP_CONCAT".equals(aggregateName)) {
+                    orderByList = readIfOrderBy();
+                    if (readIf("SEPARATOR")) {
+                        extraArguments.setSeparator(readStringOrParameter());
                     }
-                    readAggregateOrder(r, expr, true);
                 } else {
-                    readAggregateOrder(r, expr, false);
+                    if (readIf(COMMA)) {
+                        extraArguments.setSeparator(readStringOrParameter());
+                    }
+                    if (readIf(ON)) {
+                        read("OVERFLOW");
+                        if (readIf("TRUNCATE")) {
+                            extraArguments.setOnOverflowTruncate(true);
+                            if (currentTokenType == LITERAL) {
+                                extraArguments.setFilter(readStringOrParameter());
+                            }
+                            if (!readIf(WITH)) {
+                                read("WITHOUT");
+                                extraArguments.setWithoutCount(true);
+                            }
+                            read("COUNT");
+                        } else {
+                            read("ERROR");
+                        }
+                    }
+                    orderByList = null;
                 }
+                Expression[] args = new Expression[] { arg };
+                int index = tokenIndex;
+                read(CLOSE_PAREN);
+                if (orderByList == null && isToken("WITHIN")) {
+                    r = readWithinGroup(aggregateType, args, distinct, extraArguments, false, false);
+                } else {
+                    setTokenIndex(index);
+                    r = new Aggregate(AggregateType.LISTAGG, args, currentSelect, distinct);
+                    r.setExtraArguments(extraArguments);
+                    if (orderByList != null) {
+                        r.setOrderByList(orderByList);
+                    }
+                }
+                break;
             }
-            break;
-        }
-        case JSON_OBJECTAGG: {
-            boolean withKey = readIf(KEY);
-            Expression key = readExpression();
-            if (withKey) {
-                read(VALUE);
-            } else if (!(readIf(VALUE) || (database.getMode().acceptsCommaAsJsonKeyValueSeparator && readIf(COMMA)))) {
-                read(COLON);
+            case ARRAY_AGG: {
+                boolean distinct = readDistinctAgg();
+                r = new Aggregate(AggregateType.ARRAY_AGG, new Expression[] { readExpression() }, currentSelect, distinct);
+                r.setOrderByList(readIfOrderBy());
+                break;
             }
-            Expression value = readExpression();
-            r = new Aggregate(AggregateType.JSON_OBJECTAGG, new Expression[] { key, value }, currentSelect, false);
-            readJsonObjectFunctionFlags(r, false);
-            break;
-        }
-        case JSON_ARRAYAGG: {
-            boolean distinct = readDistinctAgg();
-            r = new Aggregate(AggregateType.JSON_ARRAYAGG, new Expression[] { readExpression() }, currentSelect,
-                    distinct);
-            r.setOrderByList(readIfOrderBy());
-            r.setFlags(JsonConstructorUtils.JSON_ABSENT_ON_NULL);
-            readJsonObjectFunctionFlags(r, true);
-            break;
-        }
-        default:
-            boolean distinct = readDistinctAgg();
-            r = new Aggregate(aggregateType, new Expression[] { readExpression() }, currentSelect, distinct);
-            break;
+            case RANK:
+            case DENSE_RANK:
+            case PERCENT_RANK:
+            case CUME_DIST: {
+                if (isToken(CLOSE_PAREN)) {
+                    return readWindowFunction(aggregateName);
+                }
+                ArrayList<Expression> expressions = Utils.newSmallArrayList();
+                do {
+                    expressions.add(readExpression());
+                } while (readIfMore());
+                r = readWithinGroup(aggregateType, expressions.toArray(new Expression[0]), false, null, true, false);
+                break;
+            }
+            case PERCENTILE_CONT:
+            case PERCENTILE_DISC: {
+                Expression num = readExpression();
+                read(CLOSE_PAREN);
+                r = readWithinGroup(aggregateType, new Expression[] { num }, false, null, false, true);
+                break;
+            }
+            case MODE: {
+                if (readIf(CLOSE_PAREN)) {
+                    r = readWithinGroup(AggregateType.MODE, new Expression[0], false, null, false, true);
+                } else {
+                    Expression expr = readExpression();
+                    r = new Aggregate(AggregateType.MODE, new Expression[0], currentSelect, false);
+                    if (readIf(ORDER)) {
+                        read("BY");
+                        Expression expr2 = readExpression();
+                        String sql = expr.getSQL(DEFAULT_SQL_FLAGS), sql2 = expr2.getSQL(DEFAULT_SQL_FLAGS);
+                        if (!sql.equals(sql2)) {
+                            throw DbException.getSyntaxError(ErrorCode.IDENTICAL_EXPRESSIONS_SHOULD_BE_USED, sqlCommand,
+                            token.start(), sql, sql2);
+                        }
+                        readAggregateOrder(r, expr, true);
+                    } else {
+                        readAggregateOrder(r, expr, false);
+                    }
+                }
+                break;
+            }
+            case JSON_OBJECTAGG: {
+                boolean withKey = readIf(KEY);
+                Expression key = readExpression();
+                if (withKey) {
+                    read(VALUE);
+                } else if (!(readIf(VALUE) || (database.getMode().acceptsCommaAsJsonKeyValueSeparator && readIf(COMMA)))) {
+                    read(COLON);
+                }
+                Expression value = readExpression();
+                r = new Aggregate(AggregateType.JSON_OBJECTAGG, new Expression[] { key, value }, currentSelect, false);
+                readJsonObjectFunctionFlags(r, false);
+                break;
+            }
+            case JSON_ARRAYAGG: {
+                boolean distinct = readDistinctAgg();
+                r = new Aggregate(AggregateType.JSON_ARRAYAGG, new Expression[] { readExpression() }, currentSelect,
+                distinct);
+                r.setOrderByList(readIfOrderBy());
+                r.setFlags(JsonConstructorUtils.JSON_ABSENT_ON_NULL);
+                readJsonObjectFunctionFlags(r, true);
+                break;
+            }
+            default:
+                boolean distinct = readDistinctAgg();
+                r = new Aggregate(aggregateType, new Expression[] { readExpression() }, currentSelect, distinct);
+                break;
         }
         read(CLOSE_PAREN);
         readFilterAndOver(r);
@@ -3513,7 +3514,7 @@ public final class Parser extends ParserBase {
     }
 
     private Aggregate readWithinGroup(AggregateType aggregateType, Expression[] args, boolean distinct,
-            Object extraArguments, boolean forHypotheticalSet, boolean simple) {
+    Object extraArguments, boolean forHypotheticalSet, boolean simple) {
         read("WITHIN");
         read(GROUP);
         read(OPEN_PAREN);
@@ -3637,10 +3638,10 @@ public final class Parser extends ParserBase {
         if (currentTokenType == IDENTIFIER) {
             String current = currentToken;
             if (token.isQuoted() || ( //
-                    !equalsToken(current, "PARTITION") //
-                    && !equalsToken(current, "ROWS") //
-                    && !equalsToken(current, "RANGE") //
-                    && !equalsToken(current, "GROUPS"))) {
+            !equalsToken(current, "PARTITION") //
+            && !equalsToken(current, "ROWS") //
+            && !equalsToken(current, "RANGE") //
+            && !equalsToken(current, "GROUPS"))) {
                 parent = current;
                 read();
             }
@@ -3773,7 +3774,7 @@ public final class Parser extends ParserBase {
 
     private Expression readFunctionWithSchema(Schema schema, String name, String upperName) {
         if (database.getMode().getEnum() == ModeEnum.PostgreSQL
-                && schema.getName().equals(database.sysIdentifier("PG_CATALOG"))) {
+        && schema.getName().equals(database.sysIdentifier("PG_CATALOG"))) {
             FunctionsPostgreSQL function = FunctionsPostgreSQL.getFunction(upperName);
             if (function != null) {
                 return readParameters(function);
@@ -3788,165 +3789,165 @@ public final class Parser extends ParserBase {
 
     private Expression readCompatibilityFunction(String name) {
         switch (name) {
-        // ||
-        case "ARRAY_APPEND":
-        case "ARRAY_CAT":
-            return new ConcatenationOperation(readExpression(), readLastArgument());
-        // []
-        case "ARRAY_GET":
-            return new ArrayElementReference(readExpression(), readLastArgument());
-        // CARDINALITY
-        case "ARRAY_LENGTH":
-            return new CardinalityExpression(readSingleArgument(), false);
-        // Simple case
-        case "DECODE": {
-            Expression caseOperand = readExpression();
-            boolean canOptimize = caseOperand.isConstant() && !caseOperand.getValue(session).containsNull();
-            Expression a = readNextArgument(), b = readNextArgument();
-            SimpleCase.SimpleWhen when = decodeToWhen(caseOperand, canOptimize, a, b), current = when;
-            Expression elseResult = null;
-            while (readIf(COMMA)) {
-                a = readExpression();
-                if (readIf(COMMA)) {
-                    b = readExpression();
-                    SimpleCase.SimpleWhen next = decodeToWhen(caseOperand, canOptimize, a, b);
-                    current.setWhen(next);
-                    current = next;
-                } else {
-                    elseResult = a;
-                    break;
-                }
-            }
-            read(CLOSE_PAREN);
-            return new SimpleCase(caseOperand, when, elseResult);
-        }
-        // Searched case
-        case "CASEWHEN":
-            return readCompatibilityCase(readExpression());
-        case "NVL2":
-            return readCompatibilityCase(new NullPredicate(readExpression(), true, false));
-        // Cast specification
-        case "CONVERT": {
-            Expression arg;
-            Column column;
-            if (database.getMode().swapConvertFunctionParameters) {
-                column = parseColumnWithType(null);
-                arg = readNextArgument();
-            } else {
-                arg = readExpression();
-                read(COMMA);
-                column = parseColumnWithType(null);
-            }
-            read(CLOSE_PAREN);
-            return new CastSpecification(arg, column);
-        }
-        // COALESCE
-        case "IFNULL":
-            return new CoalesceFunction(CoalesceFunction.COALESCE, readExpression(), readLastArgument());
-        case "NVL":
-            return readCoalesceFunction(CoalesceFunction.COALESCE);
-        // CURRENT_CATALOG
-        case "DATABASE":
-            read(CLOSE_PAREN);
-            return new CurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_CATALOG);
-        // CURRENT_DATE
-        case "CURDATE":
-            return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_DATE, true, name);
-        case "TODAY":
-            read(CLOSE_PAREN);
-            return ModeFunction.getCompatibilityDateTimeValueFunction(database, "TODAY", -1);
-        // CURRENT_SCHEMA
-        case "SCHEMA":
-            read(CLOSE_PAREN);
-            return new CurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_SCHEMA);
-        // CURRENT_TIMESTAMP
-        case "SYSTIMESTAMP": {
-            int scale = -1;
-            if (!readIf(CLOSE_PAREN)) {
-                scale = readInt();
-                if (scale < 0 || scale > ValueTime.MAXIMUM_SCALE) {
-                    throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
-                            /* compile-time constant */ "" + ValueTime.MAXIMUM_SCALE);
+            // ||
+            case "ARRAY_APPEND":
+            case "ARRAY_CAT":
+                return new ConcatenationOperation(readExpression(), readLastArgument());
+            // []
+            case "ARRAY_GET":
+                return new ArrayElementReference(readExpression(), readLastArgument());
+            // CARDINALITY
+            case "ARRAY_LENGTH":
+                return new CardinalityExpression(readSingleArgument(), false);
+            // Simple case
+            case "DECODE": {
+                Expression caseOperand = readExpression();
+                boolean canOptimize = caseOperand.isConstant() && !caseOperand.getValue(session).containsNull();
+                Expression a = readNextArgument(), b = readNextArgument();
+                SimpleCase.SimpleWhen when = decodeToWhen(caseOperand, canOptimize, a, b), current = when;
+                Expression elseResult = null;
+                while (readIf(COMMA)) {
+                    a = readExpression();
+                    if (readIf(COMMA)) {
+                        b = readExpression();
+                        SimpleCase.SimpleWhen next = decodeToWhen(caseOperand, canOptimize, a, b);
+                        current.setWhen(next);
+                        current = next;
+                    } else {
+                        elseResult = a;
+                        break;
+                    }
                 }
                 read(CLOSE_PAREN);
+                return new SimpleCase(caseOperand, when, elseResult);
             }
-            return ModeFunction.getCompatibilityDateTimeValueFunction(database, "SYSTIMESTAMP", scale);
-        }
-        // EXTRACT
-        case "DAY":
-        case "DAY_OF_MONTH":
-        case "DAYOFMONTH":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.DAY, readSingleArgument(), null);
-        case "DAY_OF_WEEK":
-        case "DAYOFWEEK":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.DAY_OF_WEEK, readSingleArgument(),
-                    null);
-        case "DAY_OF_YEAR":
-        case "DAYOFYEAR":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.DAY_OF_YEAR, readSingleArgument(),
-                    null);
-        case "HOUR":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.HOUR, readSingleArgument(), null);
-        case "ISO_DAY_OF_WEEK":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.ISO_DAY_OF_WEEK,
-                    readSingleArgument(), null);
-        case "ISO_WEEK":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.ISO_WEEK, readSingleArgument(),
-                    null);
-        case "ISO_YEAR":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.ISO_WEEK_YEAR, readSingleArgument(),
-                    null);
-        case "MINUTE":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.MINUTE, readSingleArgument(), null);
-        case "MONTH":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.MONTH, readSingleArgument(), null);
-        case "QUARTER":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.QUARTER, readSingleArgument(), //
-                    null);
-        case "SECOND":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.SECOND, readSingleArgument(), null);
-        case "WEEK":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.WEEK, readSingleArgument(), null);
-        case "YEAR":
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.YEAR, readSingleArgument(), null);
-        // LOCALTIME
-        case "CURTIME":
-            return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIME, true, "CURTIME");
-        // LOCALTIMESTAMP
-        case "NOW":
-            return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, true, "NOW");
-        case "SYSDATE":
-            read(CLOSE_PAREN);
-            return ModeFunction.getCompatibilityDateTimeValueFunction(database, "SYSDATE", -1);
-        // LOCATE
-        case "INSTR": {
-            Expression arg1 = readExpression();
-            return new StringFunction(readNextArgument(), arg1, readIfArgument(), StringFunction.LOCATE);
-        }
-        case "POSITION": {
-            // can't read expression because IN would be read too early
-            Expression arg1 = readConcat();
-            if (!readIf(COMMA)) {
-                read(IN);
+            // Searched case
+            case "CASEWHEN":
+                return readCompatibilityCase(readExpression());
+            case "NVL2":
+                return readCompatibilityCase(new NullPredicate(readExpression(), true, false));
+            // Cast specification
+            case "CONVERT": {
+                Expression arg;
+                Column column;
+                if (database.getMode().swapConvertFunctionParameters) {
+                    column = parseColumnWithType(null);
+                    arg = readNextArgument();
+                } else {
+                    arg = readExpression();
+                    read(COMMA);
+                    column = parseColumnWithType(null);
+                }
+                read(CLOSE_PAREN);
+                return new CastSpecification(arg, column);
             }
-            return new StringFunction(arg1, readSingleArgument(), null, StringFunction.LOCATE);
-        }
-        // LOWER
-        case "LCASE":
-            return new StringFunction1(readSingleArgument(), StringFunction1.LOWER);
-        // SUBSTRING
-        case "SUBSTR":
-            return readSubstringFunction();
-        // UPPER
-        case "UCASE":
-            return new StringFunction1(readSingleArgument(), StringFunction1.UPPER);
-        // Sequence value
-        case "CURRVAL":
-            return readCompatibilitySequenceValueFunction(true);
-        case "NEXTVAL":
-            return readCompatibilitySequenceValueFunction(false);
-        default:
-            return null;
+            // COALESCE
+            case "IFNULL":
+                return new CoalesceFunction(CoalesceFunction.COALESCE, readExpression(), readLastArgument());
+            case "NVL":
+                return readCoalesceFunction(CoalesceFunction.COALESCE);
+            // CURRENT_CATALOG
+            case "DATABASE":
+                read(CLOSE_PAREN);
+                return new CurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_CATALOG);
+            // CURRENT_DATE
+            case "CURDATE":
+                return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_DATE, true, name);
+            case "TODAY":
+                read(CLOSE_PAREN);
+                return ModeFunction.getCompatibilityDateTimeValueFunction(database, "TODAY", -1);
+            // CURRENT_SCHEMA
+            case "SCHEMA":
+                read(CLOSE_PAREN);
+                return new CurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_SCHEMA);
+            // CURRENT_TIMESTAMP
+            case "SYSTIMESTAMP": {
+                int scale = -1;
+                if (!readIf(CLOSE_PAREN)) {
+                    scale = readInt();
+                    if (scale < 0 || scale > ValueTime.MAXIMUM_SCALE) {
+                        throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
+                        /* compile-time constant */ "" + ValueTime.MAXIMUM_SCALE);
+                    }
+                    read(CLOSE_PAREN);
+                }
+                return ModeFunction.getCompatibilityDateTimeValueFunction(database, "SYSTIMESTAMP", scale);
+            }
+            // EXTRACT
+            case "DAY":
+            case "DAY_OF_MONTH":
+            case "DAYOFMONTH":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.DAY, readSingleArgument(), null);
+            case "DAY_OF_WEEK":
+            case "DAYOFWEEK":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.DAY_OF_WEEK, readSingleArgument(),
+                null);
+            case "DAY_OF_YEAR":
+            case "DAYOFYEAR":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.DAY_OF_YEAR, readSingleArgument(),
+                null);
+            case "HOUR":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.HOUR, readSingleArgument(), null);
+            case "ISO_DAY_OF_WEEK":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.ISO_DAY_OF_WEEK,
+                readSingleArgument(), null);
+            case "ISO_WEEK":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.ISO_WEEK, readSingleArgument(),
+                null);
+            case "ISO_YEAR":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.ISO_WEEK_YEAR, readSingleArgument(),
+                null);
+            case "MINUTE":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.MINUTE, readSingleArgument(), null);
+            case "MONTH":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.MONTH, readSingleArgument(), null);
+            case "QUARTER":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.QUARTER, readSingleArgument(), //
+                null);
+            case "SECOND":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.SECOND, readSingleArgument(), null);
+            case "WEEK":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.WEEK, readSingleArgument(), null);
+            case "YEAR":
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, DateTimeFunction.YEAR, readSingleArgument(), null);
+            // LOCALTIME
+            case "CURTIME":
+                return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIME, true, "CURTIME");
+            // LOCALTIMESTAMP
+            case "NOW":
+                return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, true, "NOW");
+            case "SYSDATE":
+                read(CLOSE_PAREN);
+                return ModeFunction.getCompatibilityDateTimeValueFunction(database, "SYSDATE", -1);
+            // LOCATE
+            case "INSTR": {
+                Expression arg1 = readExpression();
+                return new StringFunction(readNextArgument(), arg1, readIfArgument(), StringFunction.LOCATE);
+            }
+            case "POSITION": {
+                // can't read expression because IN would be read too early
+                Expression arg1 = readConcat();
+                if (!readIf(COMMA)) {
+                    read(IN);
+                }
+                return new StringFunction(arg1, readSingleArgument(), null, StringFunction.LOCATE);
+            }
+            // LOWER
+            case "LCASE":
+                return new StringFunction1(readSingleArgument(), StringFunction1.LOWER);
+            // SUBSTRING
+            case "SUBSTR":
+                return readSubstringFunction();
+            // UPPER
+            case "UCASE":
+                return new StringFunction1(readSingleArgument(), StringFunction1.UPPER);
+            // Sequence value
+            case "CURRVAL":
+                return readCompatibilitySequenceValueFunction(true);
+            case "NEXTVAL":
+                return readCompatibilitySequenceValueFunction(false);
+            default:
+                return null;
         }
     }
 
@@ -3961,7 +3962,7 @@ public final class Parser extends ParserBase {
     }
 
     private SimpleCase.SimpleWhen decodeToWhen(Expression caseOperand, boolean canOptimize, Expression whenOperand,
-            Expression result) {
+    Expression result) {
         if (!canOptimize && (!whenOperand.isConstant() || whenOperand.getValue(session).containsNull())) {
             whenOperand = new Comparison(Comparison.EQUAL_NULL_SAFE, caseOperand, whenOperand, true);
         }
@@ -3980,373 +3981,373 @@ public final class Parser extends ParserBase {
 
     private Expression readBuiltinFunctionIf(String upperName) {
         switch (upperName) {
-        case "ABS":
-            return new MathFunction(readSingleArgument(), null, MathFunction.ABS);
-        case "MOD":
-            return new MathFunction(readExpression(), readLastArgument(), MathFunction.MOD);
-        case "SIN":
-            return new MathFunction1(readSingleArgument(), MathFunction1.SIN);
-        case "COS":
-            return new MathFunction1(readSingleArgument(), MathFunction1.COS);
-        case "TAN":
-            return new MathFunction1(readSingleArgument(), MathFunction1.TAN);
-        case "COT":
-            return new MathFunction1(readSingleArgument(), MathFunction1.COT);
-        case "SINH":
-            return new MathFunction1(readSingleArgument(), MathFunction1.SINH);
-        case "COSH":
-            return new MathFunction1(readSingleArgument(), MathFunction1.COSH);
-        case "TANH":
-            return new MathFunction1(readSingleArgument(), MathFunction1.TANH);
-        case "ASIN":
-            return new MathFunction1(readSingleArgument(), MathFunction1.ASIN);
-        case "ACOS":
-            return new MathFunction1(readSingleArgument(), MathFunction1.ACOS);
-        case "ATAN":
-            return new MathFunction1(readSingleArgument(), MathFunction1.ATAN);
-        case "ATAN2":
-            return new MathFunction2(readExpression(), readLastArgument(), MathFunction2.ATAN2);
-        case "LOG": {
-            Expression arg1 = readExpression();
-            if (readIf(COMMA)) {
-                return new MathFunction2(arg1, readSingleArgument(), MathFunction2.LOG);
-            } else {
+            case "ABS":
+                return new MathFunction(readSingleArgument(), null, MathFunction.ABS);
+            case "MOD":
+                return new MathFunction(readExpression(), readLastArgument(), MathFunction.MOD);
+            case "SIN":
+                return new MathFunction1(readSingleArgument(), MathFunction1.SIN);
+            case "COS":
+                return new MathFunction1(readSingleArgument(), MathFunction1.COS);
+            case "TAN":
+                return new MathFunction1(readSingleArgument(), MathFunction1.TAN);
+            case "COT":
+                return new MathFunction1(readSingleArgument(), MathFunction1.COT);
+            case "SINH":
+                return new MathFunction1(readSingleArgument(), MathFunction1.SINH);
+            case "COSH":
+                return new MathFunction1(readSingleArgument(), MathFunction1.COSH);
+            case "TANH":
+                return new MathFunction1(readSingleArgument(), MathFunction1.TANH);
+            case "ASIN":
+                return new MathFunction1(readSingleArgument(), MathFunction1.ASIN);
+            case "ACOS":
+                return new MathFunction1(readSingleArgument(), MathFunction1.ACOS);
+            case "ATAN":
+                return new MathFunction1(readSingleArgument(), MathFunction1.ATAN);
+            case "ATAN2":
+                return new MathFunction2(readExpression(), readLastArgument(), MathFunction2.ATAN2);
+            case "LOG": {
+                Expression arg1 = readExpression();
+                if (readIf(COMMA)) {
+                    return new MathFunction2(arg1, readSingleArgument(), MathFunction2.LOG);
+                } else {
+                    read(CLOSE_PAREN);
+                    return new MathFunction1(arg1,
+                    database.getMode().logIsLogBase10 ? MathFunction1.LOG10 : MathFunction1.LN);
+                }
+            }
+            case "LOG10":
+                return new MathFunction1(readSingleArgument(), MathFunction1.LOG10);
+            case "LN":
+                return new MathFunction1(readSingleArgument(), MathFunction1.LN);
+            case "EXP":
+                return new MathFunction1(readSingleArgument(), MathFunction1.EXP);
+            case "POWER":
+                return new MathFunction2(readExpression(), readLastArgument(), MathFunction2.POWER);
+            case "SQRT":
+                return new MathFunction1(readSingleArgument(), MathFunction1.SQRT);
+            case "FLOOR":
+                return new MathFunction(readSingleArgument(), null, MathFunction.FLOOR);
+            case "CEIL":
+            case "CEILING":
+                return new MathFunction(readSingleArgument(), null, MathFunction.CEIL);
+            case "ROUND":
+                return new MathFunction(readExpression(), readIfArgument(), MathFunction.ROUND);
+            case "ROUNDMAGIC":
+                return new MathFunction(readSingleArgument(), null, MathFunction.ROUNDMAGIC);
+            case "SIGN":
+                return new MathFunction(readSingleArgument(), null, MathFunction.SIGN);
+            case "TRUNC":
+            case "TRUNCATE":
+                return new MathFunction(readExpression(), readIfArgument(), MathFunction.TRUNC);
+            case "DEGREES":
+                return new MathFunction1(readSingleArgument(), MathFunction1.DEGREES);
+            case "RADIANS":
+                return new MathFunction1(readSingleArgument(), MathFunction1.RADIANS);
+            case "BITAND":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITAND);
+            case "BITOR":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITOR);
+            case "BITXOR":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITXOR);
+            case "BITNOT":
+                return new BitFunction(readSingleArgument(), null, BitFunction.BITNOT);
+            case "BITNAND":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITNAND);
+            case "BITNOR":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITNOR);
+            case "BITXNOR":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITXNOR);
+            case "BITGET":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITGET);
+            case "BITCOUNT":
+                return new BitFunction(readSingleArgument(), null, BitFunction.BITCOUNT);
+            case "LSHIFT":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.LSHIFT);
+            case "RSHIFT":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.RSHIFT);
+            case "ULSHIFT":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.ULSHIFT);
+            case "URSHIFT":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.URSHIFT);
+            case "ROTATELEFT":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.ROTATELEFT);
+            case "ROTATERIGHT":
+                return new BitFunction(readExpression(), readLastArgument(), BitFunction.ROTATERIGHT);
+            case "EXTRACT": {
+                int field = readDateTimeField();
+                read(FROM);
+                return new DateTimeFunction(DateTimeFunction.EXTRACT, field, readSingleArgument(), null);
+            }
+            case "DATE_TRUNC":
+                return new DateTimeFunction(DateTimeFunction.DATE_TRUNC, readDateTimeField(), readLastArgument(), null);
+            case "DATEADD":
+            case "TIMESTAMPADD":
+                return new DateTimeFunction(DateTimeFunction.DATEADD, readDateTimeField(), readNextArgument(),
+                readLastArgument());
+            case "DATEDIFF":
+            case "TIMESTAMPDIFF":
+                return new DateTimeFunction(DateTimeFunction.DATEDIFF, readDateTimeField(), readNextArgument(),
+                readLastArgument());
+            case "LAST_DAY":
+                return new DateTimeFunction(DateTimeFunction.LAST_DAY, -1, readSingleArgument(), null);
+            case "FORMATDATETIME":
+                return readDateTimeFormatFunction(DateTimeFormatFunction.FORMATDATETIME);
+            case "PARSEDATETIME":
+                return readDateTimeFormatFunction(DateTimeFormatFunction.PARSEDATETIME);
+            case "DAYNAME":
+                return new DayMonthNameFunction(readSingleArgument(), DayMonthNameFunction.DAYNAME);
+            case "MONTHNAME":
+                return new DayMonthNameFunction(readSingleArgument(), DayMonthNameFunction.MONTHNAME);
+            case "CARDINALITY":
+                return new CardinalityExpression(readSingleArgument(), false);
+            case "ARRAY_MAX_CARDINALITY":
+                return new CardinalityExpression(readSingleArgument(), true);
+            case "LOCATE":
+                return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.LOCATE);
+            case "INSERT":
+                return new StringFunction(readExpression(), readNextArgument(), readNextArgument(), readLastArgument(),
+                StringFunction.INSERT);
+            case "REPLACE":
+                return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.REPLACE);
+            case "LPAD":
+                return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.LPAD);
+            case "RPAD":
+                return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.RPAD);
+            case "TRANSLATE":
+                return new StringFunction(readExpression(), readNextArgument(), readLastArgument(),
+                StringFunction.TRANSLATE);
+            case "UPPER":
+                return new StringFunction1(readSingleArgument(), StringFunction1.UPPER);
+            case "LOWER":
+                return new StringFunction1(readSingleArgument(), StringFunction1.LOWER);
+            case "ASCII":
+                return new StringFunction1(readSingleArgument(), StringFunction1.ASCII);
+            case "CHAR":
+            case "CHR":
+                return new StringFunction1(readSingleArgument(), StringFunction1.CHAR);
+            case "STRINGENCODE":
+                return new StringFunction1(readSingleArgument(), StringFunction1.STRINGENCODE);
+            case "STRINGDECODE":
+                return new StringFunction1(readSingleArgument(), StringFunction1.STRINGDECODE);
+            case "STRINGTOUTF8":
+                return new StringFunction1(readSingleArgument(), StringFunction1.STRINGTOUTF8);
+            case "UTF8TOSTRING":
+                return new StringFunction1(readSingleArgument(), StringFunction1.UTF8TOSTRING);
+            case "HEXTORAW":
+                return new StringFunction1(readSingleArgument(), StringFunction1.HEXTORAW);
+            case "RAWTOHEX":
+                return new StringFunction1(readSingleArgument(), StringFunction1.RAWTOHEX);
+            case "SPACE":
+                return new StringFunction1(readSingleArgument(), StringFunction1.SPACE);
+            case "QUOTE_IDENT":
+                return new StringFunction1(readSingleArgument(), StringFunction1.QUOTE_IDENT);
+            case "SUBSTRING":
+                return readSubstringFunction();
+            case "TO_CHAR": {
+                Expression arg1 = readExpression(), arg2, arg3;
+                if (readIf(COMMA)) {
+                    arg2 = readExpression();
+                    arg3 = readIf(COMMA) ? readExpression() : null;
+                } else {
+                    arg3 = arg2 = null;
+                }
                 read(CLOSE_PAREN);
-                return new MathFunction1(arg1,
-                        database.getMode().logIsLogBase10 ? MathFunction1.LOG10 : MathFunction1.LN);
+                return new ToCharFunction(arg1, arg2, arg3);
             }
-        }
-        case "LOG10":
-            return new MathFunction1(readSingleArgument(), MathFunction1.LOG10);
-        case "LN":
-            return new MathFunction1(readSingleArgument(), MathFunction1.LN);
-        case "EXP":
-            return new MathFunction1(readSingleArgument(), MathFunction1.EXP);
-        case "POWER":
-            return new MathFunction2(readExpression(), readLastArgument(), MathFunction2.POWER);
-        case "SQRT":
-            return new MathFunction1(readSingleArgument(), MathFunction1.SQRT);
-        case "FLOOR":
-            return new MathFunction(readSingleArgument(), null, MathFunction.FLOOR);
-        case "CEIL":
-        case "CEILING":
-            return new MathFunction(readSingleArgument(), null, MathFunction.CEIL);
-        case "ROUND":
-            return new MathFunction(readExpression(), readIfArgument(), MathFunction.ROUND);
-        case "ROUNDMAGIC":
-            return new MathFunction(readSingleArgument(), null, MathFunction.ROUNDMAGIC);
-        case "SIGN":
-            return new MathFunction(readSingleArgument(), null, MathFunction.SIGN);
-        case "TRUNC":
-        case "TRUNCATE":
-            return new MathFunction(readExpression(), readIfArgument(), MathFunction.TRUNC);
-        case "DEGREES":
-            return new MathFunction1(readSingleArgument(), MathFunction1.DEGREES);
-        case "RADIANS":
-            return new MathFunction1(readSingleArgument(), MathFunction1.RADIANS);
-        case "BITAND":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITAND);
-        case "BITOR":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITOR);
-        case "BITXOR":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITXOR);
-        case "BITNOT":
-            return new BitFunction(readSingleArgument(), null, BitFunction.BITNOT);
-        case "BITNAND":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITNAND);
-        case "BITNOR":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITNOR);
-        case "BITXNOR":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITXNOR);
-        case "BITGET":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.BITGET);
-        case "BITCOUNT":
-            return new BitFunction(readSingleArgument(), null, BitFunction.BITCOUNT);
-        case "LSHIFT":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.LSHIFT);
-        case "RSHIFT":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.RSHIFT);
-        case "ULSHIFT":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.ULSHIFT);
-        case "URSHIFT":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.URSHIFT);
-        case "ROTATELEFT":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.ROTATELEFT);
-        case "ROTATERIGHT":
-            return new BitFunction(readExpression(), readLastArgument(), BitFunction.ROTATERIGHT);
-        case "EXTRACT": {
-            int field = readDateTimeField();
-            read(FROM);
-            return new DateTimeFunction(DateTimeFunction.EXTRACT, field, readSingleArgument(), null);
-        }
-        case "DATE_TRUNC":
-            return new DateTimeFunction(DateTimeFunction.DATE_TRUNC, readDateTimeField(), readLastArgument(), null);
-        case "DATEADD":
-        case "TIMESTAMPADD":
-            return new DateTimeFunction(DateTimeFunction.DATEADD, readDateTimeField(), readNextArgument(),
-                    readLastArgument());
-        case "DATEDIFF":
-        case "TIMESTAMPDIFF":
-            return new DateTimeFunction(DateTimeFunction.DATEDIFF, readDateTimeField(), readNextArgument(),
-                    readLastArgument());
-        case "LAST_DAY":
-            return new DateTimeFunction(DateTimeFunction.LAST_DAY, -1, readSingleArgument(), null);
-        case "FORMATDATETIME":
-            return readDateTimeFormatFunction(DateTimeFormatFunction.FORMATDATETIME);
-        case "PARSEDATETIME":
-            return readDateTimeFormatFunction(DateTimeFormatFunction.PARSEDATETIME);
-        case "DAYNAME":
-            return new DayMonthNameFunction(readSingleArgument(), DayMonthNameFunction.DAYNAME);
-        case "MONTHNAME":
-            return new DayMonthNameFunction(readSingleArgument(), DayMonthNameFunction.MONTHNAME);
-        case "CARDINALITY":
-            return new CardinalityExpression(readSingleArgument(), false);
-        case "ARRAY_MAX_CARDINALITY":
-            return new CardinalityExpression(readSingleArgument(), true);
-        case "LOCATE":
-            return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.LOCATE);
-        case "INSERT":
-            return new StringFunction(readExpression(), readNextArgument(), readNextArgument(), readLastArgument(),
-                    StringFunction.INSERT);
-        case "REPLACE":
-            return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.REPLACE);
-        case "LPAD":
-            return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.LPAD);
-        case "RPAD":
-            return new StringFunction(readExpression(), readNextArgument(), readIfArgument(), StringFunction.RPAD);
-        case "TRANSLATE":
-            return new StringFunction(readExpression(), readNextArgument(), readLastArgument(),
-                    StringFunction.TRANSLATE);
-        case "UPPER":
-            return new StringFunction1(readSingleArgument(), StringFunction1.UPPER);
-        case "LOWER":
-            return new StringFunction1(readSingleArgument(), StringFunction1.LOWER);
-        case "ASCII":
-            return new StringFunction1(readSingleArgument(), StringFunction1.ASCII);
-        case "CHAR":
-        case "CHR":
-            return new StringFunction1(readSingleArgument(), StringFunction1.CHAR);
-        case "STRINGENCODE":
-            return new StringFunction1(readSingleArgument(), StringFunction1.STRINGENCODE);
-        case "STRINGDECODE":
-            return new StringFunction1(readSingleArgument(), StringFunction1.STRINGDECODE);
-        case "STRINGTOUTF8":
-            return new StringFunction1(readSingleArgument(), StringFunction1.STRINGTOUTF8);
-        case "UTF8TOSTRING":
-            return new StringFunction1(readSingleArgument(), StringFunction1.UTF8TOSTRING);
-        case "HEXTORAW":
-            return new StringFunction1(readSingleArgument(), StringFunction1.HEXTORAW);
-        case "RAWTOHEX":
-            return new StringFunction1(readSingleArgument(), StringFunction1.RAWTOHEX);
-        case "SPACE":
-            return new StringFunction1(readSingleArgument(), StringFunction1.SPACE);
-        case "QUOTE_IDENT":
-            return new StringFunction1(readSingleArgument(), StringFunction1.QUOTE_IDENT);
-        case "SUBSTRING":
-            return readSubstringFunction();
-        case "TO_CHAR": {
-            Expression arg1 = readExpression(), arg2, arg3;
-            if (readIf(COMMA)) {
-                arg2 = readExpression();
-                arg3 = readIf(COMMA) ? readExpression() : null;
-            } else {
-                arg3 = arg2 = null;
-            }
-            read(CLOSE_PAREN);
-            return new ToCharFunction(arg1, arg2, arg3);
-        }
-        case "REPEAT":
-            return new StringFunction2(readExpression(), readLastArgument(), StringFunction2.REPEAT);
-        case "CHAR_LENGTH":
-        case "CHARACTER_LENGTH":
-        case "LENGTH":
-            return new LengthFunction(readIfSingleArgument(), LengthFunction.CHAR_LENGTH);
-        case "OCTET_LENGTH":
-            return new LengthFunction(readIfSingleArgument(), LengthFunction.OCTET_LENGTH);
-        case "BIT_LENGTH":
-            return new LengthFunction(readIfSingleArgument(), LengthFunction.BIT_LENGTH);
-        case "TRIM":
-            return readTrimFunction();
-        case "LTRIM":
-            return new TrimFunction(readExpression(), readIfArgument(),
-                    TrimFunction.LEADING | TrimFunction.MULTI_CHARACTER);
-        case "RTRIM":
-            return new TrimFunction(readExpression(), readIfArgument(),
-                    TrimFunction.TRAILING | TrimFunction.MULTI_CHARACTER);
-        case "BTRIM":
-            return new TrimFunction(readExpression(), readIfArgument(),
-                    TrimFunction.LEADING | TrimFunction.TRAILING | TrimFunction.MULTI_CHARACTER);
-        case "REGEXP_LIKE":
-            return readParameters(new RegexpFunction(RegexpFunction.REGEXP_LIKE));
-        case "REGEXP_REPLACE":
-            return readParameters(new RegexpFunction(RegexpFunction.REGEXP_REPLACE));
-        case "REGEXP_SUBSTR":
-            return readParameters(new RegexpFunction(RegexpFunction.REGEXP_SUBSTR));
-        case "XMLATTR":
-            return readParameters(new XMLFunction(XMLFunction.XMLATTR));
-        case "XMLCDATA":
-            return readParameters(new XMLFunction(XMLFunction.XMLCDATA));
-        case "XMLCOMMENT":
-            return readParameters(new XMLFunction(XMLFunction.XMLCOMMENT));
-        case "XMLNODE":
-            return readParameters(new XMLFunction(XMLFunction.XMLNODE));
-        case "XMLSTARTDOC":
-            return readParameters(new XMLFunction(XMLFunction.XMLSTARTDOC));
-        case "XMLTEXT":
-            return readParameters(new XMLFunction(XMLFunction.XMLTEXT));
-        case "TRIM_ARRAY":
-            return new ArrayFunction(readExpression(), readLastArgument(), null, ArrayFunction.TRIM_ARRAY);
-        case "ARRAY_CONTAINS":
-            return new ArrayFunction(readExpression(), readLastArgument(), null, ArrayFunction.ARRAY_CONTAINS);
-        case "ARRAY_SLICE":
-            return new ArrayFunction(readExpression(), readNextArgument(), readLastArgument(),
-                    ArrayFunction.ARRAY_SLICE);
-        case "COMPRESS":
-            return new CompressFunction(readExpression(), readIfArgument(), CompressFunction.COMPRESS);
-        case "EXPAND":
-            return new CompressFunction(readSingleArgument(), null, CompressFunction.EXPAND);
-        case "SOUNDEX":
-            return new SoundexFunction(readSingleArgument(), null, SoundexFunction.SOUNDEX);
-        case "DIFFERENCE":
-            return new SoundexFunction(readExpression(), readLastArgument(), SoundexFunction.DIFFERENCE);
-        case "JSON_OBJECT": {
-            JsonConstructorFunction function = new JsonConstructorFunction(false);
-            if (currentTokenType != CLOSE_PAREN && !readJsonObjectFunctionFlags(function, false)) {
-                do {
-                    boolean withKey = readIf(KEY);
-                    function.addParameter(readExpression());
-                    if (withKey) {
-                        read(VALUE);
-                    } else {
-                        if (!(readIf(VALUE) ||
-                                (database.getMode().acceptsCommaAsJsonKeyValueSeparator && readIf(COMMA)))) {
-                            read(COLON);
+            case "REPEAT":
+                return new StringFunction2(readExpression(), readLastArgument(), StringFunction2.REPEAT);
+            case "CHAR_LENGTH":
+            case "CHARACTER_LENGTH":
+            case "LENGTH":
+                return new LengthFunction(readIfSingleArgument(), LengthFunction.CHAR_LENGTH);
+            case "OCTET_LENGTH":
+                return new LengthFunction(readIfSingleArgument(), LengthFunction.OCTET_LENGTH);
+            case "BIT_LENGTH":
+                return new LengthFunction(readIfSingleArgument(), LengthFunction.BIT_LENGTH);
+            case "TRIM":
+                return readTrimFunction();
+            case "LTRIM":
+                return new TrimFunction(readExpression(), readIfArgument(),
+                TrimFunction.LEADING | TrimFunction.MULTI_CHARACTER);
+            case "RTRIM":
+                return new TrimFunction(readExpression(), readIfArgument(),
+                TrimFunction.TRAILING | TrimFunction.MULTI_CHARACTER);
+            case "BTRIM":
+                return new TrimFunction(readExpression(), readIfArgument(),
+                TrimFunction.LEADING | TrimFunction.TRAILING | TrimFunction.MULTI_CHARACTER);
+            case "REGEXP_LIKE":
+                return readParameters(new RegexpFunction(RegexpFunction.REGEXP_LIKE));
+            case "REGEXP_REPLACE":
+                return readParameters(new RegexpFunction(RegexpFunction.REGEXP_REPLACE));
+            case "REGEXP_SUBSTR":
+                return readParameters(new RegexpFunction(RegexpFunction.REGEXP_SUBSTR));
+            case "XMLATTR":
+                return readParameters(new XMLFunction(XMLFunction.XMLATTR));
+            case "XMLCDATA":
+                return readParameters(new XMLFunction(XMLFunction.XMLCDATA));
+            case "XMLCOMMENT":
+                return readParameters(new XMLFunction(XMLFunction.XMLCOMMENT));
+            case "XMLNODE":
+                return readParameters(new XMLFunction(XMLFunction.XMLNODE));
+            case "XMLSTARTDOC":
+                return readParameters(new XMLFunction(XMLFunction.XMLSTARTDOC));
+            case "XMLTEXT":
+                return readParameters(new XMLFunction(XMLFunction.XMLTEXT));
+            case "TRIM_ARRAY":
+                return new ArrayFunction(readExpression(), readLastArgument(), null, ArrayFunction.TRIM_ARRAY);
+            case "ARRAY_CONTAINS":
+                return new ArrayFunction(readExpression(), readLastArgument(), null, ArrayFunction.ARRAY_CONTAINS);
+            case "ARRAY_SLICE":
+                return new ArrayFunction(readExpression(), readNextArgument(), readLastArgument(),
+                ArrayFunction.ARRAY_SLICE);
+            case "COMPRESS":
+                return new CompressFunction(readExpression(), readIfArgument(), CompressFunction.COMPRESS);
+            case "EXPAND":
+                return new CompressFunction(readSingleArgument(), null, CompressFunction.EXPAND);
+            case "SOUNDEX":
+                return new SoundexFunction(readSingleArgument(), null, SoundexFunction.SOUNDEX);
+            case "DIFFERENCE":
+                return new SoundexFunction(readExpression(), readLastArgument(), SoundexFunction.DIFFERENCE);
+            case "JSON_OBJECT": {
+                JsonConstructorFunction function = new JsonConstructorFunction(false);
+                if (currentTokenType != CLOSE_PAREN && !readJsonObjectFunctionFlags(function, false)) {
+                    do {
+                        boolean withKey = readIf(KEY);
+                        function.addParameter(readExpression());
+                        if (withKey) {
+                            read(VALUE);
+                        } else {
+                            if (!(readIf(VALUE) ||
+                            (database.getMode().acceptsCommaAsJsonKeyValueSeparator && readIf(COMMA)))) {
+                                read(COLON);
+                            }
                         }
-                    }
-                    function.addParameter(readExpression());
-                } while (readIf(COMMA));
-                readJsonObjectFunctionFlags(function, false);
+                        function.addParameter(readExpression());
+                    } while (readIf(COMMA));
+                    readJsonObjectFunctionFlags(function, false);
+                }
+                read(CLOSE_PAREN);
+                function.doneWithParameters();
+                return function;
             }
-            read(CLOSE_PAREN);
-            function.doneWithParameters();
-            return function;
-        }
-        case "JSON_ARRAY": {
-            JsonConstructorFunction function = new JsonConstructorFunction(true);
-            function.setFlags(JsonConstructorUtils.JSON_ABSENT_ON_NULL);
-            if (currentTokenType != CLOSE_PAREN && !readJsonObjectFunctionFlags(function, true)) {
-                do {
-                    function.addParameter(readExpression());
-                } while (readIf(COMMA));
-                readJsonObjectFunctionFlags(function, true);
+            case "JSON_ARRAY": {
+                JsonConstructorFunction function = new JsonConstructorFunction(true);
+                function.setFlags(JsonConstructorUtils.JSON_ABSENT_ON_NULL);
+                if (currentTokenType != CLOSE_PAREN && !readJsonObjectFunctionFlags(function, true)) {
+                    do {
+                        function.addParameter(readExpression());
+                    } while (readIf(COMMA));
+                    readJsonObjectFunctionFlags(function, true);
+                }
+                read(CLOSE_PAREN);
+                function.doneWithParameters();
+                return function;
             }
-            read(CLOSE_PAREN);
-            function.doneWithParameters();
-            return function;
-        }
-        case "ENCRYPT":
-            return new CryptFunction(readExpression(), readNextArgument(), readLastArgument(), CryptFunction.ENCRYPT);
-        case "DECRYPT":
-            return new CryptFunction(readExpression(), readNextArgument(), readLastArgument(), CryptFunction.DECRYPT);
-        case "COALESCE":
-            return readCoalesceFunction(CoalesceFunction.COALESCE);
-        case "GREATEST":
-            return readCoalesceFunction(CoalesceFunction.GREATEST);
-        case "LEAST":
-            return readCoalesceFunction(CoalesceFunction.LEAST);
-        case "NULLIF":
-            return new NullIfFunction(readExpression(), readLastArgument());
-        case "CONCAT":
-            return readConcatFunction(ConcatFunction.CONCAT);
-        case "CONCAT_WS":
-            return readConcatFunction(ConcatFunction.CONCAT_WS);
-        case "HASH":
-            return new HashFunction(readExpression(), readNextArgument(), readIfArgument(), HashFunction.HASH);
-        case "ORA_HASH": {
-            Expression arg1 = readExpression();
-            if (readIfMore()) {
-                return new HashFunction(arg1, readExpression(), readIfArgument(), HashFunction.ORA_HASH);
+            case "ENCRYPT":
+                return new CryptFunction(readExpression(), readNextArgument(), readLastArgument(), CryptFunction.ENCRYPT);
+            case "DECRYPT":
+                return new CryptFunction(readExpression(), readNextArgument(), readLastArgument(), CryptFunction.DECRYPT);
+            case "COALESCE":
+                return readCoalesceFunction(CoalesceFunction.COALESCE);
+            case "GREATEST":
+                return readCoalesceFunction(CoalesceFunction.GREATEST);
+            case "LEAST":
+                return readCoalesceFunction(CoalesceFunction.LEAST);
+            case "NULLIF":
+                return new NullIfFunction(readExpression(), readLastArgument());
+            case "CONCAT":
+                return readConcatFunction(ConcatFunction.CONCAT);
+            case "CONCAT_WS":
+                return readConcatFunction(ConcatFunction.CONCAT_WS);
+            case "HASH":
+                return new HashFunction(readExpression(), readNextArgument(), readIfArgument(), HashFunction.HASH);
+            case "ORA_HASH": {
+                Expression arg1 = readExpression();
+                if (readIfMore()) {
+                    return new HashFunction(arg1, readExpression(), readIfArgument(), HashFunction.ORA_HASH);
+                }
+                return new HashFunction(arg1, HashFunction.ORA_HASH);
             }
-            return new HashFunction(arg1, HashFunction.ORA_HASH);
-        }
-        case "RAND":
-        case "RANDOM":
-            return new RandFunction(readIfSingleArgument(), RandFunction.RAND);
-        case "SECURE_RAND":
-            return new RandFunction(readSingleArgument(), RandFunction.SECURE_RAND);
-        case "RANDOM_UUID":
-        case "UUID":
-            read(CLOSE_PAREN);
-            return new RandFunction(null, RandFunction.RANDOM_UUID);
-        case "ABORT_SESSION":
-            return new SessionControlFunction(readIfSingleArgument(), SessionControlFunction.ABORT_SESSION);
-        case "CANCEL_SESSION":
-            return new SessionControlFunction(readIfSingleArgument(), SessionControlFunction.CANCEL_SESSION);
-        case "AUTOCOMMIT":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.AUTOCOMMIT);
-        case "DATABASE_PATH":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.DATABASE_PATH);
-        case "H2VERSION":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.H2VERSION);
-        case "LOCK_MODE":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.LOCK_MODE);
-        case "LOCK_TIMEOUT":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.LOCK_TIMEOUT);
-        case "MEMORY_FREE":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.MEMORY_FREE);
-        case "MEMORY_USED":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.MEMORY_USED);
-        case "READONLY":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.READONLY);
-        case "SESSION_ID":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.SESSION_ID);
-        case "TRANSACTION_ID":
-            read(CLOSE_PAREN);
-            return new SysInfoFunction(SysInfoFunction.TRANSACTION_ID);
-        case "DISK_SPACE_USED":
-            return new TableInfoFunction(readIfSingleArgument(), null, TableInfoFunction.DISK_SPACE_USED);
-        case "ESTIMATED_ENVELOPE":
-            return new TableInfoFunction(readExpression(), readLastArgument(), TableInfoFunction.ESTIMATED_ENVELOPE);
-        case "FILE_READ":
-            return new FileFunction(readExpression(), readIfArgument(), FileFunction.FILE_READ);
-        case "FILE_WRITE":
-            return new FileFunction(readExpression(), readLastArgument(), FileFunction.FILE_WRITE);
-        case "DATA_TYPE_SQL":
-            return new DataTypeSQLFunction(readExpression(), readNextArgument(), readNextArgument(),
-                    readLastArgument());
-        case "DB_OBJECT_ID":
-            return readDbObjectFunction(DBObjectFunction.DB_OBJECT_ID);
-        case "DB_OBJECT_SQL":
-            return readDbObjectFunction(DBObjectFunction.DB_OBJECT_SQL);
-        case "DB_OBJECT_SIZE":
-            return readDbObjectFunction(DBObjectFunction.DB_OBJECT_SIZE);
-        case "DB_OBJECT_TOTAL_SIZE":
-            return readDbObjectFunction(DBObjectFunction.DB_OBJECT_TOTAL_SIZE);
-        case "DB_OBJECT_APPROXIMATE_SIZE":
-            return readDbObjectFunction(DBObjectFunction.DB_OBJECT_APPROXIMATE_SIZE);
-        case "DB_OBJECT_APPROXIMATE_TOTAL_SIZE":
-            return readDbObjectFunction(DBObjectFunction.DB_OBJECT_APPROXIMATE_TOTAL_SIZE);
-        case "CSVWRITE":
-            return readParameters(new CSVWriteFunction());
-        case "SIGNAL":
-            return new SignalFunction(readExpression(), readLastArgument());
-        case "TRUNCATE_VALUE":
-            return new TruncateValueFunction(readExpression(), readNextArgument(), readLastArgument());
-        case "ZERO":
-            read(CLOSE_PAREN);
-            return ValueExpression.get(ValueInteger.get(0));
-        case "PI":
-            read(CLOSE_PAREN);
-            return ValueExpression.get(ValueDouble.get(Math.PI));
+            case "RAND":
+            case "RANDOM":
+                return new RandFunction(readIfSingleArgument(), RandFunction.RAND);
+            case "SECURE_RAND":
+                return new RandFunction(readSingleArgument(), RandFunction.SECURE_RAND);
+            case "RANDOM_UUID":
+            case "UUID":
+                read(CLOSE_PAREN);
+                return new RandFunction(null, RandFunction.RANDOM_UUID);
+            case "ABORT_SESSION":
+                return new SessionControlFunction(readIfSingleArgument(), SessionControlFunction.ABORT_SESSION);
+            case "CANCEL_SESSION":
+                return new SessionControlFunction(readIfSingleArgument(), SessionControlFunction.CANCEL_SESSION);
+            case "AUTOCOMMIT":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.AUTOCOMMIT);
+            case "DATABASE_PATH":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.DATABASE_PATH);
+            case "H2VERSION":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.H2VERSION);
+            case "LOCK_MODE":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.LOCK_MODE);
+            case "LOCK_TIMEOUT":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.LOCK_TIMEOUT);
+            case "MEMORY_FREE":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.MEMORY_FREE);
+            case "MEMORY_USED":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.MEMORY_USED);
+            case "READONLY":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.READONLY);
+            case "SESSION_ID":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.SESSION_ID);
+            case "TRANSACTION_ID":
+                read(CLOSE_PAREN);
+                return new SysInfoFunction(SysInfoFunction.TRANSACTION_ID);
+            case "DISK_SPACE_USED":
+                return new TableInfoFunction(readIfSingleArgument(), null, TableInfoFunction.DISK_SPACE_USED);
+            case "ESTIMATED_ENVELOPE":
+                return new TableInfoFunction(readExpression(), readLastArgument(), TableInfoFunction.ESTIMATED_ENVELOPE);
+            case "FILE_READ":
+                return new FileFunction(readExpression(), readIfArgument(), FileFunction.FILE_READ);
+            case "FILE_WRITE":
+                return new FileFunction(readExpression(), readLastArgument(), FileFunction.FILE_WRITE);
+            case "DATA_TYPE_SQL":
+                return new DataTypeSQLFunction(readExpression(), readNextArgument(), readNextArgument(),
+                readLastArgument());
+            case "DB_OBJECT_ID":
+                return readDbObjectFunction(DBObjectFunction.DB_OBJECT_ID);
+            case "DB_OBJECT_SQL":
+                return readDbObjectFunction(DBObjectFunction.DB_OBJECT_SQL);
+            case "DB_OBJECT_SIZE":
+                return readDbObjectFunction(DBObjectFunction.DB_OBJECT_SIZE);
+            case "DB_OBJECT_TOTAL_SIZE":
+                return readDbObjectFunction(DBObjectFunction.DB_OBJECT_TOTAL_SIZE);
+            case "DB_OBJECT_APPROXIMATE_SIZE":
+                return readDbObjectFunction(DBObjectFunction.DB_OBJECT_APPROXIMATE_SIZE);
+            case "DB_OBJECT_APPROXIMATE_TOTAL_SIZE":
+                return readDbObjectFunction(DBObjectFunction.DB_OBJECT_APPROXIMATE_TOTAL_SIZE);
+            case "CSVWRITE":
+                return readParameters(new CSVWriteFunction());
+            case "SIGNAL":
+                return new SignalFunction(readExpression(), readLastArgument());
+            case "TRUNCATE_VALUE":
+                return new TruncateValueFunction(readExpression(), readNextArgument(), readLastArgument());
+            case "ZERO":
+                read(CLOSE_PAREN);
+                return ValueExpression.get(ValueInteger.get(0));
+            case "PI":
+                read(CLOSE_PAREN);
+                return ValueExpression.get(ValueDouble.get(Math.PI));
         }
         ModeFunction function = ModeFunction.getFunction(database, upperName);
         return function != null ? readParameters(function) : null;
@@ -4407,7 +4408,7 @@ public final class Parser extends ParserBase {
 
     private Expression readDbObjectFunction(int function) {
         return new DBObjectFunction(readExpression(), readNextArgument(), readIfArgument(),
-                function);
+        function);
     }
 
     private ArrayTableFunction readUnnestFunction() {
@@ -4421,12 +4422,12 @@ public final class Parser extends ParserBase {
                 TypeInfo exprType = expr.getTypeIfStaticallyKnown(session);
                 if (exprType != null) {
                     switch (exprType.getValueType()) {
-                    case Value.JSON:
-                        columnType = TypeInfo.TYPE_JSON;
-                        break;
-                    case Value.ARRAY:
-                        columnType = (TypeInfo) exprType.getExtTypeInfo();
-                        break;
+                        case Value.JSON:
+                            columnType = TypeInfo.TYPE_JSON;
+                            break;
+                        case Value.ARRAY:
+                            columnType = (TypeInfo) exprType.getExtTypeInfo();
+                            break;
                     }
                 }
                 f.addParameter(expr);
@@ -4549,33 +4550,33 @@ public final class Parser extends ParserBase {
     private int readDateTimeField() {
         int field = -1;
         switch (currentTokenType) {
-        case IDENTIFIER:
-            if (!token.isQuoted()) {
-                field = DateTimeFunction.getField(currentToken);
-            }
-            break;
-        case LITERAL:
-            if (token.value(session).getValueType() == Value.VARCHAR) {
-                field = DateTimeFunction.getField(token.value(session).getString());
-            }
-            break;
-        case YEAR:
-            field = DateTimeFunction.YEAR;
-            break;
-        case MONTH:
-            field = DateTimeFunction.MONTH;
-            break;
-        case DAY:
-            field = DateTimeFunction.DAY;
-            break;
-        case HOUR:
-            field = DateTimeFunction.HOUR;
-            break;
-        case MINUTE:
-            field = DateTimeFunction.MINUTE;
-            break;
-        case SECOND:
-            field = DateTimeFunction.SECOND;
+            case IDENTIFIER:
+                if (!token.isQuoted()) {
+                    field = DateTimeFunction.getField(currentToken);
+                }
+                break;
+            case LITERAL:
+                if (token.value(session).getValueType() == Value.VARCHAR) {
+                    field = DateTimeFunction.getField(token.value(session).getString());
+                }
+                break;
+            case YEAR:
+                field = DateTimeFunction.YEAR;
+                break;
+            case MONTH:
+                field = DateTimeFunction.MONTH;
+                break;
+            case DAY:
+                field = DateTimeFunction.DAY;
+                break;
+            case HOUR:
+                field = DateTimeFunction.HOUR;
+                break;
+            case MINUTE:
+                field = DateTimeFunction.MINUTE;
+                break;
+            case SECOND:
+                field = DateTimeFunction.SECOND;
         }
         if (field < 0) {
             addExpected("date-time field");
@@ -4626,16 +4627,16 @@ public final class Parser extends ParserBase {
         read(CLOSE_PAREN);
         WindowFunction function = new WindowFunction(type, currentSelect, args);
         switch (type) {
-        case NTH_VALUE:
-            readFromFirstOrLast(function);
+            case NTH_VALUE:
+                readFromFirstOrLast(function);
             //$FALL-THROUGH$
-        case LEAD:
-        case LAG:
-        case FIRST_VALUE:
-        case LAST_VALUE:
-            function.setIgnoreNulls(readIgnoreNulls(false));
+            case LEAD:
+            case LAG:
+            case FIRST_VALUE:
+            case LAST_VALUE:
+                function.setIgnoreNulls(readIgnoreNulls(false));
             //$FALL-THROUGH$
-        default:
+            default:
             // Avoid warning
         }
         readOver(function);
@@ -4703,18 +4704,18 @@ public final class Parser extends ParserBase {
                 scale = readInt();
                 if (scale < 0 || scale > ValueTime.MAXIMUM_SCALE) {
                     throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
-                            /* compile-time constant */ "" + ValueTime.MAXIMUM_SCALE);
+                    /* compile-time constant */ "" + ValueTime.MAXIMUM_SCALE);
                 }
             }
             read(CLOSE_PAREN);
         }
         if (database.isAllowBuiltinAliasOverride()) {
             FunctionAlias functionAlias = database.getSchema(session.getCurrentSchemaName())
-                    .findFunction(name != null ? name : CurrentDateTimeValueFunction.getName(function));
+            .findFunction(name != null ? name : CurrentDateTimeValueFunction.getName(function));
             if (functionAlias != null) {
                 return new JavaFunction(functionAlias,
-                        scale >= 0 ? new Expression[] { ValueExpression.get(ValueInteger.get(scale)) }
-                                : new Expression[0]);
+                scale >= 0 ? new Expression[] { ValueExpression.get(ValueInteger.get(scale)) }
+                : new Expression[0]);
             }
         }
         return new CurrentDateTimeValueFunction(function, scale);
@@ -4824,7 +4825,7 @@ public final class Parser extends ParserBase {
 
     private Expression readTerm() {
         Expression r = currentTokenType == IDENTIFIER ? readTermWithIdentifier() : readTermWithoutIdentifier();
-        for (;;) {
+        for (; ; ) {
             if (readIf(OPEN_BRACKET)) {
                 r = new ArrayElementReference(r, readExpression());
                 read(CLOSE_BRACKET);
@@ -4870,263 +4871,263 @@ public final class Parser extends ParserBase {
     private Expression readTermWithoutIdentifier() {
         Expression r;
         switch (currentTokenType) {
-        case AT:
-            read();
-            r = new Variable(session, readIdentifier());
-            if (readIf(COLON_EQ)) {
-                r = new SetFunction(r, readExpression());
-            }
-            break;
-        case PARAMETER:
-            r = readParameter();
-            break;
-        case TABLE:
-        case SELECT:
-        case WITH:
-            r = new Subquery(parseQuery());
-            break;
-        case MINUS_SIGN:
-            read();
-            if (currentTokenType == LITERAL) {
-                r = ValueExpression.get(token.value(session).negate());
-                int rType = r.getType().getValueType();
-                if (rType == Value.BIGINT &&
-                        r.getValue(session).getLong() == Integer.MIN_VALUE) {
-                    // convert Integer.MIN_VALUE to type 'int'
-                    // (Integer.MAX_VALUE+1 is of type 'long')
-                    r = ValueExpression.get(ValueInteger.get(Integer.MIN_VALUE));
-                } else if (rType == Value.NUMERIC &&
-                        r.getValue(session).getBigDecimal().compareTo(Value.MIN_LONG_DECIMAL) == 0) {
-                    // convert Long.MIN_VALUE to type 'long'
-                    // (Long.MAX_VALUE+1 is of type 'decimal')
-                    r = ValueExpression.get(ValueBigint.MIN);
-                }
+            case AT:
                 read();
-            } else {
-                r = new UnaryOperation(readTerm());
-            }
-            break;
-        case PLUS_SIGN:
-            read();
-            r = readTerm();
-            break;
-        case OPEN_PAREN:
-            read();
-            if (readIf(CLOSE_PAREN)) {
-                r = ValueExpression.get(ValueRow.EMPTY);
-            } else if (isQuery()) {
+                r = new Variable(session, readIdentifier());
+                if (readIf(COLON_EQ)) {
+                    r = new SetFunction(r, readExpression());
+                }
+                break;
+            case PARAMETER:
+                r = readParameter();
+                break;
+            case TABLE:
+            case SELECT:
+            case WITH:
                 r = new Subquery(parseQuery());
-                read(CLOSE_PAREN);
-            } else {
-                r = readExpression();
-                if (readIfMore()) {
-                    ArrayList<Expression> list = Utils.newSmallArrayList();
-                    list.add(r);
-                    do {
-                        list.add(readExpression());
-                    } while (readIfMore());
-                    r = new ExpressionList(list.toArray(new Expression[0]), false);
-                } else if (r instanceof BinaryOperation) {
-                    BinaryOperation binaryOperation = (BinaryOperation) r;
-                    if (binaryOperation.getOperationType() == OpType.MINUS) {
-                        TypeInfo ti = readIntervalQualifier();
-                        if (ti != null) {
-                            binaryOperation.setForcedType(ti);
+                break;
+            case MINUS_SIGN:
+                read();
+                if (currentTokenType == LITERAL) {
+                    r = ValueExpression.get(token.value(session).negate());
+                    int rType = r.getType().getValueType();
+                    if (rType == Value.BIGINT &&
+                    r.getValue(session).getLong() == Integer.MIN_VALUE) {
+                        // convert Integer.MIN_VALUE to type 'int'
+                        // (Integer.MAX_VALUE+1 is of type 'long')
+                        r = ValueExpression.get(ValueInteger.get(Integer.MIN_VALUE));
+                    } else if (rType == Value.NUMERIC &&
+                    r.getValue(session).getBigDecimal().compareTo(Value.MIN_LONG_DECIMAL) == 0) {
+                        // convert Long.MIN_VALUE to type 'long'
+                        // (Long.MAX_VALUE+1 is of type 'decimal')
+                        r = ValueExpression.get(ValueBigint.MIN);
+                    }
+                    read();
+                } else {
+                    r = new UnaryOperation(readTerm());
+                }
+                break;
+            case PLUS_SIGN:
+                read();
+                r = readTerm();
+                break;
+            case OPEN_PAREN:
+                read();
+                if (readIf(CLOSE_PAREN)) {
+                    r = ValueExpression.get(ValueRow.EMPTY);
+                } else if (isQuery()) {
+                    r = new Subquery(parseQuery());
+                    read(CLOSE_PAREN);
+                } else {
+                    r = readExpression();
+                    if (readIfMore()) {
+                        ArrayList<Expression> list = Utils.newSmallArrayList();
+                        list.add(r);
+                        do {
+                            list.add(readExpression());
+                        } while (readIfMore());
+                        r = new ExpressionList(list.toArray(new Expression[0]), false);
+                    } else if (r instanceof BinaryOperation) {
+                        BinaryOperation binaryOperation = (BinaryOperation) r;
+                        if (binaryOperation.getOperationType() == OpType.MINUS) {
+                            TypeInfo ti = readIntervalQualifier();
+                            if (ti != null) {
+                                binaryOperation.setForcedType(ti);
+                            }
                         }
                     }
                 }
-            }
-            break;
-        case ARRAY:
-            read();
-            if (readIf(OPEN_BRACKET)) {
-                if (readIf(CLOSE_BRACKET)) {
-                    r = ValueExpression.get(ValueArray.EMPTY);
-                } else {
-                    ArrayList<Expression> list = Utils.newSmallArrayList();
-                    do {
-                        list.add(readExpression());
-                    } while (readIf(COMMA));
-                    read(CLOSE_BRACKET);
-                    r = new ExpressionList(list.toArray(new Expression[0]), true);
-                }
-            } else {
-                read(OPEN_PAREN);
-                Query q = parseQuery();
-                read(CLOSE_PAREN);
-                r = new ArrayConstructorByQuery(q);
-            }
-            break;
-        case INTERVAL:
-            read();
-            r = readInterval();
-            break;
-        case ROW:
-            if (readIf(ROW, OPEN_PAREN)) {
-                if (readIf(CLOSE_PAREN)) {
-                    r = ValueExpression.get(ValueRow.EMPTY);
-                } else {
-                    ArrayList<Expression> list = Utils.newSmallArrayList();
-                    do {
-                        list.add(readExpression());
-                    } while (readIfMore());
-                    r = new ExpressionList(list.toArray(new Expression[0]), false);
-                }
-            } else {
-                r = readTermWithIdentifier();
-            }
-            break;
-        case TRUE:
-            read();
-            r = ValueExpression.TRUE;
-            break;
-        case FALSE:
-            read();
-            r = ValueExpression.FALSE;
-            break;
-        case UNKNOWN:
-            read();
-            r = TypedValueExpression.UNKNOWN;
-            break;
-        case ROWNUM:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                read(CLOSE_PAREN);
-            }
-            if (currentSelect == null && currentPrepared == null) {
-                throw getSyntaxError();
-            }
-            r = new Rownum(getCurrentPreparedOrSelect());
-            break;
-        case NULL:
-            read();
-            r = ValueExpression.NULL;
-            break;
-        case _ROWID_:
-            read();
-            r = new ExpressionColumn(database, null, null);
-            break;
-        case LITERAL:
-            r = ValueExpression.get(token.value(session));
-            read();
-            break;
-        case VALUES:
-            if (database.getMode().onDuplicateKeyUpdate) {
-                if (currentPrepared instanceof Insert) {
-                    r = readOnDuplicateKeyValues(((Insert) currentPrepared).getTable(), null);
-                    break;
-                } else if (currentPrepared instanceof Update) {
-                    Update update = (Update) currentPrepared;
-                    r = readOnDuplicateKeyValues(update.getTable(), update);
-                    break;
-                }
-            }
-            r = new Subquery(parseQuery());
-            break;
-        case CASE:
-            read();
-            r = readCase();
-            break;
-        case CAST: {
-            read();
-            read(OPEN_PAREN);
-            Expression arg = readExpression();
-            read(AS);
-            Column column = parseColumnWithType(null);
-            Expression template = readIf("FORMAT") ? readExpression() : null;
-            read(CLOSE_PAREN);
-            r = new CastSpecification(arg, column, template);
-            break;
-        }
-        case CURRENT_CATALOG:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_CATALOG);
-            break;
-        case CURRENT_DATE:
-            read();
-            r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_DATE, readIf(OPEN_PAREN), null);
-            break;
-        case CURRENT_PATH:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_PATH);
-            break;
-        case CURRENT_ROLE:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_ROLE);
-            break;
-        case CURRENT_SCHEMA:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_SCHEMA);
-            break;
-        case CURRENT_TIME:
-            read();
-            r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_TIME, readIf(OPEN_PAREN), null);
-            break;
-        case CURRENT_TIMESTAMP:
-            read();
-            r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_TIMESTAMP, readIf(OPEN_PAREN),
-                    null);
-            break;
-        case CURRENT_USER:
-        case USER:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_USER);
-            break;
-        case SESSION_USER:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.SESSION_USER);
-            break;
-        case SYSTEM_USER:
-            r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.SYSTEM_USER);
-            break;
-        case ANY:
-        case SOME:
-            read();
-            read(OPEN_PAREN);
-            r = readAggregate(AggregateType.ANY, "ANY");
-            break;
-        case DAY:
-        case HOUR:
-        case MINUTE:
-        case MONTH:
-        case SECOND:
-        case YEAR:
-            r = readKeywordCompatibilityFunctionOrColumn();
-            break;
-        case LEFT:
-            r = readColumnIfNotFunction();
-            if (r == null) {
-                r = new StringFunction2(readExpression(), readLastArgument(), StringFunction2.LEFT);
-            }
-            break;
-        case LOCALTIME:
-            read();
-            r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIME, readIf(OPEN_PAREN), null);
-            break;
-        case LOCALTIMESTAMP:
-            read();
-            r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, readIf(OPEN_PAREN), //
-                    null);
-            break;
-        case RIGHT:
-            r = readColumnIfNotFunction();
-            if (r == null) {
-                r = new StringFunction2(readExpression(), readLastArgument(), StringFunction2.RIGHT);
-            }
-            break;
-        case SET:
-            r = readColumnIfNotFunction();
-            if (r == null) {
-                r = readSetFunction();
-            }
-            break;
-        case VALUE:
-            if (parseDomainConstraint) {
+                break;
+            case ARRAY:
                 read();
-                r = new DomainValueExpression();
+                if (readIf(OPEN_BRACKET)) {
+                    if (readIf(CLOSE_BRACKET)) {
+                        r = ValueExpression.get(ValueArray.EMPTY);
+                    } else {
+                        ArrayList<Expression> list = Utils.newSmallArrayList();
+                        do {
+                            list.add(readExpression());
+                        } while (readIf(COMMA));
+                        read(CLOSE_BRACKET);
+                        r = new ExpressionList(list.toArray(new Expression[0]), true);
+                    }
+                } else {
+                    read(OPEN_PAREN);
+                    Query q = parseQuery();
+                    read(CLOSE_PAREN);
+                    r = new ArrayConstructorByQuery(q);
+                }
+                break;
+            case INTERVAL:
+                read();
+                r = readInterval();
+                break;
+            case ROW:
+                if (readIf(ROW, OPEN_PAREN)) {
+                    if (readIf(CLOSE_PAREN)) {
+                        r = ValueExpression.get(ValueRow.EMPTY);
+                    } else {
+                        ArrayList<Expression> list = Utils.newSmallArrayList();
+                        do {
+                            list.add(readExpression());
+                        } while (readIfMore());
+                        r = new ExpressionList(list.toArray(new Expression[0]), false);
+                    }
+                } else {
+                    r = readTermWithIdentifier();
+                }
+                break;
+            case TRUE:
+                read();
+                r = ValueExpression.TRUE;
+                break;
+            case FALSE:
+                read();
+                r = ValueExpression.FALSE;
+                break;
+            case UNKNOWN:
+                read();
+                r = TypedValueExpression.UNKNOWN;
+                break;
+            case ROWNUM:
+                read();
+                if (readIf(OPEN_PAREN)) {
+                    read(CLOSE_PAREN);
+                }
+                if (currentSelect == null && currentPrepared == null) {
+                    throw getSyntaxError();
+                }
+                r = new Rownum(getCurrentPreparedOrSelect());
+                break;
+            case NULL:
+                read();
+                r = ValueExpression.NULL;
+                break;
+            case _ROWID_:
+                read();
+                r = new ExpressionColumn(database, null, null);
+                break;
+            case LITERAL:
+                r = ValueExpression.get(token.value(session));
+                read();
+                break;
+            case VALUES:
+                if (database.getMode().onDuplicateKeyUpdate) {
+                    if (currentPrepared instanceof Insert) {
+                        r = readOnDuplicateKeyValues(((Insert) currentPrepared).getTable(), null);
+                        break;
+                    } else if (currentPrepared instanceof Update) {
+                        Update update = (Update) currentPrepared;
+                        r = readOnDuplicateKeyValues(update.getTable(), update);
+                        break;
+                    }
+                }
+                r = new Subquery(parseQuery());
+                break;
+            case CASE:
+                read();
+                r = readCase();
+                break;
+            case CAST: {
+                read();
+                read(OPEN_PAREN);
+                Expression arg = readExpression();
+                read(AS);
+                Column column = parseColumnWithType(null);
+                Expression template = readIf("FORMAT") ? readExpression() : null;
+                read(CLOSE_PAREN);
+                r = new CastSpecification(arg, column, template);
                 break;
             }
+            case CURRENT_CATALOG:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_CATALOG);
+                break;
+            case CURRENT_DATE:
+                read();
+                r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_DATE, readIf(OPEN_PAREN), null);
+                break;
+            case CURRENT_PATH:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_PATH);
+                break;
+            case CURRENT_ROLE:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_ROLE);
+                break;
+            case CURRENT_SCHEMA:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_SCHEMA);
+                break;
+            case CURRENT_TIME:
+                read();
+                r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_TIME, readIf(OPEN_PAREN), null);
+                break;
+            case CURRENT_TIMESTAMP:
+                read();
+                r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_TIMESTAMP, readIf(OPEN_PAREN),
+                null);
+                break;
+            case CURRENT_USER:
+            case USER:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.CURRENT_USER);
+                break;
+            case SESSION_USER:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.SESSION_USER);
+                break;
+            case SYSTEM_USER:
+                r = readCurrentGeneralValueSpecification(CurrentGeneralValueSpecification.SYSTEM_USER);
+                break;
+            case ANY:
+            case SOME:
+                read();
+                read(OPEN_PAREN);
+                r = readAggregate(AggregateType.ANY, "ANY");
+                break;
+            case DAY:
+            case HOUR:
+            case MINUTE:
+            case MONTH:
+            case SECOND:
+            case YEAR:
+                r = readKeywordCompatibilityFunctionOrColumn();
+                break;
+            case LEFT:
+                r = readColumnIfNotFunction();
+                if (r == null) {
+                    r = new StringFunction2(readExpression(), readLastArgument(), StringFunction2.LEFT);
+                }
+                break;
+            case LOCALTIME:
+                read();
+                r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIME, readIf(OPEN_PAREN), null);
+                break;
+            case LOCALTIMESTAMP:
+                read();
+                r = readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, readIf(OPEN_PAREN), //
+                null);
+                break;
+            case RIGHT:
+                r = readColumnIfNotFunction();
+                if (r == null) {
+                    r = new StringFunction2(readExpression(), readLastArgument(), StringFunction2.RIGHT);
+                }
+                break;
+            case SET:
+                r = readColumnIfNotFunction();
+                if (r == null) {
+                    r = readSetFunction();
+                }
+                break;
+            case VALUE:
+                if (parseDomainConstraint) {
+                    read();
+                    r = new DomainValueExpression();
+                    break;
+                }
             //$FALL-THROUGH$
-        default:
-            if (!isIdentifier()) {
-                throw getSyntaxError();
-            }
-            r = readTermWithIdentifier();
-            break;
+            default:
+                if (!isIdentifier()) {
+                    throw getSyntaxError();
+                }
+                r = readTermWithIdentifier();
+                break;
         }
         return r;
     }
@@ -5185,10 +5186,10 @@ public final class Parser extends ParserBase {
         SetFunction function = new SetFunction(readExpression(), readLastArgument());
         if (database.isAllowBuiltinAliasOverride()) {
             FunctionAlias functionAlias = database.getSchema(session.getCurrentSchemaName()).findFunction(
-                    function.getName());
+            function.getName());
             if (functionAlias != null) {
                 return new JavaFunction(functionAlias,
-                        new Expression[] { function.getSubexpression(0), function.getSubexpression(1) });
+                new Expression[] { function.getSubexpression(0), function.getSubexpression(1) });
             }
         }
         return function;
@@ -5210,130 +5211,130 @@ public final class Parser extends ParserBase {
          * Unquoted identifier is never empty.
          */
         switch (name.charAt(0) & 0xffdf) {
-        case 'C':
-            if (equalsToken("CURRENT", name)) {
-                if (readIf(VALUE, FOR)) {
-                    return new SequenceValue(readSequence());
-                }
-                if (database.getMode().getEnum() == ModeEnum.DB2) {
-                    return parseDB2SpecialRegisters(name);
-                }
-            }
-            break;
-        case 'D':
-            if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR &&
-                    (equalsToken("DATE", name) || equalsToken("D", name))) {
-                String date = token.value(session).getString();
-                read();
-                return ValueExpression.get(ValueDate.parse(date));
-            }
-            break;
-        case 'E':
-            if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR //
-                    && equalsToken("E", name)) {
-                String text = token.value(session).getString();
-                // the PostgreSQL ODBC driver uses
-                // LIKE E'PROJECT\\_DATA' instead of LIKE
-                // 'PROJECT\_DATA'
-                // N: SQL-92 "National Language" strings
-                text = StringUtils.replaceAll(text, "\\\\", "\\");
-                read();
-                return ValueExpression.get(ValueVarchar.get(text));
-            }
-            break;
-        case 'G':
-            if (currentTokenType == LITERAL) {
-                int t = token.value(session).getValueType();
-                if (t == Value.VARCHAR && equalsToken("GEOMETRY", name)) {
-                    ValueExpression v = ValueExpression.get(ValueGeometry.get(token.value(session).getString()));
-                    read();
-                    return v;
-                } else if (t == Value.VARBINARY && equalsToken("GEOMETRY", name)) {
-                    ValueExpression v = ValueExpression
-                            .get(ValueGeometry.getFromEWKB(token.value(session).getBytesNoCopy()));
-                    read();
-                    return v;
-                }
-            }
-            break;
-        case 'J':
-            if (currentTokenType == LITERAL) {
-                int t = token.value(session).getValueType();
-                if (t == Value.VARCHAR && equalsToken("JSON", name)) {
-                    ValueExpression v = ValueExpression.get(ValueJson.fromJson(token.value(session).getString()));
-                    read();
-                    return v;
-                } else if (t == Value.VARBINARY && equalsToken("JSON", name)) {
-                    ValueExpression v = ValueExpression.get(ValueJson.fromJson(token.value(session).getBytesNoCopy()));
-                    read();
-                    return v;
-                }
-            }
-            break;
-        case 'N':
-            if (equalsToken("NEXT", name)) {
-                if (readIf(VALUE, FOR)) {
-                    return new SequenceValue(readSequence(), getCurrentPreparedOrSelect());
-                }
-            }
-            break;
-        case 'T':
-            if (equalsToken("TIME", name)) {
-                if (readIf(WITH, "TIME", "ZONE")) {
-                    if (currentTokenType != LITERAL || token.value(session).getValueType() != Value.VARCHAR) {
-                        throw getSyntaxError();
+            case 'C':
+                if (equalsToken("CURRENT", name)) {
+                    if (readIf(VALUE, FOR)) {
+                        return new SequenceValue(readSequence());
                     }
-                    String time = token.value(session).getString();
+                    if (database.getMode().getEnum() == ModeEnum.DB2) {
+                        return parseDB2SpecialRegisters(name);
+                    }
+                }
+                break;
+            case 'D':
+                if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR &&
+                (equalsToken("DATE", name) || equalsToken("D", name))) {
+                    String date = token.value(session).getString();
                     read();
-                    return ValueExpression.get(ValueTimeTimeZone.parse(time, session));
-                } else {
-                    boolean without = readIf("WITHOUT", "TIME", "ZONE");
-                    if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR) {
+                    return ValueExpression.get(ValueDate.parse(date));
+                }
+                break;
+            case 'E':
+                if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR //
+                && equalsToken("E", name)) {
+                    String text = token.value(session).getString();
+                    // the PostgreSQL ODBC driver uses
+                    // LIKE E'PROJECT\\_DATA' instead of LIKE
+                    // 'PROJECT\_DATA'
+                    // N: SQL-92 "National Language" strings
+                    text = StringUtils.replaceAll(text, "\\\\", "\\");
+                    read();
+                    return ValueExpression.get(ValueVarchar.get(text));
+                }
+                break;
+            case 'G':
+                if (currentTokenType == LITERAL) {
+                    int t = token.value(session).getValueType();
+                    if (t == Value.VARCHAR && equalsToken("GEOMETRY", name)) {
+                        ValueExpression v = ValueExpression.get(ValueGeometry.get(token.value(session).getString()));
+                        read();
+                        return v;
+                    } else if (t == Value.VARBINARY && equalsToken("GEOMETRY", name)) {
+                        ValueExpression v = ValueExpression
+                        .get(ValueGeometry.getFromEWKB(token.value(session).getBytesNoCopy()));
+                        read();
+                        return v;
+                    }
+                }
+                break;
+            case 'J':
+                if (currentTokenType == LITERAL) {
+                    int t = token.value(session).getValueType();
+                    if (t == Value.VARCHAR && equalsToken("JSON", name)) {
+                        ValueExpression v = ValueExpression.get(ValueJson.fromJson(token.value(session).getString()));
+                        read();
+                        return v;
+                    } else if (t == Value.VARBINARY && equalsToken("JSON", name)) {
+                        ValueExpression v = ValueExpression.get(ValueJson.fromJson(token.value(session).getBytesNoCopy()));
+                        read();
+                        return v;
+                    }
+                }
+                break;
+            case 'N':
+                if (equalsToken("NEXT", name)) {
+                    if (readIf(VALUE, FOR)) {
+                        return new SequenceValue(readSequence(), getCurrentPreparedOrSelect());
+                    }
+                }
+                break;
+            case 'T':
+                if (equalsToken("TIME", name)) {
+                    if (readIf(WITH, "TIME", "ZONE")) {
+                        if (currentTokenType != LITERAL || token.value(session).getValueType() != Value.VARCHAR) {
+                            throw getSyntaxError();
+                        }
+                        String time = token.value(session).getString();
+                        read();
+                        return ValueExpression.get(ValueTimeTimeZone.parse(time, session));
+                    } else {
+                        boolean without = readIf("WITHOUT", "TIME", "ZONE");
+                        if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR) {
+                            String time = token.value(session).getString();
+                            read();
+                            return ValueExpression.get(ValueTime.parse(time, session));
+                        } else if (without) {
+                            throw getSyntaxError();
+                        }
+                    }
+                } else if (equalsToken("TIMESTAMP", name)) {
+                    if (readIf(WITH, "TIME", "ZONE")) {
+                        if (currentTokenType != LITERAL || token.value(session).getValueType() != Value.VARCHAR) {
+                            throw getSyntaxError();
+                        }
+                        String timestamp = token.value(session).getString();
+                        read();
+                        return ValueExpression.get(ValueTimestampTimeZone.parse(timestamp, session));
+                    } else {
+                        boolean without = readIf("WITHOUT", "TIME", "ZONE");
+                        if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR) {
+                            String timestamp = token.value(session).getString();
+                            read();
+                            return ValueExpression.get(ValueTimestamp.parse(timestamp, session));
+                        } else if (without) {
+                            throw getSyntaxError();
+                        }
+                    }
+                } else if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR) {
+                    if (equalsToken("T", name)) {
                         String time = token.value(session).getString();
                         read();
                         return ValueExpression.get(ValueTime.parse(time, session));
-                    } else if (without) {
-                        throw getSyntaxError();
-                    }
-                }
-            } else if (equalsToken("TIMESTAMP", name)) {
-                if (readIf(WITH, "TIME", "ZONE")) {
-                    if (currentTokenType != LITERAL || token.value(session).getValueType() != Value.VARCHAR) {
-                        throw getSyntaxError();
-                    }
-                    String timestamp = token.value(session).getString();
-                    read();
-                    return ValueExpression.get(ValueTimestampTimeZone.parse(timestamp, session));
-                } else {
-                    boolean without = readIf("WITHOUT", "TIME", "ZONE");
-                    if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR) {
+                    } else if (equalsToken("TS", name)) {
                         String timestamp = token.value(session).getString();
                         read();
                         return ValueExpression.get(ValueTimestamp.parse(timestamp, session));
-                    } else if (without) {
-                        throw getSyntaxError();
                     }
                 }
-            } else if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR) {
-                if (equalsToken("T", name)) {
-                    String time = token.value(session).getString();
+                break;
+            case 'U':
+                if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR
+                && equalsToken("UUID", name)) {
+                    String uuid = token.value(session).getString();
                     read();
-                    return ValueExpression.get(ValueTime.parse(time, session));
-                } else if (equalsToken("TS", name)) {
-                    String timestamp = token.value(session).getString();
-                    read();
-                    return ValueExpression.get(ValueTimestamp.parse(timestamp, session));
+                    return ValueExpression.get(ValueUuid.get(uuid));
                 }
-            }
-            break;
-        case 'U':
-            if (currentTokenType == LITERAL && token.value(session).getValueType() == Value.VARCHAR
-                    && equalsToken("UUID", name)) {
-                String uuid = token.value(session).getString();
-                read();
-                return ValueExpression.get(ValueUuid.get(uuid));
-            }
-            break;
+                break;
         }
         return new ExpressionColumn(database, null, null, name, quoted);
     }
@@ -5357,7 +5358,7 @@ public final class Parser extends ParserBase {
         TypeInfo typeInfo = readIntervalQualifier();
         try {
             ValueInterval interval = IntervalUtils.parseInterval(
-                    IntervalQualifier.valueOf(typeInfo.getValueType() - Value.INTERVAL_YEAR), negative, s);
+            IntervalQualifier.valueOf(typeInfo.getValueType() - Value.INTERVAL_YEAR), negative, s);
             if (typeInfo.getDeclaredPrecision() != -1L || typeInfo.getDeclaredScale() != -1) {
                 return TypedValueExpression.get(interval.castTo(typeInfo, session), typeInfo);
             }
@@ -5372,10 +5373,10 @@ public final class Parser extends ParserBase {
         if (readIfCompat("TIMESTAMP")) {
             if (readIf(WITH, "TIME", "ZONE")) {
                 return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_TIMESTAMP,
-                        readIf(OPEN_PAREN), null);
+                readIf(OPEN_PAREN), null);
             }
             return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIMESTAMP, readIf(OPEN_PAREN),
-                    null);
+            null);
         } else if (readIfCompat("TIME")) {
             // Time with fractional seconds is not supported by DB2
             return readCurrentDateTimeValueFunction(CurrentDateTimeValueFunction.LOCALTIME, false, null);
@@ -5602,23 +5603,23 @@ public final class Parser extends ParserBase {
             }
         }
         switch (nullConstraint) {
-        case NULL_IS_ALLOWED:
-            if (column.isIdentity()) {
-                throw DbException.get(ErrorCode.COLUMN_MUST_NOT_BE_NULLABLE_1, column.getName());
-            }
-            column.setNullable(true);
-            break;
-        case NULL_IS_NOT_ALLOWED:
-            column.setNullable(false);
-            break;
-        case NO_NULL_CONSTRAINT_FOUND:
-            if (!column.isIdentity()) {
-                column.setNullable(defaultNullable);
-            }
-            break;
-        default:
-            throw DbException.get(ErrorCode.UNKNOWN_MODE_1,
-                    "Internal Error - unhandled case: " + nullConstraint.name());
+            case NULL_IS_ALLOWED:
+                if (column.isIdentity()) {
+                    throw DbException.get(ErrorCode.COLUMN_MUST_NOT_BE_NULLABLE_1, column.getName());
+                }
+                column.setNullable(true);
+                break;
+            case NULL_IS_NOT_ALLOWED:
+                column.setNullable(false);
+                break;
+            case NO_NULL_CONSTRAINT_FOUND:
+                if (!column.isIdentity()) {
+                    column.setNullable(defaultNullable);
+                }
+                break;
+            default:
+                throw DbException.get(ErrorCode.UNKNOWN_MODE_1,
+                "Internal Error - unhandled case: " + nullConstraint.name());
         }
         if (!defaultOnNull) {
             if (readIf(DEFAULT, ON, NULL)) {
@@ -5704,39 +5705,39 @@ public final class Parser extends ParserBase {
 
     private TypeInfo readIfDataType1() {
         switch (currentTokenType) {
-        case IDENTIFIER:
-            if (token.isQuoted()) {
-                return null;
-            }
-            break;
-        case INTERVAL: {
-            read();
-            TypeInfo typeInfo = readIntervalQualifier();
-            if (typeInfo == null) {
-                throw intervalQualifierError();
-            }
-            return typeInfo;
-        }
-        case NULL:
-            read();
-            return TypeInfo.TYPE_NULL;
-        case ROW:
-            read();
-            return parseRowType();
-        case ARRAY:
-            // Partial compatibility with 1.4.200 and older versions
-            if (session.isQuirksMode()) {
-                read();
-                return parseArrayType(TypeInfo.TYPE_VARCHAR);
-            }
-            addExpected("data type");
-            throw getSyntaxError();
-        default:
-            if (isKeyword(currentTokenType)) {
+            case IDENTIFIER:
+                if (token.isQuoted()) {
+                    return null;
+                }
                 break;
+            case INTERVAL: {
+                read();
+                TypeInfo typeInfo = readIntervalQualifier();
+                if (typeInfo == null) {
+                    throw intervalQualifierError();
+                }
+                return typeInfo;
             }
-            addExpected("data type");
-            throw getSyntaxError();
+            case NULL:
+                read();
+                return TypeInfo.TYPE_NULL;
+            case ROW:
+                read();
+                return parseRowType();
+            case ARRAY:
+                // Partial compatibility with 1.4.200 and older versions
+                if (session.isQuirksMode()) {
+                    read();
+                    return parseArrayType(TypeInfo.TYPE_VARCHAR);
+                }
+                addExpected("data type");
+                throw getSyntaxError();
+            default:
+                if (isKeyword(currentTokenType)) {
+                    break;
+                }
+                addExpected("data type");
+                throw getSyntaxError();
         }
         int index = tokenIndex;
         String originalCase = currentToken;
@@ -5747,102 +5748,102 @@ public final class Parser extends ParserBase {
         }
         String original = upperName(originalCase);
         switch (original) {
-        case "BINARY":
-            if (readIf("VARYING")) {
-                original = "BINARY VARYING";
-            } else if (readIf("LARGE")) {
-                read("OBJECT");
-                original = "BINARY LARGE OBJECT";
-            } else if (variableBinary) {
-                original = "VARBINARY";
-            }
-            break;
-        case "CHAR":
-            if (readIf("VARYING")) {
-                original = "CHAR VARYING";
-            } else if (readIf("LARGE")) {
-                read("OBJECT");
-                original = "CHAR LARGE OBJECT";
-            }
-            break;
-        case "CHARACTER":
-            if (readIf("VARYING")) {
-                original = "CHARACTER VARYING";
-            } else if (readIf("LARGE")) {
-                read("OBJECT");
-                original = "CHARACTER LARGE OBJECT";
-            }
-            break;
-        case "DATE":
-            return database.getMode().dateIsTimestamp0 ? TypeInfo.getTypeInfo(Value.TIMESTAMP, -1L, 0, null)
-                    : TypeInfo.TYPE_DATE;
-        case "DATETIME":
-        case "DATETIME2":
-            return parseDateTimeType(false);
-        case "DEC":
-        case "DECIMAL":
-            return parseNumericType(true);
-        case "DECFLOAT":
-            return parseDecfloatType();
-        case "DOUBLE":
-            if (readIf("PRECISION")) {
-                original = "DOUBLE PRECISION";
-            }
-            break;
-        case "ENUM":
-            return parseEnumType();
-        case "FLOAT":
-            return parseFloatType();
-        case "GEOMETRY":
-            return parseGeometryType();
-        case "LONG":
-            if (readIf("RAW")) {
-                original = "LONG RAW";
-            }
-            break;
-        case "NATIONAL":
-            if (readIf("CHARACTER")) {
+            case "BINARY":
                 if (readIf("VARYING")) {
-                    original = "NATIONAL CHARACTER VARYING";
+                    original = "BINARY VARYING";
                 } else if (readIf("LARGE")) {
                     read("OBJECT");
-                    original = "NATIONAL CHARACTER LARGE OBJECT";
-                } else {
-                    original = "NATIONAL CHARACTER";
+                    original = "BINARY LARGE OBJECT";
+                } else if (variableBinary) {
+                    original = "VARBINARY";
                 }
-            } else {
-                read("CHAR");
+                break;
+            case "CHAR":
                 if (readIf("VARYING")) {
-                    original = "NATIONAL CHAR VARYING";
-                } else {
-                    original = "NATIONAL CHAR";
+                    original = "CHAR VARYING";
+                } else if (readIf("LARGE")) {
+                    read("OBJECT");
+                    original = "CHAR LARGE OBJECT";
                 }
-            }
-            break;
-        case "NCHAR":
-            if (readIf("VARYING")) {
-                original = "NCHAR VARYING";
-            } else if (readIf("LARGE")) {
-                read("OBJECT");
-                original = "NCHAR LARGE OBJECT";
-            }
-            break;
-        case "NUMBER":
-            if (database.getMode().disallowedTypes.contains("NUMBER")) {
-                throw DbException.get(ErrorCode.UNKNOWN_DATA_TYPE_1, "NUMBER");
-            }
-            if (!isToken(OPEN_PAREN)) {
-                return TypeInfo.getTypeInfo(Value.DECFLOAT, 40, -1, null);
-            }
+                break;
+            case "CHARACTER":
+                if (readIf("VARYING")) {
+                    original = "CHARACTER VARYING";
+                } else if (readIf("LARGE")) {
+                    read("OBJECT");
+                    original = "CHARACTER LARGE OBJECT";
+                }
+                break;
+            case "DATE":
+                return database.getMode().dateIsTimestamp0 ? TypeInfo.getTypeInfo(Value.TIMESTAMP, -1L, 0, null)
+                : TypeInfo.TYPE_DATE;
+            case "DATETIME":
+            case "DATETIME2":
+                return parseDateTimeType(false);
+            case "DEC":
+            case "DECIMAL":
+                return parseNumericType(true);
+            case "DECFLOAT":
+                return parseDecfloatType();
+            case "DOUBLE":
+                if (readIf("PRECISION")) {
+                    original = "DOUBLE PRECISION";
+                }
+                break;
+            case "ENUM":
+                return parseEnumType();
+            case "FLOAT":
+                return parseFloatType();
+            case "GEOMETRY":
+                return parseGeometryType();
+            case "LONG":
+                if (readIf("RAW")) {
+                    original = "LONG RAW";
+                }
+                break;
+            case "NATIONAL":
+                if (readIf("CHARACTER")) {
+                    if (readIf("VARYING")) {
+                        original = "NATIONAL CHARACTER VARYING";
+                    } else if (readIf("LARGE")) {
+                        read("OBJECT");
+                        original = "NATIONAL CHARACTER LARGE OBJECT";
+                    } else {
+                        original = "NATIONAL CHARACTER";
+                    }
+                } else {
+                    read("CHAR");
+                    if (readIf("VARYING")) {
+                        original = "NATIONAL CHAR VARYING";
+                    } else {
+                        original = "NATIONAL CHAR";
+                    }
+                }
+                break;
+            case "NCHAR":
+                if (readIf("VARYING")) {
+                    original = "NCHAR VARYING";
+                } else if (readIf("LARGE")) {
+                    read("OBJECT");
+                    original = "NCHAR LARGE OBJECT";
+                }
+                break;
+            case "NUMBER":
+                if (database.getMode().disallowedTypes.contains("NUMBER")) {
+                    throw DbException.get(ErrorCode.UNKNOWN_DATA_TYPE_1, "NUMBER");
+                }
+                if (!isToken(OPEN_PAREN)) {
+                    return TypeInfo.getTypeInfo(Value.DECFLOAT, 40, -1, null);
+                }
             //$FALL-THROUGH$
-        case "NUMERIC":
-            return parseNumericType(false);
-        case "SMALLDATETIME":
-            return parseDateTimeType(true);
-        case "TIME":
-            return parseTimeType();
-        case "TIMESTAMP":
-            return parseTimestampType();
+            case "NUMERIC":
+                return parseNumericType(false);
+            case "SMALLDATETIME":
+                return parseDateTimeType(true);
+            case "TIME":
+                return parseTimeType();
+            case "TIMESTAMP":
+                return parseTimestampType();
         }
         // Domain names can't have multiple words without quotes
         if (originalCase.length() == original.length()) {
@@ -5877,28 +5878,28 @@ public final class Parser extends ParserBase {
                     if (precision < dataType.minPrecision) {
                         throw getInvalidPrecisionException(dataType, precision);
                     } else if (precision > dataType.maxPrecision)
-                    badPrecision: {
-                        if (session.isQuirksMode() || session.isTruncateLargeLength()) {
-                            switch (dataType.type) {
-                            case Value.CHAR:
-                            case Value.VARCHAR:
-                            case Value.VARCHAR_IGNORECASE:
-                            case Value.BINARY:
-                            case Value.VARBINARY:
-                            case Value.JAVA_OBJECT:
-                            case Value.JSON:
-                                precision = dataType.maxPrecision;
-                                break badPrecision;
+                        badPrecision: {
+                            if (session.isQuirksMode() || session.isTruncateLargeLength()) {
+                                switch (dataType.type) {
+                                    case Value.CHAR:
+                                    case Value.VARCHAR:
+                                    case Value.VARCHAR_IGNORECASE:
+                                    case Value.BINARY:
+                                    case Value.VARBINARY:
+                                    case Value.JAVA_OBJECT:
+                                    case Value.JSON:
+                                        precision = dataType.maxPrecision;
+                                        break badPrecision;
+                                }
                             }
+                            throw getInvalidPrecisionException(dataType, precision);
                         }
-                        throw getInvalidPrecisionException(dataType, precision);
-                    }
                     if (dataType.supportsScale) {
                         if (readIf(COMMA)) {
                             scale = readInt();
                             if (scale < dataType.minScale || scale > dataType.maxScale) {
                                 throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale),
-                                        Integer.toString(dataType.minScale), Integer.toString(dataType.maxScale));
+                                Integer.toString(dataType.minScale), Integer.toString(dataType.maxScale));
                             }
                         }
                     }
@@ -5906,14 +5907,14 @@ public final class Parser extends ParserBase {
                     scale = readInt();
                     if (scale < dataType.minScale || scale > dataType.maxScale) {
                         throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale),
-                                Integer.toString(dataType.minScale), Integer.toString(dataType.maxScale));
+                        Integer.toString(dataType.minScale), Integer.toString(dataType.maxScale));
                     }
                 }
             }
             read(CLOSE_PAREN);
         }
         if (mode.allNumericTypesHavePrecision
-                && (DataType.isNumericType(dataType.type) || dataType.type == Value.BOOLEAN)) {
+        && (DataType.isNumericType(dataType.type) || dataType.type == Value.BOOLEAN)) {
             if (readIfCompat(OPEN_PAREN)) {
                 // Support for MySQL: INT(11), MEDIUMINT(8) and so on.
                 // Just ignore the precision.
@@ -5932,7 +5933,7 @@ public final class Parser extends ParserBase {
 
     private static DbException getInvalidPrecisionException(DataType dataType, long precision) {
         return DbException.get(ErrorCode.INVALID_VALUE_PRECISION, Long.toString(precision),
-                Long.toString(dataType.minPrecision), Long.toString(dataType.maxPrecision));
+        Long.toString(dataType.minPrecision), Long.toString(dataType.maxPrecision));
     }
 
     private static Column getColumnWithDomain(String columnName, Domain domain) {
@@ -5978,7 +5979,7 @@ public final class Parser extends ParserBase {
                 scale = readInt();
                 if (scale < 0 || scale > ValueNumeric.MAXIMUM_SCALE) {
                     throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale),
-                            "0", "" + ValueNumeric.MAXIMUM_SCALE);
+                    "0", "" + ValueNumeric.MAXIMUM_SCALE);
                 }
             }
             read(CLOSE_PAREN);
@@ -6002,7 +6003,7 @@ public final class Parser extends ParserBase {
 
     private static DbException getInvalidNumericPrecisionException(long precision) {
         return DbException.get(ErrorCode.INVALID_VALUE_PRECISION, Long.toString(precision), "1",
-                "" + Constants.MAX_NUMERIC_PRECISION);
+        "" + Constants.MAX_NUMERIC_PRECISION);
     }
 
     private TypeInfo parseTimeType() {
@@ -6011,7 +6012,7 @@ public final class Parser extends ParserBase {
             scale = readNonNegativeInt();
             if (scale > ValueTime.MAXIMUM_SCALE) {
                 throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
-                        /* Folds to a constant */ "" + ValueTime.MAXIMUM_SCALE);
+                /* Folds to a constant */ "" + ValueTime.MAXIMUM_SCALE);
             }
             read(CLOSE_PAREN);
         }
@@ -6034,7 +6035,7 @@ public final class Parser extends ParserBase {
             }
             if (scale > ValueTimestamp.MAXIMUM_SCALE) {
                 throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
-                        /* Folds to a constant */ "" + ValueTimestamp.MAXIMUM_SCALE);
+                /* Folds to a constant */ "" + ValueTimestamp.MAXIMUM_SCALE);
             }
             read(CLOSE_PAREN);
         }
@@ -6057,7 +6058,7 @@ public final class Parser extends ParserBase {
                 scale = readNonNegativeInt();
                 if (scale > ValueTimestamp.MAXIMUM_SCALE) {
                     throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
-                            /* folds to a constant */ "" + ValueTimestamp.MAXIMUM_SCALE);
+                    /* folds to a constant */ "" + ValueTimestamp.MAXIMUM_SCALE);
                 }
                 read(CLOSE_PAREN);
             }
@@ -6069,124 +6070,124 @@ public final class Parser extends ParserBase {
         IntervalQualifier qualifier;
         int precision = -1, scale = -1;
         switch (currentTokenType) {
-        case YEAR:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                precision = readNonNegativeInt();
-                read(CLOSE_PAREN);
-            }
-            if (readIf(TO, MONTH)) {
-                qualifier = IntervalQualifier.YEAR_TO_MONTH;
-            } else {
-                qualifier = IntervalQualifier.YEAR;
-            }
-            break;
-        case MONTH:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                precision = readNonNegativeInt();
-                read(CLOSE_PAREN);
-            }
-            qualifier = IntervalQualifier.MONTH;
-            break;
-        case DAY:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                precision = readNonNegativeInt();
-                read(CLOSE_PAREN);
-            }
-            if (readIf(TO)) {
-                switch (currentTokenType) {
-                case HOUR:
-                    read();
-                    qualifier = IntervalQualifier.DAY_TO_HOUR;
-                    break;
-                case MINUTE:
-                    read();
-                    qualifier = IntervalQualifier.DAY_TO_MINUTE;
-                    break;
-                case SECOND:
-                    read();
-                    if (readIf(OPEN_PAREN)) {
-                        scale = readNonNegativeInt();
-                        read(CLOSE_PAREN);
-                    }
-                    qualifier = IntervalQualifier.DAY_TO_SECOND;
-                    break;
-                default:
-                    throw intervalDayError();
-                }
-            } else {
-                qualifier = IntervalQualifier.DAY;
-            }
-            break;
-        case HOUR:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                precision = readNonNegativeInt();
-                read(CLOSE_PAREN);
-            }
-            if (readIf(TO)) {
-                switch (currentTokenType) {
-                case MINUTE:
-                    read();
-                    qualifier = IntervalQualifier.HOUR_TO_MINUTE;
-                    break;
-                case SECOND:
-                    read();
-                    if (readIf(OPEN_PAREN)) {
-                        scale = readNonNegativeInt();
-                        read(CLOSE_PAREN);
-                    }
-                    qualifier = IntervalQualifier.HOUR_TO_SECOND;
-                    break;
-                default:
-                    throw intervalHourError();
-                }
-            } else {
-                qualifier = IntervalQualifier.HOUR;
-            }
-            break;
-        case MINUTE:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                precision = readNonNegativeInt();
-                read(CLOSE_PAREN);
-            }
-            if (readIf(TO, SECOND)) {
+            case YEAR:
+                read();
                 if (readIf(OPEN_PAREN)) {
-                    scale = readNonNegativeInt();
+                    precision = readNonNegativeInt();
                     read(CLOSE_PAREN);
                 }
-                qualifier = IntervalQualifier.MINUTE_TO_SECOND;
-            } else {
-                qualifier = IntervalQualifier.MINUTE;
-            }
-            break;
-        case SECOND:
-            read();
-            if (readIf(OPEN_PAREN)) {
-                precision = readNonNegativeInt();
-                if (readIf(COMMA)) {
-                    scale = readNonNegativeInt();
+                if (readIf(TO, MONTH)) {
+                    qualifier = IntervalQualifier.YEAR_TO_MONTH;
+                } else {
+                    qualifier = IntervalQualifier.YEAR;
                 }
-                read(CLOSE_PAREN);
-            }
-            qualifier = IntervalQualifier.SECOND;
-            break;
-        default:
-            return null;
+                break;
+            case MONTH:
+                read();
+                if (readIf(OPEN_PAREN)) {
+                    precision = readNonNegativeInt();
+                    read(CLOSE_PAREN);
+                }
+                qualifier = IntervalQualifier.MONTH;
+                break;
+            case DAY:
+                read();
+                if (readIf(OPEN_PAREN)) {
+                    precision = readNonNegativeInt();
+                    read(CLOSE_PAREN);
+                }
+                if (readIf(TO)) {
+                    switch (currentTokenType) {
+                        case HOUR:
+                            read();
+                            qualifier = IntervalQualifier.DAY_TO_HOUR;
+                            break;
+                        case MINUTE:
+                            read();
+                            qualifier = IntervalQualifier.DAY_TO_MINUTE;
+                            break;
+                        case SECOND:
+                            read();
+                            if (readIf(OPEN_PAREN)) {
+                                scale = readNonNegativeInt();
+                                read(CLOSE_PAREN);
+                            }
+                            qualifier = IntervalQualifier.DAY_TO_SECOND;
+                            break;
+                        default:
+                            throw intervalDayError();
+                    }
+                } else {
+                    qualifier = IntervalQualifier.DAY;
+                }
+                break;
+            case HOUR:
+                read();
+                if (readIf(OPEN_PAREN)) {
+                    precision = readNonNegativeInt();
+                    read(CLOSE_PAREN);
+                }
+                if (readIf(TO)) {
+                    switch (currentTokenType) {
+                        case MINUTE:
+                            read();
+                            qualifier = IntervalQualifier.HOUR_TO_MINUTE;
+                            break;
+                        case SECOND:
+                            read();
+                            if (readIf(OPEN_PAREN)) {
+                                scale = readNonNegativeInt();
+                                read(CLOSE_PAREN);
+                            }
+                            qualifier = IntervalQualifier.HOUR_TO_SECOND;
+                            break;
+                        default:
+                            throw intervalHourError();
+                    }
+                } else {
+                    qualifier = IntervalQualifier.HOUR;
+                }
+                break;
+            case MINUTE:
+                read();
+                if (readIf(OPEN_PAREN)) {
+                    precision = readNonNegativeInt();
+                    read(CLOSE_PAREN);
+                }
+                if (readIf(TO, SECOND)) {
+                    if (readIf(OPEN_PAREN)) {
+                        scale = readNonNegativeInt();
+                        read(CLOSE_PAREN);
+                    }
+                    qualifier = IntervalQualifier.MINUTE_TO_SECOND;
+                } else {
+                    qualifier = IntervalQualifier.MINUTE;
+                }
+                break;
+            case SECOND:
+                read();
+                if (readIf(OPEN_PAREN)) {
+                    precision = readNonNegativeInt();
+                    if (readIf(COMMA)) {
+                        scale = readNonNegativeInt();
+                    }
+                    read(CLOSE_PAREN);
+                }
+                qualifier = IntervalQualifier.SECOND;
+                break;
+            default:
+                return null;
         }
         if (precision >= 0) {
             if (precision == 0 || precision > ValueInterval.MAXIMUM_PRECISION) {
                 throw DbException.get(ErrorCode.INVALID_VALUE_PRECISION, Integer.toString(precision), "1",
-                        /* Folds to a constant */ "" + ValueInterval.MAXIMUM_PRECISION);
+                /* Folds to a constant */ "" + ValueInterval.MAXIMUM_PRECISION);
             }
         }
         if (scale >= 0) {
             if (scale > ValueInterval.MAXIMUM_SCALE) {
                 throw DbException.get(ErrorCode.INVALID_VALUE_SCALE, Integer.toString(scale), "0",
-                        /* Folds to a constant */ "" + ValueInterval.MAXIMUM_SCALE);
+                /* Folds to a constant */ "" + ValueInterval.MAXIMUM_SCALE);
             }
         }
         return TypeInfo.getTypeInfo(qualifier.ordinal() + Value.INTERVAL_YEAR, precision, scale, null);
@@ -6220,7 +6221,7 @@ public final class Parser extends ParserBase {
             precision = readNonNegativeInt();
             if (precision > Constants.MAX_ARRAY_CARDINALITY) {
                 throw DbException.get(ErrorCode.INVALID_VALUE_PRECISION, Integer.toString(precision), "0",
-                        /* Folds to a constant */ "" + Constants.MAX_ARRAY_CARDINALITY);
+                /* Folds to a constant */ "" + Constants.MAX_ARRAY_CARDINALITY);
             }
             read(CLOSE_BRACKET);
         }
@@ -6291,23 +6292,23 @@ public final class Parser extends ParserBase {
              * characters are considered below.
              */
             switch (currentToken.charAt(0) & 0xffdf) {
-            case 'K':
-                mul = 1L << 10;
-                break;
-            case 'M':
-                mul = 1L << 20;
-                break;
-            case 'G':
-                mul = 1L << 30;
-                break;
-            case 'T':
-                mul = 1L << 40;
-                break;
-            case 'P':
-                mul = 1L << 50;
-                break;
-            default:
-                throw getSyntaxError();
+                case 'K':
+                    mul = 1L << 10;
+                    break;
+                case 'M':
+                    mul = 1L << 20;
+                    break;
+                case 'G':
+                    mul = 1L << 30;
+                    break;
+                case 'T':
+                    mul = 1L << 40;
+                    break;
+                case 'P':
+                    mul = 1L << 50;
+                    break;
+                default:
+                    throw getSyntaxError();
             }
             if (p > Long.MAX_VALUE / mul) {
                 throw DbException.getInvalidValueException("precision", p + currentToken);
@@ -6319,15 +6320,15 @@ public final class Parser extends ParserBase {
             }
         }
         switch (valueType) {
-        case Value.VARCHAR:
-        case Value.VARCHAR_IGNORECASE:
-        case Value.CLOB:
-        case Value.CHAR:
-            if (!readIf("CHARACTERS") && !readIf("OCTETS")) {
-                if (database.getMode().charAndByteLengthUnits && !readIfCompat("CHAR")) {
-                    readIfCompat("BYTE");
+            case Value.VARCHAR:
+            case Value.VARCHAR_IGNORECASE:
+            case Value.CLOB:
+            case Value.CHAR:
+                if (!readIf("CHARACTERS") && !readIf("OCTETS")) {
+                    if (database.getMode().charAndByteLengthUnits && !readIfCompat("CHAR")) {
+                        readIfCompat("BYTE");
+                    }
                 }
-            }
         }
         return p;
     }
@@ -6693,7 +6694,7 @@ public final class Parser extends ParserBase {
         Schema schema = getSchema();
         if (isKeyword(constantName)) {
             throw DbException.get(ErrorCode.CONSTANT_ALREADY_EXISTS_1,
-                    constantName);
+            constantName);
         }
         read(VALUE);
         Expression expr = readExpression();
@@ -6708,7 +6709,7 @@ public final class Parser extends ParserBase {
         boolean ifNotExists = readIfNotExists();
         String name = readIdentifierWithSchema(), upperName;
         if (isKeyword(name) || BuiltinFunctions.isBuiltinFunction(database, upperName = upperName(name))
-                || Aggregate.getAggregateType(upperName) != null) {
+        || Aggregate.getAggregateType(upperName) != null) {
             throw DbException.get(ErrorCode.FUNCTION_ALIAS_ALREADY_EXISTS_1, name);
         }
         CreateAggregate command = new CreateAggregate(session, getSchema());
@@ -6749,7 +6750,7 @@ public final class Parser extends ParserBase {
         if (comment != null) {
             command.setComment(comment);
         }
-        for (;;) {
+        for (; ; ) {
             String constraintName;
             if (readIf(CONSTRAINT)) {
                 constraintName = readIdentifier();
@@ -6905,24 +6906,24 @@ public final class Parser extends ParserBase {
         if (tokenType != ParserUtil.IDENTIFIER) {
             if (database.isAllowBuiltinAliasOverride()) {
                 switch (tokenType) {
-                case CURRENT_DATE:
-                case CURRENT_TIME:
-                case CURRENT_TIMESTAMP:
-                case DAY:
-                case HOUR:
-                case LOCALTIME:
-                case LOCALTIMESTAMP:
-                case MINUTE:
-                case MONTH:
-                case SECOND:
-                case YEAR:
-                    return false;
+                    case CURRENT_DATE:
+                    case CURRENT_TIME:
+                    case CURRENT_TIMESTAMP:
+                    case DAY:
+                    case HOUR:
+                    case LOCALTIME:
+                    case LOCALTIMESTAMP:
+                    case MINUTE:
+                    case MONTH:
+                    case SECOND:
+                    case YEAR:
+                        return false;
                 }
             }
             return true;
         }
         return Aggregate.getAggregateType(name) != null
-                || BuiltinFunctions.isBuiltinFunction(database, name) && !database.isAllowBuiltinAliasOverride();
+        || BuiltinFunctions.isBuiltinFunction(database, name) && !database.isAllowBuiltinAliasOverride();
     }
 
     private void parseSingleCommonTableExpression(boolean isPotentiallyRecursive) {
@@ -6992,8 +6993,8 @@ public final class Parser extends ParserBase {
         }
         read(CLOSE_PAREN);
         queryScope.tableSubqueries.put(cteName, new CTE(cteName, withQuery, StringUtils.cache(sql),
-                queryParameters, columnTemplateList.toArray(new Column[0]), session, isPotentiallyRecursive,
-                queryScope));
+        queryParameters, columnTemplateList.toArray(new Column[0]), session, isPotentiallyRecursive,
+        queryScope));
     }
 
     private CreateView parseCreateView(boolean force, boolean orReplace) {
@@ -7064,10 +7065,10 @@ public final class Parser extends ParserBase {
         TransactionCommand command;
         if (readIf("SYNC")) {
             command = new TransactionCommand(session,
-                    CommandInterface.CHECKPOINT_SYNC);
+            CommandInterface.CHECKPOINT_SYNC);
         } else {
             command = new TransactionCommand(session,
-                    CommandInterface.CHECKPOINT);
+            CommandInterface.CHECKPOINT);
         }
         return command;
     }
@@ -7152,21 +7153,21 @@ public final class Parser extends ParserBase {
                 String constraintName = readIdentifierWithSchema(schema.getName());
                 checkSchema(schema);
                 AlterDomainDropConstraint command = new AlterDomainDropConstraint(session, getSchema(),
-                        ifConstraintExists);
+                ifConstraintExists);
                 command.setConstraintName(constraintName);
                 command.setDomainName(domainName);
                 command.setIfDomainExists(ifDomainExists);
                 return command;
             } else if (readIf(DEFAULT)) {
                 AlterDomainExpressions command = new AlterDomainExpressions(session, schema,
-                        CommandInterface.ALTER_DOMAIN_DEFAULT);
+                CommandInterface.ALTER_DOMAIN_DEFAULT);
                 command.setDomainName(domainName);
                 command.setIfDomainExists(ifDomainExists);
                 command.setExpression(null);
                 return command;
             } else if (readIf(ON, "UPDATE")) {
                 AlterDomainExpressions command = new AlterDomainExpressions(session, schema,
-                        CommandInterface.ALTER_DOMAIN_ON_UPDATE);
+                CommandInterface.ALTER_DOMAIN_ON_UPDATE);
                 command.setDomainName(domainName);
                 command.setIfDomainExists(ifDomainExists);
                 command.setExpression(null);
@@ -7196,14 +7197,14 @@ public final class Parser extends ParserBase {
             read(SET);
             if (readIf(DEFAULT)) {
                 AlterDomainExpressions command = new AlterDomainExpressions(session, schema,
-                        CommandInterface.ALTER_DOMAIN_DEFAULT);
+                CommandInterface.ALTER_DOMAIN_DEFAULT);
                 command.setDomainName(domainName);
                 command.setIfDomainExists(ifDomainExists);
                 command.setExpression(readExpression());
                 return command;
             } else if (readIf(ON, "UPDATE")) {
                 AlterDomainExpressions command = new AlterDomainExpressions(session, schema,
-                        CommandInterface.ALTER_DOMAIN_ON_UPDATE);
+                CommandInterface.ALTER_DOMAIN_ON_UPDATE);
                 command.setDomainName(domainName);
                 command.setIfDomainExists(ifDomainExists);
                 command.setExpression(readExpression());
@@ -7273,18 +7274,18 @@ public final class Parser extends ParserBase {
     }
 
     private boolean parseSequenceOptions(SequenceOptions options, CreateSequence command, boolean allowDataType,
-            boolean forAlterColumn) {
+    boolean forAlterColumn) {
         boolean result = false;
-        for (;;) {
+        for (; ; ) {
             if (allowDataType && readIf(AS)) {
                 TypeInfo dataType = parseDataType();
                 if (!DataType.isNumericType(dataType.getValueType())) {
                     throw DbException.getUnsupportedException(dataType
-                            .getSQL(new StringBuilder("CREATE SEQUENCE AS "), TRACE_SQL_FLAGS).toString());
+                    .getSQL(new StringBuilder("CREATE SEQUENCE AS "), TRACE_SQL_FLAGS).toString());
                 }
                 options.setDataType(dataType);
             } else if (readIf("START", WITH)
-                    || (database.getMode().getEnum() == ModeEnum.PostgreSQL && readIfCompat("START"))) {
+            || (database.getMode().getEnum() == ModeEnum.PostgreSQL && readIfCompat("START"))) {
                 options.setStartValue(readExpression());
             } else if (readIf("RESTART")) {
                 options.setRestartValue(readIf(WITH) ? readExpression() : ValueExpression.DEFAULT);
@@ -7416,7 +7417,7 @@ public final class Parser extends ParserBase {
         } else if (readIf("AUTOCOMMIT")) {
             readIfEqualOrTo();
             return new TransactionCommand(session, readBooleanSetting() ? CommandInterface.SET_AUTOCOMMIT_TRUE
-                    : CommandInterface.SET_AUTOCOMMIT_FALSE);
+            : CommandInterface.SET_AUTOCOMMIT_FALSE);
         } else if (readIf("EXCLUSIVE")) {
             readIfEqualOrTo();
             Set command = new Set(session, SetTypes.EXCLUSIVE);
@@ -7580,12 +7581,12 @@ public final class Parser extends ParserBase {
             }
             if (session.isQuirksMode()) {
                 switch (upperName) {
-                case "BINARY_COLLATION":
-                case "UUID_COLLATION":
-                    read();
-                    readIfEqualOrTo();
-                    readIdentifier();
-                    return new NoOperation(session);
+                    case "BINARY_COLLATION":
+                    case "UUID_COLLATION":
+                        read();
+                        readIfEqualOrTo();
+                        readIdentifier();
+                        return new NoOperation(session);
                 }
             }
             throw getSyntaxError();
@@ -7658,86 +7659,86 @@ public final class Parser extends ParserBase {
 
     private Prepared readSetCompatibility(ModeEnum modeEnum) {
         switch (modeEnum) {
-        case Derby:
-            if (readIfCompat("CREATE")) {
-                readIfEqualOrTo();
-                // (CREATE=TRUE in the database URL)
-                read();
-                return new NoOperation(session);
-            }
-            break;
-        case HSQLDB:
-            if (readIfCompat("LOGSIZE")) {
-                readIfEqualOrTo();
-                Set command = new Set(session, SetTypes.MAX_LOG_SIZE);
-                command.setExpression(readExpression());
-                return command;
-            }
-            break;
-        case MariaDB:
-        case MySQL:
-            if (readIfCompat("FOREIGN_KEY_CHECKS")) {
-                readIfEqualOrTo();
-                Set command = new Set(session, SetTypes.REFERENTIAL_INTEGRITY);
-                command.setExpression(readExpression());
-                return command;
-            } else if (readIfCompat("NAMES")) {
-                // Quercus PHP MySQL driver compatibility
-                readIfEqualOrTo();
-                read();
-                return new NoOperation(session);
-            }
-            break;
-        case PostgreSQL:
-            if (readIfCompat("STATEMENT_TIMEOUT")) {
-                readIfEqualOrTo();
-                Set command = new Set(session, SetTypes.QUERY_TIMEOUT);
-                command.setInt(readNonNegativeInt());
-                return command;
-            } else if (readIfCompat("CLIENT_ENCODING") || readIfCompat("CLIENT_MIN_MESSAGES")
-                    || readIfCompat("JOIN_COLLAPSE_LIMIT")) {
-                readIfEqualOrTo();
-                read();
-                return new NoOperation(session);
-            } else if (readIfCompat("DATESTYLE")) {
-                readIfEqualOrTo();
-                if (!readIf("ISO")) {
-                    String s = readString();
-                    if (!equalsToken(s, "ISO")) {
-                        throw getSyntaxError();
-                    }
+            case Derby:
+                if (readIfCompat("CREATE")) {
+                    readIfEqualOrTo();
+                    // (CREATE=TRUE in the database URL)
+                    read();
+                    return new NoOperation(session);
                 }
-                return new NoOperation(session);
-            } else if (readIfCompat("SEARCH_PATH")) {
-                readIfEqualOrTo();
-                Set command = new Set(session, SetTypes.SCHEMA_SEARCH_PATH);
-                ArrayList<String> list = Utils.newSmallArrayList();
-                String pgCatalog = database.sysIdentifier("PG_CATALOG");
-                boolean hasPgCatalog = false;
-                do {
-                    // some PG clients will send single-quoted alias
-                    String s = currentTokenType == LITERAL ? readString() : readIdentifier();
-                    if ("$user".equals(s)) {
-                        continue;
-                    }
-                    if (pgCatalog.equals(s)) {
-                        hasPgCatalog = true;
-                    }
-                    list.add(s);
-                } while (readIf(COMMA));
-                // If "pg_catalog" is not in the path then it will be searched before
-                // searching any of the path items. See
-                // https://www.postgresql.org/docs/8.2/runtime-config-client.html
-                if (!hasPgCatalog) {
-                    if (database.findSchema(pgCatalog) != null) {
-                        list.add(0, pgCatalog);
-                    }
+                break;
+            case HSQLDB:
+                if (readIfCompat("LOGSIZE")) {
+                    readIfEqualOrTo();
+                    Set command = new Set(session, SetTypes.MAX_LOG_SIZE);
+                    command.setExpression(readExpression());
+                    return command;
                 }
-                command.setStringArray(list.toArray(new String[0]));
-                return command;
-            }
-            break;
-        default:
+                break;
+            case MariaDB:
+            case MySQL:
+                if (readIfCompat("FOREIGN_KEY_CHECKS")) {
+                    readIfEqualOrTo();
+                    Set command = new Set(session, SetTypes.REFERENTIAL_INTEGRITY);
+                    command.setExpression(readExpression());
+                    return command;
+                } else if (readIfCompat("NAMES")) {
+                    // Quercus PHP MySQL driver compatibility
+                    readIfEqualOrTo();
+                    read();
+                    return new NoOperation(session);
+                }
+                break;
+            case PostgreSQL:
+                if (readIfCompat("STATEMENT_TIMEOUT")) {
+                    readIfEqualOrTo();
+                    Set command = new Set(session, SetTypes.QUERY_TIMEOUT);
+                    command.setInt(readNonNegativeInt());
+                    return command;
+                } else if (readIfCompat("CLIENT_ENCODING") || readIfCompat("CLIENT_MIN_MESSAGES")
+                || readIfCompat("JOIN_COLLAPSE_LIMIT")) {
+                    readIfEqualOrTo();
+                    read();
+                    return new NoOperation(session);
+                } else if (readIfCompat("DATESTYLE")) {
+                    readIfEqualOrTo();
+                    if (!readIf("ISO")) {
+                        String s = readString();
+                        if (!equalsToken(s, "ISO")) {
+                            throw getSyntaxError();
+                        }
+                    }
+                    return new NoOperation(session);
+                } else if (readIfCompat("SEARCH_PATH")) {
+                    readIfEqualOrTo();
+                    Set command = new Set(session, SetTypes.SCHEMA_SEARCH_PATH);
+                    ArrayList<String> list = Utils.newSmallArrayList();
+                    String pgCatalog = database.sysIdentifier("PG_CATALOG");
+                    boolean hasPgCatalog = false;
+                    do {
+                        // some PG clients will send single-quoted alias
+                        String s = currentTokenType == LITERAL ? readString() : readIdentifier();
+                        if ("$user".equals(s)) {
+                            continue;
+                        }
+                        if (pgCatalog.equals(s)) {
+                            hasPgCatalog = true;
+                        }
+                        list.add(s);
+                    } while (readIf(COMMA));
+                    // If "pg_catalog" is not in the path then it will be searched before
+                    // searching any of the path items. See
+                    // https://www.postgresql.org/docs/8.2/runtime-config-client.html
+                    if (!hasPgCatalog) {
+                        if (database.findSchema(pgCatalog) != null) {
+                            list.add(0, pgCatalog);
+                        }
+                    }
+                    command.setStringArray(list.toArray(new String[0]));
+                    return command;
+                }
+                break;
+            default:
         }
         return null;
     }
@@ -7848,8 +7849,8 @@ public final class Parser extends ParserBase {
      */
     private boolean isDualTable(String tableName) {
         return ((schemaName == null || equalsToken(schemaName, "SYS")) && equalsToken("DUAL", tableName))
-                || (database.getMode().sysDummy1 && (schemaName == null || equalsToken(schemaName, "SYSIBM"))
-                        && equalsToken("SYSDUMMY1", tableName));
+        || (database.getMode().sysDummy1 && (schemaName == null || equalsToken(schemaName, "SYSIBM"))
+        && equalsToken("SYSDUMMY1", tableName));
     }
 
     private Table readTableOrView() {
@@ -7868,7 +7869,7 @@ public final class Parser extends ParserBase {
             }
         } else {
             Table table = database.getSchema(session.getCurrentSchemaName())
-                    .resolveTableOrView(session, tableName, resolveMaterializedView);
+            .resolveTableOrView(session, tableName, resolveMaterializedView);
             if (table != null) {
                 return table;
             }
@@ -7926,7 +7927,7 @@ public final class Parser extends ParserBase {
     }
 
     private DbException getTableOrViewNotFoundDbException(
-            java.util.Set<String> schemaNames, String tableName) {
+    java.util.Set<String> schemaNames, String tableName) {
         if (database == null || database.getFirstUserTable() == null) {
             return DbException.get(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1, tableName);
         }
@@ -7945,8 +7946,8 @@ public final class Parser extends ParserBase {
         }
 
         return DbException.get(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_WITH_CANDIDATES_2,
-                tableName,
-                String.join(", ", candidates));
+        tableName,
+        String.join(", ", candidates));
     }
 
     private void findTableNameCandidates(String schemaName, String tableName, java.util.Set<String> candidates) {
@@ -7987,7 +7988,7 @@ public final class Parser extends ParserBase {
 
     private Sequence findSequence(String schema, String sequenceName) {
         Sequence sequence = database.getSchema(schema).findSequence(
-                sequenceName);
+        sequenceName);
         if (sequence != null) {
             return sequence;
         }
@@ -8010,7 +8011,7 @@ public final class Parser extends ParserBase {
             return getSchema().getSequence(sequenceName);
         }
         Sequence sequence = findSequence(session.getCurrentSchemaName(),
-                sequenceName);
+        sequenceName);
         if (sequence != null) {
             return sequence;
         }
@@ -8052,7 +8053,7 @@ public final class Parser extends ParserBase {
         if (readIf("RENAME")) {
             read(TO);
             AlterTableRenameColumn command = new AlterTableRenameColumn(
-                    session, schema);
+            session, schema);
             command.setTableName(tableName);
             command.setIfTableExists(ifTableExists);
             command.setIfExists(ifExists);
@@ -8072,13 +8073,13 @@ public final class Parser extends ParserBase {
                     return command;
                 }
                 return getAlterTableAlterColumnDropDefaultExpression(schema, tableName, ifTableExists, column,
-                        CommandInterface.ALTER_TABLE_ALTER_COLUMN_DEFAULT);
+                CommandInterface.ALTER_TABLE_ALTER_COLUMN_DEFAULT);
             } else if (readIf("EXPRESSION")) {
                 return getAlterTableAlterColumnDropDefaultExpression(schema, tableName, ifTableExists, column,
-                        CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_EXPRESSION);
+                CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_EXPRESSION);
             } else if (readIf("IDENTITY")) {
                 return getAlterTableAlterColumnDropDefaultExpression(schema, tableName, ifTableExists, column,
-                        CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_IDENTITY);
+                CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_IDENTITY);
             }
             if (readIf(ON, "UPDATE")) {
                 AlterTableAlterColumn command = new AlterTableAlterColumn(session, schema);
@@ -8092,7 +8093,7 @@ public final class Parser extends ParserBase {
             read(NOT);
             read(NULL);
             AlterTableAlterColumn command = new AlterTableAlterColumn(
-                    session, schema);
+            session, schema);
             command.setTableName(tableName);
             command.setIfTableExists(ifTableExists);
             command.setOldColumn(column);
@@ -8103,7 +8104,7 @@ public final class Parser extends ParserBase {
             return parseAlterTableAlterColumnDataType(schema, tableName, columnName, ifTableExists, ifExists);
         } else if (readIf("SELECTIVITY")) {
             AlterTableAlterColumn command = new AlterTableAlterColumn(
-                    session, schema);
+            session, schema);
             command.setTableName(tableName);
             command.setIfTableExists(ifTableExists);
             command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_SELECTIVITY);
@@ -8122,7 +8123,7 @@ public final class Parser extends ParserBase {
     }
 
     private Prepared getAlterTableAlterColumnDropDefaultExpression(Schema schema, String tableName,
-            boolean ifTableExists, Column column, int type) {
+    boolean ifTableExists, Column column, int type) {
         AlterTableAlterColumn command = new AlterTableAlterColumn(session, schema);
         command.setTableName(tableName);
         command.setIfTableExists(ifTableExists);
@@ -8133,7 +8134,7 @@ public final class Parser extends ParserBase {
     }
 
     private Prepared parseAlterTableAlterColumnIdentity(Schema schema, String tableName, boolean ifTableExists,
-            Column column) {
+    Column column) {
         Boolean always = null;
         if (readIf(SET, "GENERATED")) {
             if (readIf("ALWAYS")) {
@@ -8170,48 +8171,48 @@ public final class Parser extends ParserBase {
     }
 
     private Prepared parseAlterTableAlterColumnSet(Schema schema, String tableName, boolean ifTableExists,
-            boolean ifExists, String columnName, Column column) {
+    boolean ifExists, String columnName, Column column) {
         if (readIf("DATA", "TYPE")) {
             return parseAlterTableAlterColumnDataType(schema, tableName, columnName, ifTableExists, ifExists);
         }
         AlterTableAlterColumn command = new AlterTableAlterColumn(
-                session, schema);
+        session, schema);
         command.setTableName(tableName);
         command.setIfTableExists(ifTableExists);
         command.setOldColumn(column);
         NullConstraintType nullConstraint = parseNotNullConstraint();
         switch (nullConstraint) {
-        case NULL_IS_ALLOWED:
-            command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_NOT_NULL);
-            break;
-        case NULL_IS_NOT_ALLOWED:
-            command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_NOT_NULL);
-            break;
-        case NO_NULL_CONSTRAINT_FOUND:
-            if (readIf(DEFAULT)) {
-                if (readIf(ON, NULL)) {
-                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DEFAULT_ON_NULL);
+            case NULL_IS_ALLOWED:
+                command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_NOT_NULL);
+                break;
+            case NULL_IS_NOT_ALLOWED:
+                command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_NOT_NULL);
+                break;
+            case NO_NULL_CONSTRAINT_FOUND:
+                if (readIf(DEFAULT)) {
+                    if (readIf(ON, NULL)) {
+                        command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DEFAULT_ON_NULL);
+                        command.setBooleanFlag(true);
+                        break;
+                    }
+                    Expression defaultExpression = readExpression();
+                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DEFAULT);
+                    command.setDefaultExpression(defaultExpression);
+                } else if (readIf(ON, "UPDATE")) {
+                    Expression onUpdateExpression = readExpression();
+                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_ON_UPDATE);
+                    command.setDefaultExpression(onUpdateExpression);
+                } else if (readIf("INVISIBLE")) {
+                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_VISIBILITY);
+                    command.setBooleanFlag(false);
+                } else if (readIf("VISIBLE")) {
+                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_VISIBILITY);
                     command.setBooleanFlag(true);
-                    break;
                 }
-                Expression defaultExpression = readExpression();
-                command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DEFAULT);
-                command.setDefaultExpression(defaultExpression);
-            } else if (readIf(ON, "UPDATE")) {
-                Expression onUpdateExpression = readExpression();
-                command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_ON_UPDATE);
-                command.setDefaultExpression(onUpdateExpression);
-            } else if (readIf("INVISIBLE")) {
-                command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_VISIBILITY);
-                command.setBooleanFlag(false);
-            } else if (readIf("VISIBLE")) {
-                command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_VISIBILITY);
-                command.setBooleanFlag(true);
-            }
-            break;
-        default:
-            throw DbException.get(ErrorCode.UNKNOWN_MODE_1,
-                    "Internal Error - unhandled case: " + nullConstraint.name());
+                break;
+            default:
+                throw DbException.get(ErrorCode.UNKNOWN_MODE_1,
+                "Internal Error - unhandled case: " + nullConstraint.name());
         }
         return command;
     }
@@ -8312,7 +8313,7 @@ public final class Parser extends ParserBase {
             String columnName = readIdentifier();
             read(TO);
             AlterTableRenameColumn command = new AlterTableRenameColumn(
-                    session, schema);
+            session, schema);
             command.setTableName(tableName);
             command.setIfTableExists(ifTableExists);
             command.setOldColumnName(columnName);
@@ -8333,7 +8334,7 @@ public final class Parser extends ParserBase {
             String newName = readIdentifierWithSchema(schema.getName());
             checkSchema(schema);
             AlterTableRename command = new AlterTableRename(session,
-                    getSchema());
+            getSchema());
             command.setTableName(tableName);
             command.setNewTableName(newName);
             command.setIfTableExists(ifTableExists);
@@ -8346,7 +8347,7 @@ public final class Parser extends ParserBase {
         int type = CommandInterface.ALTER_TABLE_SET_REFERENTIAL_INTEGRITY;
         boolean value = readBooleanSetting();
         AlterTableSet command = new AlterTableSet(session,
-                schema, type, value);
+        schema, type, value);
         command.setTableName(tableName);
         command.setIfTableExists(ifTableExists);
         if (readIf(CHECK)) {
@@ -8418,26 +8419,26 @@ public final class Parser extends ParserBase {
             AlterTableAlterColumn command;
             NullConstraintType nullConstraint = parseNotNullConstraint();
             switch (nullConstraint) {
-            case NULL_IS_ALLOWED:
-            case NULL_IS_NOT_ALLOWED:
-                command = new AlterTableAlterColumn(session, schema);
-                command.setTableName(tableName);
-                command.setIfTableExists(ifTableExists);
-                Column column = columnIfTableExists(schema, tableName, columnName, ifTableExists, false);
-                command.setOldColumn(column);
-                if (nullConstraint == NullConstraintType.NULL_IS_ALLOWED) {
-                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_NOT_NULL);
-                } else {
-                    command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_NOT_NULL);
-                }
-                break;
-            case NO_NULL_CONSTRAINT_FOUND:
-                command = parseAlterTableAlterColumnType(schema, tableName, columnName, ifTableExists, false,
-                        mode.alterTableModifyColumnPreserveNullability);
-                break;
-            default:
-                throw DbException.get(ErrorCode.UNKNOWN_MODE_1,
-                        "Internal Error - unhandled case: " + nullConstraint.name());
+                case NULL_IS_ALLOWED:
+                case NULL_IS_NOT_ALLOWED:
+                    command = new AlterTableAlterColumn(session, schema);
+                    command.setTableName(tableName);
+                    command.setIfTableExists(ifTableExists);
+                    Column column = columnIfTableExists(schema, tableName, columnName, ifTableExists, false);
+                    command.setOldColumn(column);
+                    if (nullConstraint == NullConstraintType.NULL_IS_ALLOWED) {
+                        command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_DROP_NOT_NULL);
+                    } else {
+                        command.setType(CommandInterface.ALTER_TABLE_ALTER_COLUMN_NOT_NULL);
+                    }
+                    break;
+                case NO_NULL_CONSTRAINT_FOUND:
+                    command = parseAlterTableAlterColumnType(schema, tableName, columnName, ifTableExists, false,
+                    mode.alterTableModifyColumnPreserveNullability);
+                    break;
+                default:
+                    throw DbException.get(ErrorCode.UNKNOWN_MODE_1,
+                    "Internal Error - unhandled case: " + nullConstraint.name());
             }
             if (hasOpeningBracket) {
                 read(CLOSE_PAREN);
@@ -8456,7 +8457,7 @@ public final class Parser extends ParserBase {
     }
 
     private Column columnIfTableExists(Schema schema, String tableName,
-            String columnName, boolean ifTableExists, boolean ifExists) {
+    String columnName, boolean ifTableExists, boolean ifExists) {
         Table table = tableIfTableExists(schema, tableName, ifTableExists);
         if (table == null) {
             return null;
@@ -8465,17 +8466,17 @@ public final class Parser extends ParserBase {
     }
 
     private Prepared commandIfTableExists(Schema schema, String tableName,
-            boolean ifTableExists, Prepared commandIfTableExists) {
+    boolean ifTableExists, Prepared commandIfTableExists) {
         return tableIfTableExists(schema, tableName, ifTableExists) == null
-            ? new NoOperation(session)
-            : commandIfTableExists;
+        ? new NoOperation(session)
+        : commandIfTableExists;
     }
 
     private AlterTableAlterColumn parseAlterTableAlterColumnType(Schema schema,
-            String tableName, String columnName, boolean ifTableExists, boolean ifExists, boolean preserveNotNull) {
+    String tableName, String columnName, boolean ifTableExists, boolean ifExists, boolean preserveNotNull) {
         Column oldColumn = columnIfTableExists(schema, tableName, columnName, ifTableExists, ifExists);
         Column newColumn = parseColumnForTable(columnName,
-                !preserveNotNull || oldColumn == null || oldColumn.isNullable());
+        !preserveNotNull || oldColumn == null || oldColumn.isNullable());
         AlterTableAlterColumn command = new AlterTableAlterColumn(session, schema);
         parseAlterColumnUsingIf(command);
         command.setTableName(tableName);
@@ -8487,7 +8488,7 @@ public final class Parser extends ParserBase {
     }
 
     private AlterTableAlterColumn parseAlterTableAlterColumnDataType(Schema schema,
-            String tableName, String columnName, boolean ifTableExists, boolean ifExists) {
+    String tableName, String columnName, boolean ifTableExists, boolean ifExists) {
         Column oldColumn = columnIfTableExists(schema, tableName, columnName, ifTableExists, ifExists);
         Column newColumn = parseColumnWithType(columnName);
         if (oldColumn != null) {
@@ -8512,7 +8513,7 @@ public final class Parser extends ParserBase {
             Sequence s = oldColumn.getSequence();
             if (s != null) {
                 newColumn.setIdentityOptions(new SequenceOptions(s, newColumn.getType()),
-                        oldColumn.isGeneratedAlways());
+                oldColumn.isGeneratedAlways());
             }
             String c = oldColumn.getComment();
             if (c != null) {
@@ -8530,10 +8531,10 @@ public final class Parser extends ParserBase {
     }
 
     private AlterTableAlterColumn parseAlterTableAddColumn(String tableName,
-            Schema schema, boolean ifTableExists) {
+    Schema schema, boolean ifTableExists) {
         readIf("COLUMN");
         AlterTableAlterColumn command = new AlterTableAlterColumn(session,
-                schema);
+        schema);
         command.setType(CommandInterface.ALTER_TABLE_ADD_COLUMN);
         command.setTableName(tableName);
         command.setIfTableExists(ifTableExists);
@@ -8601,108 +8602,108 @@ public final class Parser extends ParserBase {
         }
         AlterTableAddConstraint command;
         switch (currentTokenType) {
-        case PRIMARY:
-            read();
-            read(KEY);
-            command = new AlterTableAddConstraint(session, schema,
-                    CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY, ifNotExists);
-            if (readIf("HASH")) {
-                command.setPrimaryKeyHash(true);
-            }
-            read(OPEN_PAREN);
-            command.setIndexColumns(parseIndexColumnList());
-            if (readIf("INDEX")) {
-                String indexName = readIdentifierWithSchema();
-                command.setIndex(getSchema().findIndex(session, indexName));
-            }
-            break;
-        case UNIQUE: {
-            read();
-            NullsDistinct nullsDistinct = readNullsDistinct(database.getMode().nullsDistinct);
-            // MySQL compatibility
-            boolean compatibility = database.getMode().indexDefinitionInCreateTable;
-            if (compatibility) {
-                if (!readIfCompat(KEY)) {
-                    readIfCompat("INDEX");
+            case PRIMARY:
+                read();
+                read(KEY);
+                command = new AlterTableAddConstraint(session, schema,
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY, ifNotExists);
+                if (readIf("HASH")) {
+                    command.setPrimaryKeyHash(true);
                 }
-                if (!isToken(OPEN_PAREN)) {
-                    constraintName = readIdentifier();
-                }
-            }
-            read(OPEN_PAREN);
-            command = new AlterTableAddConstraint(session, schema, CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE,
-                    ifNotExists);
-            command.setNullsDistinct(nullsDistinct);
-            if (readIf(VALUE, CLOSE_PAREN)) {
-                command.setIndexColumns(null);
-            } else {
+                read(OPEN_PAREN);
                 command.setIndexColumns(parseIndexColumnList());
-            }
-            if (readIf("INDEX")) {
-                String indexName = readIdentifierWithSchema();
-                command.setIndex(getSchema().findIndex(session, indexName));
-            }
-            if (compatibility) {
-                readIfCompat(USING, "BTREE");
-            }
-            break;
-        }
-        case FOREIGN:
-            read();
-            read(KEY);
-            read(OPEN_PAREN);
-            command = new AlterTableAddConstraint(session, schema,
-                    CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_REFERENTIAL, ifNotExists);
-            command.setIndexColumns(parseIndexColumnList());
-            if (readIf("INDEX")) {
-                String indexName = readIdentifierWithSchema();
-                command.setIndex(schema.findIndex(session, indexName));
-            }
-            read("REFERENCES");
-            parseReferences(command, schema, tableName);
-            break;
-        case CHECK:
-            read();
-            command = new AlterTableAddConstraint(session, schema, CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_CHECK,
-                    ifNotExists);
-            command.setCheckExpression(readExpression());
-            break;
-        default:
-            if (constraintName == null) {
-                Mode mode = database.getMode();
-                if (mode.indexDefinitionInCreateTable) {
-                    int start = tokenIndex;
-                    if (readIfCompat(KEY) || readIfCompat("INDEX")) {
-                        // MySQL
-                        // need to read ahead, as it could be a column name
-                        if (DataType.getTypeByName(currentToken, mode) == null) {
-                            CreateIndex createIndex = new CreateIndex(session, schema);
-                            createIndex.setComment(comment);
-                            createIndex.setTableName(tableName);
-                            createIndex.setIfTableExists(ifTableExists);
-                            if (!readIf(OPEN_PAREN)) {
-                                createIndex.setIndexName(readIdentifier());
-                                read(OPEN_PAREN);
-                            }
-                            createIndex.setIndexColumns(parseIndexColumnList());
-                            // MySQL compatibility
-                            if (readIf(USING)) {
-                                read("BTREE");
-                            }
-                            return createIndex;
-                        } else {
-                            // known data type
-                            setTokenIndex(start);
-                        }
+                if (readIf("INDEX")) {
+                    String indexName = readIdentifierWithSchema();
+                    command.setIndex(getSchema().findIndex(session, indexName));
+                }
+                break;
+            case UNIQUE: {
+                read();
+                NullsDistinct nullsDistinct = readNullsDistinct(database.getMode().nullsDistinct);
+                // MySQL compatibility
+                boolean compatibility = database.getMode().indexDefinitionInCreateTable;
+                if (compatibility) {
+                    if (!readIfCompat(KEY)) {
+                        readIfCompat("INDEX");
+                    }
+                    if (!isToken(OPEN_PAREN)) {
+                        constraintName = readIdentifier();
                     }
                 }
-                return null;
-            } else {
-                if (expectedList != null) {
-                    addMultipleExpected(PRIMARY, UNIQUE, FOREIGN, CHECK);
+                read(OPEN_PAREN);
+                command = new AlterTableAddConstraint(session, schema, CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE,
+                ifNotExists);
+                command.setNullsDistinct(nullsDistinct);
+                if (readIf(VALUE, CLOSE_PAREN)) {
+                    command.setIndexColumns(null);
+                } else {
+                    command.setIndexColumns(parseIndexColumnList());
                 }
-                throw getSyntaxError();
+                if (readIf("INDEX")) {
+                    String indexName = readIdentifierWithSchema();
+                    command.setIndex(getSchema().findIndex(session, indexName));
+                }
+                if (compatibility) {
+                    readIfCompat(USING, "BTREE");
+                }
+                break;
             }
+            case FOREIGN:
+                read();
+                read(KEY);
+                read(OPEN_PAREN);
+                command = new AlterTableAddConstraint(session, schema,
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_REFERENTIAL, ifNotExists);
+                command.setIndexColumns(parseIndexColumnList());
+                if (readIf("INDEX")) {
+                    String indexName = readIdentifierWithSchema();
+                    command.setIndex(schema.findIndex(session, indexName));
+                }
+                read("REFERENCES");
+                parseReferences(command, schema, tableName);
+                break;
+            case CHECK:
+                read();
+                command = new AlterTableAddConstraint(session, schema, CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_CHECK,
+                ifNotExists);
+                command.setCheckExpression(readExpression());
+                break;
+            default:
+                if (constraintName == null) {
+                    Mode mode = database.getMode();
+                    if (mode.indexDefinitionInCreateTable) {
+                        int start = tokenIndex;
+                        if (readIfCompat(KEY) || readIfCompat("INDEX")) {
+                            // MySQL
+                            // need to read ahead, as it could be a column name
+                            if (DataType.getTypeByName(currentToken, mode) == null) {
+                                CreateIndex createIndex = new CreateIndex(session, schema);
+                                createIndex.setComment(comment);
+                                createIndex.setTableName(tableName);
+                                createIndex.setIfTableExists(ifTableExists);
+                                if (!readIf(OPEN_PAREN)) {
+                                    createIndex.setIndexName(readIdentifier());
+                                    read(OPEN_PAREN);
+                                }
+                                createIndex.setIndexColumns(parseIndexColumnList());
+                                // MySQL compatibility
+                                if (readIf(USING)) {
+                                    read("BTREE");
+                                }
+                                return createIndex;
+                            } else {
+                                // known data type
+                                setTokenIndex(start);
+                            }
+                        }
+                    }
+                    return null;
+                } else {
+                    if (expectedList != null) {
+                        addMultipleExpected(PRIMARY, UNIQUE, FOREIGN, CHECK);
+                    }
+                    throw getSyntaxError();
+                }
         }
         if (command.getType() != CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY) {
             if (readIf("NOCHECK")) {
@@ -8720,7 +8721,7 @@ public final class Parser extends ParserBase {
     }
 
     private void parseReferences(AlterTableAddConstraint command,
-            Schema schema, String tableName) {
+    Schema schema, String tableName) {
         if (readIf(OPEN_PAREN)) {
             command.setRefTableName(schema, tableName);
             command.setRefIndexColumns(parseIndexColumnList());
@@ -8749,7 +8750,7 @@ public final class Parser extends ParserBase {
     }
 
     private CreateLinkedTable parseCreateLinkedTable(boolean temp,
-            boolean globalTemp, boolean force) {
+    boolean globalTemp, boolean force) {
         read(TABLE);
         boolean ifNotExists = readIfNotExists();
         String tableName = readIdentifierWithSchema();
@@ -8795,7 +8796,7 @@ public final class Parser extends ParserBase {
     }
 
     private CreateTable parseCreateTable(boolean temp, boolean globalTemp,
-            boolean persistIndexes) {
+    boolean persistIndexes) {
         boolean ifNotExists = readIfNotExists();
         String tableName = readIdentifierWithSchema();
         if (temp && globalTemp && equalsToken("SESSION", schemaName)) {
@@ -8861,7 +8862,7 @@ public final class Parser extends ParserBase {
     }
 
     private void parseTableColumnDefinition(CommandWithColumns command, Schema schema, String tableName,
-            boolean forCreateTable) {
+    boolean forCreateTable) {
         DefineCommand c = parseTableConstraintIf(tableName, schema, false);
         if (c != null) {
             command.addConstraintCommand(c);
@@ -8890,10 +8891,10 @@ public final class Parser extends ParserBase {
      * @return the command
      */
     public static AlterTableAddConstraint newPrimaryKeyConstraintCommand(SessionLocal session, Schema schema,
-            String tableName, Column column) {
+    String tableName, Column column) {
         column.setPrimaryKey(false);
         AlterTableAddConstraint pk = new AlterTableAddConstraint(session, schema,
-                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY, false);
+        CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY, false);
         pk.setTableName(tableName);
         pk.setIndexColumns(new IndexColumn[] { new IndexColumn(column.getName()) });
         return pk;
@@ -8904,7 +8905,7 @@ public final class Parser extends ParserBase {
         boolean hasPrimaryKey = false, hasNotNull = false;
         NullConstraintType nullType;
         Mode mode = database.getMode();
-        for (;;) {
+        for (; ; ) {
             String constraintName;
             if (readIf(CONSTRAINT)) {
                 constraintName = readIdentifier();
@@ -8919,7 +8920,7 @@ public final class Parser extends ParserBase {
                 hasPrimaryKey = true;
                 boolean hash = readIf("HASH");
                 AlterTableAddConstraint pk = new AlterTableAddConstraint(session, schema,
-                        CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY, false);
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_PRIMARY_KEY, false);
                 pk.setConstraintName(constraintName);
                 pk.setPrimaryKeyHash(hash);
                 pk.setTableName(tableName);
@@ -8928,14 +8929,14 @@ public final class Parser extends ParserBase {
             } else if (readIf(UNIQUE)) {
                 NullsDistinct nullsDistinct = readNullsDistinct(database.getMode().nullsDistinct);
                 AlterTableAddConstraint unique = new AlterTableAddConstraint(session, schema,
-                        CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE, false);
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_UNIQUE, false);
                 unique.setConstraintName(constraintName);
                 unique.setNullsDistinct(nullsDistinct);
                 unique.setIndexColumns(new IndexColumn[] { new IndexColumn(column.getName()) });
                 unique.setTableName(tableName);
                 command.addConstraintCommand(unique);
             } else if (!hasNotNull
-                    && (nullType = parseNotNullConstraint()) != NullConstraintType.NO_NULL_CONSTRAINT_FOUND) {
+            && (nullType = parseNotNullConstraint()) != NullConstraintType.NO_NULL_CONSTRAINT_FOUND) {
                 hasNotNull = true;
                 if (nullType == NullConstraintType.NULL_IS_NOT_ALLOWED) {
                     column.setNullable(false);
@@ -8947,14 +8948,14 @@ public final class Parser extends ParserBase {
                 }
             } else if (readIf(CHECK)) {
                 AlterTableAddConstraint check = new AlterTableAddConstraint(session, schema,
-                        CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_CHECK, false);
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_CHECK, false);
                 check.setConstraintName(constraintName);
                 check.setTableName(tableName);
                 check.setCheckExpression(readExpression());
                 command.addConstraintCommand(check);
             } else if (readIf("REFERENCES")) {
                 AlterTableAddConstraint ref = new AlterTableAddConstraint(session, schema,
-                        CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_REFERENTIAL, false);
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_REFERENTIAL, false);
                 ref.setConstraintName(constraintName);
                 ref.setIndexColumns(new IndexColumn[] { new IndexColumn(column.getName()) });
                 ref.setTableName(tableName);
@@ -8984,7 +8985,7 @@ public final class Parser extends ParserBase {
 
     private void parseCreateTableMySQLTableOptions(CreateTable command) {
         boolean requireNext = false;
-        for (;;) {
+        for (; ; ) {
             if (readIfCompat("AUTO_INCREMENT")) {
                 readIf(EQUAL);
                 Expression value = readExpression();
@@ -9107,22 +9108,22 @@ public final class Parser extends ParserBase {
 
     private static int getCompareType(int tokenType) {
         switch (tokenType) {
-        case EQUAL:
-            return Comparison.EQUAL;
-        case BIGGER_EQUAL:
-            return Comparison.BIGGER_EQUAL;
-        case BIGGER:
-            return Comparison.BIGGER;
-        case SMALLER:
-            return Comparison.SMALLER;
-        case SMALLER_EQUAL:
-            return Comparison.SMALLER_EQUAL;
-        case NOT_EQUAL:
-            return Comparison.NOT_EQUAL;
-        case SPATIAL_INTERSECTS:
-            return Comparison.SPATIAL_INTERSECTS;
-        default:
-            return -1;
+            case EQUAL:
+                return Comparison.EQUAL;
+            case BIGGER_EQUAL:
+                return Comparison.BIGGER_EQUAL;
+            case BIGGER:
+                return Comparison.BIGGER;
+            case SMALLER:
+                return Comparison.SMALLER;
+            case SMALLER_EQUAL:
+                return Comparison.SMALLER_EQUAL;
+            case NOT_EQUAL:
+                return Comparison.NOT_EQUAL;
+            case SPATIAL_INTERSECTS:
+                return Comparison.SPATIAL_INTERSECTS;
+            default:
+                return -1;
         }
     }
 

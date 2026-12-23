@@ -53,7 +53,7 @@ public class Compact {
      * @throws SQLException on failure
      */
     public static void compact(String dir, String dbName,
-            String user, String password) throws SQLException {
+    String user, String password) throws SQLException {
         String url = "jdbc:h2:" + dir + "/" + dbName;
         String file = "data/test.sql";
         Script.process(url, user, password, file, "", "");

@@ -33,7 +33,7 @@ public final class ValueChar extends ValueStringBase {
         if ((sqlFlags & NO_CASTS) == 0) {
             int length = value.length();
             return StringUtils.quoteStringSQL(builder.append("CAST("), value).append(" AS CHAR(")
-                    .append(length > 0 ? length : 1).append("))");
+            .append(length > 0 ? length : 1).append("))");
         }
         return StringUtils.quoteStringSQL(builder, value);
     }

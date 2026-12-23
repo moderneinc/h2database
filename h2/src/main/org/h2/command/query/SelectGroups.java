@@ -244,7 +244,7 @@ public abstract class SelectGroups {
      * @return new instance of the grouped data.
      */
     public static SelectGroups getInstance(SessionLocal session, ArrayList<Expression> expressions,
-            boolean isGroupQuery, int[] groupIndex) {
+    boolean isGroupQuery, int[] groupIndex) {
         return isGroupQuery ? new Grouped(session, expressions, groupIndex) : new Plain(session, expressions);
     }
 

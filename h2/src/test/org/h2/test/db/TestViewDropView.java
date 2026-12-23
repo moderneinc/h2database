@@ -51,7 +51,7 @@ public class TestViewDropView extends TestDb {
 
     private void testCreateForceView() throws SQLException {
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1, stat).
-                execute("create view test_view as select * from test");
+        execute("create view test_view as select * from test");
         stat.execute("create force view test_view as select * from test");
         stat.execute("create table test(id int)");
         stat.execute("alter view test_view recompile");
@@ -67,13 +67,13 @@ public class TestViewDropView extends TestDb {
     private void testDropViewDefaultBehaviour() throws SQLException {
         createTestData();
         ResultSet rs = stat.executeQuery(
-                "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'DROP_RESTRICT'");
+        "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'DROP_RESTRICT'");
         rs.next();
         boolean dropRestrict = rs.getBoolean(1);
         if (dropRestrict) {
             // should fail because have dependencies
             assertThrows(ErrorCode.CANNOT_DROP_2, stat).
-                execute("drop view v1");
+            execute("drop view v1");
         } else {
             stat.execute("drop view v1");
             checkViewRemainsValid();
@@ -84,7 +84,7 @@ public class TestViewDropView extends TestDb {
         createTestData();
         // should fail because have dependencies
         assertThrows(ErrorCode.CANNOT_DROP_2, stat).
-            execute("drop view v1 restrict");
+        execute("drop view v1 restrict");
         checkViewRemainsValid();
     }
 
@@ -93,11 +93,11 @@ public class TestViewDropView extends TestDb {
         stat.execute("drop view v1 cascade");
         // v1, v2, v3 should be deleted
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat).
-                execute("select * from v1");
+        execute("select * from v1");
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat).
-                execute("select * from v2");
+        execute("select * from v2");
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat).
-                execute("select * from v3");
+        execute("select * from v3");
         stat.execute("drop table test");
     }
 
@@ -110,18 +110,18 @@ public class TestViewDropView extends TestDb {
     }
 
     private void testCreateOrReplaceViewWithNowInvalidDependentViews()
-            throws SQLException {
+    throws SQLException {
         createTestData();
         // v2 and v3 need more than just "c", so we should get an error
         // dependent views need more columns than just 'c'
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).
-                execute("create or replace view v1 as select c from test");
+        execute("create or replace view v1 as select c from test");
         // make sure our old views come back ok
         checkViewRemainsValid();
     }
 
     private void testCreateOrReplaceForceViewWithNowInvalidDependentViews()
-            throws SQLException {
+    throws SQLException {
         createTestData();
 
         // v2 and v3 need more than just "c",
@@ -129,7 +129,7 @@ public class TestViewDropView extends TestDb {
         stat.execute("create or replace force view v1 as select c from test");
         // now v2 and v3 are broken, but they still exist
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).
-                executeQuery("select b from v2");
+        executeQuery("select b from v2");
         stat.execute("drop table test cascade");
     }
 
@@ -166,7 +166,7 @@ public class TestViewDropView extends TestDb {
         while (d.next()) {
             // should have no tables left in the database
             assertEquals(d.getString(2) + "." + d.getString(3),
-                    "INFORMATION_SCHEMA", d.getString(2));
+            "INFORMATION_SCHEMA", d.getString(2));
         }
     }
 }

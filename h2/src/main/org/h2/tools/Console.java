@@ -197,7 +197,7 @@ public class Console extends Tool implements ShutdownHandler {
         if (tcpShutdown) {
             out.println("Shutting down TCP Server at " + tcpShutdownServer);
             Server.shutdownTcpServer(tcpShutdownServer,
-                    tcpPassword, tcpShutdownForce, false);
+            tcpPassword, tcpShutdownForce, false);
         }
         SQLException startException = null;
         boolean webRunning = false;
@@ -210,7 +210,7 @@ public class Console extends Tool implements ShutdownHandler {
         if (webStart) {
             try {
                 String webKey = webAllowOthers ? null
-                        : StringUtils.convertBytesToHex(MathUtils.secureRandomBytes(32));
+                : StringUtils.convertBytesToHex(MathUtils.secureRandomBytes(32));
                 web = Server.createWebServer(args, webKey, !ifExists);
                 web.setShutdownHandler(this);
                 web.start();
@@ -224,7 +224,7 @@ public class Console extends Tool implements ShutdownHandler {
             }
         }
 
-        if (toolStart && webRunning){
+        if (toolStart && webRunning) {
             show();
         }
 

@@ -27,7 +27,7 @@ class CommandList extends Command {
     private Command remainingCommand;
 
     CommandList(SessionLocal session, String sql, CommandContainer command, ArrayList<Prepared> commands,
-            ArrayList<Parameter> parameters, String remaining) {
+    ArrayList<Parameter> parameters, String remaining) {
         super(session, sql);
         this.command = command;
         this.commands = commands;

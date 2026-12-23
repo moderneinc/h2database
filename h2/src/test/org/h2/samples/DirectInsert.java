@@ -44,7 +44,7 @@ public class DirectInsert {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, 'Test' || SPACE(100))");
+        "INSERT INTO TEST VALUES(?, 'Test' || SPACE(100))");
         long time = System.nanoTime();
         for (int i = 0; i < len; i++) {
             long now = System.nanoTime();
@@ -62,17 +62,17 @@ public class DirectInsert {
     }
 
     private static void createAsSelect(String url, boolean optimize)
-            throws SQLException {
+    throws SQLException {
         Connection conn = DriverManager.getConnection(url +
-                ";OPTIMIZE_INSERT_FROM_SELECT=" + optimize);
+        ";OPTIMIZE_INSERT_FROM_SELECT=" + optimize);
         Statement stat = conn.createStatement();
         stat.execute("DROP TABLE IF EXISTS TEST2");
         System.out.println("CREATE TABLE ... AS SELECT " +
-                (optimize ? "(optimized)" : ""));
+        (optimize ? "(optimized)" : ""));
         long time = System.nanoTime();
         stat.execute("CREATE TABLE TEST2 AS SELECT * FROM TEST");
         System.out.printf("%.3f sec.\n", (double) (System.nanoTime() - time) /
-                TimeUnit.SECONDS.toNanos(1));
+        TimeUnit.SECONDS.toNanos(1));
         stat.execute("INSERT INTO TEST2 SELECT * FROM TEST2");
         stat.close();
         conn.close();

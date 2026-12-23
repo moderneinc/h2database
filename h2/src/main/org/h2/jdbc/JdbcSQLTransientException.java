@@ -34,7 +34,7 @@ public final class JdbcSQLTransientException extends SQLTransientException imple
      * @param stackTrace the stack trace
      */
     public JdbcSQLTransientException(String message, String sql, String state,
-            int errorCode, Throwable cause, String stackTrace) {
+    int errorCode, Throwable cause, String stackTrace) {
         super(message, state, errorCode);
         this.originalMessage = message;
         this.stackTrace = stackTrace;

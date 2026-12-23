@@ -24,11 +24,11 @@ import org.h2.util.Utils;
 public class DbSchema {
 
     private static final String COLUMNS_QUERY_H2_197 = "SELECT COLUMN_NAME, ORDINAL_POSITION, COLUMN_TYPE "
-            + "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ?1 AND TABLE_NAME = ?2";
+    + "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ?1 AND TABLE_NAME = ?2";
 
     private static final String COLUMNS_QUERY_H2_202 = "SELECT COLUMN_NAME, ORDINAL_POSITION, "
-            + "DATA_TYPE_SQL(?1, ?2, 'TABLE', ORDINAL_POSITION) COLUMN_TYPE "
-            + "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ?1 AND TABLE_NAME = ?2";
+    + "DATA_TYPE_SQL(?1, ?2, 'TABLE', ORDINAL_POSITION) COLUMN_TYPE "
+    + "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ?1 AND TABLE_NAME = ?2";
 
     /**
      * The schema name.
@@ -76,10 +76,10 @@ public class DbSchema {
         } else if ("INFORMATION_SCHEMA".equalsIgnoreCase(name)) {
             isSystem = true;
         } else if (!contents.isH2() &&
-                StringUtils.toUpperEnglish(name).startsWith("INFO")) {
+        StringUtils.toUpperEnglish(name).startsWith("INFO")) {
             isSystem = true;
         } else if (contents.isPostgreSQL() &&
-                StringUtils.toUpperEnglish(name).startsWith("PG_")) {
+        StringUtils.toUpperEnglish(name).startsWith("PG_")) {
             isSystem = true;
         } else if (contents.isDerby() && name.startsWith("SYS")) {
             isSystem = true;
@@ -117,7 +117,7 @@ public class DbSchema {
      * @throws SQLException on failure
      */
     public void readTables(DatabaseMetaData meta, String[] tableTypes)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = meta.getTables(null, name, null, tableTypes);
         ArrayList<DbTableOrView> list = new ArrayList<>();
         while (rs.next()) {

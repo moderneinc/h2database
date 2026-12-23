@@ -25,7 +25,7 @@ class FileAsync extends FileBaseDefault {
 
     private static <T> T complete(Future<T> future) throws IOException {
         boolean interrupted = false;
-        for (;;) {
+        for (; ; ) {
             try {
                 T result = future.get();
                 if (interrupted) {
@@ -43,7 +43,7 @@ class FileAsync extends FileBaseDefault {
     FileAsync(String fileName, String mode) throws IOException {
         this.name = fileName;
         channel = AsynchronousFileChannel.open(Paths.get(fileName), FileUtils.modeToOptions(mode), null,
-                FileUtils.NO_ATTRIBUTES);
+        FileUtils.NO_ATTRIBUTES);
     }
 
     @Override

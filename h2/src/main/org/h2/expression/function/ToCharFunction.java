@@ -41,10 +41,10 @@ public final class ToCharFunction extends FunctionN {
     public static final int JULIAN_EPOCH = -2_440_588;
 
     private static final int[] ROMAN_VALUES = { 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9,
-            5, 4, 1 };
+    5, 4, 1 };
 
     private static final String[] ROMAN_NUMERALS = { "M", "CM", "D", "CD", "C", "XC",
-            "L", "XL", "X", "IX", "V", "IV", "I" };
+    "L", "XL", "X", "IX", "V", "IV", "I" };
 
     /**
      * The month field.
@@ -153,7 +153,7 @@ public final class ToCharFunction extends FunctionN {
      * @return the formatted number
      */
     public static String toChar(BigDecimal number, String format,
-            @SuppressWarnings("unused") String nlsParam) {
+    @SuppressWarnings("unused") String nlsParam) {
 
         // short-circuit logic for formats that don't follow common logic below
         String formatUp = format != null ? StringUtils.toUpperEnglish(format) : null;
@@ -164,7 +164,7 @@ public final class ToCharFunction extends FunctionN {
             int pow = number.precision() - number.scale() - 1;
             number = number.movePointLeft(pow);
             return number.toPlainString() + "E" +
-                    (pow < 0 ? '-' : '+') + (Math.abs(pow) < 10 ? "0" : "") + Math.abs(pow);
+            (pow < 0 ? '-' : '+') + (Math.abs(pow) < 10 ? "0" : "") + Math.abs(pow);
         } else if (formatUp.equals("RN")) {
             boolean lowercase = format.startsWith("r");
             String rn = StringUtils.pad(toRomanNumeral(number.intValue()), 15, " ", false);
@@ -254,8 +254,8 @@ public final class ToCharFunction extends FunctionN {
 
         StringBuilder output = new StringBuilder();
         String unscaled = (number.abs().compareTo(BigDecimal.ONE) < 0 ?
-                zeroesAfterDecimalSeparator(number) : "") +
-                number.unscaledValue().abs().toString();
+        zeroesAfterDecimalSeparator(number) : "") +
+        number.unscaledValue().abs().toString();
 
         // start at the decimal point and fill in the numbers to the left,
         // working our way from right to left
@@ -296,7 +296,7 @@ public final class ToCharFunction extends FunctionN {
                 output.insert(0, cs);
             } else {
                 throw DbException.get(
-                        ErrorCode.INVALID_TO_CHAR_FORMAT, originalFormat);
+                ErrorCode.INVALID_TO_CHAR_FORMAT, originalFormat);
             }
         }
 
@@ -336,13 +336,13 @@ public final class ToCharFunction extends FunctionN {
                     }
                 } else {
                     throw DbException.get(
-                            ErrorCode.INVALID_TO_CHAR_FORMAT, originalFormat);
+                    ErrorCode.INVALID_TO_CHAR_FORMAT, originalFormat);
                 }
             }
         }
 
         addSign(output, number.signum(), leadingSign, trailingSign,
-                trailingMinus, angleBrackets, fillMode);
+        trailingMinus, angleBrackets, fillMode);
 
         if (power != null) {
             output.append('E');
@@ -384,14 +384,14 @@ public final class ToCharFunction extends FunctionN {
                 break;
             }
         }
-        final char[] zeroes = new char[allZeroes ? length - idx - 1: i - 1 - idx];
+        final char[] zeroes = new char[allZeroes ? length - idx - 1 : i - 1 - idx];
         Arrays.fill(zeroes, '0');
         return String.valueOf(zeroes);
     }
 
     private static void addSign(StringBuilder output, int signum,
-            boolean leadingSign, boolean trailingSign, boolean trailingMinus,
-            boolean angleBrackets, boolean fillMode) {
+    boolean leadingSign, boolean trailingSign, boolean trailingMinus,
+    boolean angleBrackets, boolean fillMode) {
         if (angleBrackets) {
             if (signum < 0) {
                 output.insert(0, '<');
@@ -544,10 +544,10 @@ public final class ToCharFunction extends FunctionN {
     private static String getTimeZone(SessionLocal session, Value value, boolean tzd) {
         if (value instanceof ValueTimestampTimeZone) {
             return DateTimeUtils.timeZoneNameFromOffsetSeconds(((ValueTimestampTimeZone) value)
-                    .getTimeZoneOffsetSeconds());
+            .getTimeZoneOffsetSeconds());
         } else if (value instanceof ValueTimeTimeZone) {
             return DateTimeUtils.timeZoneNameFromOffsetSeconds(((ValueTimeTimeZone) value)
-                    .getTimeZoneOffsetSeconds());
+            .getTimeZoneOffsetSeconds());
         } else {
             TimeZoneProvider tz = session.currentTimeZone();
             if (tzd) {
@@ -699,7 +699,7 @@ public final class ToCharFunction extends FunctionN {
      * @return the formatted timestamp
      */
     public static String toCharDateTime(SessionLocal session, Value value, String format,
-            @SuppressWarnings("unused") String nlsParam) {
+    @SuppressWarnings("unused") String nlsParam) {
         long[] a = DateTimeUtils.dateAndTimeFromValue(value, session);
         long dateValue = a[0];
         long timeNanos = a[1];
@@ -722,11 +722,11 @@ public final class ToCharFunction extends FunctionN {
         StringBuilder output = new StringBuilder();
         boolean fillMode = true;
 
-        for (int i = 0, length = format.length(); i < length;) {
+        for (int i = 0, length = format.length(); i < length; ) {
 
             Capitalization cap;
 
-                // AD / BC
+            // AD / BC
 
             if ((cap = containsAt(format, i, "A.D.", "B.C.")) != null) {
                 String era = year > 0 ? "A.D." : "B.C.";
@@ -824,7 +824,7 @@ public final class ToCharFunction extends FunctionN {
                 // Fractional seconds
 
             } else if (containsAt(format, i, "FF1", "FF2",
-                    "FF3", "FF4", "FF5", "FF6", "FF7", "FF8", "FF9") != null) {
+            "FF3", "FF4", "FF5", "FF6", "FF7", "FF8", "FF9") != null) {
                 int x = format.charAt(i + 2) - '0';
                 int ff = (int) (nanos * Math.pow(10, x - 9));
                 StringUtils.appendZeroPadded(output, x, ff);
@@ -843,13 +843,13 @@ public final class ToCharFunction extends FunctionN {
                 i += 3;
             } else if (containsAt(format, i, "TZH") != null) {
                 int hours = DateTimeFunction.extractDateTime(session, value, DateTimeFunction.TIMEZONE_HOUR);
-                output.append( hours < 0 ? '-' : '+');
+                output.append(hours < 0 ? '-' : '+');
                 StringUtils.appendTwoDigits(output, Math.abs(hours));
                 i += 3;
 
             } else if (containsAt(format, i, "TZM") != null) {
                 StringUtils.appendTwoDigits(output,
-                        Math.abs(DateTimeFunction.extractDateTime(session, value, DateTimeFunction.TIMEZONE_MINUTE)));
+                Math.abs(DateTimeFunction.extractDateTime(session, value, DateTimeFunction.TIMEZONE_MINUTE)));
                 i += 3;
 
                 // Week
@@ -952,12 +952,12 @@ public final class ToCharFunction extends FunctionN {
                     }
                 }
             } else if (format.charAt(i) == '-'
-                    || format.charAt(i) == '/'
-                    || format.charAt(i) == ','
-                    || format.charAt(i) == '.'
-                    || format.charAt(i) == ';'
-                    || format.charAt(i) == ':'
-                    || format.charAt(i) == ' ') {
+            || format.charAt(i) == '/'
+            || format.charAt(i) == ','
+            || format.charAt(i) == '.'
+            || format.charAt(i) == ';'
+            || format.charAt(i) == ':'
+            || format.charAt(i) == ' ') {
                 output.append(format.charAt(i));
                 i += 1;
 
@@ -986,7 +986,7 @@ public final class ToCharFunction extends FunctionN {
      *         <code>null</code> otherwise
      */
     private static Capitalization containsAt(String s, int index,
-            String... substrings) {
+    String... substrings) {
         for (String substring : substrings) {
             if (index + substring.length() <= s.length()) {
                 boolean found = true;
@@ -1065,49 +1065,49 @@ public final class ToCharFunction extends FunctionN {
                 return s;
             }
             switch (this) {
-            case UPPERCASE:
-                return StringUtils.toUpperEnglish(s);
-            case LOWERCASE:
-                return StringUtils.toLowerEnglish(s);
-            case CAPITALIZE:
-                return Character.toUpperCase(s.charAt(0)) +
-                        (s.length() > 1 ? StringUtils.toLowerEnglish(s).substring(1) : "");
-            default:
-                throw new IllegalArgumentException(
-                        "Unknown capitalization strategy: " + this);
+                case UPPERCASE:
+                    return StringUtils.toUpperEnglish(s);
+                case LOWERCASE:
+                    return StringUtils.toLowerEnglish(s);
+                case CAPITALIZE:
+                    return Character.toUpperCase(s.charAt(0)) +
+                    (s.length() > 1 ? StringUtils.toLowerEnglish(s).substring(1) : "");
+                default:
+                    throw new IllegalArgumentException(
+                    "Unknown capitalization strategy: " + this);
             }
         }
     }
 
     public ToCharFunction(Expression arg1, Expression arg2, Expression arg3) {
         super(arg2 == null ? new Expression[] { arg1 }
-                : arg3 == null ? new Expression[] { arg1, arg2 } : new Expression[] { arg1, arg2, arg3 });
+        : arg3 == null ? new Expression[] { arg1, arg2 } : new Expression[] { arg1, arg2, arg3 });
     }
 
     @Override
     public Value getValue(SessionLocal session, Value v1, Value v2, Value v3) {
         switch (v1.getValueType()) {
-        case Value.DATE:
-        case Value.TIME:
-        case Value.TIME_TZ:
-        case Value.TIMESTAMP:
-        case Value.TIMESTAMP_TZ:
-            v1 = ValueVarchar.get(toCharDateTime(session, v1, v2 == null ? null : v2.getString(),
-                    v3 == null ? null : v3.getString()), session);
-            break;
-        case Value.TINYINT:
-        case Value.SMALLINT:
-        case Value.INTEGER:
-        case Value.BIGINT:
-        case Value.NUMERIC:
-        case Value.REAL:
-        case Value.DOUBLE:
-        case Value.DECFLOAT:
-            v1 = ValueVarchar.get(toChar(v1.getBigDecimal(), v2 == null ? null : v2.getString(),
-                    v3 == null ? null : v3.getString()), session);
-            break;
-        default:
-            v1 = ValueVarchar.get(v1.getString(), session);
+            case Value.DATE:
+            case Value.TIME:
+            case Value.TIME_TZ:
+            case Value.TIMESTAMP:
+            case Value.TIMESTAMP_TZ:
+                v1 = ValueVarchar.get(toCharDateTime(session, v1, v2 == null ? null : v2.getString(),
+                v3 == null ? null : v3.getString()), session);
+                break;
+            case Value.TINYINT:
+            case Value.SMALLINT:
+            case Value.INTEGER:
+            case Value.BIGINT:
+            case Value.NUMERIC:
+            case Value.REAL:
+            case Value.DOUBLE:
+            case Value.DECFLOAT:
+                v1 = ValueVarchar.get(toChar(v1.getBigDecimal(), v2 == null ? null : v2.getString(),
+                v3 == null ? null : v3.getString()), session);
+                break;
+            default:
+                v1 = ValueVarchar.get(v1.getString(), session);
         }
         return v1;
     }

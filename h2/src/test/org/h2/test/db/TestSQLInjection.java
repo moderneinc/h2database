@@ -46,7 +46,7 @@ public class TestSQLInjection extends TestDb {
         reconnect("sqlInjection");
         stat.execute("DROP TABLE IF EXISTS USERS");
         stat.execute("CREATE TABLE USERS(NAME VARCHAR PRIMARY KEY, " +
-                "PASSWORD VARCHAR, TYPE VARCHAR)");
+        "PASSWORD VARCHAR, TYPE VARCHAR)");
         stat.execute("CREATE SCHEMA CONST");
         stat.execute("CREATE CONSTANT CONST.ACTIVE VALUE 'Active'");
         stat.execute("INSERT INTO USERS VALUES('James', '123456', CONST.ACTIVE)");
@@ -62,9 +62,9 @@ public class TestSQLInjection extends TestDb {
         stat.execute("SET ALLOW_LITERALS NUMBERS");
         stat.execute("CALL 123");
         assertThrows(ErrorCode.LITERALS_ARE_NOT_ALLOWED, stat).
-                execute("CALL 'Hello'");
+        execute("CALL 'Hello'");
         assertThrows(ErrorCode.LITERALS_ARE_NOT_ALLOWED, stat).
-                execute("CALL $$Hello World$$");
+        execute("CALL $$Hello World$$");
         stat.execute("SET ALLOW_LITERALS NONE");
         try {
             checkPasswordInsecure("123456");

@@ -56,7 +56,7 @@ public final class MetaType<D> extends BasicDataType<DataType<?>> {
         String className = clazz.getName();
         int len = className.length();
         buff.putVarInt(len)
-            .putStringData(className, len);
+        .putStringData(className, len);
         if (statefulDataType != null) {
             statefulDataType.save(buff, this);
         }

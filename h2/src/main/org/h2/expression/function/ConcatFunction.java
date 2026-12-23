@@ -30,7 +30,7 @@ public final class ConcatFunction extends FunctionN {
     public static final int CONCAT_WS = CONCAT + 1;
 
     private static final String[] NAMES = { //
-            "CONCAT", "CONCAT_WS" //
+    "CONCAT", "CONCAT_WS" //
     };
 
     private final int function;

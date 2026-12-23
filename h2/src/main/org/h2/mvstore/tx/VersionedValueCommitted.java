@@ -33,7 +33,7 @@ class VersionedValueCommitted<T> extends VersionedValue<T> {
     @SuppressWarnings("unchecked")
     static <X> VersionedValue<X> getInstance(X value) {
         assert value != null;
-        return value instanceof VersionedValue ? (VersionedValue<X>)value : new VersionedValueCommitted<>(value);
+        return value instanceof VersionedValue ? (VersionedValue<X>) value : new VersionedValueCommitted<>(value);
     }
 
     @Override

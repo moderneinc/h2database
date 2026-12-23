@@ -58,7 +58,7 @@ public class FullTextLucene extends FullText {
      * Whether the text content should be stored in the Lucene index.
      */
     protected static final boolean STORE_DOCUMENT_TEXT_IN_INDEX =
-            Utils.getProperty("h2.storeDocumentTextInIndex", false);
+    Utils.getProperty("h2.storeDocumentTextInIndex", false);
 
     private static final HashMap<String, IndexAccess> INDEX_ACCESS = new HashMap<>();
     private static final String TRIGGER_PREFIX = "FTL_";
@@ -101,8 +101,8 @@ public class FullTextLucene extends FullText {
         try (Statement stat = conn.createStatement()) {
             stat.execute("CREATE SCHEMA IF NOT EXISTS " + SCHEMA);
             stat.execute("CREATE TABLE IF NOT EXISTS " + SCHEMA +
-                    ".INDEXES(SCHEMA VARCHAR, `TABLE` VARCHAR, " +
-                    "COLUMNS VARCHAR, PRIMARY KEY(SCHEMA, `TABLE`))");
+            ".INDEXES(SCHEMA VARCHAR, `TABLE` VARCHAR, " +
+            "COLUMNS VARCHAR, PRIMARY KEY(SCHEMA, `TABLE`))");
             String className = FullTextLucene.class.getName();
             stat.execute("CREATE ALIAS IF NOT EXISTS FTL_CREATE_INDEX FOR '" + className + ".createIndex'");
             stat.execute("CREATE ALIAS IF NOT EXISTS FTL_DROP_INDEX FOR '" + className + ".dropIndex'");
@@ -124,10 +124,10 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     public static void createIndex(Connection conn, String schema,
-            String table, String columnList) throws SQLException {
+    String table, String columnList) throws SQLException {
         init(conn);
         PreparedStatement prep = conn.prepareStatement("INSERT INTO " + SCHEMA
-                + ".INDEXES(SCHEMA, `TABLE`, COLUMNS) VALUES(?, ?, ?)");
+        + ".INDEXES(SCHEMA, `TABLE`, COLUMNS) VALUES(?, ?, ?)");
         prep.setString(1, schema);
         prep.setString(2, table);
         prep.setString(3, columnList);
@@ -146,11 +146,11 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     public static void dropIndex(Connection conn, String schema, String table)
-            throws SQLException {
+    throws SQLException {
         init(conn);
 
         PreparedStatement prep = conn.prepareStatement("DELETE FROM " + SCHEMA
-                + ".INDEXES WHERE SCHEMA=? AND `TABLE`=?");
+        + ".INDEXES WHERE SCHEMA=? AND `TABLE`=?");
         prep.setString(1, schema);
         prep.setString(2, table);
         int rowCount = prep.executeUpdate();
@@ -210,7 +210,7 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     public static ResultSet search(Connection conn, String text, int limit,
-            int offset) throws SQLException {
+    int offset) throws SQLException {
         return search(conn, text, limit, offset, false);
     }
 
@@ -236,7 +236,7 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     public static ResultSet searchData(Connection conn, String text, int limit,
-            int offset) throws SQLException {
+    int offset) throws SQLException {
         return search(conn, text, limit, offset, true);
     }
 
@@ -259,29 +259,29 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     private static void createTrigger(Connection conn, String schema,
-            String table) throws SQLException {
+    String table) throws SQLException {
         createOrDropTrigger(conn, schema, table, true);
     }
 
     private static void createOrDropTrigger(Connection conn,
-            String schema, String table, boolean create) throws SQLException {
+    String schema, String table, boolean create) throws SQLException {
         Statement stat = conn.createStatement();
         String trigger = StringUtils.quoteIdentifier(schema) + "." +
-                StringUtils.quoteIdentifier(TRIGGER_PREFIX + table);
+        StringUtils.quoteIdentifier(TRIGGER_PREFIX + table);
         stat.execute("DROP TRIGGER IF EXISTS " + trigger);
         if (create) {
             StringBuilder builder = new StringBuilder(
-                    "CREATE TRIGGER IF NOT EXISTS ");
+            "CREATE TRIGGER IF NOT EXISTS ");
             // the trigger is also called on rollback because transaction
             // rollback will not undo the changes in the Lucene index
             builder.append(trigger).
-                append(" AFTER INSERT, UPDATE, DELETE, ROLLBACK ON ");
+            append(" AFTER INSERT, UPDATE, DELETE, ROLLBACK ON ");
             StringUtils.quoteIdentifier(builder, schema).
-                append('.');
+            append('.');
             StringUtils.quoteIdentifier(builder, table).
-                append(" FOR EACH ROW CALL \"").
-                append(FullTextLucene.FullTextTrigger.class.getName()).
-                append('\"');
+            append(" FOR EACH ROW CALL \"").
+            append(FullTextLucene.FullTextTrigger.class.getName()).
+            append('\"');
             stat.execute(builder.toString());
         }
     }
@@ -294,14 +294,14 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     protected static IndexAccess getIndexAccess(Connection conn)
-            throws SQLException {
+    throws SQLException {
         String path = getIndexPath(conn);
         synchronized (INDEX_ACCESS) {
             IndexAccess access = INDEX_ACCESS.get(path);
             while (access == null) {
                 try {
                     Directory indexDir = path.startsWith(IN_MEMORY_PREFIX) ?
-                            new ByteBuffersDirectory() : FSDirectory.open(Paths.get(path));
+                    new ByteBuffersDirectory() : FSDirectory.open(Paths.get(path));
                     Analyzer analyzer = new StandardAnalyzer();
                     IndexWriterConfig conf = new IndexWriterConfig(analyzer);
                     conf.setOpenMode(IndexWriterConfig.OpenMode.CREATE_OR_APPEND);
@@ -354,11 +354,11 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     private static void indexExistingRows(Connection conn, String schema,
-            String table) throws SQLException {
+    String table) throws SQLException {
         FullTextLucene.FullTextTrigger existing = new FullTextLucene.FullTextTrigger();
         existing.init(conn, schema, null, table, false, Trigger.INSERT);
         String sql = "SELECT * FROM " + StringUtils.quoteIdentifier(schema)
-                + "." + StringUtils.quoteIdentifier(table);
+        + "." + StringUtils.quoteIdentifier(table);
         ResultSet rs = conn.createStatement().executeQuery(sql);
         int columnCount = rs.getMetaData().getColumnCount();
         while (rs.next()) {
@@ -387,11 +387,11 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     protected static void removeIndexAccess(String indexPath)
-            throws SQLException {
+    throws SQLException {
         synchronized (INDEX_ACCESS) {
             try {
                 IndexAccess access = INDEX_ACCESS.remove(indexPath);
-                if(access != null) {
+                if (access != null) {
                     access.close();
                 }
             } catch (Exception e) {
@@ -412,7 +412,7 @@ public class FullTextLucene extends FullText {
      * @throws SQLException on failure
      */
     protected static ResultSet search(Connection conn, String text,
-            int limit, int offset, boolean data) throws SQLException {
+    int limit, int offset, boolean data) throws SQLException {
         SimpleResultSet result = createResultSet(data);
         if (conn.getMetaData().getURL().startsWith("jdbc:columnlist:")) {
             // this is just to query the result set columns
@@ -443,8 +443,8 @@ public class FullTextLucene extends FullText {
                     limit = (int) totalHits;
                 }
                 for (int i = 0, len = docs.scoreDocs.length; i < limit
-                        && i + offset < totalHits
-                        && i + offset < len; i++) {
+                && i + offset < totalHits
+                && i + offset < len; i++) {
                     ScoreDoc sd = docs.scoreDocs[i + offset];
                     Document doc = searcher.getIndexReader().storedFields().document(sd.doc);
                     float score = sd.score;
@@ -456,13 +456,13 @@ public class FullTextLucene extends FullText {
                         Parser p = new Parser(session);
                         String tab = q.substring(0, idx);
                         ExpressionColumn expr = (ExpressionColumn) p
-                                .parseExpression(tab);
+                        .parseExpression(tab);
                         String schemaName = expr.getOriginalTableAliasName();
                         String tableName = expr.getColumnName(session, -1);
                         q = q.substring(idx + " WHERE ".length());
                         String[][] columnData = parseKey(conn, q);
                         result.addRow(schemaName, tableName, columnData[0],
-                                columnData[1], score);
+                        columnData[1], score);
                     } else {
                         result.addRow(q, score);
                     }
@@ -504,7 +504,7 @@ public class FullTextLucene extends FullText {
          */
         @Override
         public void init(Connection conn, String schemaName, String triggerName,
-                String tableName, boolean before, int type) throws SQLException {
+        String tableName, boolean before, int type) throws SQLException {
             this.schema = schemaName;
             this.table = tableName;
             this.indexPath = getIndexPath(conn);
@@ -512,9 +512,9 @@ public class FullTextLucene extends FullText {
             ArrayList<String> keyList = Utils.newSmallArrayList();
             DatabaseMetaData meta = conn.getMetaData();
             ResultSet rs = meta.getColumns(null,
-                    StringUtils.escapeMetaDataPattern(schemaName),
-                    StringUtils.escapeMetaDataPattern(tableName),
-                    null);
+            StringUtils.escapeMetaDataPattern(schemaName),
+            StringUtils.escapeMetaDataPattern(tableName),
+            null);
             ArrayList<String> columnList = Utils.newSmallArrayList();
             while (rs.next()) {
                 columnList.add(rs.getString("COLUMN_NAME"));
@@ -522,16 +522,16 @@ public class FullTextLucene extends FullText {
             columnTypes = new int[columnList.size()];
             columns = columnList.toArray(new String[0]);
             rs = meta.getColumns(null,
-                    StringUtils.escapeMetaDataPattern(schemaName),
-                    StringUtils.escapeMetaDataPattern(tableName),
-                    null);
+            StringUtils.escapeMetaDataPattern(schemaName),
+            StringUtils.escapeMetaDataPattern(tableName),
+            null);
             for (int i = 0; rs.next(); i++) {
                 columnTypes[i] = rs.getInt("DATA_TYPE");
             }
             if (keyList.isEmpty()) {
                 rs = meta.getPrimaryKeys(null,
-                        StringUtils.escapeMetaDataPattern(schemaName),
-                        tableName);
+                StringUtils.escapeMetaDataPattern(schemaName),
+                tableName);
                 while (rs.next()) {
                     keyList.add(rs.getString("COLUMN_NAME"));
                 }
@@ -541,8 +541,8 @@ public class FullTextLucene extends FullText {
             }
             ArrayList<String> indexList = Utils.newSmallArrayList();
             PreparedStatement prep = conn.prepareStatement(
-                    "SELECT COLUMNS FROM " + SCHEMA
-                    + ".INDEXES WHERE SCHEMA=? AND `TABLE`=?");
+            "SELECT COLUMNS FROM " + SCHEMA
+            + ".INDEXES WHERE SCHEMA=? AND `TABLE`=?");
             prep.setString(1, schemaName);
             prep.setString(2, tableName);
             rs = prep.executeQuery();
@@ -550,7 +550,7 @@ public class FullTextLucene extends FullText {
                 String cols = rs.getString(1);
                 if (cols != null) {
                     Collections.addAll(indexList,
-                            StringUtils.arraySplit(cols, ',', true));
+                    StringUtils.arraySplit(cols, ',', true));
                 }
             }
             if (indexList.isEmpty()) {
@@ -568,7 +568,7 @@ public class FullTextLucene extends FullText {
          */
         @Override
         public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-                throws SQLException {
+        throws SQLException {
             if (oldRow != null) {
                 if (newRow != null) {
                     // update
@@ -619,8 +619,8 @@ public class FullTextLucene extends FullText {
             doc.add(new Field(LUCENE_FIELD_QUERY, query, DOC_ID_FIELD_TYPE));
             long time = System.currentTimeMillis();
             doc.add(new Field(LUCENE_FIELD_MODIFIED,
-                    DateTools.timeToString(time, DateTools.Resolution.SECOND),
-                    TextField.TYPE_STORED));
+            DateTools.timeToString(time, DateTools.Resolution.SECOND),
+            TextField.TYPE_STORED));
             StringBuilder builder = new StringBuilder();
             for (int i = 0, length = indexColumns.length; i < length; i++) {
                 int index = indexColumns[i];
@@ -639,7 +639,7 @@ public class FullTextLucene extends FullText {
                 builder.append(data);
             }
             FieldType dataFieldType = STORE_DOCUMENT_TEXT_IN_INDEX ?
-                    TextField.TYPE_STORED : TextField.TYPE_NOT_STORED;
+            TextField.TYPE_STORED : TextField.TYPE_NOT_STORED;
             doc.add(new Field(LUCENE_FIELD_DATA, builder.toString(), dataFieldType));
             try {
                 indexAccess.writer.addDocument(doc);

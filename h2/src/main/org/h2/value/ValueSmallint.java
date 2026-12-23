@@ -47,7 +47,7 @@ public final class ValueSmallint extends Value {
     private static ValueSmallint checkRange(int x) {
         if ((short) x != x) {
             throw DbException.get(ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_1,
-                    Integer.toString(x));
+            Integer.toString(x));
         }
         return ValueSmallint.get((short) x);
     }

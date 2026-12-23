@@ -73,9 +73,9 @@ public class TestOutOfMemory extends TestDb {
         String fileName = "memFS:" + getTestName();
         AtomicReference<Throwable> exRef = new AtomicReference<>();
         MVStore store = new MVStore.Builder()
-                .fileName(fileName)
-                .backgroundExceptionHandler((t, e) -> exRef.compareAndSet(null, e))
-                .open();
+        .fileName(fileName)
+        .backgroundExceptionHandler((t, e) -> exRef.compareAndSet(null, e))
+        .open();
         try {
             Map<Integer, byte[]> map = store.openMap("test");
             Random r = new Random(1);
@@ -86,8 +86,8 @@ public class TestOutOfMemory extends TestDb {
                     map.put(i, data);
                 }
                 Throwable throwable = exRef.get();
-                if(throwable instanceof OutOfMemoryError) throw (OutOfMemoryError)throwable;
-                if(throwable instanceof MVStoreException) throw (MVStoreException)throwable;
+                if (throwable instanceof OutOfMemoryError) throw (OutOfMemoryError) throwable;
+                if (throwable instanceof MVStoreException) throw (MVStoreException) throwable;
                 fail();
             } catch (OutOfMemoryError | MVStoreException e) {
                 // expected
@@ -118,14 +118,14 @@ public class TestOutOfMemory extends TestDb {
             long memoryFree = Utils.getMemoryFree();
             try {
                 stat.execute("create table test(id int, name varchar) as " +
-                        "select x, space(1000000+x) from system_range(1, 10000)");
+                "select x, space(1000000+x) from system_range(1, 10000)");
                 fail();
             } catch (SQLException e) {
                 assertTrue("Unexpected error code: " + e.getErrorCode(),
-                        ErrorCode.OUT_OF_MEMORY == e.getErrorCode() ||
-                        ErrorCode.FILE_CORRUPTED_1 == e.getErrorCode() ||
-                        ErrorCode.DATABASE_IS_CLOSED == e.getErrorCode() ||
-                        ErrorCode.GENERAL_ERROR_1 == e.getErrorCode());
+                ErrorCode.OUT_OF_MEMORY == e.getErrorCode() ||
+                ErrorCode.FILE_CORRUPTED_1 == e.getErrorCode() ||
+                ErrorCode.DATABASE_IS_CLOSED == e.getErrorCode() ||
+                ErrorCode.GENERAL_ERROR_1 == e.getErrorCode());
             }
             recoverAfterOOM(memoryFree * 3 / 4);
             try {
@@ -133,10 +133,10 @@ public class TestOutOfMemory extends TestDb {
                 fail();
             } catch (SQLException e) {
                 assertTrue("Unexpected error code: " + e.getErrorCode(),
-                        ErrorCode.OUT_OF_MEMORY == e.getErrorCode() ||
-                        ErrorCode.FILE_CORRUPTED_1 == e.getErrorCode() ||
-                        ErrorCode.DATABASE_IS_CLOSED == e.getErrorCode() ||
-                        ErrorCode.GENERAL_ERROR_1 == e.getErrorCode());
+                ErrorCode.OUT_OF_MEMORY == e.getErrorCode() ||
+                ErrorCode.FILE_CORRUPTED_1 == e.getErrorCode() ||
+                ErrorCode.DATABASE_IS_CLOSED == e.getErrorCode() ||
+                ErrorCode.GENERAL_ERROR_1 == e.getErrorCode());
             }
             recoverAfterOOM(memoryFree * 3 / 4);
             conn = DriverManager.getConnection(url);
@@ -165,25 +165,25 @@ public class TestOutOfMemory extends TestDb {
         deleteDb(DB_NAME);
 
         ProcessBuilder processBuilder = buildChild(
-                DB_NAME + ";MAX_OPERATION_MEMORY=1000000",
-                MyChild.class,
-                "-XX:+UseParallelGC",
+        DB_NAME + ";MAX_OPERATION_MEMORY=1000000",
+        MyChild.class,
+        "-XX:+UseParallelGC",
 //                "-XX:+UseG1GC",
-                "-Xmx128m");
+        "-Xmx128m");
 //*
         processBuilder.start().waitFor();
-/*/
-        List<String> args = processBuilder.command();
-        for (Iterator<String> iter = args.iterator(); iter.hasNext(); ) {
-            String arg = iter.next();
-            if(arg.equals(MyChild.class.getName())) {
-                iter.remove();
-                break;
-            }
-            iter.remove();
-        }
-        MyChild.main(args.toArray(new String[0]));
-//*/
+        /*/
+                List<String> args = processBuilder.command();
+                for (Iterator<String> iter = args.iterator(); iter.hasNext(); ) {
+                    String arg = iter.next();
+                    if(arg.equals(MyChild.class.getName())) {
+                        iter.remove();
+                        break;
+                    }
+                    iter.remove();
+                }
+                MyChild.main(args.toArray(new String[0]));
+        //*/
         try (Connection conn = getConnection(DB_NAME)) {
             Statement stat = conn.createStatement();
             ResultSet rs = stat.executeQuery("SELECT count(*) FROM stuff");
@@ -234,7 +234,7 @@ public class TestOutOfMemory extends TestDb {
                 stat.execute("CREATE TABLE stuff (id INT, text VARCHAR)");
                 stat.execute("INSERT INTO stuff(id) SELECT x FROM system_range(1, 3000)");
                 PreparedStatement prep = conn.prepareStatement(
-                        "UPDATE stuff SET text = IFNULL(text,'') || space(1000) || id");
+                "UPDATE stuff SET text = IFNULL(text,'') || space(1000) || id");
                 prep.execute();
                 stat.execute("CHECKPOINT");
 

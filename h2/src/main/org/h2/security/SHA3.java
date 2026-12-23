@@ -75,8 +75,8 @@ public final class SHA3 extends MessageDigest {
     private final int rate;
 
     private long state00, state01, state02, state03, state04, state05, state06, state07, state08, state09, //
-            state10, state11, state12, state13, state14, state15, state16, state17, state18, state19, //
-            state20, state21, state22, state23, state24;
+    state10, state11, state12, state13, state14, state15, state16, state17, state18, state19, //
+    state20, state21, state22, state23, state24;
 
     private final byte[] buf;
 
@@ -96,19 +96,19 @@ public final class SHA3 extends MessageDigest {
         absorbQueue();
         byte[] r = new byte[digestLength];
         switch (digestLength) {
-        case 64:
-            LONG_VH_LE.set(r, 56, state07);
-            LONG_VH_LE.set(r, 48, state06);
+            case 64:
+                LONG_VH_LE.set(r, 56, state07);
+                LONG_VH_LE.set(r, 48, state06);
             //$FALL-THROUGH$
-        case 48:
-            LONG_VH_LE.set(r, 40, state05);
-            LONG_VH_LE.set(r, 32, state04);
+            case 48:
+                LONG_VH_LE.set(r, 40, state05);
+                LONG_VH_LE.set(r, 32, state04);
             //$FALL-THROUGH$
-        case 32:
-            LONG_VH_LE.set(r, 24, state03);
-            break;
-        case 28:
-            INT_VH_LE.set(r, 24, (int) state03);
+            case 32:
+                LONG_VH_LE.set(r, 24, state03);
+                break;
+            case 28:
+                INT_VH_LE.set(r, 24, (int) state03);
         }
         LONG_VH_LE.set(r, 16, state02);
         LONG_VH_LE.set(r, 8, state01);
@@ -125,10 +125,10 @@ public final class SHA3 extends MessageDigest {
     @Override
     protected void engineReset() {
         state24 = state23 = state22 = state21 = state20 //
-                = state19 = state18 = state17 = state16 = state15 //
-                = state14 = state13 = state12 = state11 = state10 //
-                = state09 = state08 = state07 = state06 = state05 //
-                = state04 = state03 = state02 = state01 = state00 = 0L;
+        = state19 = state18 = state17 = state16 = state15 //
+        = state14 = state13 = state12 = state11 = state10 //
+        = state09 = state08 = state07 = state06 = state05 //
+        = state04 = state03 = state02 = state01 = state00 = 0L;
         Arrays.fill(buf, (byte) 0);
         bufcnt = 0;
     }
@@ -174,20 +174,20 @@ public final class SHA3 extends MessageDigest {
          * because so large number of local variables only hurts performance.
          */
         switch (digestLength) {
-        case 28:
-            state17 ^= (long) LONG_VH_LE.get(data, offset + 136);
+            case 28:
+                state17 ^= (long) LONG_VH_LE.get(data, offset + 136);
             //$FALL-THROUGH$
-        case 32:
-            state13 ^= (long) LONG_VH_LE.get(data, offset + 104);
-            state14 ^= (long) LONG_VH_LE.get(data, offset + 112);
-            state15 ^= (long) LONG_VH_LE.get(data, offset + 120);
-            state16 ^= (long) LONG_VH_LE.get(data, offset + 128);
+            case 32:
+                state13 ^= (long) LONG_VH_LE.get(data, offset + 104);
+                state14 ^= (long) LONG_VH_LE.get(data, offset + 112);
+                state15 ^= (long) LONG_VH_LE.get(data, offset + 120);
+                state16 ^= (long) LONG_VH_LE.get(data, offset + 128);
             //$FALL-THROUGH$
-        case 48:
-            state09 ^= (long) LONG_VH_LE.get(data, offset + 72);
-            state10 ^= (long) LONG_VH_LE.get(data, offset + 80);
-            state11 ^= (long) LONG_VH_LE.get(data, offset + 88);
-            state12 ^= (long) LONG_VH_LE.get(data, offset + 96);
+            case 48:
+                state09 ^= (long) LONG_VH_LE.get(data, offset + 72);
+                state10 ^= (long) LONG_VH_LE.get(data, offset + 80);
+                state11 ^= (long) LONG_VH_LE.get(data, offset + 88);
+                state12 ^= (long) LONG_VH_LE.get(data, offset + 96);
         }
         state00 ^= (long) LONG_VH_LE.get(data, offset);
         state01 ^= (long) LONG_VH_LE.get(data, offset + 8);

@@ -93,7 +93,7 @@ public class TraceSystem implements TraceWriter {
     private int maxFileSize = DEFAULT_MAX_FILE_SIZE;
     private String fileName;
     private final AtomicReferenceArray<Trace> traces =
-            new AtomicReferenceArray<>(Trace.MODULE_NAMES.length);
+    new AtomicReferenceArray<>(Trace.MODULE_NAMES.length);
     private Writer fileWriter;
     private PrintWriter printWriter;
     /**
@@ -245,16 +245,16 @@ public class TraceSystem implements TraceWriter {
 
     private static DateTimeFormatter initTimeFormatter() {
         return DATE_TIME_FORMATTER = new DateTimeFormatterBuilder()
-                .append(DateTimeFormatter.ISO_LOCAL_DATE)
-                .appendLiteral(' ')
-                .appendValue(HOUR_OF_DAY, 2)
-                .appendLiteral(':')
-                .appendValue(MINUTE_OF_HOUR, 2)
-                .appendLiteral(':')
-                .appendValue(SECOND_OF_MINUTE, 2)
-                .appendFraction(NANO_OF_SECOND, 6, 6, true)
-                .appendOffsetId()
-                .toFormatter(Locale.ROOT);
+        .append(DateTimeFormatter.ISO_LOCAL_DATE)
+        .appendLiteral(' ')
+        .appendValue(HOUR_OF_DAY, 2)
+        .appendLiteral(':')
+        .appendValue(MINUTE_OF_HOUR, 2)
+        .appendLiteral(':')
+        .appendValue(SECOND_OF_MINUTE, 2)
+        .appendFraction(NANO_OF_SECOND, 6, 6, true)
+        .appendOffsetId()
+        .toFormatter(Locale.ROOT);
     }
 
     @Override
@@ -325,7 +325,7 @@ public class TraceSystem implements TraceWriter {
         }
         writingErrorLogged = true;
         Exception se = DbException.get(
-                ErrorCode.TRACE_FILE_ERROR_2, e, fileName, e.toString());
+        ErrorCode.TRACE_FILE_ERROR_2, e, fileName, e.toString());
         // print this error only once
         fileName = null;
         sysOut.println(se);
@@ -342,7 +342,7 @@ public class TraceSystem implements TraceWriter {
                     return false;
                 }
                 fileWriter = IOUtils.getBufferedWriter(
-                        FileUtils.newOutputStream(fileName, true));
+                FileUtils.newOutputStream(fileName, true));
                 printWriter = new PrintWriter(fileWriter, true);
             } catch (Exception e) {
                 logWritingError(e);

@@ -149,7 +149,7 @@ public class FilePathZip2 extends FilePath {
                 if (n.equals(entryName)) {
                     result = entry.isDirectory() == directory;
                     break;
-                } else  if (n.startsWith(entryName)) {
+                } else if (n.startsWith(entryName)) {
                     if (n.length() == entryName.length() + 1) {
                         if (n.equals(entryName + "/")) {
                             result = directory;
@@ -367,7 +367,7 @@ class FileZip2 extends FileBase {
     public int read(ByteBuffer dst) throws IOException {
         seek();
         int len = in.read(dst.array(), dst.arrayOffset() + dst.position(),
-                dst.remaining());
+        dst.remaining());
         if (len > 0) {
             dst.position(dst.position() + len);
             pos += len;
@@ -431,7 +431,7 @@ class FileZip2 extends FileBase {
 
     @Override
     public synchronized FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         if (shared) {
             return new FileLock(FakeFileChannel.INSTANCE, position, size, shared) {
 
@@ -443,7 +443,8 @@ class FileZip2 extends FileBase {
                 @Override
                 public void release() throws IOException {
                     // ignore
-                }};
+                }
+            };
         }
         return null;
     }

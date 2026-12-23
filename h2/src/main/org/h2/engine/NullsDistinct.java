@@ -32,14 +32,14 @@ public enum NullsDistinct implements HasSQL {
     public StringBuilder getSQL(StringBuilder builder, int sqlFlags) {
         builder.append("NULLS ");
         switch (this) {
-        case DISTINCT:
-            builder.append("DISTINCT");
-            break;
-        case ALL_DISTINCT:
-            builder.append("ALL DISTINCT");
-            break;
-        case NOT_DISTINCT:
-            builder.append("NOT DISTINCT");
+            case DISTINCT:
+                builder.append("DISTINCT");
+                break;
+            case ALL_DISTINCT:
+                builder.append("ALL DISTINCT");
+                break;
+            case NOT_DISTINCT:
+                builder.append("NOT DISTINCT");
         }
         return builder;
     }

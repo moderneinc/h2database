@@ -32,7 +32,7 @@ abstract class ValueBytesBase extends Value {
         int length = value.length;
         if (length > Constants.MAX_STRING_LENGTH) {
             throw DbException.getValueTooLongException(getTypeName(getValueType()),
-                    StringUtils.convertBytesToHex(value, 41), length);
+            StringUtils.convertBytesToHex(value, 41), length);
         }
         this.value = value;
     }

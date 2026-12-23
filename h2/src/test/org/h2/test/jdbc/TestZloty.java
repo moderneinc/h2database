@@ -60,9 +60,9 @@ public class TestZloty extends TestDb {
         deleteDb("zloty");
         Connection conn = getConnection("zloty");
         conn.createStatement().execute(
-                "CREATE TABLE TEST(ID INT, DATA BINARY)");
+        "CREATE TABLE TEST(ID INT, DATA BINARY)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         byte[] shared = { 0 };
         prep.setInt(1, 0);
         prep.setBytes(2, shared);
@@ -72,7 +72,7 @@ public class TestZloty extends TestDb {
         prep.setBytes(2, shared);
         prep.execute();
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT * FROM TEST ORDER BY ID");
+        "SELECT * FROM TEST ORDER BY ID");
         rs.next();
         assertEquals(0, rs.getInt(1));
         assertEquals(0, rs.getBytes(2)[0]);
@@ -100,7 +100,7 @@ public class TestZloty extends TestDb {
         prep.execute();
         prep.setInt(1, 2);
         assertThrows(ErrorCode.INVALID_CLASS_2, prep).
-                setBigDecimal(2, new ZlotyBigDecimal("11.0"));
+        setBigDecimal(2, new ZlotyBigDecimal("11.0"));
 
         prep.setInt(1, 3);
         BigDecimal value = new BigDecimal("12.100000") {
@@ -113,7 +113,7 @@ public class TestZloty extends TestDb {
             }
         };
         assertThrows(ErrorCode.INVALID_CLASS_2, prep).
-                setBigDecimal(2, value);
+        setBigDecimal(2, value);
 
         conn.close();
     }

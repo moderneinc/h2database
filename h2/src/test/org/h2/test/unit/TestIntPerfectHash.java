@@ -44,7 +44,7 @@ public class TestIntPerfectHash extends TestBase {
         s = test(size);
         time = System.nanoTime() - time;
         System.out.println((double) s / size + " bits/key in " +
-                TimeUnit.NANOSECONDS.toMillis(time) + " ms");
+        TimeUnit.NANOSECONDS.toMillis(time) + " ms");
 
     }
 

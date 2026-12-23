@@ -137,7 +137,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void registerOutParameter(int parameterIndex, int sqlType)
-            throws SQLException {
+    throws SQLException {
         registerOutParameter(parameterIndex);
     }
 
@@ -150,7 +150,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void registerOutParameter(int parameterIndex, int sqlType,
-            String typeName) throws SQLException {
+    String typeName) throws SQLException {
         registerOutParameter(parameterIndex);
     }
 
@@ -163,7 +163,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void registerOutParameter(int parameterIndex, int sqlType, int scale)
-            throws SQLException {
+    throws SQLException {
         registerOutParameter(parameterIndex);
     }
 
@@ -176,7 +176,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void registerOutParameter(String parameterName, int sqlType,
-            String typeName) throws SQLException {
+    String typeName) throws SQLException {
         registerOutParameter(getIndexForName(parameterName), sqlType, typeName);
     }
 
@@ -189,7 +189,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void registerOutParameter(String parameterName, int sqlType,
-            int scale) throws SQLException {
+    int scale) throws SQLException {
         registerOutParameter(getIndexForName(parameterName), sqlType, scale);
     }
 
@@ -201,7 +201,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void registerOutParameter(String parameterName, int sqlType)
-            throws SQLException {
+    throws SQLException {
         registerOutParameter(getIndexForName(parameterName), sqlType);
     }
 
@@ -349,7 +349,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
     @Deprecated
     @Override
     public BigDecimal getBigDecimal(int parameterIndex, int scale)
-            throws SQLException {
+    throws SQLException {
         checkRegistered(parameterIndex);
         return getOpenResultSet().getBigDecimal(parameterIndex, scale);
     }
@@ -460,7 +460,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public Object getObject(int parameterIndex, Map<String, Class<?>> map)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("map");
     }
 
@@ -698,7 +698,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public Object getObject(String parameterName, Map<String, Class<?>> map)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("map");
     }
 
@@ -1011,7 +1011,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public Reader getNCharacterStream(int parameterIndex)
-            throws SQLException {
+    throws SQLException {
         checkRegistered(parameterIndex);
         return getOpenResultSet().getNCharacterStream(parameterIndex);
     }
@@ -1026,7 +1026,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public Reader getNCharacterStream(String parameterName)
-            throws SQLException {
+    throws SQLException {
         return getNCharacterStream(getIndexForName(parameterName));
     }
 
@@ -1040,7 +1040,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public Reader getCharacterStream(int parameterIndex)
-            throws SQLException {
+    throws SQLException {
         checkRegistered(parameterIndex);
         return getOpenResultSet().getCharacterStream(parameterIndex);
     }
@@ -1055,7 +1055,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public Reader getCharacterStream(String parameterName)
-            throws SQLException {
+    throws SQLException {
         return getCharacterStream(getIndexForName(parameterName));
     }
 
@@ -1071,7 +1071,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNull(String parameterName, int sqlType, String typeName)
-            throws SQLException {
+    throws SQLException {
         setNull(getIndexForName(parameterName), sqlType, typeName);
     }
 
@@ -1159,7 +1159,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setCharacterStream(String parameterName, Reader x, int length)
-            throws SQLException {
+    throws SQLException {
         setCharacterStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1188,7 +1188,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setObject(String parameterName, Object x, int targetSqlType)
-            throws SQLException {
+    throws SQLException {
         setObject(getIndexForName(parameterName), x, targetSqlType);
     }
 
@@ -1205,7 +1205,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setObject(String parameterName, Object x, int targetSqlType,
-            int scale) throws SQLException {
+    int scale) throws SQLException {
         setObject(getIndexForName(parameterName), x, targetSqlType, scale);
     }
 
@@ -1237,7 +1237,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setObject(String parameterName, Object x, SQLType targetSqlType, int scaleOrLength)
-            throws SQLException {
+    throws SQLException {
         setObject(getIndexForName(parameterName), x, targetSqlType, scaleOrLength);
     }
 
@@ -1253,7 +1253,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBinaryStream(String parameterName, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         setBinaryStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1269,7 +1269,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setAsciiStream(String parameterName,
-            InputStream x, long length) throws SQLException {
+    InputStream x, long length) throws SQLException {
         setAsciiStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1360,7 +1360,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBigDecimal(String parameterName, BigDecimal x)
-            throws SQLException {
+    throws SQLException {
         setBigDecimal(getIndexForName(parameterName), x);
     }
 
@@ -1461,7 +1461,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setRowId(String parameterName, RowId x)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("rowId");
     }
 
@@ -1474,7 +1474,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNString(String parameterName, String x)
-            throws SQLException {
+    throws SQLException {
         setNString(getIndexForName(parameterName), x);
     }
 
@@ -1490,7 +1490,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNCharacterStream(String parameterName,
-            Reader x, long length) throws SQLException {
+    Reader x, long length) throws SQLException {
         setNCharacterStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1503,7 +1503,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNClob(String parameterName, NClob x)
-            throws SQLException {
+    throws SQLException {
         setNClob(getIndexForName(parameterName), x);
     }
 
@@ -1519,7 +1519,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setClob(String parameterName, Reader x,
-            long length) throws SQLException {
+    long length) throws SQLException {
         setClob(getIndexForName(parameterName), x, length);
     }
 
@@ -1535,7 +1535,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBlob(String parameterName, InputStream x,
-            long length) throws SQLException {
+    long length) throws SQLException {
         setBlob(getIndexForName(parameterName), x, length);
     }
 
@@ -1551,7 +1551,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNClob(String parameterName, Reader x,
-            long length) throws SQLException {
+    long length) throws SQLException {
         setNClob(getIndexForName(parameterName), x, length);
     }
 
@@ -1564,7 +1564,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBlob(String parameterName, Blob x)
-            throws SQLException {
+    throws SQLException {
         setBlob(getIndexForName(parameterName), x);
     }
 
@@ -1591,7 +1591,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setAsciiStream(String parameterName, InputStream x)
-            throws SQLException {
+    throws SQLException {
         setAsciiStream(getIndexForName(parameterName), x);
     }
 
@@ -1607,7 +1607,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setAsciiStream(String parameterName,
-            InputStream x, int length) throws SQLException {
+    InputStream x, int length) throws SQLException {
         setAsciiStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1622,7 +1622,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBinaryStream(String parameterName,
-            InputStream x) throws SQLException {
+    InputStream x) throws SQLException {
         setBinaryStream(getIndexForName(parameterName), x);
     }
 
@@ -1638,7 +1638,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBinaryStream(String parameterName,
-            InputStream x, long length) throws SQLException {
+    InputStream x, long length) throws SQLException {
         setBinaryStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1653,7 +1653,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setBlob(String parameterName, InputStream x)
-            throws SQLException {
+    throws SQLException {
         setBlob(getIndexForName(parameterName), x);
     }
 
@@ -1668,7 +1668,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setCharacterStream(String parameterName, Reader x)
-            throws SQLException {
+    throws SQLException {
         setCharacterStream(getIndexForName(parameterName), x);
     }
 
@@ -1684,7 +1684,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setCharacterStream(String parameterName,
-            Reader x, long length) throws SQLException {
+    Reader x, long length) throws SQLException {
         setCharacterStream(getIndexForName(parameterName), x, length);
     }
 
@@ -1713,7 +1713,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNCharacterStream(String parameterName, Reader x)
-            throws SQLException {
+    throws SQLException {
         setNCharacterStream(getIndexForName(parameterName), x);
     }
 
@@ -1728,7 +1728,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setNClob(String parameterName, Reader x)
-            throws SQLException {
+    throws SQLException {
         setNClob(getIndexForName(parameterName), x);
     }
 
@@ -1741,7 +1741,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
      */
     @Override
     public void setSQLXML(String parameterName, SQLXML x)
-            throws SQLException {
+    throws SQLException {
         setSQLXML(getIndexForName(parameterName), x);
     }
 
@@ -1779,7 +1779,7 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
         ResultSetMetaData meta = getMetaData();
         if (meta == null) {
             throw DbException.getUnsupportedException(
-                    "Supported only for calling stored procedures");
+            "Supported only for calling stored procedures");
         }
         return meta;
     }
@@ -1796,8 +1796,8 @@ public final class JdbcCallableStatement extends JdbcPreparedStatement implement
             checkClosed();
             if (outParameters == null) {
                 maxOutParameters = Math.min(
-                        getParameterMetaData().getParameterCount(),
-                        getCheckedMetaData().getColumnCount());
+                getParameterMetaData().getParameterCount(),
+                getCheckedMetaData().getColumnCount());
                 outParameters = new BitSet();
             }
             checkIndexBounds(parameterIndex);

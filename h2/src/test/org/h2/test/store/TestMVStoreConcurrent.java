@@ -79,9 +79,9 @@ public class TestMVStoreConcurrent extends TestMVStore {
         String fileName = prefix + getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         final MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                cacheSize(0).
-                open();
+        fileName(fileName).
+        cacheSize(0).
+        open();
         final Thread mainThread = Thread.currentThread();
         Task task = new Task() {
             @Override
@@ -110,8 +110,8 @@ public class TestMVStoreConcurrent extends TestMVStore {
         String fileName = "memFS:" + getTestName();
         FileUtils.delete(fileName);
         MVStore.Builder builder = new MVStore.Builder().
-                fileName(fileName).
-                cacheSize(0);
+        fileName(fileName).
+        cacheSize(0);
         try (final MVStore s = builder.open()) {
             s.setRetentionTime(0);
             final MVMap<Integer, Integer> dataMap = s.openMap("data");
@@ -149,16 +149,16 @@ public class TestMVStoreConcurrent extends TestMVStore {
 
     private void testConcurrentDataType() throws InterruptedException {
         final ObjectDataType type = new ObjectDataType();
-        final Object[] data = new Object[]{
-                null,
-                -1,
-                1,
-                10,
-                "Hello",
-                new Object[]{ new byte[]{(byte) -1, (byte) 1}, null},
-                new Object[]{ new byte[]{(byte) 1, (byte) -1}, 10},
-                new Object[]{ new byte[]{(byte) -1, (byte) 1}, 20L},
-                new Object[]{ new byte[]{(byte) 1, (byte) -1}, 5},
+        final Object[] data = new Object[] {
+        null,
+        -1,
+        1,
+        10,
+        "Hello",
+        new Object[] { new byte[] { (byte) -1, (byte) 1 }, null },
+        new Object[] { new byte[] { (byte) 1, (byte) -1 }, 10 },
+        new Object[] { new byte[] { (byte) -1, (byte) 1 }, 20L },
+        new Object[] { new byte[] { (byte) 1, (byte) -1 }, 5 } ,
         };
         Arrays.sort(data, type);
         Task[] tasks = new Task[2];
@@ -204,8 +204,8 @@ public class TestMVStoreConcurrent extends TestMVStore {
         String fileName = "memFS:" + getTestName();
         FileUtils.delete(fileName);
         MVStore.Builder builder = new MVStore.Builder()
-                                    .fileName(fileName)
-                                    .pageSplitSize(1000);
+        .fileName(fileName)
+        .pageSplitSize(1000);
         try (MVStore s = builder.open()) {
             s.setRetentionTime(1000);
             s.setAutoCommitDelay(1);
@@ -288,9 +288,9 @@ public class TestMVStoreConcurrent extends TestMVStore {
         String fileName = "memFS:" + getTestName();
         FileUtils.delete(fileName);
         final MVStore s = new MVStore.Builder().fileName(
-                fileName).
-                pageSplitSize(10).
-                autoCommitDisabled().open();
+        fileName).
+        pageSplitSize(10).
+        autoCommitDisabled().open();
         s.setRetentionTime(10000);
         try {
             Task task = new Task() {
@@ -370,7 +370,7 @@ public class TestMVStoreConcurrent extends TestMVStore {
         for (int test = 0; test < 10; test++) {
             FileUtils.delete(fileName);
             final MVStore s1 = new MVStore.Builder().
-                    fileName(fileName).autoCommitDisabled().open();
+            fileName(fileName).autoCommitDisabled().open();
             s1.setRetentionTime(0);
             final int count = 200;
             for (int i = 0; i < count; i++) {
@@ -382,7 +382,7 @@ public class TestMVStoreConcurrent extends TestMVStore {
             }
             s1.close();
             MVStore.Builder builder = new MVStore.Builder().
-                    fileName(fileName).autoCommitDisabled();
+            fileName(fileName).autoCommitDisabled();
             try (final MVStore s = builder.open()) {
                 s.setRetentionTime(0);
                 s.setVersionsToKeep(0);
@@ -551,7 +551,7 @@ public class TestMVStoreConcurrent extends TestMVStore {
                             m.higherKey(5);
                             m.lowerKey(5);
                             for (Iterator<Integer> it = m.keyIterator(null);
-                                    it.hasNext();) {
+                                 it.hasNext(); ) {
                                 it.next();
                             }
                         }
@@ -697,7 +697,7 @@ public class TestMVStoreConcurrent extends TestMVStore {
     }
 
     private static void testConcurrentWrite(final AtomicInteger detected,
-            final AtomicInteger notDetected) throws InterruptedException {
+    final AtomicInteger notDetected) throws InterruptedException {
         try (final MVStore s = openStore(null)) {
             final MVMap<Integer, Integer> m = s.openMap("data");
             final int size = 20;
@@ -716,9 +716,9 @@ public class TestMVStoreConcurrent extends TestMVStore {
                         } catch (ConcurrentModificationException e) {
                             detected.incrementAndGet();
                         } catch (NegativeArraySizeException
-                                | ArrayIndexOutOfBoundsException
-                                | IllegalArgumentException
-                                | NullPointerException e) {
+                        | ArrayIndexOutOfBoundsException
+                        | IllegalArgumentException
+                        | NullPointerException e) {
                             notDetected.incrementAndGet();
                         }
                     }
@@ -739,9 +739,9 @@ public class TestMVStoreConcurrent extends TestMVStore {
                         } catch (ConcurrentModificationException e) {
                             detected.incrementAndGet();
                         } catch (NegativeArraySizeException
-                                | ArrayIndexOutOfBoundsException
-                                | NullPointerException
-                                | IllegalArgumentException e) {
+                        | ArrayIndexOutOfBoundsException
+                        | NullPointerException
+                        | IllegalArgumentException e) {
                             notDetected.incrementAndGet();
                         }
                     }

@@ -54,7 +54,7 @@ public class TestLIRSMemoryConsumption extends TestDb {
             for (int i = 0; i < size; i++) {
                 int key;
                 int mode = rng.nextInt(4);
-                switch(mode) {
+                switch (mode) {
                     default:
                     case 0:
                         key = rng.nextInt(10);
@@ -84,10 +84,10 @@ public class TestLIRSMemoryConsumption extends TestDb {
             long hits = cache.getHits();
             long misses = cache.getMisses();
             System.out.println(mb + " | " +
-                    (memoryUsed - memoryUsedInitial + 512) / 1024 + " | " +
-                    (sizeResident+sizeNonResident) + " | " +
-                    sizeHot + " | " + (sizeResident - sizeHot) + " | " + sizeNonResident +
-                    " | " + (hits * 100 / (hits + misses)) );
+            (memoryUsed - memoryUsedInitial + 512) / 1024 + " | " +
+            (sizeResident + sizeNonResident) + " | " +
+            sizeHot + " | " + (sizeResident - sizeHot) + " | " + sizeNonResident +
+            " | " + (hits * 100 / (hits + misses)));
         }
     }
 

@@ -182,7 +182,7 @@ public class SequenceOptions {
         Long v;
         if (maxValue == ValueExpression.NULL && sequence != null) {
             v = Sequence.getDefaultMaxValue(getCurrentStart(sequence, session),
-                    increment != null ? getIncrement(session) : sequence.getIncrement(), getBounds());
+            increment != null ? getIncrement(session) : sequence.getIncrement(), getBounds());
         } else {
             v = getLong(session, maxValue);
         }
@@ -209,7 +209,7 @@ public class SequenceOptions {
         Long v;
         if (minValue == ValueExpression.NULL && sequence != null) {
             v = Sequence.getDefaultMinValue(getCurrentStart(sequence, session),
-                    increment != null ? getIncrement(session) : sequence.getIncrement(), getBounds());
+            increment != null ? getIncrement(session) : sequence.getIncrement(), getBounds());
         } else {
             v = getLong(session, minValue);
         }
@@ -255,65 +255,65 @@ public class SequenceOptions {
     public static long[] getBounds(TypeInfo dataType) {
         long min, max;
         switch (dataType.getValueType()) {
-        case Value.TINYINT:
-            min = Byte.MIN_VALUE;
-            max = Byte.MAX_VALUE;
-            break;
-        case Value.SMALLINT:
-            min = Short.MIN_VALUE;
-            max = Short.MAX_VALUE;
-            break;
-        case Value.INTEGER:
-            min = Integer.MIN_VALUE;
-            max = Integer.MAX_VALUE;
-            break;
-        case Value.BIGINT:
-            min = Long.MIN_VALUE;
-            max = Long.MAX_VALUE;
-            break;
-        case Value.REAL:
-            min = -0x100_0000;
-            max = 0x100_0000;
-            break;
-        case Value.DOUBLE:
-            min = -0x20_0000_0000_0000L;
-            max = 0x20_0000_0000_0000L;
-            break;
-        case Value.NUMERIC: {
-            if (dataType.getScale() != 0) {
-                throw DbException.getUnsupportedException(dataType.getTraceSQL());
-            }
-            long p = (dataType.getPrecision() - dataType.getScale());
-            if (p <= 0) {
-                throw DbException.getUnsupportedException(dataType.getTraceSQL());
-            } else if (p > 18) {
+            case Value.TINYINT:
+                min = Byte.MIN_VALUE;
+                max = Byte.MAX_VALUE;
+                break;
+            case Value.SMALLINT:
+                min = Short.MIN_VALUE;
+                max = Short.MAX_VALUE;
+                break;
+            case Value.INTEGER:
+                min = Integer.MIN_VALUE;
+                max = Integer.MAX_VALUE;
+                break;
+            case Value.BIGINT:
                 min = Long.MIN_VALUE;
                 max = Long.MAX_VALUE;
-            } else {
-                max = 10;
-                for (int i = 1; i < p; i++) {
-                    max *= 10;
+                break;
+            case Value.REAL:
+                min = -0x100_0000;
+                max = 0x100_0000;
+                break;
+            case Value.DOUBLE:
+                min = -0x20_0000_0000_0000L;
+                max = 0x20_0000_0000_0000L;
+                break;
+            case Value.NUMERIC: {
+                if (dataType.getScale() != 0) {
+                    throw DbException.getUnsupportedException(dataType.getTraceSQL());
                 }
-                min = - --max;
-            }
-            break;
-        }
-        case Value.DECFLOAT: {
-            long p = dataType.getPrecision();
-            if (p > 18) {
-                min = Long.MIN_VALUE;
-                max = Long.MAX_VALUE;
-            } else {
-                max = 10;
-                for (int i = 1; i < p; i++) {
-                    max *= 10;
+                long p = (dataType.getPrecision() - dataType.getScale());
+                if (p <= 0) {
+                    throw DbException.getUnsupportedException(dataType.getTraceSQL());
+                } else if (p > 18) {
+                    min = Long.MIN_VALUE;
+                    max = Long.MAX_VALUE;
+                } else {
+                    max = 10;
+                    for (int i = 1; i < p; i++) {
+                        max *= 10;
+                    }
+                    min = - --max;
                 }
-                min = -max;
+                break;
             }
-            break;
-        }
-        default:
-            throw DbException.getUnsupportedException(dataType.getTraceSQL());
+            case Value.DECFLOAT: {
+                long p = dataType.getPrecision();
+                if (p > 18) {
+                    min = Long.MIN_VALUE;
+                    max = Long.MAX_VALUE;
+                } else {
+                    max = 10;
+                    for (int i = 1; i < p; i++) {
+                        max *= 10;
+                    }
+                    min = -max;
+                }
+                break;
+            }
+            default:
+                throw DbException.getUnsupportedException(dataType.getTraceSQL());
         }
         long bounds[] = { min, max };
         return bounds;

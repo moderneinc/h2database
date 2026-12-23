@@ -19,7 +19,7 @@ import java.util.Map.Entry;
 public class QueryStatisticsData {
 
     private static final Comparator<QueryEntry> QUERY_ENTRY_COMPARATOR =
-            Comparator.comparingLong(q -> q.lastUpdateTime);
+    Comparator.comparingLong(q -> q.lastUpdateTime);
 
     private final HashMap<String, QueryEntry> map = new HashMap<>();
 
@@ -66,11 +66,11 @@ public class QueryStatisticsData {
             list.sort(QUERY_ENTRY_COMPARATOR);
             // Create a set of the oldest 1/3 of the entries
             HashSet<QueryEntry> oldestSet =
-                    new HashSet<>(list.subList(0, list.size() / 3));
+            new HashSet<>(list.subList(0, list.size() / 3));
             // Loop over the map using the set and remove
             // the oldest 1/3 of the entries.
             for (Iterator<Entry<String, QueryEntry>> it =
-                    map.entrySet().iterator(); it.hasNext();) {
+            map.entrySet().iterator(); it.hasNext(); ) {
                 Entry<String, QueryEntry> mapEntry = it.next();
                 if (oldestSet.contains(mapEntry.getValue())) {
                     it.remove();

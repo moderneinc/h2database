@@ -104,10 +104,10 @@ public class TestPowerOff extends TestDb {
         Statement stat = conn.createStatement();
         for (int i = 0; i < 10; i++) {
             stat.execute("CREATE TABLE TEST" + i +
-                    "(ID INT PRIMARY KEY, NAME VARCHAR)");
+            "(ID INT PRIMARY KEY, NAME VARCHAR)");
             for (int j = 0; j < 10; j++) {
                 stat.execute("INSERT INTO TEST" + i +
-                        " VALUES(" + j + ", 'Hello')");
+                " VALUES(" + j + ", 'Hello')");
             }
         }
         for (int i = 0; i < 10; i += 2) {
@@ -124,7 +124,7 @@ public class TestPowerOff extends TestDb {
         stat = conn.createStatement();
         for (int i = 1; i < 10; i += 2) {
             ResultSet rs = stat.executeQuery(
-                    "SELECT * FROM TEST" + i + " ORDER BY ID");
+            "SELECT * FROM TEST" + i + " ORDER BY ID");
             for (int j = 0; j < 10; j++) {
                 rs.next();
                 assertEquals(j, rs.getInt(1));
@@ -159,7 +159,7 @@ public class TestPowerOff extends TestDb {
             try {
                 stat.execute("DROP TABLE IF EXISTS TEST");
                 stat.execute("CREATE TABLE TEST" +
-                        "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+                "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
                 conn.setAutoCommit(false);
                 int len = getSize(3, 100);
                 for (int j = 0; j < len; j++) {
@@ -170,7 +170,7 @@ public class TestPowerOff extends TestDb {
                     if (random.nextInt(10) == 0) {
                         stat.execute("DROP TABLE IF EXISTS TEST");
                         stat.execute("CREATE TABLE TEST" +
-                                "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+                        "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
                     }
                 }
                 stat.execute("DROP TABLE IF EXISTS TEST");
@@ -188,7 +188,7 @@ public class TestPowerOff extends TestDb {
         Connection conn = getConnection(url);
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+        "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         stat.execute("SHUTDOWN");
         conn.close();
@@ -210,7 +210,7 @@ public class TestPowerOff extends TestDb {
         Connection conn = getConnection(url);
         Statement stat = conn.createStatement();
         stat.execute("CREATE MEMORY TABLE TEST" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+        "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         stat.execute("CHECKPOINT");
         setPowerOffCount(conn, 1);
@@ -259,7 +259,7 @@ public class TestPowerOff extends TestDb {
     }
 
     private void runTest(int min, int max, boolean withConsistencyCheck)
-            throws SQLException {
+    throws SQLException {
         for (int i = min; i < max; i++) {
             deleteDb(dir, DB_NAME);
             Database.setInitialPowerOffCount(i);
@@ -285,7 +285,7 @@ public class TestPowerOff extends TestDb {
             Statement stat = conn.createStatement();
             stat.execute("SET WRITE_DELAY 0");
             stat.execute("CREATE TABLE IF NOT EXISTS TEST" +
-                    "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+            "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
             state = 1;
             conn.setAutoCommit(false);
             stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");

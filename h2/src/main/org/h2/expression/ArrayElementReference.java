@@ -64,22 +64,22 @@ public final class ArrayElementReference extends Operation2 {
         right = right.optimize(session);
         TypeInfo leftType = left.getType();
         switch (leftType.getValueType()) {
-        case Value.NULL:
-            return ValueExpression.NULL;
-        case Value.JSON:
-            type = TypeInfo.TYPE_JSON;
-            if (left.isConstant() && right.isConstant()) {
-                return TypedValueExpression.getTypedIfNull(getValue(session), type);
-            }
-            break;
-        case Value.ARRAY:
-            type = (TypeInfo) leftType.getExtTypeInfo();
-            if (left.isConstant() && right.isConstant()) {
-                return TypedValueExpression.get(getValue(session), type);
-            }
-            break;
-        default:
-            throw Store.getInvalidExpressionTypeException("Array", left);
+            case Value.NULL:
+                return ValueExpression.NULL;
+            case Value.JSON:
+                type = TypeInfo.TYPE_JSON;
+                if (left.isConstant() && right.isConstant()) {
+                    return TypedValueExpression.getTypedIfNull(getValue(session), type);
+                }
+                break;
+            case Value.ARRAY:
+                type = (TypeInfo) leftType.getExtTypeInfo();
+                if (left.isConstant() && right.isConstant()) {
+                    return TypedValueExpression.get(getValue(session), type);
+                }
+                break;
+            default:
+                throw Store.getInvalidExpressionTypeException("Array", left);
         }
         return this;
     }

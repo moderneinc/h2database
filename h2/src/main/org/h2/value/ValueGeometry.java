@@ -133,8 +133,8 @@ public final class ValueGeometry extends ValueBytesBase {
      */
     public static Value fromEnvelope(double[] envelope) {
         return envelope != null
-                ? Value.cache(new ValueGeometry(EWKBUtils.envelope2wkb(envelope), envelope))
-                : ValueNull.INSTANCE;
+        ? Value.cache(new ValueGeometry(EWKBUtils.envelope2wkb(envelope), envelope))
+        : ValueNull.INSTANCE;
     }
 
     /**

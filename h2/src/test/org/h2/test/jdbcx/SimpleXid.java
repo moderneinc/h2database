@@ -22,7 +22,7 @@ public class SimpleXid implements Xid {
     private final byte[] globalTransactionId;
 
     private SimpleXid(int formatId, byte[] branchQualifier,
-            byte[] globalTransactionId) {
+    byte[] globalTransactionId) {
         this.formatId = formatId;
         this.branchQualifier = branchQualifier;
         this.globalTransactionId = globalTransactionId;

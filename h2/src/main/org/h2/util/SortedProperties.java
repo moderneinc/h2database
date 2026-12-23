@@ -51,7 +51,7 @@ public class SortedProperties extends Properties {
      * @return the value if set, or the default value if not
      */
     public static boolean getBooleanProperty(Properties prop, String key,
-            boolean def) {
+    boolean def) {
         try {
             return Utils.parseBoolean(prop.getProperty(key, null), def, true);
         } catch (IllegalArgumentException e) {
@@ -98,7 +98,7 @@ public class SortedProperties extends Properties {
      * @throws IOException on failure
      */
     public static synchronized SortedProperties loadProperties(String fileName)
-            throws IOException {
+    throws IOException {
         SortedProperties prop = new SortedProperties();
         if (FileUtils.exists(fileName)) {
             try (InputStream in = FileUtils.newInputStream(fileName)) {

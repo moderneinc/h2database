@@ -30,11 +30,11 @@ public class MergeDocs {
     public static void main(String... args) throws Exception {
         // the order of pages is important here
         String[] pages = { "quickstart.html", "installation.html",
-                "tutorial.html", "features.html", "security.html", "performance.html",
-                "advanced.html", "commands.html",
-                "functions.html", "functions-aggregate.html", "functions-window.html",
-                "datatypes.html", "grammar.html", "systemtables.html",
-                "build.html", "history.html", "faq.html" };
+        "tutorial.html", "features.html", "security.html", "performance.html",
+        "advanced.html", "commands.html",
+        "functions.html", "functions-aggregate.html", "functions-window.html",
+        "datatypes.html", "grammar.html", "systemtables.html",
+        "build.html", "history.html", "faq.html" };
         StringBuilder buff = new StringBuilder();
         for (String fileName : pages) {
             String text = getContent(fileName);
@@ -51,10 +51,10 @@ public class MergeDocs {
         String finalText = buff.toString();
         PrintWriter writer = new PrintWriter(Files.newBufferedWriter(Paths.get(BASE_DIR, "onePage.html")));
         writer.println("<html><head><meta http-equiv=\"Content-Type\" " +
-                "content=\"text/html;charset=utf-8\" /><title>");
+        "content=\"text/html;charset=utf-8\" /><title>");
         writer.println("H2 Documentation");
         writer.println("</title><link rel=\"stylesheet\" type=\"text/css\" " +
-                "href=\"stylesheetPdf.css\" /></head><body>");
+        "href=\"stylesheetPdf.css\" /></head><body>");
         writer.println("<p class=\"title\">H2 Database Engine</p>");
         writer.println("<p>Version " + Constants.FULL_VERSION + "</p>");
         writer.println(finalText);
@@ -64,17 +64,17 @@ public class MergeDocs {
 
     private static String disableRailroads(String text) {
         text = StringUtils.replaceAll(text,
-                "<!-- railroad-start -->",
-                "<!-- railroad-start ");
+        "<!-- railroad-start -->",
+        "<!-- railroad-start ");
         text = StringUtils.replaceAll(text,
-                "<!-- railroad-end -->",
-                " railroad-end -->");
+        "<!-- railroad-end -->",
+        " railroad-end -->");
         text = StringUtils.replaceAll(text,
-                "<!-- syntax-start",
-                "<!-- syntax-start -->");
+        "<!-- syntax-start",
+        "<!-- syntax-start -->");
         text = StringUtils.replaceAll(text,
-                "syntax-end -->",
-                "<!-- syntax-end -->");
+        "syntax-end -->",
+        "<!-- syntax-end -->");
         return text;
     }
 
@@ -98,7 +98,7 @@ public class MergeDocs {
             }
             idx2 += 7;
             builder.append("<font color=\"").append(compat ? "darkred" : "green").append("\">")
-                    .append(text, idx1, idx2).append("</font>");
+            .append(text, idx1, idx2).append("</font>");
             idx1 = text.indexOf("<span class=\"rule", idx2);
         } while (idx1 >= 0);
         return builder.append(text, idx2, length).toString();
@@ -110,7 +110,7 @@ public class MergeDocs {
 
         String start = "<!-- } -->";
         String end = "<!-- [close] { --></div></td></tr></table>" +
-                "<!-- } --><!-- analytics --></body></html>";
+        "<!-- } --><!-- analytics --></body></html>";
 
         int idx = text.indexOf(end);
         if (idx < 0) {
@@ -124,21 +124,21 @@ public class MergeDocs {
 
     private static String fixLinks(String text) {
         return text
-                .replaceAll("href=\"build.html\"", "href=\"#build_index\"")
-                .replaceAll("href=\"datatypes.html\"", "href=\"#datatypes_index\"")
-                .replaceAll("href=\"faq.html\"", "href=\"#faq_index\"")
-                .replaceAll("href=\"commands.html\"", "href=\"#commands_index\"")
-                .replaceAll("href=\"grammar.html\"", "href=\"#grammar_index\"")
-                .replaceAll("href=\"functions.html\"", "href=\"#functions_index\"")
-                .replaceAll("href=\"functions-aggregate.html\"", "href=\"#functions_aggregate_index\"")
-                .replaceAll("href=\"functions-window.html\"", "href=\"#functions_window_index\"")
-                .replaceAll("href=\"tutorial.html\"", "href=\"#tutorial_index\"");
+        .replaceAll("href=\"build.html\"", "href=\"#build_index\"")
+        .replaceAll("href=\"datatypes.html\"", "href=\"#datatypes_index\"")
+        .replaceAll("href=\"faq.html\"", "href=\"#faq_index\"")
+        .replaceAll("href=\"commands.html\"", "href=\"#commands_index\"")
+        .replaceAll("href=\"grammar.html\"", "href=\"#grammar_index\"")
+        .replaceAll("href=\"functions.html\"", "href=\"#functions_index\"")
+        .replaceAll("href=\"functions-aggregate.html\"", "href=\"#functions_aggregate_index\"")
+        .replaceAll("href=\"functions-window.html\"", "href=\"#functions_window_index\"")
+        .replaceAll("href=\"tutorial.html\"", "href=\"#tutorial_index\"");
     }
 
     private static String fixTableBorders(String text) {
         return text
-                .replaceAll("<table class=\"main\">",
-                        "<table class=\"main\" border=\"1\" cellpadding=\"5\" cellspacing=\"0\">");
+        .replaceAll("<table class=\"main\">",
+        "<table class=\"main\" border=\"1\" cellpadding=\"5\" cellspacing=\"0\">");
     }
 
     private static String getContent(String fileName) throws Exception {

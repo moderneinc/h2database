@@ -88,14 +88,14 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         stat.execute("call csvwrite('" + getBaseDir() +
-                "/test.tsv', 'select x from system_range(1, 1)', 'writeColumnHeader=false')");
+        "/test.tsv', 'select x from system_range(1, 1)', 'writeColumnHeader=false')");
         String x = IOUtils.readStringAndClose(IOUtils.getReader(
-                FileUtils.newInputStream(getBaseDir() + "/test.tsv")), -1);
+        FileUtils.newInputStream(getBaseDir() + "/test.tsv")), -1);
         assertEquals("\"1\"", x.trim());
         stat.execute("call csvwrite('" + getBaseDir() +
-                "/test.tsv', 'select x from system_range(1, 1)', 'writeColumnHeader=true')");
+        "/test.tsv', 'select x from system_range(1, 1)', 'writeColumnHeader=true')");
         x = IOUtils.readStringAndClose(IOUtils.getReader(
-                FileUtils.newInputStream(getBaseDir() + "/test.tsv")), -1);
+        FileUtils.newInputStream(getBaseDir() + "/test.tsv")), -1);
         x = x.trim();
         assertTrue(x.startsWith("\"X\""));
         assertTrue(x.endsWith("\"1\""));
@@ -111,7 +111,7 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "select timestamp '-100-01-01 12:00:00.0' ts, null n");
+        "select timestamp '-100-01-01 12:00:00.0' ts, null n");
         Csv csv = new Csv();
         csv.setFieldDelimiter((char) 0);
         csv.setLineSeparator(";");
@@ -122,21 +122,21 @@ public class TestCsv extends TestDb {
 
     private void testCaseSensitiveColumnNames() throws Exception {
         OutputStream out = FileUtils.newOutputStream(
-                getBaseDir() + "/test.tsv", false);
+        getBaseDir() + "/test.tsv", false);
         out.write("lower,Mixed,UPPER\n 1 , 2, 3 \n".getBytes());
         out.close();
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         ResultSet rs;
         rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.tsv')");
+        getBaseDir() + "/test.tsv')");
         rs.next();
         assertEquals("LOWER", rs.getMetaData().getColumnName(1));
         assertEquals("MIXED", rs.getMetaData().getColumnName(2));
         assertEquals("UPPER", rs.getMetaData().getColumnName(3));
         rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() +
-                "/test.tsv', null, 'caseSensitiveColumnNames=true')");
+        getBaseDir() +
+        "/test.tsv', null, 'caseSensitiveColumnNames=true')");
         rs.next();
         assertEquals("lower", rs.getMetaData().getColumnName(1));
         assertEquals("Mixed", rs.getMetaData().getColumnName(2));
@@ -146,19 +146,19 @@ public class TestCsv extends TestDb {
 
     private void testPreserveWhitespace() throws Exception {
         OutputStream out = FileUtils.newOutputStream(
-                getBaseDir() + "/test.tsv", false);
+        getBaseDir() + "/test.tsv", false);
         out.write("a,b\n 1 , 2 \n".getBytes());
         out.close();
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         ResultSet rs;
         rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.tsv')");
+        getBaseDir() + "/test.tsv')");
         rs.next();
         assertEquals("1", rs.getString(1));
         assertEquals("2", rs.getString(2));
         rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.tsv', null, 'preserveWhitespace=true')");
+        getBaseDir() + "/test.tsv', null, 'preserveWhitespace=true')");
         rs.next();
         assertEquals(" 1 ", rs.getString(1));
         assertEquals(" 2 ", rs.getString(2));
@@ -167,13 +167,13 @@ public class TestCsv extends TestDb {
 
     private void testChangeData() throws Exception {
         OutputStream out = FileUtils.newOutputStream(
-                getBaseDir() + "/test.tsv", false);
+        getBaseDir() + "/test.tsv", false);
         out.write("a,b,c,d,e,f,g\n1".getBytes());
         out.close();
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.tsv')");
+        getBaseDir() + "/test.tsv')");
         assertEquals(7, rs.getMetaData().getColumnCount());
         assertEquals("A", rs.getMetaData().getColumnLabel(1));
         rs.next();
@@ -182,7 +182,7 @@ public class TestCsv extends TestDb {
         out.write("x".getBytes());
         out.close();
         rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.tsv')");
+        getBaseDir() + "/test.tsv')");
         assertEquals(1, rs.getMetaData().getColumnCount());
         assertEquals("X", rs.getMetaData().getColumnLabel(1));
         assertFalse(rs.next());
@@ -204,7 +204,7 @@ public class TestCsv extends TestDb {
         String charset;
 
         charset = csv.setOptions("escape=\\  fieldDelimiter=\\\\ fieldSeparator=\n " +
-                "lineComment=\" lineSeparator=\\ \\\\\\ ");
+        "lineComment=\" lineSeparator=\\ \\\\\\ ");
         assertEquals(' ', csv.getEscapeCharacter());
         assertEquals('\\', csv.getFieldDelimiter());
         assertEquals('\n', csv.getFieldSeparatorRead());
@@ -215,9 +215,9 @@ public class TestCsv extends TestDb {
         assertFalse(csv.getCaseSensitiveColumnNames());
 
         charset = csv.setOptions("escape=1x fieldDelimiter=2x " +
-                "fieldSeparator=3x " + "lineComment=4x lineSeparator=5x " +
-                "null=6x charset=7x " +
-                "preserveWhitespace=true caseSensitiveColumnNames=true");
+        "fieldSeparator=3x " + "lineComment=4x lineSeparator=5x " +
+        "null=6x charset=7x " +
+        "preserveWhitespace=true caseSensitiveColumnNames=true");
         assertEquals('1', csv.getEscapeCharacter());
         assertEquals('2', csv.getFieldDelimiter());
         assertEquals('3', csv.getFieldSeparatorRead());
@@ -230,8 +230,8 @@ public class TestCsv extends TestDb {
         assertTrue(csv.getCaseSensitiveColumnNames());
 
         charset = csv.setOptions("escape= fieldDelimiter= " +
-                "fieldSeparator= " + "lineComment= lineSeparator=\r\n " +
-                "null=\0 charset=");
+        "fieldSeparator= " + "lineComment= lineSeparator=\r\n " +
+        "null=\0 charset=");
         assertEquals(0, csv.getEscapeCharacter());
         assertEquals(0, csv.getFieldDelimiter());
         assertEquals(0, csv.getFieldSeparatorRead());
@@ -289,14 +289,14 @@ public class TestCsv extends TestDb {
         stat.execute("insert into test values(1,2,3)");
         stat.execute("insert into test values(4,null,5)");
         stat.execute("call csvwrite('" + getBaseDir() +
-                "/test.tsv','select * from test',null,' ')");
+        "/test.tsv','select * from test',null,' ')");
         ResultSet rs1 = stat.executeQuery("select * from test");
         assertResultSetOrdered(rs1, new String[][] {
-                new String[] { "1", "2", "3" }, new String[] { "4", null, "5" } });
+        new String[] { "1", "2", "3" }, new String[] { "4", null, "5" } });
         ResultSet rs2 = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.tsv',null,null,' ')");
+        getBaseDir() + "/test.tsv',null,null,' ')");
         assertResultSetOrdered(rs2, new String[][] {
-                new String[] { "1", "2", "3" }, new String[] { "4", null, "5" } });
+        new String[] { "1", "2", "3" }, new String[] { "4", null, "5" } });
         conn.close();
         FileUtils.delete(f.getAbsolutePath());
         FileUtils.delete(getBaseDir() + "/test.tsv");
@@ -337,10 +337,10 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         stat.execute("call csvwrite('" + fileName +
-                "', 'select NULL as a, '''' as b, ''\\N'' as c, NULL as d', " +
-                "'UTF8', ',', '\"', NULL, '\\N', '\n')");
+        "', 'select NULL as a, '''' as b, ''\\N'' as c, NULL as d', " +
+        "'UTF8', ',', '\"', NULL, '\\N', '\n')");
         InputStreamReader reader = new InputStreamReader(
-                FileUtils.newInputStream(fileName));
+        FileUtils.newInputStream(fileName));
         // on read, an empty string is treated like null,
         // but on write a null is always written with the nullString
         String data = IOUtils.readStringAndClose(reader, -1);
@@ -358,7 +358,7 @@ public class TestCsv extends TestDb {
         stat.execute("create table test(id identity, a varchar, b varchar)");
         int len = getSize(1000, 10000);
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test(a, b) values(?, ?)");
+        "insert into test(a, b) values(?, ?)");
         ArrayList<String[]> list = new ArrayList<>(len);
         Random random = new Random(1);
         for (int i = 0; i < len; i++) {
@@ -369,7 +369,7 @@ public class TestCsv extends TestDb {
             prep.execute();
         }
         stat.execute("call csvwrite('" + getBaseDir() +
-                "/test.csv', 'select a, b from test order by id', 'UTF-8', '|', '#')");
+        "/test.csv', 'select a, b from test order by id', 'UTF-8', '|', '#')");
         Csv csv = new Csv();
         csv.setFieldSeparatorRead('|');
         csv.setFieldDelimiter('#');
@@ -404,14 +404,14 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         stat.execute("call csvwrite('" + fileName
-                + "', 'select 1 id, ''Hello'' name', null, '|', '', null, null, chr(10))");
+        + "', 'select 1 id, ''Hello'' name', null, '|', '', null, null, chr(10))");
         InputStreamReader reader = new InputStreamReader(
-                FileUtils.newInputStream(fileName));
+        FileUtils.newInputStream(fileName));
         String text = IOUtils.readStringAndClose(reader, -1).trim();
         text = text.replace('\n', ' ');
         assertEquals("ID|NAME 1|Hello", text);
         ResultSet rs = stat.executeQuery("select * from csvread('" +
-                fileName + "', null, null, '|', '')");
+        fileName + "', null, null, '|', '')");
         ResultSetMetaData meta = rs.getMetaData();
         assertEquals(2, meta.getColumnCount());
         assertEquals("ID", meta.getColumnLabel(1));
@@ -435,7 +435,7 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("select * from csvread('" +
-                fileName + "', null, null, ';', '''', '\\')");
+        fileName + "', null, null, ';', '''', '\\')");
         ResultSetMetaData meta = rs.getMetaData();
         assertEquals(2, meta.getColumnCount());
         assertEquals("A", meta.getColumnLabel(1));
@@ -445,10 +445,10 @@ public class TestCsv extends TestDb {
         assertEquals("\nHello*\n", rs.getString(2));
         assertFalse(rs.next());
         stat.execute("call csvwrite('" + fileName2 +
-                "', 'select * from csvread(''" + fileName +
-                "'', null, null, '';'', '''''''', ''\\'')', null, '+', '*', '#')");
+        "', 'select * from csvread(''" + fileName +
+        "'', null, null, '';'', '''''''', ''\\'')', null, '+', '*', '#')");
         rs = stat.executeQuery("select * from csvread('" + fileName2 +
-                "', null, null, '+', '*', '#')");
+        "', null, null, '+', '*', '#')");
         meta = rs.getMetaData();
         assertEquals(2, meta.getColumnCount());
         assertEquals("A", meta.getColumnLabel(1));
@@ -467,9 +467,9 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         stat.execute("call csvwrite('" + getBaseDir() +
-                "/test.csv', 'select 1 id, ''Hello'' name', 'utf-8', '|')");
+        "/test.csv', 'select 1 id, ''Hello'' name', 'utf-8', '|')");
         ResultSet rs = stat.executeQuery("select * from csvread('" +
-                getBaseDir() + "/test.csv', null, 'utf-8', '|')");
+        getBaseDir() + "/test.csv', null, 'utf-8', '|')");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
         assertEquals("Hello", rs.getString(2));
@@ -492,9 +492,9 @@ public class TestCsv extends TestDb {
         Connection conn = getConnection("csv");
         Statement stat = conn.createStatement();
         stat.execute("call csvwrite('" + getBaseDir() +
-                "/test.csv', 'select 1 id, ''Hello'' name')");
+        "/test.csv', 'select 1 id, ''Hello'' name')");
         ResultSet rs = stat.executeQuery("select name from csvread('" +
-                getBaseDir() + "/test.csv')");
+        getBaseDir() + "/test.csv')");
         assertTrue(rs.next());
         assertEquals("Hello", rs.getString(1));
         assertFalse(rs.next());
@@ -512,7 +512,7 @@ public class TestCsv extends TestDb {
         FileUtils.delete(fileName);
         OutputStream out = FileUtils.newOutputStream(fileName, false);
         byte[] b = ("a,b,c,d\n201,-2,0,18\n, \"abc\"\"\" ," +
-                ",\"\"\n 1 ,2 , 3, 4 \n5, 6, 7, 8").getBytes();
+        ",\"\"\n 1 ,2 , 3, 4 \n5, 6, 7, 8").getBytes();
         out.write(b, 0, b.length);
         out.close();
         ResultSet rs = new Csv().read(fileName, null, "UTF8");
@@ -567,7 +567,7 @@ public class TestCsv extends TestDb {
         long time;
         time = System.nanoTime();
         new Csv().write(conn, getBaseDir() + "/testRW.csv",
-                "SELECT X ID, 'Ruebezahl' NAME FROM SYSTEM_RANGE(1, " + len + ")", "UTF8");
+        "SELECT X ID, 'Ruebezahl' NAME FROM SYSTEM_RANGE(1, " + len + ")", "UTF8");
         trace("write: " + TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
         ResultSet rs;
         time = System.nanoTime();
@@ -649,12 +649,29 @@ public class TestCsv extends TestDb {
         FileUtils.delete(fileName);
     }
 
-    private void testCsvQuotedString1() throws Exception { testCsvQuotedNullStrings(false, "NULL"); }
-    private void testCsvQuotedString2() throws Exception { testCsvQuotedNullStrings(true, "NULL"); }
-    private void testCsvQuotedString3() throws Exception { testCsvQuotedNullStrings(false, ""); }
-    private void testCsvQuotedString4() throws Exception { testCsvQuotedNullStrings(true, ""); }
-    private void testCsvQuotedString5() throws Exception { testCsvQuotedNullStrings(false, "$empty"); }
-    private void testCsvQuotedString6() throws Exception { testCsvQuotedNullStrings(true, "$empty"); }
+    private void testCsvQuotedString1() throws Exception {
+        testCsvQuotedNullStrings(false, "NULL");
+    }
+
+    private void testCsvQuotedString2() throws Exception {
+        testCsvQuotedNullStrings(true, "NULL");
+    }
+
+    private void testCsvQuotedString3() throws Exception {
+        testCsvQuotedNullStrings(false, "");
+    }
+
+    private void testCsvQuotedString4() throws Exception {
+        testCsvQuotedNullStrings(true, "");
+    }
+
+    private void testCsvQuotedString5() throws Exception {
+        testCsvQuotedNullStrings(false, "$empty");
+    }
+
+    private void testCsvQuotedString6() throws Exception {
+        testCsvQuotedNullStrings(true, "$empty");
+    }
 
     private void testCsvQuotedNullStrings(boolean quotedStrings, String nullString) throws Exception {
         String fileName = getBaseDir() + "/test.csv";
@@ -665,14 +682,14 @@ public class TestCsv extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID char(2) NOT NULL, NAME varchar(255), HEIGHT integer, BIRTHDATE date,"
-                + " PRIMARY KEY (ID))");
+        + " PRIMARY KEY (ID))");
         stat.execute("INSERT INTO TEST VALUES('01', 'Penrosed Roberto', 511, '1958-03-29')");
         stat.execute("INSERT INTO TEST VALUES('02', NULL, 512, '1975-07-12')");
         stat.execute("INSERT INTO TEST VALUES('03', 'Smith John', NULL, '1971-11-03')");
         stat.execute("INSERT INTO TEST VALUES('04', 'Hatchet Eve', 500, NULL)");
         stat.execute("INSERT INTO TEST VALUES('05', NULL, NULL, NULL)");
         stat.execute("CALL CSVWRITE('" + fileName + "', 'SELECT * FROM TEST ORDER BY ID','quotedNulls=" + quotedStrings
-                + " nullString=" + nullString + "')");
+        + " nullString=" + nullString + "')");
 
         InputStream fis = FileUtils.newInputStream(fileName);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -687,19 +704,19 @@ public class TestCsv extends TestDb {
 
         String csvWrittenContent = new String(baos.toByteArray());
         if (quotedStrings) {
-            assertTrue(csvWrittenContent.contains("\""+nullString+"\""));
+            assertTrue(csvWrittenContent.contains("\"" + nullString + "\""));
         } else {
             assertTrue(csvWrittenContent.contains(nullString));
-            assertFalse(csvWrittenContent.contains("\""+nullString+"\""));
+            assertFalse(csvWrittenContent.contains("\"" + nullString + "\""));
         }
 
         stat.execute("DELETE FROM TEST");
         stat.execute("INSERT INTO TEST SELECT * FROM CSVREAD('" + fileName + "', NULL, 'quotedNulls=" + quotedStrings
-                + " nullString=" + nullString + "')");
+        + " nullString=" + nullString + "')");
 
         //check imported results
         ResultSet rs = stat.executeQuery("SELECT * FROM TEST ORDER BY ID");
-        for (int i = 1 ; i <= 5 ; ++i) {
+        for (int i = 1; i <= 5; ++i) {
             assertTrue("Missing record " + i, rs.next());
 
             if (i == 1) {

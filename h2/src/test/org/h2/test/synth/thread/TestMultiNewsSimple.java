@@ -33,9 +33,9 @@ public class TestMultiNewsSimple extends TestMultiThread {
     void first() throws SQLException {
         Connection c = base.getConnection();
         c.createStatement().execute("create table news" +
-                "(id identity, state int default 0, text varchar default '')");
+        "(id identity, state int default 0, text varchar default '')");
         PreparedStatement prep = c.prepareStatement(
-                "insert into news() values()");
+        "insert into news() values()");
         for (int i = 0; i < newsCount; i++) {
             prep.executeUpdate();
         }
@@ -66,13 +66,13 @@ public class TestMultiNewsSimple extends TestMultiThread {
         } else {
             if (random.nextBoolean()) {
                 PreparedStatement prep = conn.prepareStatement(
-                        "update news set state = ? where id = ?");
+                "update news set state = ? where id = ?");
                 prep.setInt(1, random.nextInt(getNewsCount()));
                 prep.setInt(2, random.nextInt(10));
                 prep.execute();
             } else {
                 PreparedStatement prep = conn.prepareStatement(
-                        "select * from news where id = ?");
+                "select * from news where id = ?");
                 prep.setInt(1, random.nextInt(getNewsCount()));
                 ResultSet rs = prep.executeQuery();
                 if (!rs.next()) {

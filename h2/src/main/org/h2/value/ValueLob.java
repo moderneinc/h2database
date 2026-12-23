@@ -55,7 +55,7 @@ public abstract class ValueLob extends Value {
      * @return the smaller input stream
      */
     protected static InputStream rangeInputStream(InputStream inputStream, long oneBasedOffset, long length,
-            long dataSize) {
+    long dataSize) {
         if (dataSize > 0) {
             rangeCheck(oneBasedOffset - 1, length, dataSize);
         } else {
@@ -235,7 +235,7 @@ public abstract class ValueLob extends Value {
 
     DbException getBinaryTooLong(long precision) {
         return DbException.getValueTooLongException("BINARY VARYING", StringUtils.convertBytesToHex(readBytes(41)),
-                precision);
+        precision);
     }
 
     byte[] readBytes(int len) {
@@ -299,14 +299,14 @@ public abstract class ValueLob extends Value {
         if (lobData instanceof LobDataDatabase) {
             LobDataDatabase lobDb = (LobDataDatabase) lobData;
             builder.append(" /* table: ").append(lobDb.getTableId()).append(" id: ").append(lobDb.getLobId())
-                    .append(" */)");
+            .append(" */)");
         } else if (lobData instanceof LobDataFetchOnDemand) {
             LobDataFetchOnDemand lobDemand = (LobDataFetchOnDemand) lobData;
             builder.append(" /* table: ").append(lobDemand.getTableId()).append(" id: ")
-                    .append(lobDemand.getLobId()).append(" */)");
+            .append(lobDemand.getLobId()).append(" */)");
         } else {
             builder.append(" /* ").append(lobData.toString().replaceAll("\\*/", "\\\\*\\\\/"))
-                    .append(" */");
+            .append(" */");
         }
     }
 

@@ -74,7 +74,7 @@ class XTS {
             if (i > 0) {
                 updateTweak(tweak);
                 if (i + CIPHER_BLOCK_SIZE + CIPHER_BLOCK_SIZE > len &&
-                        i + CIPHER_BLOCK_SIZE < len) {
+                i + CIPHER_BLOCK_SIZE < len) {
                     tweakEnd = tweak.clone();
                     updateTweak(tweak);
                 }
@@ -85,7 +85,7 @@ class XTS {
         }
         if (i < len) {
             swap(data, i, i - CIPHER_BLOCK_SIZE + offset, len - i + offset);
-            xorTweak(data, i - CIPHER_BLOCK_SIZE  + offset, tweakEnd);
+            xorTweak(data, i - CIPHER_BLOCK_SIZE + offset, tweakEnd);
             cipher.decrypt(data, i - CIPHER_BLOCK_SIZE + offset, CIPHER_BLOCK_SIZE);
             xorTweak(data, i - CIPHER_BLOCK_SIZE + offset, tweakEnd);
         }

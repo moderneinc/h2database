@@ -202,7 +202,7 @@ public class Data {
      * @throws IOException on failure
      */
     public static void copyString(Reader source, OutputStream target)
-            throws IOException {
+    throws IOException {
         char[] buff = new char[Constants.IO_BUFFER_SIZE];
         Data d = new Data(new byte[3 * Constants.IO_BUFFER_SIZE]);
         while (true) {

@@ -145,45 +145,45 @@ public class Recover extends Tool implements DataHandler {
      * @throws SQLException on failure
      */
     public static InputStream readBlobMap(Connection conn, long lobId,
-            long precision) throws SQLException {
+    long precision) throws SQLException {
         final PreparedStatement prep = conn.prepareStatement(
-                "SELECT DATA FROM INFORMATION_SCHEMA.LOB_BLOCKS " +
-                "WHERE LOB_ID = ? AND SEQ = ? AND ? > 0");
+        "SELECT DATA FROM INFORMATION_SCHEMA.LOB_BLOCKS " +
+        "WHERE LOB_ID = ? AND SEQ = ? AND ? > 0");
         prep.setLong(1, lobId);
         // precision is currently not really used,
         // it is just to improve readability of the script
         prep.setLong(3, precision);
         return new SequenceInputStream(
-            new Enumeration<InputStream>() {
+        new Enumeration<InputStream>() {
 
-                private int seq;
-                private byte[] data = fetch();
+            private int seq;
+            private byte[] data = fetch();
 
-                private byte[] fetch() {
-                    try {
-                        prep.setInt(2, seq++);
-                        ResultSet rs = prep.executeQuery();
-                        if (rs.next()) {
-                            return rs.getBytes(1);
-                        }
-                        return null;
-                    } catch (SQLException e) {
-                        throw DbException.convert(e);
+            private byte[] fetch() {
+                try {
+                    prep.setInt(2, seq++);
+                    ResultSet rs = prep.executeQuery();
+                    if (rs.next()) {
+                        return rs.getBytes(1);
                     }
-                }
-
-                @Override
-                public boolean hasMoreElements() {
-                    return data != null;
-                }
-
-                @Override
-                public InputStream nextElement() {
-                    ByteArrayInputStream in = new ByteArrayInputStream(data);
-                    data = fetch();
-                    return in;
+                    return null;
+                } catch (SQLException e) {
+                    throw DbException.convert(e);
                 }
             }
+
+            @Override
+            public boolean hasMoreElements() {
+                return data != null;
+            }
+
+            @Override
+            public InputStream nextElement() {
+                ByteArrayInputStream in = new ByteArrayInputStream(data);
+                data = fetch();
+                return in;
+            }
+        }
         );
     }
 
@@ -196,7 +196,7 @@ public class Recover extends Tool implements DataHandler {
      * @throws SQLException on failure
      */
     public static Reader readClobMap(Connection conn, long lobId, long precision)
-            throws Exception {
+    throws Exception {
         InputStream in = readBlobMap(conn, lobId, precision);
         return new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
     }
@@ -237,7 +237,7 @@ public class Recover extends Tool implements DataHandler {
         for (String fileName : list) {
             if (fileName.endsWith(Constants.SUFFIX_MV_FILE)) {
                 String f = fileName.substring(0, fileName.length() -
-                        Constants.SUFFIX_MV_FILE.length());
+                Constants.SUFFIX_MV_FILE.length());
                 try (PrintWriter writer = getWriter(fileName, ".txt")) {
                     MVStoreTool.dump(fileName, writer, true);
                     MVStoreTool.info(fileName, writer);
@@ -255,7 +255,7 @@ public class Recover extends Tool implements DataHandler {
         trace("Created file: " + outputFile);
         try {
             return new PrintWriter(IOUtils.getBufferedWriter(
-                    FileUtils.newOutputStream(outputFile, false)));
+            FileUtils.newOutputStream(outputFile, false)));
         } catch (IOException e) {
             throw DbException.convertIOException(e, null);
         }
@@ -304,9 +304,9 @@ public class Recover extends Tool implements DataHandler {
         writer.println("CREATE ALIAS IF NOT EXISTS READ_CLOB_MAP FOR '" + className + ".readClobMap';");
         resetSchema();
         setDatabaseName(fileName.substring(0, fileName.length() -
-                Constants.SUFFIX_MV_FILE.length()));
+        Constants.SUFFIX_MV_FILE.length()));
         try (MVStore mv = new MVStore.Builder().
-                fileName(fileName).recoveryMode().readOnly().open()) {
+             fileName(fileName).recoveryMode().readOnly().open()) {
             dumpLobMaps(writer, mv);
             writer.println("-- Layout");
             dumpLayout(writer, mv);
@@ -354,7 +354,7 @@ public class Recover extends Tool implements DataHandler {
                 if (Integer.parseInt(tableId) == 0) {
                     continue;
                 }
-                TransactionMap<?,?> dataMap = store.begin().openMap(mapName);
+                TransactionMap<?, ?> dataMap = store.begin().openMap(mapName);
                 Iterator<?> dataIt = dataMap.keyIterator(null);
                 boolean init = false;
                 while (dataIt.hasNext()) {
@@ -382,7 +382,7 @@ public class Recover extends Tool implements DataHandler {
                     }
                     StringBuilder buff = new StringBuilder();
                     buff.append("INSERT INTO O_").append(tableId)
-                            .append(" VALUES(");
+                    .append(" VALUES(");
                     for (valueId = 0; valueId < recordLength; valueId++) {
                         if (valueId > 0) {
                             buff.append(", ");
@@ -419,10 +419,10 @@ public class Recover extends Tool implements DataHandler {
 
     private static void dumpTypes(PrintWriter writer, MVStore mv) {
         MVMap.Builder<String, DataType<?>> builder = new MVMap.Builder<String, DataType<?>>()
-                                                .keyType(StringDataType.INSTANCE)
-                                                .valueType(new MetaType<>(null, null));
-        MVMap<String,DataType<?>> map = mv.openMap("_", builder);
-        for (Entry<String,?> e : map.entrySet()) {
+        .keyType(StringDataType.INSTANCE)
+        .valueType(new MetaType<>(null, null));
+        MVMap<String, DataType<?>> map = mv.openMap("_", builder);
+        for (Entry<String, ?> e : map.entrySet()) {
             writer.println("-- " + e.getKey() + " = " + e.getValue());
         }
     }
@@ -438,9 +438,9 @@ public class Recover extends Tool implements DataHandler {
         MVMap<Long, LobStorageMap.BlobMeta> lobMap = LobStorageMap.openLobMap(txStore);
         writer.println("-- LOB");
         writer.println("CREATE TABLE IF NOT EXISTS " +
-                "INFORMATION_SCHEMA.LOB_BLOCKS(" +
-                "LOB_ID BIGINT, SEQ INT, DATA VARBINARY, " +
-                "PRIMARY KEY(LOB_ID, SEQ));");
+        "INFORMATION_SCHEMA.LOB_BLOCKS(" +
+        "LOB_ID BIGINT, SEQ INT, DATA VARBINARY, " +
+        "PRIMARY KEY(LOB_ID, SEQ));");
         boolean hasErrors = false;
         for (Entry<Long, LobStorageMap.BlobMeta> e : lobMap.entrySet()) {
             long lobId = e.getKey();
@@ -450,11 +450,11 @@ public class Recover extends Tool implements DataHandler {
             int len = 8 * 1024;
             byte[] block = new byte[len];
             try {
-                for (int seq = 0;; seq++) {
+                for (int seq = 0; ; seq++) {
                     int l = IOUtils.readFully(in, block, block.length);
                     if (l > 0) {
                         writer.print("INSERT INTO INFORMATION_SCHEMA.LOB_BLOCKS " +
-                                "VALUES(" + lobId + ", " + seq + ", X'");
+                        "VALUES(" + lobId + ", " + seq + ", X'");
                         writer.print(StringUtils.convertBytesToHex(block, l));
                         writer.println("');");
                     }
@@ -524,7 +524,7 @@ public class Recover extends Tool implements DataHandler {
         Collections.sort(schema);
         for (MetaRecord m : schema) {
             if (m.getObjectType() != DbObject.SETTING
-                    && !isSchemaObjectTypeDelayed(m)) {
+            && !isSchemaObjectTypeDelayed(m)) {
                 // create, but not referential integrity constraints and so on
                 // because they could fail on duplicate keys
                 String sql = m.getSQL();
@@ -544,9 +544,9 @@ public class Recover extends Tool implements DataHandler {
                     writer.println("DELETE FROM " + name + ";");
                     writer.println("INSERT INTO " + name + " SELECT * FROM " + storageName + ";");
                     if (name.equals("INFORMATION_SCHEMA.LOBS")
-                            || name.equalsIgnoreCase("\"INFORMATION_SCHEMA\".\"LOBS\"")) {
+                    || name.equalsIgnoreCase("\"INFORMATION_SCHEMA\".\"LOBS\"")) {
                         writer.println("UPDATE " + name + " SET `TABLE` = " +
-                                LobStorageFrontend.TABLE_TEMP + ";");
+                        LobStorageFrontend.TABLE_TEMP + ";");
                         deleteLobs = true;
                     }
                 }
@@ -569,7 +569,7 @@ public class Recover extends Tool implements DataHandler {
         }
         if (deleteLobs) {
             writer.println("DELETE FROM INFORMATION_SCHEMA.LOBS WHERE `TABLE` = " +
-                    LobStorageFrontend.TABLE_TEMP + ";");
+            LobStorageFrontend.TABLE_TEMP + ";");
         }
         ArrayList<String> referentialConstraints = new ArrayList<>();
         for (MetaRecord m : schema) {
@@ -577,7 +577,7 @@ public class Recover extends Tool implements DataHandler {
                 String sql = m.getSQL();
                 // TODO parse SQL properly
                 if (m.getObjectType() == DbObject.CONSTRAINT && sql.endsWith("NOCHECK")
-                        && sql.contains(" FOREIGN KEY") && sql.contains("REFERENCES ")) {
+                && sql.contains(" FOREIGN KEY") && sql.contains("REFERENCES ")) {
                     referentialConstraints.add(sql);
                 } else {
                     writer.println(sql + ';');
@@ -591,15 +591,15 @@ public class Recover extends Tool implements DataHandler {
 
     private static boolean isLobTable(String name) {
         return name.startsWith("INFORMATION_SCHEMA.LOB") || name.startsWith("\"INFORMATION_SCHEMA\".\"LOB")
-                || name.startsWith("\"information_schema\".\"lob");
+        || name.startsWith("\"information_schema\".\"lob");
     }
 
     private static boolean isSchemaObjectTypeDelayed(MetaRecord m) {
         switch (m.getObjectType()) {
-        case DbObject.INDEX:
-        case DbObject.CONSTRAINT:
-        case DbObject.TRIGGER:
-            return true;
+            case DbObject.INDEX:
+            case DbObject.CONSTRAINT:
+            case DbObject.TRIGGER:
+                return true;
         }
         return false;
     }

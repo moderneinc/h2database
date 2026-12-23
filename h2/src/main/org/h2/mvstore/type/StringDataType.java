@@ -53,6 +53,7 @@ public class StringDataType extends BasicDataType<String> {
         }
         return -(low + 1);
     }
+
     @Override
     public int getMemory(String obj) {
         return 24 + 2 * obj.length();

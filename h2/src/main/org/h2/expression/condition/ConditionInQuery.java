@@ -34,7 +34,7 @@ public final class ConditionInQuery extends PredicateWithSubquery {
     private final int compareType;
 
     public ConditionInQuery(Expression left, boolean not, boolean whenOperand, Query query, boolean all,
-            int compareType) {
+    int compareType) {
         super(query);
         this.left = left;
         this.not = not;
@@ -111,7 +111,7 @@ public final class ConditionInQuery extends PredicateWithSubquery {
         while (rows.next()) {
             Value[] currentRow = rows.currentRow();
             Value cmp = Comparison.compare(session, l, simple ? currentRow[0] : ValueRow.get(currentRow),
-                    compareType);
+            compareType);
             if (cmp == ValueNull.INSTANCE) {
                 hasNull = true;
             } else if (cmp == searched) {
@@ -222,7 +222,7 @@ public final class ConditionInQuery extends PredicateWithSubquery {
     @Override
     public void createIndexConditions(SessionLocal session, TableFilter filter) {
         if (not || whenOperand || compareType != Comparison.EQUAL
-                || !session.getDatabase().getSettings().optimizeInList) {
+        || !session.getDatabase().getSettings().optimizeInList) {
             return;
         }
         if (query.getColumnCount() != 1) {

@@ -46,7 +46,7 @@ public class AlterTableRenameConstraint extends AlterTable {
             throw DbException.get(ErrorCode.CONSTRAINT_NOT_FOUND_1, constraintName);
         }
         if (getSchema().findConstraint(session, newConstraintName) != null
-                || newConstraintName.equals(constraintName)) {
+        || newConstraintName.equals(constraintName)) {
             throw DbException.get(ErrorCode.CONSTRAINT_ALREADY_EXISTS_1, newConstraintName);
         }
         User user = session.getUser();

@@ -42,135 +42,135 @@ public class TestMergeUsing extends TestDb implements Trigger {
     public void test() throws Exception {
         // Simple ID,NAME inserts, target table with PK initially empty
         testMergeUsing(
-                "CREATE TABLE PARENT(ID INT, NAME VARCHAR, PRIMARY KEY(ID) );",
-                "MERGE INTO PARENT AS P USING (SELECT X AS ID, 'Marcy'||X AS NAME " +
-                "FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID AND 1=1 AND S.ID = P.ID) " +
-                "WHEN MATCHED THEN " +
-                "UPDATE SET P.NAME = S.NAME WHERE 2 = 2 WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2)", 2);
+        "CREATE TABLE PARENT(ID INT, NAME VARCHAR, PRIMARY KEY(ID) );",
+        "MERGE INTO PARENT AS P USING (SELECT X AS ID, 'Marcy'||X AS NAME " +
+        "FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID AND 1=1 AND S.ID = P.ID) " +
+        "WHEN MATCHED THEN " +
+        "UPDATE SET P.NAME = S.NAME WHERE 2 = 2 WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2)", 2);
         // Simple NAME updates, target table missing PK
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S " +
-                "ON (P.ID = S.ID AND 1=1 AND S.ID = P.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE 1 = 1 WHEN NOT MATCHED THEN " +
-                "INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(1,2)",
-                2);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S " +
+        "ON (P.ID = S.ID AND 1=1 AND S.ID = P.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE 1 = 1 WHEN NOT MATCHED THEN " +
+        "INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(1,2)",
+        2);
         // No NAME updates, WHERE clause is always false, insert clause missing
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE 1 = 2",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2)", 0);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE 1 = 2",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2)", 0);
         // No NAME updates, no WHERE clause, insert clause missing
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(1,2)",
-                2);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(1,2)",
+        2);
         // Two delete updates done, no WHERE clause, insert clause missing
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID) " +
-                "WHEN MATCHED THEN DELETE",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) WHERE 1=0",
-                2);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) ) AS S ON (P.ID = S.ID) " +
+        "WHEN MATCHED THEN DELETE",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) WHERE 1=0",
+        2);
         // One insert, one update one delete happens, target table missing PK
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) ) AS S ON (P.ID = S.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE P.ID = 2 " +
-                "WHEN MATCHED THEN DELETE WHERE P.ID = 1 WHEN NOT MATCHED THEN " +
-                "INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
-                3);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) ) AS S ON (P.ID = S.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE P.ID = 2 " +
+        "WHEN MATCHED THEN DELETE WHERE P.ID = 1 WHEN NOT MATCHED THEN " +
+        "INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
+        3);
         // One insert, one update one delete happens, target table missing PK
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );" +
-                "CREATE TABLE SOURCE AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)  );",
-                "MERGE INTO PARENT AS P USING SOURCE AS S ON (P.ID = S.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE P.ID = 2 " +
-                "WHEN MATCHED THEN DELETE WHERE P.ID = 1 WHEN NOT MATCHED THEN " +
-                "INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
-                3);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );" +
+        "CREATE TABLE SOURCE AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)  );",
+        "MERGE INTO PARENT AS P USING SOURCE AS S ON (P.ID = S.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE P.ID = 2 " +
+        "WHEN MATCHED THEN DELETE WHERE P.ID = 1 WHEN NOT MATCHED THEN " +
+        "INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
+        3);
         // One insert, one update one delete happens, target table missing PK,
         // no source alias
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );" +
-                "CREATE TABLE SOURCE AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)  );",
-                "MERGE INTO PARENT AS P USING SOURCE ON (P.ID = SOURCE.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = SOURCE.NAME||SOURCE.ID WHERE P.ID = 2 " +
-                "WHEN MATCHED THEN DELETE WHERE P.ID = 1 " +
-                "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (SOURCE.ID, SOURCE.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
-                3);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );" +
+        "CREATE TABLE SOURCE AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)  );",
+        "MERGE INTO PARENT AS P USING SOURCE ON (P.ID = SOURCE.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = SOURCE.NAME||SOURCE.ID WHERE P.ID = 2 " +
+        "WHEN MATCHED THEN DELETE WHERE P.ID = 1 " +
+        "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (SOURCE.ID, SOURCE.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
+        3);
         // One insert, one update one delete happens, target table missing PK,
         // no source or target alias
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );" +
-                "CREATE TABLE SOURCE AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)  );",
-                "MERGE INTO PARENT USING SOURCE ON (PARENT.ID = SOURCE.ID) " +
-                "WHEN MATCHED THEN UPDATE SET PARENT.NAME = SOURCE.NAME||SOURCE.ID WHERE PARENT.ID = 2 " +
-                "WHEN MATCHED THEN DELETE WHERE PARENT.ID = 1 " +
-                "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (SOURCE.ID, SOURCE.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
-                3);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2) );" +
+        "CREATE TABLE SOURCE AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)  );",
+        "MERGE INTO PARENT USING SOURCE ON (PARENT.ID = SOURCE.ID) " +
+        "WHEN MATCHED THEN UPDATE SET PARENT.NAME = SOURCE.NAME||SOURCE.ID WHERE PARENT.ID = 2 " +
+        "WHEN MATCHED THEN DELETE WHERE PARENT.ID = 1 " +
+        "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (SOURCE.ID, SOURCE.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X||X AS NAME FROM SYSTEM_RANGE(2,2) UNION ALL " +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(3,3)",
+        3);
 
         // Only insert clause, no update or delete clauses
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,1) );" +
-                "DELETE FROM PARENT;",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) ) AS S ON (P.ID = S.ID) " +
-                "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)", 3);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,1) );" +
+        "DELETE FROM PARENT;",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) ) AS S ON (P.ID = S.ID) " +
+        "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3)", 3);
         // no insert, no update, no delete clauses - essentially a no-op
         testMergeUsingException(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,1) );"
-                        + "DELETE FROM PARENT;",
-                "MERGE INTO PARENT AS P USING (" +
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) ) AS S ON (P.ID = S.ID)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) WHERE X<0",
-                0,
-                "WHEN\"");
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,1) );"
+        + "DELETE FROM PARENT;",
+        "MERGE INTO PARENT AS P USING (" +
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) ) AS S ON (P.ID = S.ID)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,3) WHERE X<0",
+        0,
+        "WHEN\"");
         // One insert, one update one delete happens, target table missing PK,
         // triggers update all NAME fields
         triggerTestingUpdateCount = 0;
         testMergeUsing(
-                "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2));"
-                        + getCreateTriggerSQL(),
-                "MERGE INTO PARENT AS P USING " +
-                "(SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,4) ) AS S ON (P.ID = S.ID) " +
-                "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE P.ID = 2 " +
-                "WHEN MATCHED THEN DELETE WHERE P.ID = 1 " +
-                "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
-                GATHER_ORDERED_RESULTS_SQL,
-                "SELECT 2 AS ID, 'Marcy22-updated2' AS NAME UNION ALL " +
-                "SELECT X AS ID, 'Marcy'||X||'-inserted'||X AS NAME FROM SYSTEM_RANGE(3,4)",
-                4);
+        "CREATE TABLE PARENT AS (SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,2));"
+        + getCreateTriggerSQL(),
+        "MERGE INTO PARENT AS P USING " +
+        "(SELECT X AS ID, 'Marcy'||X AS NAME FROM SYSTEM_RANGE(1,4) ) AS S ON (P.ID = S.ID) " +
+        "WHEN MATCHED THEN UPDATE SET P.NAME = S.NAME||S.ID WHERE P.ID = 2 " +
+        "WHEN MATCHED THEN DELETE WHERE P.ID = 1 " +
+        "WHEN NOT MATCHED THEN INSERT (ID, NAME) VALUES (S.ID, S.NAME)",
+        GATHER_ORDERED_RESULTS_SQL,
+        "SELECT 2 AS ID, 'Marcy22-updated2' AS NAME UNION ALL " +
+        "SELECT X AS ID, 'Marcy'||X||'-inserted'||X AS NAME FROM SYSTEM_RANGE(3,4)",
+        4);
         testDataChangeDeltaTable();
     }
 
@@ -187,8 +187,8 @@ public class TestMergeUsing extends TestDb implements Trigger {
      *            the merge using
      */
     private void testMergeUsing(String setupSQL, String statementUnderTest,
-            String gatherResultsSQL, String expectedResultsSQL,
-            int expectedRowUpdateCount) throws Exception {
+    String gatherResultsSQL, String expectedResultsSQL,
+    int expectedRowUpdateCount) throws Exception {
         deleteDb("mergeUsingQueries");
 
         try (Connection conn = getConnection("mergeUsingQueries;MODE=Oracle")) {
@@ -201,7 +201,7 @@ public class TestMergeUsing extends TestDb implements Trigger {
             // compare actual results from SQL result set with expected results
             // - by diffing (aka set MINUS operation)
             ResultSet rs = stat.executeQuery("( " + gatherResultsSQL + " ) MINUS ( "
-                    + expectedResultsSQL + " )");
+            + expectedResultsSQL + " )");
 
             int rowCount = 0;
             StringBuilder diffBuffer = new StringBuilder("");
@@ -214,9 +214,9 @@ public class TestMergeUsing extends TestDb implements Trigger {
                 }
             }
             assertEquals("Differences between expected and actual output found:"
-                    + diffBuffer, 0, rowCount);
+            + diffBuffer, 0, rowCount);
             assertEquals("Expected update counts differ",
-                    expectedRowUpdateCount, rowCountUpdate);
+            expectedRowUpdateCount, rowCountUpdate);
         } finally {
             deleteDb("mergeUsingQueries");
         }
@@ -236,12 +236,12 @@ public class TestMergeUsing extends TestDb implements Trigger {
      * @param exceptionMessage - the exception message expected
      */
     private void testMergeUsingException(String setupSQL,
-            String statementUnderTest, String gatherResultsSQL,
-            String expectedResultsSQL, int expectedRowUpdateCount,
-            String exceptionMessage) throws Exception {
+    String statementUnderTest, String gatherResultsSQL,
+    String expectedResultsSQL, int expectedRowUpdateCount,
+    String exceptionMessage) throws Exception {
         try {
             testMergeUsing(setupSQL, statementUnderTest, gatherResultsSQL,
-                    expectedResultsSQL, expectedRowUpdateCount);
+            expectedResultsSQL, expectedRowUpdateCount);
         } catch (RuntimeException | SQLException e) {
             if (!e.getMessage().contains(exceptionMessage)) {
                 e.printStackTrace();
@@ -254,7 +254,7 @@ public class TestMergeUsing extends TestDb implements Trigger {
 
     @Override
     public void fire(Connection conn, Object[] oldRow, Object[] newRow)
-            throws SQLException {
+    throws SQLException {
 
         if (conn == null) {
             throw new AssertionError("connection is null");
@@ -270,32 +270,32 @@ public class TestMergeUsing extends TestDb implements Trigger {
 
     @Override
     public void init(Connection conn, String schemaName, String trigger,
-            String tableName, boolean before, int type) {
+    String tableName, boolean before, int type) {
         this.triggerName = trigger;
         if (!"PARENT".equals(tableName)) {
             throw new AssertionError("supposed to be PARENT");
         }
         if ((trigger.endsWith("AFTER") && before)
-                || (trigger.endsWith("BEFORE") && !before)) {
+        || (trigger.endsWith("BEFORE") && !before)) {
             throw new AssertionError(
-                    "triggerName: " + trigger + " before:" + before);
+            "triggerName: " + trigger + " before:" + before);
         }
         if ((trigger.startsWith("UPD") && type != UPDATE)
-                || (trigger.startsWith("INS") && type != INSERT)
-                || (trigger.startsWith("DEL") && type != DELETE)) {
+        || (trigger.startsWith("INS") && type != INSERT)
+        || (trigger.startsWith("DEL") && type != DELETE)) {
             throw new AssertionError(
-                    "triggerName: " + trigger + " type:" + type);
+            "triggerName: " + trigger + " type:" + type);
         }
     }
 
     private String getCreateTriggerSQL() {
         StringBuilder buf = new StringBuilder();
         buf.append("CREATE TRIGGER INS_BEFORE " + "BEFORE INSERT ON PARENT "
-                + "FOR EACH ROW NOWAIT CALL \"" + getClass().getName() + "\";");
+        + "FOR EACH ROW NOWAIT CALL \"" + getClass().getName() + "\";");
         buf.append("CREATE TRIGGER UPD_BEFORE " + "BEFORE UPDATE ON PARENT "
-                + "FOR EACH ROW NOWAIT CALL \"" + getClass().getName() + "\";");
+        + "FOR EACH ROW NOWAIT CALL \"" + getClass().getName() + "\";");
         buf.append("CREATE TRIGGER DEL_BEFORE " + "BEFORE DELETE ON PARENT "
-                + "FOR EACH ROW NOWAIT CALL \"" + getClass().getName() + "\";");
+        + "FOR EACH ROW NOWAIT CALL \"" + getClass().getName() + "\";");
         return buf.toString();
     }
 
@@ -305,13 +305,13 @@ public class TestMergeUsing extends TestDb implements Trigger {
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, C INTEGER) AS (VALUES (1, 2), (2, 3), (3, 4))");
             PreparedStatement prep = conn.prepareStatement("SELECT TEST.ID FROM FINAL TABLE ( "
-                    + "MERGE INTO TEST USING ( "
-                    + "SELECT T.ID, T.C FROM (SELECT 1, 3) T(ID, C) "
-                    + ") T ON TEST.ID = T.ID "
-                    + "WHEN MATCHED AND TEST.ID = 1 THEN "
-                    + "UPDATE SET C = T.C "
-                    + "WHEN NOT MATCHED THEN INSERT(ID, C) VALUES (T.ID, T.C) "
-                    + ") TEST");
+            + "MERGE INTO TEST USING ( "
+            + "SELECT T.ID, T.C FROM (SELECT 1, 3) T(ID, C) "
+            + ") T ON TEST.ID = T.ID "
+            + "WHEN MATCHED AND TEST.ID = 1 THEN "
+            + "UPDATE SET C = T.C "
+            + "WHEN NOT MATCHED THEN INSERT(ID, C) VALUES (T.ID, T.C) "
+            + ") TEST");
             ResultSet rs = prep.executeQuery();
             rs.next();
             assertEquals(1L, rs.getLong(1));

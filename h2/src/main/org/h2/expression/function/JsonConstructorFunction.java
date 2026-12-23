@@ -60,7 +60,7 @@ public final class JsonConstructorFunction extends OperationN implements Express
     private Value jsonObject(SessionLocal session, Expression[] args) {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         baos.write('{');
-        for (int i = 0, l = args.length; i < l;) {
+        for (int i = 0, l = args.length; i < l; ) {
             String name = args[i++].getValue(session).getString();
             if (name == null) {
                 throw DbException.getInvalidValueException("JSON_OBJECT key", "NULL");
@@ -103,7 +103,7 @@ public final class JsonConstructorFunction extends OperationN implements Express
                     }
                 }
             }
-            for (int i = 0; i < l;) {
+            for (int i = 0; i < l; ) {
                 JsonConstructorUtils.jsonArrayAppend(baos, args[i++].getValue(session), flags);
             }
         }
@@ -127,7 +127,7 @@ public final class JsonConstructorFunction extends OperationN implements Express
         if (array) {
             writeExpressions(builder, args, sqlFlags);
         } else {
-            for (int i = 0, l = args.length; i < l;) {
+            for (int i = 0, l = args.length; i < l; ) {
                 if (i > 0) {
                     builder.append(", ");
                 }
