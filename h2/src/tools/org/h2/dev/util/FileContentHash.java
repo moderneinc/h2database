@@ -83,8 +83,8 @@ public class FileContentHash {
                 }
                 long length = FileUtils.size(f);
                 String entry = "name_" + name +
-                        "-mod_" + FileUtils.lastModified(f) +
-                        "-size_" + length;
+                "-mod_" + FileUtils.lastModified(f) +
+                "-size_" + length;
                 String hash = propOld.getProperty(entry);
                 if (hash == null || FileUtils.isDirectory(f)) {
                     Info info = hash(f);
@@ -92,8 +92,8 @@ public class FileContentHash {
                     hash = StringUtils.convertBytesToHex(b);
                     totalSize += info.size;
                     entry = "name_" + name +
-                            "-mod_" + FileUtils.lastModified(f) +
-                            "-size_" + info.size;
+                    "-mod_" + FileUtils.lastModified(f) +
+                    "-size_" + info.size;
                 } else {
                     totalSize += length;
                     checkCollision(f, length, StringUtils.convertHexToBytes(hash));
@@ -148,7 +148,7 @@ public class FileContentHash {
         if (old != null) {
             System.out.println("Collision: " + old + "\n" + path + "\n");
         } else {
-            hashes.put(s,  path);
+            hashes.put(s, path);
         }
     }
 

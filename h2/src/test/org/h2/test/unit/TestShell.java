@@ -50,8 +50,8 @@ public class TestShell extends TestBase {
         ByteArrayOutputStream buff = new ByteArrayOutputStream();
         shell.setOut(new PrintStream(buff, false, "UTF-8"));
         shell.runTool("-url", "jdbc:h2:mem:", "-driver", "org.h2.Driver",
-                "-user", "sa", "-password", "sa", "-properties", "null",
-                "-sql", "select 'Hello ' || 'World' as hi");
+        "-user", "sa", "-password", "sa", "-properties", "null",
+        "-sql", "select 'Hello ' || 'World' as hi");
         String s = buff.toString(StandardCharsets.UTF_8);
         assertContains(s, "HI");
         assertContains(s, "Hello World");
@@ -63,7 +63,7 @@ public class TestShell extends TestBase {
         shell.runTool("-help");
         s = buff.toString(StandardCharsets.UTF_8);
         assertContains(s,
-                "Interactive command line tool to access a database using JDBC.");
+        "Interactive command line tool to access a database using JDBC.");
 
         test(true);
         test(false);
@@ -86,7 +86,7 @@ public class TestShell extends TestBase {
                     shell.setErr(toolOut);
                     if (commandLineArgs) {
                         shell.runTool("-url", "jdbc:h2:mem:",
-                                "-user", "sa", "-password", "sa");
+                        "-user", "sa", "-password", "sa");
                     } else {
                         shell.runTool();
                     }

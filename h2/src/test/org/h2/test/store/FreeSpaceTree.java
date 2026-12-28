@@ -45,7 +45,7 @@ public class FreeSpaceTree {
     public synchronized void clear() {
         freeSpace.clear();
         freeSpace.add(new BlockRange(firstFreeBlock,
-                Integer.MAX_VALUE - firstFreeBlock));
+        Integer.MAX_VALUE - firstFreeBlock));
     }
 
     /**
@@ -86,7 +86,7 @@ public class FreeSpaceTree {
         BlockRange prev = freeSpace.floor(x);
         if (prev == null) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_INTERNAL, "Free space already marked");
+            DataUtils.ERROR_INTERNAL, "Free space already marked");
         }
         if (prev.start == start) {
             if (prev.blocks == blocks) {
@@ -122,7 +122,7 @@ public class FreeSpaceTree {
         BlockRange next = freeSpace.ceiling(x);
         if (next == null) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_INTERNAL, "Free space sentinel is missing");
+            DataUtils.ERROR_INTERNAL, "Free space sentinel is missing");
         }
         BlockRange prev = freeSpace.lower(x);
         if (prev != null) {
@@ -157,7 +157,7 @@ public class FreeSpaceTree {
     private int getBlockCount(int length) {
         if (length <= 0) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_INTERNAL, "Free space invalid length");
+            DataUtils.ERROR_INTERNAL, "Free space invalid length");
         }
         return MathUtils.roundUpInt(length, blockSize) / blockSize;
     }
@@ -198,7 +198,7 @@ public class FreeSpaceTree {
                 return Integer.toHexString(start) + "-";
             }
             return Integer.toHexString(start) + "-" +
-                Integer.toHexString(start + blocks - 1);
+            Integer.toHexString(start + blocks - 1);
         }
 
     }

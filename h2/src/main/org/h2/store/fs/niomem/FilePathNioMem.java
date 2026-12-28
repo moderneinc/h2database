@@ -20,7 +20,7 @@ import org.h2.store.fs.FilePath;
 public class FilePathNioMem extends FilePath {
 
     private static final TreeMap<String, FileNioMemData> MEMORY_FILES =
-            new TreeMap<>();
+    new TreeMap<>();
 
     /**
      * The percentage of uncompressed (cached) entries.
@@ -43,7 +43,7 @@ public class FilePathNioMem extends FilePath {
     public void moveTo(FilePath newName, boolean atomicReplace) {
         synchronized (MEMORY_FILES) {
             if (!atomicReplace && !name.equals(newName.name) &&
-                    MEMORY_FILES.containsKey(newName.name)) {
+            MEMORY_FILES.containsKey(newName.name)) {
                 throw DbException.get(ErrorCode.FILE_RENAME_FAILED_2, name, newName + " (exists)");
             }
             FileNioMemData f = getMemoryFile();
@@ -159,7 +159,7 @@ public class FilePathNioMem extends FilePath {
     public void createDirectory() {
         if (exists() && isDirectory()) {
             throw DbException.get(ErrorCode.FILE_CREATION_FAILED_1,
-                    name + " (a file with this name already exists)");
+            name + " (a file with this name already exists)");
         }
         // TODO directories are not really supported
     }

@@ -114,7 +114,7 @@ public class TestConnection extends TestDb {
     private void testSetUnsupportedClientInfo() throws SQLException {
         Connection conn = getConnection("clientInfoDB2;MODE=DB2");
         assertThrows(SQLClientInfoException.class, conn).setClientInfo(
-                "UnsupportedName", "SomeValue");
+        "UnsupportedName", "SomeValue");
         conn.close();
     }
 
@@ -132,10 +132,10 @@ public class TestConnection extends TestDb {
             assertEquals(Connection.TRANSACTION_READ_UNCOMMITTED, conn.getTransactionIsolation());
             conn.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
             assertEquals(Connection.TRANSACTION_REPEATABLE_READ,
-                    conn.getTransactionIsolation());
+            conn.getTransactionIsolation());
             conn.setTransactionIsolation(Constants.TRANSACTION_SNAPSHOT);
             assertEquals(Constants.TRANSACTION_SNAPSHOT,
-                    conn.getTransactionIsolation());
+            conn.getTransactionIsolation());
             conn.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
             assertEquals(Connection.TRANSACTION_SERIALIZABLE, conn.getTransactionIsolation());
         } finally {
@@ -163,7 +163,7 @@ public class TestConnection extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         int index = 1;
         prep.setInt(index++, 1);
         prep.setString(index++, "test1");
@@ -221,7 +221,7 @@ public class TestConnection extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         int index = 1;
         prep.setInt(index++, 1);
         prep.setString(index++, "test1");
@@ -254,7 +254,7 @@ public class TestConnection extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         int index = 1;
         prep.setInt(index++, 1);
         prep.setString(index++, "test1");
@@ -279,7 +279,7 @@ public class TestConnection extends TestDb {
             ResultSet rs = conn.createStatement().executeQuery("SELECT COUNT(*) FROM TEST");
             rs.next();
             int count = rs.getInt(1);
-            assertTrue("Found " +count + " rows",  count == 1);
+            assertTrue("Found " + count + " rows", count == 1);
             rs.close();
         } else {
             prep.execute();
@@ -288,7 +288,7 @@ public class TestConnection extends TestDb {
             ResultSet rs = conn.createStatement().executeQuery("SELECT COUNT(*) FROM TEST");
             rs.next();
             int count = rs.getInt(1);
-            assertTrue("Found " + count + " rows",  count == 1);
+            assertTrue("Found " + count + " rows", count == 1);
             rs.close();
         }
 
@@ -335,7 +335,7 @@ public class TestConnection extends TestDb {
     private void testLockTimeout() throws SQLException {
         deleteDb("lockTimeout");
         try (Connection conn1 = getConnection("lockTimeout");
-                Connection conn2 = getConnection("lockTimeout;LOCK_TIMEOUT=6000")) {
+             Connection conn2 = getConnection("lockTimeout;LOCK_TIMEOUT=6000")) {
             conn1.setAutoCommit(false);
             conn2.setAutoCommit(false);
             Statement s1 = conn1.createStatement();
@@ -376,7 +376,7 @@ public class TestConnection extends TestDb {
                     TimeZone.setDefault(TimeZone.getTimeZone(tz2));
                     DateTimeUtils.resetCalendar();
                     try (Connection c2 = getConnection("timeZone");
-                            Connection c3 = getConnection("timeZone;TIME ZONE=" + tz3)) {
+                         Connection c3 = getConnection("timeZone;TIME ZONE=" + tz3)) {
                         checkTimeZone(tz1, c1);
                         checkTimeZone(tz2, c2);
                         checkTimeZone(tz3, c3);
@@ -394,7 +394,7 @@ public class TestConnection extends TestDb {
     private void checkTimeZone(String expected, Connection conn) throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'TIME ZONE'");
+        "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'TIME ZONE'");
         rs.next();
         assertEquals(expected, rs.getString(1));
     }

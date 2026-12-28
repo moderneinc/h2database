@@ -76,11 +76,11 @@ public final class BooleanTest extends SimplePredicate {
                 if (not) {
                     if (right == null && c.getColumn().isNullable()) {
                         filter.addIndexCondition(
-                                IndexCondition.getInList(c, List.of(ValueExpression.FALSE, ValueExpression.TRUE)));
+                        IndexCondition.getInList(c, List.of(ValueExpression.FALSE, ValueExpression.TRUE)));
                     }
                 } else {
                     filter.addIndexCondition(IndexCondition.get(Comparison.EQUAL_NULL_SAFE, c,
-                            right == null ? TypedValueExpression.UNKNOWN : ValueExpression.getBoolean(right)));
+                    right == null ? TypedValueExpression.UNKNOWN : ValueExpression.getBoolean(right)));
                 }
             }
         }

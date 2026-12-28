@@ -93,6 +93,6 @@ public abstract class BasicDataType<T> implements DataType<T> {
      */
     @SuppressWarnings("unchecked")
     protected final T[] cast(Object storage) {
-        return (T[])storage;
+        return (T[]) storage;
     }
 }

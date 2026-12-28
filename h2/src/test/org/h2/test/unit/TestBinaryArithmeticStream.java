@@ -48,7 +48,7 @@ public class TestBinaryArithmeticStream extends TestBase {
                 freq[i] = 0 + r.nextInt(1000);
             }
             BinaryArithmeticStream.Huffman ah = new BinaryArithmeticStream.Huffman(
-                    freq);
+            freq);
             BitStream.Huffman hh = new BitStream.Huffman(freq);
             ByteArrayOutputStream hbOut = new ByteArrayOutputStream();
             ByteArrayOutputStream abOut = new ByteArrayOutputStream();
@@ -106,7 +106,7 @@ public class TestBinaryArithmeticStream extends TestBase {
             out.flush();
             r.setSeed(seed);
             ByteArrayInputStream byteIn = new ByteArrayInputStream(
-                    byteOut.toByteArray());
+            byteOut.toByteArray());
             In in = new In(byteIn);
             for (int i = 0; i < len; i++) {
                 boolean expected = r.nextBoolean();
@@ -129,7 +129,7 @@ public class TestBinaryArithmeticStream extends TestBase {
         }
         out.flush();
         ByteArrayInputStream byteIn = new ByteArrayInputStream(
-                byteOut.toByteArray());
+        byteOut.toByteArray());
         In in = new In(byteIn);
         for (int i = 0; i < len; i++) {
             assertTrue(in.readBit(prob));
@@ -157,7 +157,7 @@ public class TestBinaryArithmeticStream extends TestBase {
         out.flush();
         byteOut.write(r.nextInt(255));
         ByteArrayInputStream byteIn = new ByteArrayInputStream(
-                byteOut.toByteArray());
+        byteOut.toByteArray());
         In in = new In(byteIn);
         r.setSeed(seed);
         for (int i = 0; i < len; i++) {

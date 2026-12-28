@@ -76,8 +76,8 @@ public abstract class MetaTable extends Table {
      */
     final Column column(String name) {
         return new Column(database.sysIdentifier(name),
-                database.getSettings().caseInsensitiveIdentifiers ? TypeInfo.TYPE_VARCHAR_IGNORECASE
-                        : TypeInfo.TYPE_VARCHAR);
+        database.getSettings().caseInsensitiveIdentifiers ? TypeInfo.TYPE_VARCHAR_IGNORECASE
+        : TypeInfo.TYPE_VARCHAR);
     }
 
     /**
@@ -100,7 +100,7 @@ public abstract class MetaTable extends Table {
 
     @Override
     public final Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-            int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
+    int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
         throw DbException.getUnsupportedException("META");
     }
 
@@ -164,16 +164,16 @@ public abstract class MetaTable extends Table {
                 return Stream.empty();
             }
             return Stream
-                    .concat(database.getAllSchemas().stream()
-                            .map(schema -> schema.getTableOrViewByName(session, tableName)),
-                            Stream.ofNullable(session.findLocalTempTable(tableName)))
-                    .filter(Objects::nonNull);
+            .concat(database.getAllSchemas().stream()
+            .map(schema -> schema.getTableOrViewByName(session, tableName)),
+            Stream.ofNullable(session.findLocalTempTable(tableName)))
+            .filter(Objects::nonNull);
         } else {
             return Stream
-                    .concat(database.getAllSchemas().stream()
-                            .flatMap(schema -> schema.getAllTablesAndViews(session).stream()),
-                            session.getLocalTempTables().stream())
-                    .filter(table -> checkIndex(session, table.getName(), indexFrom, indexTo));
+            .concat(database.getAllSchemas().stream()
+            .flatMap(schema -> schema.getAllTablesAndViews(session).stream()),
+            session.getLocalTempTables().stream())
+            .filter(table -> checkIndex(session, table.getName(), indexFrom, indexTo));
         }
     }
 
@@ -187,7 +187,7 @@ public abstract class MetaTable extends Table {
      */
     protected final Stream<Constraint> getAllConstraints(SessionLocal session) {
         return Stream.concat(database.getAllSchemas().stream().flatMap(schema -> schema.getAllConstraints().stream()),
-                session.getLocalTempTableConstraints().values().stream());
+        session.getLocalTempTableConstraints().values().stream());
     }
 
     /**

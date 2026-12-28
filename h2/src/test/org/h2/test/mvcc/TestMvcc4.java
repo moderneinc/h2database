@@ -53,11 +53,11 @@ public class TestMvcc4 extends TestDb {
         {
             Statement s = setup.createStatement();
             s.executeUpdate("CREATE TABLE test ("
-                    + "entity_id VARCHAR(100) NOT NULL PRIMARY KEY, "
-                    + "lastUpdated TIMESTAMP NOT NULL)");
+            + "entity_id VARCHAR(100) NOT NULL PRIMARY KEY, "
+            + "lastUpdated TIMESTAMP NOT NULL)");
 
             PreparedStatement ps = setup.prepareStatement(
-                    "INSERT INTO test (entity_id, lastUpdated) VALUES (?, ?)");
+            "INSERT INTO test (entity_id, lastUpdated) VALUES (?, ?)");
             for (int i = 0; i < 2; i++) {
                 String id = "" + i;
                 ps.setString(1, id);
@@ -81,7 +81,7 @@ public class TestMvcc4 extends TestDb {
                     c2.setAutoCommit(false);
 
                     PreparedStatement ps = c2.prepareStatement(
-                            "SELECT * FROM test WHERE entity_id = ? FOR UPDATE");
+                    "SELECT * FROM test WHERE entity_id = ? FOR UPDATE");
                     ps.setString(1, "1");
                     ps.executeQuery().next();
 
@@ -89,7 +89,7 @@ public class TestMvcc4 extends TestDb {
                     // interrogate new "blocker_id" metatable field instead of
                     // relying on stacktraces!? to determine when session is blocking
                     PreparedStatement stmt = c2.prepareStatement(
-                            "SELECT * FROM INFORMATION_SCHEMA.SESSIONS WHERE BLOCKER_ID = SESSION_ID()");
+                    "SELECT * FROM INFORMATION_SCHEMA.SESSIONS WHERE BLOCKER_ID = SESSION_ID()");
                     ResultSet resultSet;
                     do {
                         resultSet = stmt.executeQuery();
@@ -125,7 +125,7 @@ public class TestMvcc4 extends TestDb {
         ps = verify.prepareStatement("SELECT COUNT(*) FROM test");
         ResultSet rs = ps.executeQuery();
         assertTrue(rs.next());
-        assertEquals(2,rs.getInt(1));
+        assertEquals(2, rs.getInt(1));
         verify.commit();
         verify.close();
 

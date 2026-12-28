@@ -43,9 +43,9 @@ public class TestRecover {
     private static final String TEST_DIRECTORY = DIR + "/data" + NODE;
     private static final String BACKUP_DIRECTORY = DIR + "/last";
     private static final String URL = System.getProperty(
-            "test.url", "jdbc:h2:" + TEST_DIRECTORY + "/test");
+    "test.url", "jdbc:h2:" + TEST_DIRECTORY + "/test");
     private static final String DRIVER = System.getProperty(
-            "test.driver", "org.h2.Driver");
+    "test.driver", "org.h2.Driver");
 
     // private static final String DIR =
     //     System.getProperty("test.dir", "/temp/derby");
@@ -67,12 +67,12 @@ public class TestRecover {
         System.out.println("backup...");
         new File(TEST_DIRECTORY).mkdirs();
         File backup = backup(TEST_DIRECTORY,
-                BACKUP_DIRECTORY, "data", 10, NODE);
+        BACKUP_DIRECTORY, "data", 10, NODE);
         System.out.println("check consistency...");
         if (!testConsistency()) {
             System.out.println("error! renaming file");
             backup.renameTo(new File(backup.getParentFile(),
-                    "error-" + backup.getName()));
+            "error-" + backup.getName()));
         }
         System.out.println("deleting old run...");
         deleteRecursive(new File(TEST_DIRECTORY));
@@ -81,7 +81,7 @@ public class TestRecover {
     }
 
     private static File backup(String sourcePath, String targetPath,
-            String basePath, int max, String node) throws IOException {
+    String basePath, int max, String node) throws IOException {
         File root = new File(targetPath);
         if (!root.exists()) {
             root.mkdirs();
@@ -147,7 +147,7 @@ public class TestRecover {
     }
 
     private static void listRecursive(List<File> list, File file)
-            throws IOException {
+    throws IOException {
         File[] l = file.listFiles();
         for (int i = 0; l != null && i < l.length; i++) {
             File f = l[i];
@@ -183,7 +183,7 @@ public class TestRecover {
         Statement stat = conn.createStatement();
         try {
             stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, " +
-                    "D INT, NAME VARCHAR("+MAX_STRING_LENGTH+"))");
+            "D INT, NAME VARCHAR(" + MAX_STRING_LENGTH + "))");
             stat.execute("CREATE INDEX IDX_TEST_D ON TEST(D)");
         } catch (SQLException e) {
             // ignore
@@ -218,7 +218,7 @@ public class TestRecover {
         PreparedStatement prepInsert = null;
         PreparedStatement prepDelete = null;
         conn.setAutoCommit(false);
-        for (int id = 0;; id++) {
+        for (int id = 0; ; id++) {
             boolean rollback = random.nextInt(10) == 1;
             int len;
             if (random.nextInt(10) == 1) {
@@ -260,23 +260,23 @@ public class TestRecover {
             if (random.nextBoolean()) {
                 if (prepInsert == null) {
                     prepInsert = conn.prepareStatement(
-                            "INSERT INTO TEST(ID, D, NAME) VALUES(?, ?, ?)");
+                    "INSERT INTO TEST(ID, D, NAME) VALUES(?, ?, ?)");
                 }
                 prepInsert.setInt(1, id);
                 prepInsert.setInt(2, random.nextInt(10000));
                 StringBuilder buff = new StringBuilder();
                 buff.append(len);
                 switch (random.nextInt(10)) {
-                case 0:
-                    len = random.nextInt(MAX_STRING_LENGTH);
-                    break;
-                case 1:
-                case 2:
-                case 3:
-                    len = random.nextInt(MAX_STRING_LENGTH / 20);
-                    break;
-                default:
-                    len = 0;
+                    case 0:
+                        len = random.nextInt(MAX_STRING_LENGTH);
+                        break;
+                    case 1:
+                    case 2:
+                    case 3:
+                        len = random.nextInt(MAX_STRING_LENGTH / 20);
+                        break;
+                    default:
+                        len = 0;
                 }
                 len -= 10;
                 while (len > 0) {

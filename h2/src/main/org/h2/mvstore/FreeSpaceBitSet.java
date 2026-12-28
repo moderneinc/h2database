@@ -117,7 +117,7 @@ public class FreeSpaceBitSet {
      * @return the start position in bytes
      */
     long allocate(int length, long reservedLow, long reservedHigh) {
-        return getPos(allocate(getBlockCount(length), (int)reservedLow, (int)reservedHigh, true));
+        return getPos(allocate(getBlockCount(length), (int) reservedLow, (int) reservedHigh, true));
     }
 
     /**
@@ -130,7 +130,7 @@ public class FreeSpaceBitSet {
      * @return the starting block index
      */
     long predictAllocation(int blocks, long reservedLow, long reservedHigh) {
-        return allocate(blocks, (int)reservedLow, (int)reservedHigh, false);
+        return allocate(blocks, (int) reservedLow, (int) reservedHigh, false);
     }
 
     boolean isFragmented() {
@@ -139,7 +139,7 @@ public class FreeSpaceBitSet {
 
     private int allocate(int blocks, int reservedLow, int reservedHigh, boolean allocate) {
         int freeBlocksTotal = 0;
-        for (int i = 0;;) {
+        for (int i = 0; ; ) {
             int start = set.nextClearBit(i);
             int end = set.nextSetBit(start + 1);
             int freeBlocks = end - start;
@@ -152,7 +152,7 @@ public class FreeSpaceBitSet {
                     }
                 }
                 assert set.nextSetBit(start) == -1 || set.nextSetBit(start) >= start + blocks :
-                        "Double alloc: " + Integer.toHexString(start) + "/" + Integer.toHexString(blocks) + " " + this;
+                "Double alloc: " + Integer.toHexString(start) + "/" + Integer.toHexString(blocks) + " " + this;
                 if (allocate) {
                     set.set(start, start + blocks);
                 } else {
@@ -178,11 +178,11 @@ public class FreeSpaceBitSet {
         int start = getBlock(pos);
         int blocks = getBlockCount(length);
         // this is not an assert because we get called during file opening
-        if (set.nextSetBit(start) != -1 && set.nextSetBit(start) < start + blocks ) {
+        if (set.nextSetBit(start) != -1 && set.nextSetBit(start) < start + blocks) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_FILE_CORRUPT,
-                    "Double mark: " + Integer.toHexString(start) +
-                    "/" + Integer.toHexString(blocks) + " " + this);
+            DataUtils.ERROR_FILE_CORRUPT,
+            "Double mark: " + Integer.toHexString(start) +
+            "/" + Integer.toHexString(blocks) + " " + this);
         }
         set.set(start, start + blocks);
     }
@@ -197,7 +197,7 @@ public class FreeSpaceBitSet {
         int start = getBlock(pos);
         int blocks = getBlockCount(length);
         assert set.nextClearBit(start) >= start + blocks :
-                "Double free: " + Integer.toHexString(start) + "/" + Integer.toHexString(blocks) + " " + this;
+        "Double free: " + Integer.toHexString(start) + "/" + Integer.toHexString(blocks) + " " + this;
         set.clear(start, start + blocks);
     }
 
@@ -222,7 +222,7 @@ public class FreeSpaceBitSet {
     int getFillRate() {
         int usedBlocks = set.cardinality() - firstFreeBlock;
         int totalBlocks = set.length() - firstFreeBlock;
-        return totalBlocks == 0 ? 0 : (int)((100L * usedBlocks + totalBlocks - 1) / totalBlocks);
+        return totalBlocks == 0 ? 0 : (int) ((100L * usedBlocks + totalBlocks - 1) / totalBlocks);
     }
 
     /**
@@ -299,11 +299,11 @@ public class FreeSpaceBitSet {
                 }
             }
             buff.append('\n')
-                    .append(" on ").append(onCount).append(" off ").append(offCount)
-                    .append(' ').append(100 * onCount / (onCount+offCount)).append("% used ");
+            .append(" on ").append(onCount).append(" off ").append(offCount)
+            .append(' ').append(100 * onCount / (onCount + offCount)).append("% used ");
         }
         buff.append('[');
-        for (int i = 0;;) {
+        for (int i = 0; ; ) {
             if (i > 0) {
                 buff.append(", ");
             }

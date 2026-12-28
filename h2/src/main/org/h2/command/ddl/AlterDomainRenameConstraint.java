@@ -40,11 +40,11 @@ public class AlterDomainRenameConstraint extends AlterDomain {
     long update(Schema schema, Domain domain) {
         Constraint constraint = getSchema().findConstraint(session, constraintName);
         if (constraint == null || constraint.getConstraintType() != Type.DOMAIN
-                || ((ConstraintDomain) constraint).getDomain() != domain) {
+        || ((ConstraintDomain) constraint).getDomain() != domain) {
             throw DbException.get(ErrorCode.CONSTRAINT_NOT_FOUND_1, constraintName);
         }
         if (getSchema().findConstraint(session, newConstraintName) != null
-                || newConstraintName.equals(constraintName)) {
+        || newConstraintName.equals(constraintName)) {
             throw DbException.get(ErrorCode.CONSTRAINT_ALREADY_EXISTS_1, newConstraintName);
         }
         getDatabase().renameSchemaObject(session, constraint, newConstraintName);

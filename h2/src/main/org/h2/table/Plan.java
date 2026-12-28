@@ -116,7 +116,7 @@ public class Plan {
             planItems.put(tableFilter, item);
             if (t.isDebugEnabled()) {
                 t.debug("Plan       :   best plan item cost {0} index {1}",
-                        item.cost, item.getIndex().getPlanSQL());
+                item.cost, item.getIndex().getPlanSQL());
             }
             cost += cost * item.cost;
             setEvaluatable(tableFilter, true);

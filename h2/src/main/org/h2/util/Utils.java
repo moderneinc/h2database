@@ -262,7 +262,7 @@ public class Utils {
         long totalGCTime = 0;
         for (GarbageCollectorMXBean gcMXBean : ManagementFactory.getGarbageCollectorMXBeans()) {
             long collectionTime = gcMXBean.getCollectionTime();
-            if(collectionTime > 0) {
+            if (collectionTime > 0) {
                 totalGCTime += collectionTime;
             }
         }
@@ -274,7 +274,7 @@ public class Utils {
         int poolCount = 0;
         for (GarbageCollectorMXBean gcMXBean : ManagementFactory.getGarbageCollectorMXBeans()) {
             long collectionCount = gcMXBean.getCollectionTime();
-            if(collectionCount > 0) {
+            if (collectionCount > 0) {
                 totalGCCount += collectionCount;
                 poolCount += gcMXBean.getMemoryPoolNames().length;
             }
@@ -344,7 +344,7 @@ public class Utils {
      * @param end the end index of requested region, inclusive, {@code end >= start}
      */
     private static <X> void partialQuickSort(X[] array, int low, int high,
-            Comparator<? super X> comp, int start, int end) {
+    Comparator<? super X> comp, int start, int end) {
         if (low >= start && high <= end) {
             // Don't sort blocks entirely contained in the middle region
             return;
@@ -444,7 +444,7 @@ public class Utils {
      * @throws Exception on failure
      */
     public static Object callStaticMethod(String classAndMethod,
-            Object... params) throws Exception {
+    Object... params) throws Exception {
         int lastDot = classAndMethod.lastIndexOf('.');
         String className = classAndMethod.substring(0, lastDot);
         String methodName = classAndMethod.substring(lastDot + 1);
@@ -463,22 +463,22 @@ public class Utils {
      * @throws Exception on failure
      */
     public static Object callMethod(
-            Object instance,
-            String methodName,
-            Object... params) throws Exception {
+    Object instance,
+    String methodName,
+    Object... params) throws Exception {
         return callMethod(instance, instance.getClass(), methodName, params);
     }
 
     private static Object callMethod(
-            Object instance, Class<?> clazz,
-            String methodName,
-            Object... params) throws Exception {
+    Object instance, Class<?> clazz,
+    String methodName,
+    Object... params) throws Exception {
         Method best = null;
         int bestMatch = 0;
         boolean isStatic = instance == null;
         for (Method m : clazz.getMethods()) {
             if (Modifier.isStatic(m.getModifiers()) == isStatic &&
-                    m.getName().equals(methodName)) {
+            m.getName().equals(methodName)) {
                 int p = match(m.getParameterTypes(), params);
                 if (p > bestMatch) {
                     bestMatch = p;
@@ -503,7 +503,7 @@ public class Utils {
      * @throws Exception on failure
      */
     public static Object newInstance(String className, Object... params)
-            throws Exception {
+    throws Exception {
         Constructor<?> best = null;
         int bestMatch = 0;
         for (Constructor<?> c : Class.forName(className).getConstructors()) {
@@ -589,33 +589,33 @@ public class Utils {
             return defaultValue;
         }
         switch (value.length()) {
-        case 1:
-            if (value.equals("1") || value.equalsIgnoreCase("t") || value.equalsIgnoreCase("y")) {
-                return true;
-            }
-            if (value.equals("0") || value.equalsIgnoreCase("f") || value.equalsIgnoreCase("n")) {
-                return false;
-            }
-            break;
-        case 2:
-            if (value.equalsIgnoreCase("no")) {
-                return false;
-            }
-            break;
-        case 3:
-            if (value.equalsIgnoreCase("yes")) {
-                return true;
-            }
-            break;
-        case 4:
-            if (value.equalsIgnoreCase("true")) {
-                return true;
-            }
-            break;
-        case 5:
-            if (value.equalsIgnoreCase("false")) {
-                return false;
-            }
+            case 1:
+                if (value.equals("1") || value.equalsIgnoreCase("t") || value.equalsIgnoreCase("y")) {
+                    return true;
+                }
+                if (value.equals("0") || value.equalsIgnoreCase("f") || value.equalsIgnoreCase("n")) {
+                    return false;
+                }
+                break;
+            case 2:
+                if (value.equalsIgnoreCase("no")) {
+                    return false;
+                }
+                break;
+            case 3:
+                if (value.equalsIgnoreCase("yes")) {
+                    return true;
+                }
+                break;
+            case 4:
+                if (value.equalsIgnoreCase("true")) {
+                    return true;
+                }
+                break;
+            case 5:
+                if (value.equalsIgnoreCase("false")) {
+                    return false;
+                }
         }
         if (throwException) {
             throw new IllegalArgumentException(value);
@@ -687,14 +687,14 @@ public class Utils {
         }
         try {
             OperatingSystemMXBean mxBean = ManagementFactory
-                    .getOperatingSystemMXBean();
+            .getOperatingSystemMXBean();
             // this method is only available on the class
             // com.sun.management.OperatingSystemMXBean, which mxBean
             // is an instance of under the Oracle JDK, but it is not present on
             // Android and other JDK's
             Method method = Class.forName(
-                    "com.sun.management.OperatingSystemMXBean").
-                    getMethod("getTotalPhysicalMemorySize");
+            "com.sun.management.OperatingSystemMXBean").
+            getMethod("getTotalPhysicalMemorySize");
             long physicalMemorySize = ((Number) method.invoke(mxBean)).longValue();
             return (int) (value * physicalMemorySize / (1024 * 1024 * 1024));
         } catch (Exception e) {
@@ -757,11 +757,11 @@ public class Utils {
 
     public static ThreadPoolExecutor createSingleThreadExecutor(String threadName, BlockingQueue<Runnable> workQueue) {
         return new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, workQueue,
-                                        r -> {
-                                            Thread thread = new Thread(r, threadName);
-                                            thread.setDaemon(true);
-                                            return thread;
-                                        });
+        r -> {
+            Thread thread = new Thread(r, threadName);
+            thread.setDaemon(true);
+            return thread;
+        });
     }
 
     /**
@@ -789,7 +789,8 @@ public class Utils {
             executor.shutdown();
             try {
                 executor.awaitTermination(1, TimeUnit.DAYS);
-            } catch (InterruptedException ignore) {/**/}
+            } catch (InterruptedException ignore) {/**/
+            }
         }
     }
 
@@ -818,6 +819,6 @@ public class Utils {
          *             factory
          */
         Class<?> loadClass(String name)
-                throws ClassNotFoundException;
+        throws ClassNotFoundException;
     }
 }

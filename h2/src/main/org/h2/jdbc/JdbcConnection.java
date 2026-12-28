@@ -110,7 +110,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @SuppressWarnings("resource")
     public JdbcConnection(String url, Properties info, String user, Object password, boolean forbidCreation)
-            throws SQLException {
+    throws SQLException {
         try {
             ConnectionInfo ci = new ConnectionInfo(url, info, user, password);
             if (forbidCreation) {
@@ -126,9 +126,9 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             this.user = ci.getUserName();
             if (isInfoEnabled()) {
                 trace.infoCode("Connection " + getTraceObjectName()
-                        + " = DriverManager.getConnection("
-                        + quote(ci.getOriginalURL()) + ", " + quote(this.user)
-                        + ", \"\");");
+                + " = DriverManager.getConnection("
+                + quote(ci.getOriginalURL()) + ", " + quote(this.user)
+                + ", \"\");");
             }
             this.url = ci.getURL();
             closeOld();
@@ -214,7 +214,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             keepOpenStackTrace = true;
             String s = w.getOpenStackTrace();
             Exception ex = DbException
-                    .get(ErrorCode.TRACE_CONNECTION_NOT_CLOSED);
+            .get(ErrorCode.TRACE_CONNECTION_NOT_CLOSED);
             trace.error(ex, s);
         }
     }
@@ -248,12 +248,12 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public Statement createStatement(int resultSetType,
-            int resultSetConcurrency) throws SQLException {
+    int resultSetConcurrency) throws SQLException {
         try {
             int id = getNextId(TraceObject.STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("Statement", TraceObject.STATEMENT, id,
-                        "createStatement(" + resultSetType + ", " + resultSetConcurrency + ')');
+                "createStatement(" + resultSetType + ", " + resultSetConcurrency + ')');
             }
             checkTypeConcurrency(resultSetType, resultSetConcurrency);
             checkClosed();
@@ -276,15 +276,15 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public Statement createStatement(int resultSetType,
-            int resultSetConcurrency, int resultSetHoldability)
-            throws SQLException {
+    int resultSetConcurrency, int resultSetHoldability)
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("Statement", TraceObject.STATEMENT, id,
-                        "createStatement(" + resultSetType + ", "
-                                + resultSetConcurrency + ", "
-                                + resultSetHoldability + ')');
+                "createStatement(" + resultSetType + ", "
+                + resultSetConcurrency + ", "
+                + resultSetHoldability + ')');
             }
             checkTypeConcurrency(resultSetType, resultSetConcurrency);
             checkHoldability(resultSetHoldability);
@@ -308,12 +308,12 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             int id = getNextId(TraceObject.PREPARED_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("PreparedStatement", TraceObject.PREPARED_STATEMENT, id,
-                        "prepareStatement(" + quote(sql) + ')');
+                "prepareStatement(" + quote(sql) + ')');
             }
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcPreparedStatement(this, sql, id, ResultSet.TYPE_FORWARD_ONLY,
-                    Constants.DEFAULT_RESULT_SET_CONCURRENCY, null);
+            Constants.DEFAULT_RESULT_SET_CONCURRENCY, null);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -380,7 +380,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
                                 } catch (DbException e) {
                                     // ignore if the connection is broken or database shut down
                                     if (e.getErrorCode() != ErrorCode.CONNECTION_BROKEN_1 &&
-                                            e.getErrorCode() != ErrorCode.DATABASE_IS_CLOSED) {
+                                    e.getErrorCode() != ErrorCode.DATABASE_IS_CLOSED) {
                                         throw e;
                                     }
                                 }
@@ -483,7 +483,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             debugCodeCall("commit");
             checkClosed();
             if (SysProperties.FORCE_AUTOCOMMIT_OFF_ON_COMMIT
-                    && getAutoCommit()) {
+            && getAutoCommit()) {
                 throw DbException.get(ErrorCode.METHOD_DISABLED_ON_AUTOCOMMIT_TRUE, "commit()");
             }
             commit = prepareCommand("COMMIT", commit);
@@ -508,7 +508,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             debugCodeCall("rollback");
             checkClosed();
             if (SysProperties.FORCE_AUTOCOMMIT_OFF_ON_COMMIT
-                    && getAutoCommit()) {
+            && getAutoCommit()) {
                 throw DbException.get(ErrorCode.METHOD_DISABLED_ON_AUTOCOMMIT_TRUE, "rollback()");
             }
             rollbackInternal();
@@ -620,7 +620,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             checkClosed();
             if (catalog == null) {
                 CommandInterface cat = prepareCommand("CALL DATABASE()",
-                        Integer.MAX_VALUE);
+                Integer.MAX_VALUE);
                 ResultInterface result = cat.executeQuery(0, false);
                 result.next();
                 catalog = result.currentRow()[0].getString();
@@ -674,12 +674,12 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public PreparedStatement prepareStatement(String sql, int resultSetType,
-            int resultSetConcurrency) throws SQLException {
+    int resultSetConcurrency) throws SQLException {
         try {
             int id = getNextId(TraceObject.PREPARED_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("PreparedStatement", TraceObject.PREPARED_STATEMENT, id,
-                        "prepareStatement(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ')');
+                "prepareStatement(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ')');
             }
             checkTypeConcurrency(resultSetType, resultSetConcurrency);
             checkClosed();
@@ -726,9 +726,9 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             debugCodeCall("setQueryTimeout", seconds);
             checkClosed();
             setQueryTimeout = prepareCommand("SET QUERY_TIMEOUT ?",
-                    setQueryTimeout);
+            setQueryTimeout);
             setQueryTimeout.getParameters().get(0)
-                    .setValue(ValueInteger.get(seconds * 1000), false);
+            .setValue(ValueInteger.get(seconds * 1000), false);
             setQueryTimeout.executeUpdate(null);
             queryTimeoutCache = seconds;
         } catch (Exception e) {
@@ -744,10 +744,10 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             if (queryTimeoutCache == -1) {
                 checkClosed();
                 getQueryTimeout = prepareCommand(!session.isOldInformationSchema()
-                        ? "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME=?"
-                        : "SELECT `VALUE` FROM INFORMATION_SCHEMA.SETTINGS WHERE NAME=?", getQueryTimeout);
+                ? "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME=?"
+                : "SELECT `VALUE` FROM INFORMATION_SCHEMA.SETTINGS WHERE NAME=?", getQueryTimeout);
                 getQueryTimeout.getParameters().get(0)
-                        .setValue(ValueVarchar.get("QUERY_TIMEOUT"), false);
+                .setValue(ValueVarchar.get("QUERY_TIMEOUT"), false);
                 ResultInterface result = getQueryTimeout.executeQuery(0, false);
                 result.next();
                 int queryTimeout = result.currentRow()[0].getInt();
@@ -866,13 +866,13 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             int id = getNextId(TraceObject.CALLABLE_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("CallableStatement", TraceObject.CALLABLE_STATEMENT, id,
-                        "prepareCall(" + quote(sql) + ')');
+                "prepareCall(" + quote(sql) + ')');
             }
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcCallableStatement(this, sql, id,
-                    ResultSet.TYPE_FORWARD_ONLY,
-                    Constants.DEFAULT_RESULT_SET_CONCURRENCY);
+            ResultSet.TYPE_FORWARD_ONLY,
+            Constants.DEFAULT_RESULT_SET_CONCURRENCY);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -891,18 +891,18 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public CallableStatement prepareCall(String sql, int resultSetType,
-            int resultSetConcurrency) throws SQLException {
+    int resultSetConcurrency) throws SQLException {
         try {
             int id = getNextId(TraceObject.CALLABLE_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("CallableStatement", TraceObject.CALLABLE_STATEMENT, id,
-                        "prepareCall(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ')');
+                "prepareCall(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ')');
             }
             checkTypeConcurrency(resultSetType, resultSetConcurrency);
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcCallableStatement(this, sql, id, resultSetType,
-                    resultSetConcurrency);
+            resultSetConcurrency);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -922,21 +922,21 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public CallableStatement prepareCall(String sql, int resultSetType,
-            int resultSetConcurrency, int resultSetHoldability)
-            throws SQLException {
+    int resultSetConcurrency, int resultSetHoldability)
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.CALLABLE_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("CallableStatement", TraceObject.CALLABLE_STATEMENT, id,
-                        "prepareCall(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ", "
-                                + resultSetHoldability + ')');
+                "prepareCall(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ", "
+                + resultSetHoldability + ')');
             }
             checkTypeConcurrency(resultSetType, resultSetConcurrency);
             checkHoldability(resultSetHoldability);
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcCallableStatement(this, sql, id, resultSetType,
-                    resultSetConcurrency);
+            resultSetConcurrency);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -954,11 +954,11 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             debugCodeAssign("Savepoint", TraceObject.SAVEPOINT, id, "setSavepoint()");
             checkClosed();
             CommandInterface set = prepareCommand(
-                    "SAVEPOINT " + JdbcSavepoint.getName(null, savepointId),
-                    Integer.MAX_VALUE);
+            "SAVEPOINT " + JdbcSavepoint.getName(null, savepointId),
+            Integer.MAX_VALUE);
             set.executeUpdate(null);
             JdbcSavepoint savepoint = new JdbcSavepoint(this, savepointId, null,
-                    trace, id);
+            trace, id);
             savepointId++;
             return savepoint;
         } catch (Exception e) {
@@ -981,8 +981,8 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             }
             checkClosed();
             CommandInterface set = prepareCommand(
-                    "SAVEPOINT " + JdbcSavepoint.getName(name, 0),
-                    Integer.MAX_VALUE);
+            "SAVEPOINT " + JdbcSavepoint.getName(name, 0),
+            Integer.MAX_VALUE);
             set.executeUpdate(null);
             return new JdbcSavepoint(this, 0, name, trace, id);
         } catch (Exception e) {
@@ -1028,7 +1028,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
     private static JdbcSavepoint convertSavepoint(Savepoint savepoint) {
         if (!(savepoint instanceof JdbcSavepoint)) {
             throw DbException.get(ErrorCode.SAVEPOINT_IS_INVALID_1,
-                    String.valueOf(savepoint));
+            String.valueOf(savepoint));
         }
         return (JdbcSavepoint) savepoint;
     }
@@ -1047,14 +1047,14 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public PreparedStatement prepareStatement(String sql, int resultSetType,
-            int resultSetConcurrency, int resultSetHoldability)
-            throws SQLException {
+    int resultSetConcurrency, int resultSetHoldability)
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.PREPARED_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("PreparedStatement", TraceObject.PREPARED_STATEMENT, id,
-                        "prepareStatement(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ", "
-                                + resultSetHoldability + ')');
+                "prepareStatement(" + quote(sql) + ", " + resultSetType + ", " + resultSetConcurrency + ", "
+                + resultSetHoldability + ')');
             }
             checkTypeConcurrency(resultSetType, resultSetConcurrency);
             checkHoldability(resultSetHoldability);
@@ -1079,17 +1079,17 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public PreparedStatement prepareStatement(String sql, int autoGeneratedKeys)
-            throws SQLException {
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.PREPARED_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("PreparedStatement", TraceObject.PREPARED_STATEMENT, id,
-                        "prepareStatement(" + quote(sql) + ", " + autoGeneratedKeys + ')');
+                "prepareStatement(" + quote(sql) + ", " + autoGeneratedKeys + ')');
             }
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcPreparedStatement(this, sql, id, ResultSet.TYPE_FORWARD_ONLY,
-                    Constants.DEFAULT_RESULT_SET_CONCURRENCY, autoGeneratedKeys == Statement.RETURN_GENERATED_KEYS);
+            Constants.DEFAULT_RESULT_SET_CONCURRENCY, autoGeneratedKeys == Statement.RETURN_GENERATED_KEYS);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1107,17 +1107,17 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public PreparedStatement prepareStatement(String sql, int[] columnIndexes)
-            throws SQLException {
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.PREPARED_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("PreparedStatement", TraceObject.PREPARED_STATEMENT, id,
-                        "prepareStatement(" + quote(sql) + ", " + quoteIntArray(columnIndexes) + ')');
+                "prepareStatement(" + quote(sql) + ", " + quoteIntArray(columnIndexes) + ')');
             }
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcPreparedStatement(this, sql, id, ResultSet.TYPE_FORWARD_ONLY,
-                    Constants.DEFAULT_RESULT_SET_CONCURRENCY, columnIndexes);
+            Constants.DEFAULT_RESULT_SET_CONCURRENCY, columnIndexes);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1135,17 +1135,17 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public PreparedStatement prepareStatement(String sql, String[] columnNames)
-            throws SQLException {
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.PREPARED_STATEMENT);
             if (isDebugEnabled()) {
                 debugCodeAssign("PreparedStatement", TraceObject.PREPARED_STATEMENT, id,
-                        "prepareStatement(" + quote(sql) + ", " + quoteArray(columnNames) + ')');
+                "prepareStatement(" + quote(sql) + ", " + quoteArray(columnNames) + ')');
             }
             checkClosed();
             sql = translateSQL(sql);
             return new JdbcPreparedStatement(this, sql, id, ResultSet.TYPE_FORWARD_ONLY,
-                    Constants.DEFAULT_RESULT_SET_CONCURRENCY, columnNames);
+            Constants.DEFAULT_RESULT_SET_CONCURRENCY, columnNames);
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -1166,68 +1166,68 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
 
     private CommandInterface prepareCommand(String sql, CommandInterface old) {
         return old == null ? session.prepareCommand(sql, Integer.MAX_VALUE)
-                : old;
+        : old;
     }
 
     private static int translateGetEnd(String sql, int i, char c) {
         int len = sql.length();
         switch (c) {
-        case '$': {
-            if (i < len - 1 && sql.charAt(i + 1) == '$'
-                    && (i == 0 || sql.charAt(i - 1) <= ' ')) {
-                int j = sql.indexOf("$$", i + 2);
+            case '$': {
+                if (i < len - 1 && sql.charAt(i + 1) == '$'
+                && (i == 0 || sql.charAt(i - 1) <= ' ')) {
+                    int j = sql.indexOf("$$", i + 2);
+                    if (j < 0) {
+                        throw DbException.getSyntaxError(sql, i);
+                    }
+                    return j + 1;
+                }
+                return i;
+            }
+            case '\'': {
+                int j = sql.indexOf('\'', i + 1);
                 if (j < 0) {
                     throw DbException.getSyntaxError(sql, i);
                 }
-                return j + 1;
+                return j;
             }
-            return i;
-        }
-        case '\'': {
-            int j = sql.indexOf('\'', i + 1);
-            if (j < 0) {
-                throw DbException.getSyntaxError(sql, i);
-            }
-            return j;
-        }
-        case '"': {
-            int j = sql.indexOf('"', i + 1);
-            if (j < 0) {
-                throw DbException.getSyntaxError(sql, i);
-            }
-            return j;
-        }
-        case '/': {
-            checkRunOver(i + 1, len, sql);
-            if (sql.charAt(i + 1) == '*') {
-                // block comment
-                int j = sql.indexOf("*/", i + 2);
+            case '"': {
+                int j = sql.indexOf('"', i + 1);
                 if (j < 0) {
                     throw DbException.getSyntaxError(sql, i);
                 }
-                i = j + 1;
-            } else if (sql.charAt(i + 1) == '/') {
-                // single line comment
-                i += 2;
-                while (i < len && (c = sql.charAt(i)) != '\r' && c != '\n') {
-                    i++;
-                }
+                return j;
             }
-            return i;
-        }
-        case '-': {
-            checkRunOver(i + 1, len, sql);
-            if (sql.charAt(i + 1) == '-') {
-                // single line comment
-                i += 2;
-                while (i < len && (c = sql.charAt(i)) != '\r' && c != '\n') {
-                    i++;
+            case '/': {
+                checkRunOver(i + 1, len, sql);
+                if (sql.charAt(i + 1) == '*') {
+                    // block comment
+                    int j = sql.indexOf("*/", i + 2);
+                    if (j < 0) {
+                        throw DbException.getSyntaxError(sql, i);
+                    }
+                    i = j + 1;
+                } else if (sql.charAt(i + 1) == '/') {
+                    // single line comment
+                    i += 2;
+                    while (i < len && (c = sql.charAt(i)) != '\r' && c != '\n') {
+                        i++;
+                    }
                 }
+                return i;
             }
-            return i;
-        }
-        default:
-            throw DbException.getInternalError("c=" + c);
+            case '-': {
+                checkRunOver(i + 1, len, sql);
+                if (sql.charAt(i + 1) == '-') {
+                    // single line comment
+                    i += 2;
+                    while (i < len && (c = sql.charAt(i)) != '\r' && c != '\n') {
+                        i++;
+                    }
+                }
+                return i;
+            }
+            default:
+                throw DbException.getInternalError("c=" + c);
         }
     }
 
@@ -1267,97 +1267,97 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
         for (int i = 0; i < len; i++) {
             char c = sql.charAt(i);
             switch (c) {
-            case '\'':
-            case '"':
-            case '/':
-            case '-':
-                i = translateGetEnd(sql, i, c);
-                break;
-            case '{':
-                level++;
-                if (chars == null) {
-                    chars = sql.toCharArray();
-                }
-                chars[i] = ' ';
-                while (Character.isSpaceChar(chars[i])) {
-                    i++;
-                    checkRunOver(i, len, sql);
-                }
-                int start = i;
-                if (chars[i] >= '0' && chars[i] <= '9') {
-                    chars[i - 1] = '{';
-                    while (true) {
-                        checkRunOver(i, len, sql);
-                        c = chars[i];
-                        if (c == '}') {
-                            break;
-                        }
-                        switch (c) {
-                        case '\'':
-                        case '"':
-                        case '/':
-                        case '-':
-                            i = translateGetEnd(sql, i, c);
-                            break;
-                        default:
-                        }
-                        i++;
+                case '\'':
+                case '"':
+                case '/':
+                case '-':
+                    i = translateGetEnd(sql, i, c);
+                    break;
+                case '{':
+                    level++;
+                    if (chars == null) {
+                        chars = sql.toCharArray();
                     }
-                    level--;
-                    break;
-                } else if (chars[i] == '?') {
-                    i++;
-                    checkRunOver(i, len, sql);
-                    while (Character.isSpaceChar(chars[i])) {
-                        i++;
-                        checkRunOver(i, len, sql);
-                    }
-                    if (sql.charAt(i) != '=') {
-                        throw DbException.getSyntaxError(sql, i, "=");
-                    }
-                    i++;
-                    checkRunOver(i, len, sql);
-                    while (Character.isSpaceChar(chars[i])) {
-                        i++;
-                        checkRunOver(i, len, sql);
-                    }
-                }
-                while (!Character.isSpaceChar(chars[i])) {
-                    i++;
-                    checkRunOver(i, len, sql);
-                }
-                int remove = 0;
-                if (found(sql, start, "fn")) {
-                    remove = 2;
-                } else if (found(sql, start, "escape")) {
-                    break;
-                } else if (found(sql, start, "call")) {
-                    break;
-                } else if (found(sql, start, "oj")) {
-                    remove = 2;
-                } else if (found(sql, start, "ts")) {
-                    break;
-                } else if (found(sql, start, "t")) {
-                    break;
-                } else if (found(sql, start, "d")) {
-                    break;
-                } else if (found(sql, start, "params")) {
-                    remove = "params".length();
-                }
-                for (i = start; remove > 0; i++, remove--) {
                     chars[i] = ' ';
-                }
-                break;
-            case '}':
-                if (--level < 0) {
-                    throw DbException.getSyntaxError(sql, i);
-                }
-                chars[i] = ' ';
-                break;
-            case '$':
-                i = translateGetEnd(sql, i, c);
-                break;
-            default:
+                    while (Character.isSpaceChar(chars[i])) {
+                        i++;
+                        checkRunOver(i, len, sql);
+                    }
+                    int start = i;
+                    if (chars[i] >= '0' && chars[i] <= '9') {
+                        chars[i - 1] = '{';
+                        while (true) {
+                            checkRunOver(i, len, sql);
+                            c = chars[i];
+                            if (c == '}') {
+                                break;
+                            }
+                            switch (c) {
+                                case '\'':
+                                case '"':
+                                case '/':
+                                case '-':
+                                    i = translateGetEnd(sql, i, c);
+                                    break;
+                                default:
+                            }
+                            i++;
+                        }
+                        level--;
+                        break;
+                    } else if (chars[i] == '?') {
+                        i++;
+                        checkRunOver(i, len, sql);
+                        while (Character.isSpaceChar(chars[i])) {
+                            i++;
+                            checkRunOver(i, len, sql);
+                        }
+                        if (sql.charAt(i) != '=') {
+                            throw DbException.getSyntaxError(sql, i, "=");
+                        }
+                        i++;
+                        checkRunOver(i, len, sql);
+                        while (Character.isSpaceChar(chars[i])) {
+                            i++;
+                            checkRunOver(i, len, sql);
+                        }
+                    }
+                    while (!Character.isSpaceChar(chars[i])) {
+                        i++;
+                        checkRunOver(i, len, sql);
+                    }
+                    int remove = 0;
+                    if (found(sql, start, "fn")) {
+                        remove = 2;
+                    } else if (found(sql, start, "escape")) {
+                        break;
+                    } else if (found(sql, start, "call")) {
+                        break;
+                    } else if (found(sql, start, "oj")) {
+                        remove = 2;
+                    } else if (found(sql, start, "ts")) {
+                        break;
+                    } else if (found(sql, start, "t")) {
+                        break;
+                    } else if (found(sql, start, "d")) {
+                        break;
+                    } else if (found(sql, start, "params")) {
+                        remove = "params".length();
+                    }
+                    for (i = start; remove > 0; i++, remove--) {
+                        chars[i] = ' ';
+                    }
+                    break;
+                case '}':
+                    if (--level < 0) {
+                        throw DbException.getSyntaxError(sql, i);
+                    }
+                    chars[i] = ' ';
+                    break;
+                case '$':
+                    i = translateGetEnd(sql, i, c);
+                    break;
+                default:
             }
         }
         if (level != 0) {
@@ -1380,23 +1380,23 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
     }
 
     private static void checkTypeConcurrency(int resultSetType,
-            int resultSetConcurrency) {
+    int resultSetConcurrency) {
         switch (resultSetType) {
-        case ResultSet.TYPE_FORWARD_ONLY:
-        case ResultSet.TYPE_SCROLL_INSENSITIVE:
-        case ResultSet.TYPE_SCROLL_SENSITIVE:
-            break;
-        default:
-            throw DbException.getInvalidValueException("resultSetType",
-                    resultSetType);
+            case ResultSet.TYPE_FORWARD_ONLY:
+            case ResultSet.TYPE_SCROLL_INSENSITIVE:
+            case ResultSet.TYPE_SCROLL_SENSITIVE:
+                break;
+            default:
+                throw DbException.getInvalidValueException("resultSetType",
+                resultSetType);
         }
         switch (resultSetConcurrency) {
-        case ResultSet.CONCUR_READ_ONLY:
-        case ResultSet.CONCUR_UPDATABLE:
-            break;
-        default:
-            throw DbException.getInvalidValueException("resultSetConcurrency",
-                    resultSetConcurrency);
+            case ResultSet.CONCUR_READ_ONLY:
+            case ResultSet.CONCUR_UPDATABLE:
+                break;
+            default:
+                throw DbException.getInvalidValueException("resultSetConcurrency",
+                resultSetConcurrency);
         }
     }
 
@@ -1404,9 +1404,9 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
         // TODO compatibility / correctness: DBPool uses
         // ResultSet.HOLD_CURSORS_OVER_COMMIT
         if (resultSetHoldability != ResultSet.HOLD_CURSORS_OVER_COMMIT
-                && resultSetHoldability != ResultSet.CLOSE_CURSORS_AT_COMMIT) {
+        && resultSetHoldability != ResultSet.CLOSE_CURSORS_AT_COMMIT) {
             throw DbException.getInvalidValueException("resultSetHoldability",
-                    resultSetHoldability);
+            resultSetHoldability);
         }
     }
 
@@ -1523,7 +1523,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public Array createArrayOf(String typeName, Object[] elements)
-            throws SQLException {
+    throws SQLException {
         try {
             int id = getNextId(TraceObject.ARRAY);
             debugCodeAssign("Array", TraceObject.ARRAY, id, "createArrayOf()");
@@ -1540,7 +1540,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public Struct createStruct(String typeName, Object[] attributes)
-            throws SQLException {
+    throws SQLException {
         throw unsupported("Struct");
     }
 
@@ -1590,7 +1590,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public void setClientInfo(String name, String value)
-            throws SQLClientInfoException {
+    throws SQLClientInfoException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setClientInfo(" + quote(name) + ", " + quote(value) + ')');
@@ -1606,22 +1606,22 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
 
             if (isInternalProperty(name)) {
                 throw new SQLClientInfoException(
-                        "Property name '" + name + " is used internally by H2.",
-                        Collections.emptyMap());
+                "Property name '" + name + " is used internally by H2.",
+                Collections.emptyMap());
             }
 
             Pattern clientInfoNameRegEx = getMode().supportedClientInfoPropertiesRegEx;
 
             if (clientInfoNameRegEx != null
-                    && clientInfoNameRegEx.matcher(name).matches()) {
+            && clientInfoNameRegEx.matcher(name).matches()) {
                 if (clientInfo == null) {
                     clientInfo = new HashMap<>();
                 }
                 clientInfo.put(name, value);
             } else {
                 throw new SQLClientInfoException(
-                        "Client info name '" + name + "' not supported.",
-                        Collections.emptyMap());
+                "Client info name '" + name + "' not supported.",
+                Collections.emptyMap());
             }
         } catch (Exception e) {
             throw convertToClientInfoException(logAndConvert(e));
@@ -1633,12 +1633,12 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
     }
 
     private static SQLClientInfoException convertToClientInfoException(
-            SQLException x) {
+    SQLException x) {
         if (x instanceof SQLClientInfoException) {
             return (SQLClientInfoException) x;
         }
         return new SQLClientInfoException(x.getMessage(), x.getSQLState(),
-                x.getErrorCode(), null, null);
+        x.getErrorCode(), null, null);
     }
 
     /**
@@ -1651,7 +1651,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
      */
     @Override
     public void setClientInfo(Properties properties)
-            throws SQLClientInfoException {
+    throws SQLClientInfoException {
         try {
             if (isDebugEnabled()) {
                 debugCode("setClientInfo(properties)");
@@ -1664,7 +1664,7 @@ public class JdbcConnection extends TraceObject implements Connection, CastDataP
             }
             for (Map.Entry<Object, Object> entry : properties.entrySet()) {
                 setClientInfo((String) entry.getKey(),
-                        (String) entry.getValue());
+                (String) entry.getValue());
             }
         } catch (Exception e) {
             throw convertToClientInfoException(logAndConvert(e));

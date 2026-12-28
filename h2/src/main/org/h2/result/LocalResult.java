@@ -53,7 +53,7 @@ public class LocalResult implements ResultInterface, ResultTarget {
         }
         Column rowIdColumn = table.getRowIdColumn();
         expressions[degree] = rowIdColumn != null ? new ExpressionColumn(database, rowIdColumn)
-                : new ExpressionColumn(database, null, table.getName());
+        : new ExpressionColumn(database, null, table.getName());
         return new LocalResult(session, expressions, degree, degree + 1);
     }
 
@@ -310,7 +310,7 @@ public class LocalResult implements ResultInterface, ResultTarget {
         int degree = visibleColumnCount;
         Value[] currentRow = this.currentRow;
         Row row = session.getDatabase().getRowFactory()
-                .createRow(Arrays.copyOf(currentRow, degree), SearchRow.MEMORY_CALCULATE);
+        .createRow(Arrays.copyOf(currentRow, degree), SearchRow.MEMORY_CALCULATE);
         row.setKey(currentRow[degree].getLong());
         return row;
     }
@@ -380,7 +380,7 @@ public class LocalResult implements ResultInterface, ResultTarget {
 
     private void createExternalResult() {
         external = MVTempResult.of(session.getDatabase(), expressions, distinct, distinctIndexes, visibleColumnCount,
-                resultColumnCount, sort);
+        resultColumnCount, sort);
     }
 
     /**
@@ -670,7 +670,7 @@ public class LocalResult implements ResultInterface, ResultTarget {
     @Override
     public String toString() {
         return super.toString() + " columns: " + visibleColumnCount +
-                " rows: " + rowCount + " pos: " + rowId;
+        " rows: " + rowCount + " pos: " + rowId;
     }
 
     /**

@@ -37,15 +37,15 @@ public final class FunctionsOracle extends ModeFunction {
 
     static {
         FUNCTIONS.put("ADD_MONTHS",
-                new FunctionInfo("ADD_MONTHS", ADD_MONTHS, 2, Value.TIMESTAMP, true, true));
+        new FunctionInfo("ADD_MONTHS", ADD_MONTHS, 2, Value.TIMESTAMP, true, true));
         FUNCTIONS.put("SYS_GUID",
-                new FunctionInfo("SYS_GUID", SYS_GUID, 0, Value.VARBINARY, false, false));
+        new FunctionInfo("SYS_GUID", SYS_GUID, 0, Value.VARBINARY, false, false));
         FUNCTIONS.put("TO_DATE",
-                new FunctionInfo("TO_DATE", TO_DATE, VAR_ARGS, Value.TIMESTAMP, true, true));
+        new FunctionInfo("TO_DATE", TO_DATE, VAR_ARGS, Value.TIMESTAMP, true, true));
         FUNCTIONS.put("TO_TIMESTAMP",
-                new FunctionInfo("TO_TIMESTAMP", TO_TIMESTAMP, VAR_ARGS, Value.TIMESTAMP, true, true));
+        new FunctionInfo("TO_TIMESTAMP", TO_TIMESTAMP, VAR_ARGS, Value.TIMESTAMP, true, true));
         FUNCTIONS.put("TO_TIMESTAMP_TZ",
-                new FunctionInfo("TO_TIMESTAMP_TZ", TO_TIMESTAMP_TZ, VAR_ARGS, Value.TIMESTAMP_TZ, true, true));
+        new FunctionInfo("TO_TIMESTAMP_TZ", TO_TIMESTAMP_TZ, VAR_ARGS, Value.TIMESTAMP_TZ, true, true));
     }
 
     /**
@@ -68,17 +68,17 @@ public final class FunctionsOracle extends ModeFunction {
     protected void checkParameterCount(int len) {
         int min = 0, max = Integer.MAX_VALUE;
         switch (info.type) {
-        case TO_TIMESTAMP:
-        case TO_TIMESTAMP_TZ:
-            min = 1;
-            max = 2;
-            break;
-        case TO_DATE:
-            min = 1;
-            max = 3;
-            break;
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case TO_TIMESTAMP:
+            case TO_TIMESTAMP_TZ:
+                min = 1;
+                max = 2;
+                break;
+            case TO_DATE:
+                min = 1;
+                max = 3;
+                break;
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
         if (len < min || len > max) {
             throw DbException.get(ErrorCode.INVALID_PARAMETER_COUNT_2, info.name, min + ".." + max);
@@ -89,11 +89,11 @@ public final class FunctionsOracle extends ModeFunction {
     public Expression optimize(SessionLocal session) {
         boolean allConst = optimizeArguments(session);
         switch (info.type) {
-        case SYS_GUID:
-            type = TypeInfo.getTypeInfo(Value.VARBINARY, 16, 0, null);
-            break;
-        default:
-            type = TypeInfo.getTypeInfo(info.returnDataType);
+            case SYS_GUID:
+                type = TypeInfo.getTypeInfo(Value.VARBINARY, 16, 0, null);
+                break;
+            default:
+                type = TypeInfo.getTypeInfo(info.returnDataType);
         }
         if (allConst) {
             return ValueExpression.get(getValue(session));
@@ -111,23 +111,23 @@ public final class FunctionsOracle extends ModeFunction {
         Value v1 = getNullOrValue(session, args, values, 1);
         Value result;
         switch (info.type) {
-        case ADD_MONTHS:
-            result = DateTimeFunction.dateadd(session, DateTimeFunction.MONTH, v1.getInt(), v0);
-            break;
-        case SYS_GUID:
-            result = ValueUuid.getNewRandom().convertTo(TypeInfo.TYPE_VARBINARY);
-            break;
-        case TO_DATE:
-            result = ToDateParser.toDate(session, v0.getString(), v1 == null ? null : v1.getString());
-            break;
-        case TO_TIMESTAMP:
-            result = ToDateParser.toTimestamp(session, v0.getString(), v1 == null ? null : v1.getString());
-            break;
-        case TO_TIMESTAMP_TZ:
-            result = ToDateParser.toTimestampTz(session, v0.getString(), v1 == null ? null : v1.getString());
-            break;
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case ADD_MONTHS:
+                result = DateTimeFunction.dateadd(session, DateTimeFunction.MONTH, v1.getInt(), v0);
+                break;
+            case SYS_GUID:
+                result = ValueUuid.getNewRandom().convertTo(TypeInfo.TYPE_VARBINARY);
+                break;
+            case TO_DATE:
+                result = ToDateParser.toDate(session, v0.getString(), v1 == null ? null : v1.getString());
+                break;
+            case TO_TIMESTAMP:
+                result = ToDateParser.toTimestamp(session, v0.getString(), v1 == null ? null : v1.getString());
+                break;
+            case TO_TIMESTAMP_TZ:
+                result = ToDateParser.toTimestampTz(session, v0.getString(), v1 == null ? null : v1.getString());
+                break;
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
         return result;
     }

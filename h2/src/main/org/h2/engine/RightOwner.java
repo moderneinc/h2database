@@ -202,9 +202,9 @@ public abstract class RightOwner extends DbObject {
         if (grantedRoles == null) {
             return;
         }
-        List<Role> rolesToRemove= new ArrayList<>();
-        for (Entry<Role,Right> currentEntry : grantedRoles.entrySet()) {
-            if ( currentEntry.getValue().isTemporary() || !currentEntry.getValue().isValid()) {
+        List<Role> rolesToRemove = new ArrayList<>();
+        for (Entry<Role, Right> currentEntry : grantedRoles.entrySet()) {
+            if (currentEntry.getValue().isTemporary() || !currentEntry.getValue().isValid()) {
                 rolesToRemove.add(currentEntry.getKey());
             }
         }
@@ -212,7 +212,6 @@ public abstract class RightOwner extends DbObject {
             revokeRole(currentRoleToRemove);
         }
     }
-
 
 
     /**

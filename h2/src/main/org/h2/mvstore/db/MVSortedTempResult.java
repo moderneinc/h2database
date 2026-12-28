@@ -121,7 +121,7 @@ class MVSortedTempResult extends MVTempResult {
      *            sorting
      */
     MVSortedTempResult(Database database, Expression[] expressions, boolean distinct, int[] distinctIndexes,
-            int visibleColumnCount, int resultColumnCount, SortOrder sort) {
+    int visibleColumnCount, int resultColumnCount, SortOrder sort) {
         super(database, expressions, visibleColumnCount, resultColumnCount);
         this.distinct = distinct;
         this.distinctIndexes = distinctIndexes;
@@ -186,13 +186,13 @@ class MVSortedTempResult extends MVTempResult {
                 types[i] = expressions[indexes[i]].getType();
             }
             keyType.setRowFactory(DefaultRowFactory.INSTANCE.createRowFactory(database, database.getCompareMode(),
-                    database, types, null, false));
+            database, types, null, false));
         } else {
             keyType.setRowFactory(DefaultRowFactory.INSTANCE.createRowFactory(database, database.getCompareMode(),
-                    database, expressions, null, false));
+            database, expressions, null, false));
         }
         Builder<ValueRow, Long> builder = new MVMap.Builder<ValueRow, Long>().keyType(keyType)
-                .valueType(LongDataType.INSTANCE);
+        .valueType(LongDataType.INSTANCE);
         map = store.openMap("tmp", builder);
         if (distinct && resultColumnCount != visibleColumnCount || distinctIndexes != null) {
             int count;
@@ -212,7 +212,7 @@ class MVSortedTempResult extends MVTempResult {
             }
             ValueDataType distinctType = new ValueDataType(database, new int[count]);
             distinctType.setRowFactory(DefaultRowFactory.INSTANCE.createRowFactory(database, database.getCompareMode(),
-                    database, types, null, false));
+            database, types, null, false));
             DataType<Value> distinctValueType;
             if (distinctIndexes != null && sort != null) {
                 distinctValueType = orderedDistinctOnType = keyType;
@@ -220,7 +220,7 @@ class MVSortedTempResult extends MVTempResult {
                 distinctValueType = NullValueDataType.INSTANCE;
             }
             Builder<ValueRow, Value> indexBuilder = new MVMap.Builder<ValueRow, Value>().keyType(distinctType)
-                    .valueType(distinctValueType);
+            .valueType(distinctValueType);
             index = store.openMap("idx", indexBuilder);
         }
     }

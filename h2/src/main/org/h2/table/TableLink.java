@@ -68,11 +68,11 @@ public class TableLink extends Table {
     private boolean readOnly;
     private final boolean targetsMySql;
     private int fetchSize = 0;
-    private boolean autocommit =true;
+    private boolean autocommit = true;
 
     public TableLink(Schema schema, int id, String name, String driver,
-            String url, String user, String password, String originalSchema,
-            String originalTable, boolean emitUpdates, boolean force) {
+    String url, String user, String password, String originalSchema,
+    String originalTable, boolean emitUpdates, boolean force) {
         super(schema, id, name, false, true);
         this.driver = driver;
         this.url = url;
@@ -88,7 +88,7 @@ public class TableLink extends Table {
             if (!force) {
                 throw e;
             }
-            Column[] cols = { };
+            Column[] cols = {};
             setColumns(cols);
             linkedIndex = new LinkedIndex(this, id, IndexColumn.wrap(cols), 0, IndexType.createNonUnique(false));
             indexes.add(linkedIndex);
@@ -97,7 +97,7 @@ public class TableLink extends Table {
 
     private void connect() {
         connectException = null;
-        for (int retry = 0;; retry++) {
+        for (int retry = 0; ; retry++) {
             try {
                 conn = database.getLinkConnection(driver, url, user, password);
                 conn.setAutoCommit(autocommit);
@@ -151,7 +151,7 @@ public class TableLink extends Table {
                         schema = thisSchema;
                     }
                     if (!Objects.equals(catalog, thisCatalog) ||
-                            !Objects.equals(schema, thisSchema)) {
+                    !Objects.equals(schema, thisSchema)) {
                         // if the table exists in multiple schemas or tables,
                         // use the alternative solution
                         columnMap.clear();
@@ -181,12 +181,12 @@ public class TableLink extends Table {
         // check if the table is accessible
 
         try (Statement stat = conn.getConnection().createStatement();
-                ResultSet rs = stat.executeQuery("SELECT * FROM " + qualifiedTableName + " T WHERE 1=0")) {
+             ResultSet rs = stat.executeQuery("SELECT * FROM " + qualifiedTableName + " T WHERE 1=0")) {
             if (rs instanceof JdbcResultSet) {
                 ResultInterface result = ((JdbcResultSet) rs).getResult();
                 columnList.clear();
                 columnMap.clear();
-                for (int i = 0, l = result.getVisibleColumnCount(); i < l;) {
+                for (int i = 0, l = result.getVisibleColumnCount(); i < l; ) {
                     String n = result.getColumnName(i);
                     Column col = new Column(n, result.getColumnType(i), this, ++i);
                     columnList.add(col);
@@ -195,7 +195,7 @@ public class TableLink extends Table {
             } else if (columnList.isEmpty()) {
                 // alternative solution
                 ResultSetMetaData rsMeta = rs.getMetaData();
-                for (int i = 0, l = rsMeta.getColumnCount(); i < l;) {
+                for (int i = 0, l = rsMeta.getColumnCount(); i < l; ) {
                     String n = rsMeta.getColumnName(i + 1);
                     n = convertColumnName(n);
                     int sqlType = rsMeta.getColumnType(i + 1);
@@ -211,7 +211,7 @@ public class TableLink extends Table {
             }
         } catch (Exception e) {
             throw DbException.get(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, e,
-                    originalTable + '(' + e + ')');
+            originalTable + '(' + e + ')');
         }
         Column[] cols = columnList.toArray(new Column[0]);
         setColumns(cols);
@@ -295,8 +295,8 @@ public class TableLink extends Table {
                 uniqueColumnCount++;
             }
             indexType = uniqueColumnCount > 0
-                    ? IndexType.createUnique(false, false, uniqueColumnCount, /* TODO */ NullsDistinct.NOT_DISTINCT)
-                    : IndexType.createNonUnique(false);
+            ? IndexType.createUnique(false, false, uniqueColumnCount, /* TODO */ NullsDistinct.NOT_DISTINCT)
+            : IndexType.createNonUnique(false);
             String col = rs.getString("COLUMN_NAME");
             col = convertColumnName(col);
             Column column = columnMap.get(col);
@@ -312,21 +312,21 @@ public class TableLink extends Table {
         // for DATE columns, the reported precision is 7
         // for DECIMAL columns, the reported precision is 0
         switch (sqlType) {
-        case Types.DECIMAL:
-        case Types.NUMERIC:
-            if (precision == 0) {
-                precision = 65535;
-            }
-            break;
-        case Types.DATE:
-            precision = Math.max(ValueDate.PRECISION, precision);
-            break;
-        case Types.TIMESTAMP:
-            precision = Math.max(ValueTimestamp.MAXIMUM_PRECISION, precision);
-            break;
-        case Types.TIME:
-            precision = Math.max(ValueTime.MAXIMUM_PRECISION, precision);
-            break;
+            case Types.DECIMAL:
+            case Types.NUMERIC:
+                if (precision == 0) {
+                    precision = 65535;
+                }
+                break;
+            case Types.DATE:
+                precision = Math.max(ValueDate.PRECISION, precision);
+                break;
+            case Types.TIMESTAMP:
+                precision = Math.max(ValueTimestamp.MAXIMUM_PRECISION, precision);
+                break;
+            case Types.TIME:
+                precision = Math.max(ValueTime.MAXIMUM_PRECISION, precision);
+                break;
         }
         return precision;
     }
@@ -335,22 +335,22 @@ public class TableLink extends Table {
         // workaround for an Oracle problem:
         // for DECIMAL columns, the reported precision is -127
         switch (sqlType) {
-        case Types.DECIMAL:
-        case Types.NUMERIC:
-            if (scale < 0) {
-                scale = 32767;
-            }
-            break;
+            case Types.DECIMAL:
+            case Types.NUMERIC:
+                if (scale < 0) {
+                    scale = 32767;
+                }
+                break;
         }
         return scale;
     }
 
     private String convertColumnName(String columnName) {
-        if(targetsMySql) {
+        if (targetsMySql) {
             // MySQL column names are not case-sensitive on any platform
             columnName = StringUtils.toUpperEnglish(columnName);
         } else if ((storesMixedCase || storesLowerCase) &&
-                columnName.equals(StringUtils.toLowerEnglish(columnName))) {
+        columnName.equals(StringUtils.toLowerEnglish(columnName))) {
             columnName = StringUtils.toUpperEnglish(columnName);
         } else if (storesMixedCase && !supportsMixedCaseIdentifiers) {
             // TeraData
@@ -371,8 +371,8 @@ public class TableLink extends Table {
             return;
         } else if (firstNull > 0) {
             trace.info("Unrecognized columns in linked index. " +
-                    "Registering the index against the leading {0} " +
-                    "recognized columns of {1} total columns.", firstNull, list.size());
+            "Registering the index against the leading {0} " +
+            "recognized columns of {1} total columns.", firstNull, list.size());
             list = list.subList(0, firstNull);
         }
         Column[] cols = list.toArray(new Column[0]);
@@ -418,7 +418,7 @@ public class TableLink extends Table {
         if (fetchSize != 0) {
             buff.append(" FETCH_SIZE ").append(fetchSize);
         }
-        if(!autocommit) {
+        if (!autocommit) {
             buff.append(" AUTOCOMMIT OFF");
         }
         buff.append(" /*").append(DbException.HIDE_SQL).append("*/");
@@ -427,7 +427,7 @@ public class TableLink extends Table {
 
     @Override
     public Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-            int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
+    int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
         throw DbException.getUnsupportedException("LINK");
     }
 
@@ -497,7 +497,7 @@ public class TableLink extends Table {
     public static DbException wrapException(String sql, Exception ex) {
         SQLException e = DbException.toSQLException(ex);
         return DbException.get(ErrorCode.ERROR_ACCESSING_LINKED_TABLE_2,
-                e, sql, e.toString());
+        e, sql, e.toString());
     }
 
     public String getQualifiedTable() {
@@ -515,11 +515,11 @@ public class TableLink extends Table {
      * @return the prepared statement, or null if it is re-used
      */
     public PreparedStatement execute(String sql, ArrayList<Value> params, boolean reusePrepared, //
-            SessionLocal session) {
+    SessionLocal session) {
         if (conn == null) {
             throw connectException;
         }
-        for (int retry = 0;; retry++) {
+        for (int retry = 0; ; retry++) {
             try {
                 synchronized (conn) {
                     PreparedStatement prep = preparedMap.remove(sql);
@@ -533,7 +533,7 @@ public class TableLink extends Table {
                         StringBuilder builder = new StringBuilder(getName()).append(":\n").append(sql);
                         if (params != null && !params.isEmpty()) {
                             builder.append(" {");
-                            for (int i = 0, l = params.size(); i < l;) {
+                            for (int i = 0, l = params.size(); i < l; ) {
                                 Value v = params.get(i);
                                 if (i > 0) {
                                     builder.append(", ");
@@ -612,7 +612,7 @@ public class TableLink extends Table {
 
     private static boolean isMySqlUrl(String url) {
         return url.startsWith("jdbc:mysql:")
-                || url.startsWith("jdbc:mariadb:");
+        || url.startsWith("jdbc:mariadb:");
     }
 
     @Override
@@ -720,14 +720,14 @@ public class TableLink extends Table {
      * @param mode to set
      */
     public void setAutoCommit(boolean mode) {
-        this.autocommit= mode;
+        this.autocommit = mode;
     }
 
     /**
      * The autocommit mode
      * @return true if autocommit is on
      */
-    public boolean getAutocommit(){
+    public boolean getAutocommit() {
         return autocommit;
     }
 

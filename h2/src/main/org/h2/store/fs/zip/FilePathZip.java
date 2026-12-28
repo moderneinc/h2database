@@ -105,7 +105,7 @@ public class FilePathZip extends FilePath {
                     String n = entry.getName();
                     if (n.equals(entryName)) {
                         return entry.isDirectory() == directory;
-                    } else  if (n.startsWith(entryName)) {
+                    } else if (n.startsWith(entryName)) {
                         if (n.length() == entryName.length() + 1) {
                             if (n.equals(entryName + "/")) {
                                 return directory;

@@ -222,8 +222,8 @@ public final class ValueDecfloat extends ValueBigDecimalBase {
     public static ValueDecfloat divide(BigDecimal dividend, BigDecimal divisor, TypeInfo quotientType) {
         int quotientPrecision = (int) quotientType.getPrecision();
         BigDecimal quotient = dividend.divide(divisor,
-                dividend.scale() - dividend.precision() + divisor.precision() - divisor.scale() + quotientPrecision,
-                RoundingMode.HALF_DOWN);
+        dividend.scale() - dividend.precision() + divisor.precision() - divisor.scale() + quotientPrecision,
+        RoundingMode.HALF_DOWN);
         int precision = quotient.precision();
         if (precision > quotientPrecision) {
             quotient = quotient.setScale(quotient.scale() - precision + quotientPrecision, RoundingMode.HALF_UP);

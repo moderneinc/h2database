@@ -51,7 +51,7 @@ public class TestRandomCompare extends TestDb {
         try {
             Class.forName("org.postgresql.Driver");
             Connection c2 = DriverManager.getConnection(
-                    "jdbc:postgresql:test?loggerLevel=OFF", "sa", "sa");
+            "jdbc:postgresql:test?loggerLevel=OFF", "sa", "sa");
             dbs.add(c2.createStatement());
         } catch (Exception e) {
             // database not installed - ok
@@ -92,7 +92,7 @@ public class TestRandomCompare extends TestDb {
         for (int x0 = 0; x0 < 3; x0++) {
             for (int x1 = 0; x1 < 3; x1++) {
                 sql = "insert into test values(" + (x0 == 0 ? "null" : x0) +
-                        ", " + (x1 == 0 ? "null" : x1) + ")";
+                ", " + (x1 == 0 ? "null" : x1) + ")";
                 trace(sql + ";");
                 execute(sql);
             }
@@ -160,65 +160,65 @@ public class TestRandomCompare extends TestDb {
             }
             appendRandomValue(random, buff);
             switch (random.nextInt(8)) {
-            case 0:
-                buff.append("=");
-                appendRandomValue(random, buff);
-                break;
-            case 1:
-                buff.append("<");
-                appendRandomValue(random, buff);
-                break;
-            case 2:
-                buff.append(">");
-                appendRandomValue(random, buff);
-                break;
-            case 3:
-                buff.append("<=");
-                appendRandomValue(random, buff);
-                break;
-            case 4:
-                buff.append(">=");
-                appendRandomValue(random, buff);
-                break;
-            case 5:
-                buff.append("<>");
-                appendRandomValue(random, buff);
-                break;
-            case 6:
-                buff.append(" is distinct from ");
-                appendRandomValue(random, buff);
-                break;
-            case 7:
-                buff.append(" is not distinct from ");
-                appendRandomValue(random, buff);
-                break;
+                case 0:
+                    buff.append("=");
+                    appendRandomValue(random, buff);
+                    break;
+                case 1:
+                    buff.append("<");
+                    appendRandomValue(random, buff);
+                    break;
+                case 2:
+                    buff.append(">");
+                    appendRandomValue(random, buff);
+                    break;
+                case 3:
+                    buff.append("<=");
+                    appendRandomValue(random, buff);
+                    break;
+                case 4:
+                    buff.append(">=");
+                    appendRandomValue(random, buff);
+                    break;
+                case 5:
+                    buff.append("<>");
+                    appendRandomValue(random, buff);
+                    break;
+                case 6:
+                    buff.append(" is distinct from ");
+                    appendRandomValue(random, buff);
+                    break;
+                case 7:
+                    buff.append(" is not distinct from ");
+                    appendRandomValue(random, buff);
+                    break;
             }
         }
     }
 
     private static void appendRandomValue(Random random, StringBuilder buff) {
         switch (random.nextInt(7)) {
-        case 0:
-            buff.append("null");
-            break;
-        case 1:
-            buff.append(1);
-            break;
-        case 2:
-            buff.append(2);
-            break;
-        case 3:
-            buff.append(3);
-            break;
-        case 4:
-            buff.append(-1);
-            break;
-        case 5:
-            buff.append("x0");
-            break;
-        case 6:
-            buff.append("x1");
-            break;
+            case 0:
+                buff.append("null");
+                break;
+            case 1:
+                buff.append(1);
+                break;
+            case 2:
+                buff.append(2);
+                break;
+            case 3:
+                buff.append(3);
+                break;
+            case 4:
+                buff.append(-1);
+                break;
+            case 5:
+                buff.append("x0");
+                break;
+            case 6:
+                buff.append("x1");
+                break;
         }
     }
 
@@ -278,13 +278,13 @@ public class TestRandomCompare extends TestDb {
         stat.execute("create table test(x int)");
         stat.execute("insert into test values(null)");
         rs = stat.executeQuery("select * from (select x from test " +
-                "union all select x from test) where x is null");
+        "union all select x from test) where x is null");
         assertTrue(rs.next());
         rs = stat.executeQuery(
-                "select * from (select x from test) where x is null");
+        "select * from (select x from test) where x is null");
         assertTrue(rs.next());
         rs = stat.executeQuery("select * from (select x from test " +
-                "union all select x from test) where x is null");
+        "union all select x from test) where x is null");
         assertTrue(rs.next());
         assertTrue(rs.next());
 
@@ -292,11 +292,11 @@ public class TestRandomCompare extends TestDb {
         conn2.createStatement().execute("create table test(x int) as select null");
         stat.execute("drop table test");
         stat.execute("create linked table test" +
-                "(null, 'jdbc:h2:mem:temp', null, null, 'TEST')");
+        "(null, 'jdbc:h2:mem:temp', null, null, 'TEST')");
         rs = stat.executeQuery("select * from (select x from test) where x is null");
         assertTrue(rs.next());
         rs = stat.executeQuery("select * from (select x from test " +
-                "union all select x from test) where x is null");
+        "union all select x from test) where x is null");
         assertTrue(rs.next());
         assertTrue(rs.next());
         conn2.close();

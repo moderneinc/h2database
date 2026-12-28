@@ -86,34 +86,34 @@ public class TestCallableStatement extends TestDb {
         CallableStatement call;
         call = conn.prepareCall("select 10 as a");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getURL(1);
+        getURL(1);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getObject(1, Collections.emptyMap());
+        getObject(1, Collections.emptyMap());
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getRef(1);
+        getRef(1);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getRowId(1);
+        getRowId(1);
 
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getURL("a");
+        getURL("a");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getObject("a", Collections.emptyMap());
+        getObject("a", Collections.emptyMap());
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getRef("a");
+        getRef("a");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                getRowId("a");
+        getRowId("a");
 
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                setURL(1, (URL) null);
+        setURL(1, (URL) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                setRef(1, (Ref) null);
+        setRef(1, (Ref) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                setRowId(1, (RowId) null);
+        setRowId(1, (RowId) null);
 
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                setURL("a", (URL) null);
+        setURL("a", (URL) null);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, call).
-                setRowId("a", (RowId) null);
+        setRowId("a", (RowId) null);
     }
 
     private void testCallWithResultSet(Connection conn) throws SQLException {
@@ -178,7 +178,7 @@ public class TestCallableStatement extends TestDb {
         assertEquals("01:02:03", call.getObject(1, LocalTime.class).toString());
 
         call.setTimestamp(2, Timestamp.valueOf(
-                "2001-02-03 04:05:06.789"));
+        "2001-02-03 04:05:06.789"));
         call.registerOutParameter(1, Types.TIMESTAMP);
         call.execute();
         assertEquals("2001-02-03 04:05:06.789", call.getTimestamp(1).toString());
@@ -202,8 +202,8 @@ public class TestCallableStatement extends TestDb {
 
     private void testCallWithResult(Connection conn) throws SQLException {
         CallableStatement call;
-        for (String s : new String[]{"{?= call abs(?)}",
-                " { ? = call abs(?)}", " {? = call abs(?)}"}) {
+        for (String s : new String[] { "{?= call abs(?)}",
+        " { ? = call abs(?)}", " {? = call abs(?)}" }) {
             call = conn.prepareCall(s);
             call.setInt(2, -3);
             call.registerOutParameter(1, Types.INTEGER);
@@ -224,17 +224,17 @@ public class TestCallableStatement extends TestDb {
         call.setString(2, "Hello");
         call.execute();
         call = conn.prepareCall("SELECT * FROM TEST",
-                ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_FORWARD_ONLY,
+        ResultSet.CONCUR_READ_ONLY);
         rs = call.executeQuery();
         rs.next();
         assertEquals(1, rs.getInt(1));
         assertEquals("Hello", rs.getString(2));
         assertFalse(rs.next());
         call = conn.prepareCall("SELECT * FROM TEST",
-                ResultSet.TYPE_FORWARD_ONLY,
-                ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        ResultSet.TYPE_FORWARD_ONLY,
+        ResultSet.CONCUR_READ_ONLY,
+        ResultSet.HOLD_CURSORS_OVER_COMMIT);
         rs = call.executeQuery();
         rs.next();
         assertEquals(1, rs.getInt(1));
@@ -308,27 +308,27 @@ public class TestCallableStatement extends TestDb {
         assertThrows(ErrorCode.INVALID_VALUE_2, call).getBoolean("X");
 
         call.setCharacterStream("B",
-                new StringReader("xyz"));
+        new StringReader("xyz"));
         call.executeUpdate();
         assertEquals("XYZ", call.getString("B"));
         call.setCharacterStream("B",
-                new StringReader("xyz-"), 3);
+        new StringReader("xyz-"), 3);
         call.executeUpdate();
         assertEquals("XYZ", call.getString("B"));
         call.setCharacterStream("B",
-                new StringReader("xyz-"), 3L);
+        new StringReader("xyz-"), 3L);
         call.executeUpdate();
         assertEquals("XYZ", call.getString("B"));
         call.setAsciiStream("B",
-                new ByteArrayInputStream("xyz".getBytes(StandardCharsets.UTF_8)));
+        new ByteArrayInputStream("xyz".getBytes(StandardCharsets.UTF_8)));
         call.executeUpdate();
         assertEquals("XYZ", call.getString("B"));
         call.setAsciiStream("B",
-                new ByteArrayInputStream("xyz-".getBytes(StandardCharsets.UTF_8)), 3);
+        new ByteArrayInputStream("xyz-".getBytes(StandardCharsets.UTF_8)), 3);
         call.executeUpdate();
         assertEquals("XYZ", call.getString("B"));
         call.setAsciiStream("B",
-                new ByteArrayInputStream("xyz-".getBytes(StandardCharsets.UTF_8)), 3L);
+        new ByteArrayInputStream("xyz-".getBytes(StandardCharsets.UTF_8)), 3L);
         call.executeUpdate();
         assertEquals("XYZ", call.getString("B"));
 
@@ -361,11 +361,11 @@ public class TestCallableStatement extends TestDb {
         // test for exceptions after closing
         call.close();
         assertThrows(ErrorCode.OBJECT_CLOSED, call).
-                executeUpdate();
+        executeUpdate();
         assertThrows(ErrorCode.OBJECT_CLOSED, call).
-                registerOutParameter(1, Types.INTEGER);
+        registerOutParameter(1, Types.INTEGER);
         assertThrows(ErrorCode.OBJECT_CLOSED, call).
-                getString("X");
+        getString("X");
     }
 
     private void testClassLoader(Connection conn) throws SQLException {
@@ -383,13 +383,13 @@ public class TestCallableStatement extends TestDb {
     }
 
     private void testArrayArgument(Connection connection) throws SQLException {
-        Array array = connection.createArrayOf("Int", new Object[] {0, 1, 2});
+        Array array = connection.createArrayOf("Int", new Object[] { 0, 1, 2 });
         try (Statement statement = connection.createStatement()) {
             statement.execute("CREATE ALIAS getArrayLength FOR '" + getClass().getName() + ".getArrayLength'");
 
             // test setArray
             try (CallableStatement callableStatement = connection
-                    .prepareCall("{call getArrayLength(?)}")) {
+                 .prepareCall("{call getArrayLength(?)}")) {
                 callableStatement.setArray(1, array);
                 assertTrue(callableStatement.execute());
 
@@ -402,7 +402,7 @@ public class TestCallableStatement extends TestDb {
 
             // test setObject
             try (CallableStatement callableStatement = connection
-                    .prepareCall("{call getArrayLength(?)}")) {
+                 .prepareCall("{call getArrayLength(?)}")) {
                 callableStatement.setObject(1, array);
                 assertTrue(callableStatement.execute());
 
@@ -419,9 +419,9 @@ public class TestCallableStatement extends TestDb {
 
     private void testArrayReturnValue(Connection connection) throws SQLException {
         Integer[][] arraysToTest = new Integer[][] {
-            {0, 1, 2},
-            {0, 1, 2},
-            {0, null, 2},
+        { 0, 1, 2 },
+        { 0, 1, 2 },
+        { 0, null, 2 } ,
         };
         try (Statement statement = connection.createStatement()) {
             statement.execute("CREATE ALIAS arrayIdentiy FOR '" + getClass().getName() + ".arrayIdentiy'");
@@ -430,7 +430,7 @@ public class TestCallableStatement extends TestDb {
                 Array sqlInputArray = connection.createArrayOf("INTEGER", arrayToTest);
                 try {
                     try (CallableStatement callableStatement = connection
-                            .prepareCall("{call arrayIdentiy(?)}")) {
+                         .prepareCall("{call arrayIdentiy(?)}")) {
                         callableStatement.setArray(1, sqlInputArray);
                         assertTrue(callableStatement.execute());
 
@@ -441,8 +441,8 @@ public class TestCallableStatement extends TestDb {
                             Array sqlReturnArray = resultSet.getArray(1);
                             try {
                                 assertEquals(
-                                        (Object[]) sqlInputArray.getArray(),
-                                        (Object[]) sqlReturnArray.getArray());
+                                (Object[]) sqlInputArray.getArray(),
+                                (Object[]) sqlReturnArray.getArray());
                             } finally {
                                 sqlReturnArray.free();
                             }
@@ -451,8 +451,8 @@ public class TestCallableStatement extends TestDb {
                             sqlReturnArray = resultSet.getObject(1, Array.class);
                             try {
                                 assertEquals(
-                                        (Object[]) sqlInputArray.getArray(),
-                                        (Object[]) sqlReturnArray.getArray());
+                                (Object[]) sqlInputArray.getArray(),
+                                (Object[]) sqlReturnArray.getArray());
                             } finally {
                                 sqlReturnArray.free();
                             }
@@ -508,7 +508,7 @@ public class TestCallableStatement extends TestDb {
      * @return a result set
      */
     public static ResultSet testCall(Connection conn, int a, String b,
-            Timestamp c, Timestamp d) throws SQLException {
+    Timestamp c, Timestamp d) throws SQLException {
         SimpleResultSet rs = new SimpleResultSet();
         rs.addColumn("A", Types.INTEGER, 0, 0);
         rs.addColumn("B", Types.VARCHAR, 0, 0);

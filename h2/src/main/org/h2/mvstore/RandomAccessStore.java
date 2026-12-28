@@ -158,7 +158,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
     protected final boolean validateFileLength(String msg) {
         assert saveChunkLock.isHeldByCurrentThread();
         assert getFileLengthInUse() == measureFileLengthInUse() :
-                getFileLengthInUse() + " != " + measureFileLengthInUse() + " " + msg;
+        getFileLengthInUse() + " != " + measureFileLengthInUse() + " " + msg;
         return true;
     }
 
@@ -188,7 +188,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
         boolean validStoreHeader = false;
         // find out which chunk and version are the newest
         // read the first two blocks
-        ByteBuffer fileHeaderBlocks = readFully((SFChunk)null, 0, 2 * FileStore.BLOCK_SIZE);
+        ByteBuffer fileHeaderBlocks = readFully((SFChunk) null, 0, 2 * FileStore.BLOCK_SIZE);
         byte[] buff = new byte[FileStore.BLOCK_SIZE];
         for (int i = 0; i <= FileStore.BLOCK_SIZE; i += FileStore.BLOCK_SIZE) {
             fileHeaderBlocks.get(buff);
@@ -220,8 +220,8 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
 
         if (!validStoreHeader) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_FILE_CORRUPT,
-                    "Store header is corrupt: {0}", this);
+            DataUtils.ERROR_FILE_CORRUPT,
+            "Store header is corrupt: {0}", this);
         }
 
         processCommonHeaderAttributes();
@@ -245,7 +245,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
             return result;
         };
 
-        Map<Long,SFChunk> validChunksByLocation = new HashMap<>();
+        Map<Long, SFChunk> validChunksByLocation = new HashMap<>();
         if (assumeCleanShutdown) {
             // quickly check latest 20 chunks referenced in meta table
             Queue<SFChunk> chunksToVerify = new PriorityQueue<>(20, Collections.reverseOrder(chunkComparator));
@@ -269,7 +269,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
                         validChunksByLocation.put(test.block, test);
                     }
                 }
-            } catch(IllegalStateException ignored) {
+            } catch (IllegalStateException ignored) {
                 assumeCleanShutdown = false;
             }
         } else {
@@ -304,7 +304,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
             // is possibly corrupted but there is still hope for a quick
             // recovery
             boolean quickRecovery = !recoveryMode &&
-                    findLastChunkWithCompleteValidChunkSet(chunkComparator, validChunksByLocation, false);
+            findLastChunkWithCompleteValidChunkSet(chunkComparator, validChunksByLocation, false);
             if (!quickRecovery) {
                 // scan whole file and try to fetch chunk header and/or footer out of every block
                 // matching pairs with nothing in-between are considered as valid chunk
@@ -316,10 +316,10 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
                 }
 
                 if (!findLastChunkWithCompleteValidChunkSet(chunkComparator, validChunksByLocation, true)
-                        && hasPersistentData()) {
+                && hasPersistentData()) {
                     throw DataUtils.newMVStoreException(
-                            DataUtils.ERROR_FILE_CORRUPT,
-                            "File is corrupted - unable to recover a valid set of chunks");
+                    DataUtils.ERROR_FILE_CORRUPT,
+                    "File is corrupted - unable to recover a valid set of chunks");
                 }
             }
         }
@@ -395,7 +395,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
                     writeStoreHeader = true;
                 } else {
                     for (int chunkId = DataUtils.readHexInt(storeHeader, HDR_CHUNK, 0);
-                            !writeStoreHeader && chunkId <= chunk.id; ++chunkId) {
+                         !writeStoreHeader && chunkId <= chunk.id; ++chunkId) {
                         // one of the chunks in between
                         // was removed
                         writeStoreHeader = !getChunks().containsKey(chunkId);
@@ -487,15 +487,15 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
         Iterable<SFChunk> result = null;
         if (maxBlocksToMove > 0) {
             PriorityQueue<SFChunk> queue = new PriorityQueue<>(getChunks().size() / 2 + 1,
-                    (o1, o2) -> {
-                        // instead of selection just closest to beginning of the file,
-                        // pick smaller chunk(s) which sit in between bigger holes
-                        int res = Integer.compare(o2.collectPriority, o1.collectPriority);
-                        if (res != 0) {
-                            return res;
-                        }
-                        return Long.signum(o2.block - o1.block);
-                    });
+            (o1, o2) -> {
+                // instead of selection just closest to beginning of the file,
+                // pick smaller chunk(s) which sit in between bigger holes
+                int res = Integer.compare(o2.collectPriority, o1.collectPriority);
+                if (res != 0) {
+                    return res;
+                }
+                return Long.signum(o2.block - o1.block);
+            });
             long size = 0;
             for (SFChunk chunk : getChunks().values()) {
                 if (chunk.isAllocated() && chunk.block > startBlock) {
@@ -521,7 +521,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
     }
 
     private int getMovePriority(SFChunk chunk) {
-        return getMovePriority((int)chunk.block);
+        return getMovePriority((int) chunk.block);
     }
 
     private void compactMoveChunks(Iterable<SFChunk> move) {
@@ -558,7 +558,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
             // but need to reserve [originalBlockCount, postEvacuationBlockCount)
             for (SFChunk c : move) {
                 if (c.block >= originalBlockCount &&
-                        moveChunk(c, originalBlockCount, postEvacuationBlockCount)) {
+                moveChunk(c, originalBlockCount, postEvacuationBlockCount)) {
                     assert c.block < originalBlockCount;
                     movedToEOF = true;
                 }
@@ -577,7 +577,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
                 // used, lets try to move that chunk into this area, closer to
                 // the beginning of the file
                 long lastBoundary = moved || chunkToMoveIsAlreadyInside ?
-                                        postEvacuationBlockCount : chunkToMove.block;
+                postEvacuationBlockCount : chunkToMove.block;
                 moved = !moved && moveChunkInside(chunkToMove, lastBoundary);
                 if (moveChunkInside(lastChunk, lastBoundary) || moved) {
                     store(lastBoundary, -1);
@@ -625,8 +625,8 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
 
     private boolean moveChunkInside(SFChunk chunkToMove, long boundary) {
         boolean res = chunkToMove.block >= boundary &&
-                predictAllocation(chunkToMove.len, boundary, -1) < boundary &&
-                moveChunk(chunkToMove, boundary, -1);
+        predictAllocation(chunkToMove.len, boundary, -1) < boundary &&
+        moveChunk(chunkToMove, boundary, -1);
         assert !res || chunkToMove.block + chunkToMove.len <= boundary;
         return res;
     }
@@ -742,7 +742,7 @@ public abstract class RandomAccessStore extends FileStore<SFChunk>
             int currentChunksFillRate = getChunksFillRate();
             long currentTotalChunksSize = size() * getFillRate() / 100;
             stopIdleHousekeeping = currentTotalChunksSize > chunksTotalSize
-                    || currentTotalChunksSize == chunksTotalSize && currentChunksFillRate <= chunksFillRate;
+            || currentTotalChunksSize == chunksTotalSize && currentChunksFillRate <= chunksFillRate;
         }
     }
 

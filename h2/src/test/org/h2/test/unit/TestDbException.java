@@ -42,11 +42,11 @@ public class TestDbException extends TestBase {
                 SQLException exception = DbException.getJdbcSQLException(errorCode);
                 if (exception instanceof JdbcSQLException) {
                     fail("Custom exception expected for " + ErrorCode.class.getName() + '.' + field.getName() + " ("
-                            + errorCode + ')');
+                    + errorCode + ')');
                 }
                 if (!(exception instanceof JdbcException)) {
                     fail("Custom exception for " + ErrorCode.class.getName() + '.' + field.getName() + " (" + errorCode
-                            + ") should implement JdbcException");
+                    + ") should implement JdbcException");
                 }
             }
         }

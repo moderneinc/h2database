@@ -44,7 +44,7 @@ public class CloseWatcher extends PhantomReference<Object> {
     private AutoCloseable closeable;
 
     public CloseWatcher(Object referent, ReferenceQueue<Object> q,
-            AutoCloseable closeable) {
+    AutoCloseable closeable) {
         super(referent, q);
         this.closeable = closeable;
     }

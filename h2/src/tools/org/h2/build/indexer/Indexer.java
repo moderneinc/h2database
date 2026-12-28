@@ -29,13 +29,13 @@ public class Indexer {
     private static final int MIN_WORD_SIZE = 3;
     private static final int MAX_RELATIONS = 30;
     private static final String VERY_COMMON =
-        ";the;be;to;of;and;a;in;that;have;i;it;for;not;on;with;he;as;you;do;at;" +
-        "this;but;his;by;from;they;we;say;her;she;or;an;will;my;one;all;would;" +
-        "there;their;what;so;up;out;if;about;who;get;which;go;me;when;make;" +
-        "can;like;no;just;him;know;take;into;your;good;some;" +
-        "could;them;see;other;than;then;now;look;only;come;its;over;think;" +
-        "also;back;after;use;two;how;our;work;first;well;way;even;new;want;" +
-        "because;any;these;give;most;us;";
+    ";the;be;to;of;and;a;in;that;have;i;it;for;not;on;with;he;as;you;do;at;" +
+    "this;but;his;by;from;they;we;say;her;she;or;an;will;my;one;all;would;" +
+    "there;their;what;so;up;out;if;about;who;get;which;go;me;when;make;" +
+    "can;like;no;just;him;know;take;into;your;good;some;" +
+    "could;them;see;other;than;then;now;look;only;come;its;over;think;" +
+    "also;back;after;use;two;how;our;work;first;well;way;even;new;want;" +
+    "because;any;these;give;most;us;";
 
     private final ArrayList<Page> pages = new ArrayList<>();
 
@@ -44,7 +44,7 @@ public class Indexer {
      */
     private final HashMap<String, Word> words = new HashMap<>();
     private final HashSet<String> noIndex = new HashSet<>();
-    private ArrayList <Word>wordList;
+    private ArrayList<Word> wordList;
     private PrintWriter output;
     private Page page;
     private boolean title;
@@ -74,13 +74,13 @@ public class Indexer {
         }
         Path directory = Paths.get(dir);
         setNoIndex("index.html", "html/header.html", "html/search.html",
-                "html/frame.html", "html/fragments.html",
-                "html/sourceError.html", "html/source.html",
-                "html/mainWeb.html", "javadoc/index.html",
-                "javadoc/classes.html", "javadoc/allclasses-frame.html",
-                "javadoc/allclasses-noframe.html",
-                "javadoc/constant-values.html", "javadoc/overview-frame.html",
-                "javadoc/overview-summary.html", "javadoc/serialized-form.html");
+        "html/frame.html", "html/fragments.html",
+        "html/sourceError.html", "html/source.html",
+        "html/mainWeb.html", "javadoc/index.html",
+        "javadoc/classes.html", "javadoc/allclasses-frame.html",
+        "javadoc/allclasses-noframe.html",
+        "javadoc/constant-values.html", "javadoc/overview-frame.html",
+        "javadoc/overview-summary.html", "javadoc/serialized-form.html");
         output = new PrintWriter(Files.newBufferedWriter(Paths.get(destDir + "/index.js")));
         Files.walkFileTree(directory, new SimpleFileVisitor<Path>() {
             @Override
@@ -177,7 +177,7 @@ public class Indexer {
     private void listPages() {
         for (Page p : pages) {
             output.println("pages[" + p.id + "]=new Page('"
-                    + convertUTF(p.title) + "', '" + p.fileName                    + "');");
+            + convertUTF(p.title) + "', '" + p.fileName + "');");
         }
     }
 
@@ -259,42 +259,42 @@ public class Indexer {
             if (token.length() == 1) {
                 char c = token.charAt(0);
                 switch (c) {
-                case '<': {
-                    if (inTag) {
-                        process("???");
-                    }
-                    inTag = true;
-                    if (!t.hasMoreTokens()) {
+                    case '<': {
+                        if (inTag) {
+                            process("???");
+                        }
+                        inTag = true;
+                        if (!t.hasMoreTokens()) {
+                            break;
+                        }
+                        token = t.nextToken();
+                        if (token.startsWith("/")) {
+                            title = false;
+                            heading = false;
+                        } else if (token.equalsIgnoreCase("title")) {
+                            title = true;
+                        } else if (token.length() == 2 && Character.toLowerCase(token.charAt(0)) == 'h'
+                        && Character.isDigit(token.charAt(1))) {
+                            heading = true;
+                        }
+                        // TODO maybe skip script tags?
                         break;
                     }
-                    token = t.nextToken();
-                    if (token.startsWith("/")) {
-                        title = false;
-                        heading = false;
-                    } else if (token.equalsIgnoreCase("title")) {
-                        title = true;
-                    } else if (token.length() == 2 && Character.toLowerCase(token.charAt(0)) == 'h'
-                            && Character.isDigit(token.charAt(1))) {
-                        heading = true;
+                    case '>': {
+                        if (!inTag) {
+                            process("???");
+                        }
+                        inTag = false;
+                        break;
                     }
-                    // TODO maybe skip script tags?
-                    break;
-                }
-                case '>': {
-                    if (!inTag) {
-                        process("???");
-                    }
-                    inTag = false;
-                    break;
-                }
-                case '\r':
-                case '\n':
-                case ' ':
-                    break;
-                default:
-                    if (!inTag) {
-                        process(token);
-                    }
+                    case '\r':
+                    case '\n':
+                    case ' ':
+                        break;
+                    default:
+                        if (!inTag) {
+                            process(token);
+                        }
                 }
             } else {
                 if (!inTag) {
@@ -331,7 +331,7 @@ public class Indexer {
         // this list of constants needs to be the same in search.js
         // (char) 160: nbsp
         StringTokenizer t = new StringTokenizer(text,
-                " \t\r\n\"'.,:;!&/\\?%@`[]{}()+-=<>|*^~#$" + (char) 160, false);
+        " \t\r\n\"'.,:;!&/\\?%@`[]{}()+-=<>|*^~#$" + (char) 160, false);
         while (t.hasMoreTokens()) {
             String token = t.nextToken();
             if (token.length() < MIN_WORD_SIZE) {

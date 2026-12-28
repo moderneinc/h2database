@@ -67,7 +67,7 @@ public class ConstraintCheck extends Constraint {
     }
 
     @Override
-    public String  getCreateSQLWithoutIndexes() {
+    public String getCreateSQLWithoutIndexes() {
         return getCreateSQL();
     }
 

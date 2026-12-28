@@ -56,7 +56,7 @@ public final class LobDataFile extends LobData {
         FileStore store = handler.openFile(fileName, "r", true);
         boolean alwaysClose = SysProperties.lobCloseBetweenReads;
         return new BufferedInputStream(new FileStoreInputStream(store, false, alwaysClose),
-                Constants.IO_BUFFER_SIZE);
+        Constants.IO_BUFFER_SIZE);
     }
 
     @Override

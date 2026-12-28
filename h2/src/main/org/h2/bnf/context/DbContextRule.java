@@ -72,161 +72,161 @@ public class DbContextRule implements Rule {
         final String query = sentence.getQuery();
         String s = query;
         switch (type) {
-        case SCHEMA: {
-            DbSchema[] schemas = contents.getSchemas();
-            String best = null;
-            DbSchema bestSchema = null;
-            for (DbSchema schema: schemas) {
-                String name = schema.name;
-                String quotedName = StringUtils.quoteIdentifier(name);
-                if (StringUtils.startsWithIgnoringCase(query, name)) {
-                    if (best == null || name.length() > best.length()) {
-                        best = name;
-                        bestSchema = schema;
-                    }
-                } else if (StringUtils.startsWith(query, quotedName)) {
-                    if (best == null || name.length() > best.length()) {
-                        best = quotedName;
-                        bestSchema = schema;
-                    }
-                } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, query)
-                        || StringUtils.startsWithIgnoringCase(quotedName, query)) {
-                    if (s.length() < name.length()) {
-                        sentence.add(name, name.substring(s.length()), type);
-                        sentence.add(schema.quotedName + ".",
-                                schema.quotedName.substring(s.length()) + ".",
-                                Sentence.CONTEXT);
-                    }
-                }
-            }
-            if (best != null) {
-                sentence.setLastMatchedSchema(bestSchema);
-                s = s.substring(best.length());
-            }
-            break;
-        }
-        case TABLE: {
-            DbSchema schema = sentence.getLastMatchedSchema();
-            if (schema == null) {
-                schema = contents.getDefaultSchema();
-            }
-            DbTableOrView[] tables = schema.getTables();
-            String best = null;
-            DbTableOrView bestTable = null;
-            for (DbTableOrView table : tables) {
-                String name = table.getName();
-                String quotedName = StringUtils.quoteIdentifier(name);
-
-                if (StringUtils.startsWithIgnoringCase(query, name)
-                        || StringUtils.startsWithIgnoringCase("\"" + query, quotedName)) {
-                    if (best == null || name.length() > best.length()) {
-                        best = name;
-                        bestTable = table;
-                    }
-                } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, query)
-                        || StringUtils.startsWithIgnoringCase(quotedName, query)) {
-                    if (s.length() < name.length()) {
-                        sentence.add(table.getQuotedName(),
-                                table.getQuotedName().substring(s.length()),
-                                Sentence.CONTEXT);
-                    }
-                }
-            }
-            if (best != null) {
-                sentence.setLastMatchedTable(bestTable);
-                sentence.addTable(bestTable);
-                s = s.substring(best.length());
-            }
-            break;
-        }
-        case NEW_TABLE_ALIAS:
-            s = autoCompleteTableAlias(sentence, true);
-            break;
-        case TABLE_ALIAS:
-            s = autoCompleteTableAlias(sentence, false);
-            break;
-        case COLUMN_ALIAS: {
-            int i = 0;
-            if (query.indexOf(' ') < 0) {
-                break;
-            }
-            int l = query.length(), cp;
-            if (!Character.isJavaIdentifierStart(cp = query.codePointAt(i)) || cp == '$') {
-                break;
-            }
-            while ((i += Character.charCount(cp)) < l && Character.isJavaIdentifierPart(cp = query.codePointAt(i))) {
-                //
-            }
-            String alias = query.substring(0, i);
-            if (ParserUtil.isKeyword(alias, false)) {
-                break;
-            }
-            s = s.substring(alias.length());
-            break;
-        }
-        case COLUMN: {
-            HashSet<DbTableOrView> set = sentence.getTables();
-            String best = null;
-            DbTableOrView last = sentence.getLastMatchedTable();
-            if (last != null && last.getColumns() != null) {
-                for (DbColumn column : last.getColumns()) {
-                    String compare = query;
-                    String name = column.getName();
-                    if (column.getQuotedName().length() > name.length()) {
-                        name = column.getQuotedName();
-                        compare = query;
-                    }
-                    if (StringUtils.startsWithIgnoringCase(compare, name) && testColumnType(column)) {
-                        String b = s.substring(name.length());
-                        if (best == null || b.length() < best.length()) {
-                            best = b;
-                        } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, compare)) {
-                            if (s.length() < name.length()) {
-                                sentence.add(column.getName(),
-                                        column.getName().substring(s.length()),
-                                        Sentence.CONTEXT);
-                            }
+            case SCHEMA: {
+                DbSchema[] schemas = contents.getSchemas();
+                String best = null;
+                DbSchema bestSchema = null;
+                for (DbSchema schema : schemas) {
+                    String name = schema.name;
+                    String quotedName = StringUtils.quoteIdentifier(name);
+                    if (StringUtils.startsWithIgnoringCase(query, name)) {
+                        if (best == null || name.length() > best.length()) {
+                            best = name;
+                            bestSchema = schema;
+                        }
+                    } else if (StringUtils.startsWith(query, quotedName)) {
+                        if (best == null || name.length() > best.length()) {
+                            best = quotedName;
+                            bestSchema = schema;
+                        }
+                    } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, query)
+                    || StringUtils.startsWithIgnoringCase(quotedName, query)) {
+                        if (s.length() < name.length()) {
+                            sentence.add(name, name.substring(s.length()), type);
+                            sentence.add(schema.quotedName + ".",
+                            schema.quotedName.substring(s.length()) + ".",
+                            Sentence.CONTEXT);
                         }
                     }
                 }
+                if (best != null) {
+                    sentence.setLastMatchedSchema(bestSchema);
+                    s = s.substring(best.length());
+                }
+                break;
             }
-            for (DbSchema schema : contents.getSchemas()) {
-                for (DbTableOrView table : schema.getTables()) {
-                    if (table != last && set != null && !set.contains(table)) {
-                        continue;
+            case TABLE: {
+                DbSchema schema = sentence.getLastMatchedSchema();
+                if (schema == null) {
+                    schema = contents.getDefaultSchema();
+                }
+                DbTableOrView[] tables = schema.getTables();
+                String best = null;
+                DbTableOrView bestTable = null;
+                for (DbTableOrView table : tables) {
+                    String name = table.getName();
+                    String quotedName = StringUtils.quoteIdentifier(name);
+
+                    if (StringUtils.startsWithIgnoringCase(query, name)
+                    || StringUtils.startsWithIgnoringCase("\"" + query, quotedName)) {
+                        if (best == null || name.length() > best.length()) {
+                            best = name;
+                            bestTable = table;
+                        }
+                    } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, query)
+                    || StringUtils.startsWithIgnoringCase(quotedName, query)) {
+                        if (s.length() < name.length()) {
+                            sentence.add(table.getQuotedName(),
+                            table.getQuotedName().substring(s.length()),
+                            Sentence.CONTEXT);
+                        }
                     }
-                    if (table == null || table.getColumns() == null) {
-                        continue;
-                    }
-                    for (DbColumn column : table.getColumns()) {
+                }
+                if (best != null) {
+                    sentence.setLastMatchedTable(bestTable);
+                    sentence.addTable(bestTable);
+                    s = s.substring(best.length());
+                }
+                break;
+            }
+            case NEW_TABLE_ALIAS:
+                s = autoCompleteTableAlias(sentence, true);
+                break;
+            case TABLE_ALIAS:
+                s = autoCompleteTableAlias(sentence, false);
+                break;
+            case COLUMN_ALIAS: {
+                int i = 0;
+                if (query.indexOf(' ') < 0) {
+                    break;
+                }
+                int l = query.length(), cp;
+                if (!Character.isJavaIdentifierStart(cp = query.codePointAt(i)) || cp == '$') {
+                    break;
+                }
+                while ((i += Character.charCount(cp)) < l && Character.isJavaIdentifierPart(cp = query.codePointAt(i))) {
+                    //
+                }
+                String alias = query.substring(0, i);
+                if (ParserUtil.isKeyword(alias, false)) {
+                    break;
+                }
+                s = s.substring(alias.length());
+                break;
+            }
+            case COLUMN: {
+                HashSet<DbTableOrView> set = sentence.getTables();
+                String best = null;
+                DbTableOrView last = sentence.getLastMatchedTable();
+                if (last != null && last.getColumns() != null) {
+                    for (DbColumn column : last.getColumns()) {
+                        String compare = query;
                         String name = column.getName();
-                        if (testColumnType(column)) {
-                            if (StringUtils.startsWithIgnoringCase(query, name)) {
-                                String b = s.substring(name.length());
-                                if (best == null || b.length() < best.length()) {
-                                    best = b;
-                                }
-                            } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, query)) {
+                        if (column.getQuotedName().length() > name.length()) {
+                            name = column.getQuotedName();
+                            compare = query;
+                        }
+                        if (StringUtils.startsWithIgnoringCase(compare, name) && testColumnType(column)) {
+                            String b = s.substring(name.length());
+                            if (best == null || b.length() < best.length()) {
+                                best = b;
+                            } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, compare)) {
                                 if (s.length() < name.length()) {
                                     sentence.add(column.getName(),
-                                            column.getName().substring(s.length()),
-                                            Sentence.CONTEXT);
+                                    column.getName().substring(s.length()),
+                                    Sentence.CONTEXT);
                                 }
                             }
                         }
                     }
                 }
+                for (DbSchema schema : contents.getSchemas()) {
+                    for (DbTableOrView table : schema.getTables()) {
+                        if (table != last && set != null && !set.contains(table)) {
+                            continue;
+                        }
+                        if (table == null || table.getColumns() == null) {
+                            continue;
+                        }
+                        for (DbColumn column : table.getColumns()) {
+                            String name = column.getName();
+                            if (testColumnType(column)) {
+                                if (StringUtils.startsWithIgnoringCase(query, name)) {
+                                    String b = s.substring(name.length());
+                                    if (best == null || b.length() < best.length()) {
+                                        best = b;
+                                    }
+                                } else if (s.isEmpty() || StringUtils.startsWithIgnoringCase(name, query)) {
+                                    if (s.length() < name.length()) {
+                                        sentence.add(column.getName(),
+                                        column.getName().substring(s.length()),
+                                        Sentence.CONTEXT);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (best != null) {
+                    s = best;
+                }
+                break;
             }
-            if (best != null) {
-                s = best;
-            }
-            break;
-        }
-        case PROCEDURE:
-            autoCompleteProcedure(sentence);
-            break;
-        default:
-            throw DbException.getInternalError("type=" + type);
+            case PROCEDURE:
+                autoCompleteProcedure(sentence);
+                break;
+            default:
+                throw DbException.getInternalError("type=" + type);
         }
         if (!s.equals(query)) {
             while (Bnf.startWithSpace(s)) {
@@ -275,7 +275,7 @@ public class DbContextRule implements Rule {
             if (procName.startsWith(incompleteFunctionName)) {
                 // That's it, build a RuleList from this function
                 RuleElement procedureElement = new RuleElement(procName,
-                        "Function");
+                "Function");
                 RuleList rl = new RuleList(procedureElement, openBracket, false);
                 // Go further only if the user use open bracket
                 if (incompleteSentence.contains("(")) {
@@ -284,17 +284,17 @@ public class DbContextRule implements Rule {
                             rl = new RuleList(rl, comma, false);
                         }
                         DbContextRule columnRule = new DbContextRule(contents,
-                                COLUMN);
+                        COLUMN);
                         String parameterType = parameter.getDataType();
                         // Remove precision
                         if (parameterType.contains("(")) {
                             parameterType = parameterType.substring(0,
-                                    parameterType.indexOf('('));
+                            parameterType.indexOf('('));
                         }
                         columnRule.setColumnType(parameterType);
                         rl = new RuleList(rl, columnRule, false);
                     }
-                    rl = new RuleList(rl, closeBracket , false);
+                    rl = new RuleList(rl, closeBracket, false);
                 }
                 rl.autoComplete(sentence);
             }
@@ -302,7 +302,7 @@ public class DbContextRule implements Rule {
     }
 
     private static String autoCompleteTableAlias(Sentence sentence,
-            boolean newAlias) {
+    boolean newAlias) {
         String s = sentence.getQuery();
         String up = sentence.getQueryUpper();
         int i = 0;
@@ -324,7 +324,7 @@ public class DbContextRule implements Rule {
         }
         HashMap<String, DbTableOrView> map = sentence.getAliases();
         if ((map != null && map.containsKey(alias)) ||
-                (sentence.getLastTable() == null)) {
+        (sentence.getLastTable() == null)) {
             if (newAlias && s.length() == alias.length()) {
                 return s;
             }
@@ -339,15 +339,15 @@ public class DbContextRule implements Rule {
             String best = null;
             for (DbTableOrView table : tables) {
                 String tableName =
-                        StringUtils.toUpperEnglish(table.getName());
+                StringUtils.toUpperEnglish(table.getName());
                 if (alias.startsWith(tableName) &&
-                        (best == null || tableName.length() > best.length())) {
+                (best == null || tableName.length() > best.length())) {
                     sentence.setLastMatchedTable(table);
                     best = tableName;
                 } else if (s.isEmpty() || tableName.startsWith(alias)) {
                     sentence.add(tableName + ".",
-                            tableName.substring(s.length()) + ".",
-                            Sentence.CONTEXT);
+                    tableName.substring(s.length()) + ".",
+                    Sentence.CONTEXT);
                 }
             }
             if (best != null) {

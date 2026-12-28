@@ -45,9 +45,9 @@ public class TestKillRestart extends TestDb {
         String user = getUser(), password = getPassword();
         String selfDestruct = SelfDestructor.getPropertyString(60);
         String[] procDef = { getJVM(), selfDestruct,
-                "-cp", getClassPath(), "-ea",
-                getClass().getName(), "-url", url, "-user", user,
-                "-password", password };
+        "-cp", getClassPath(), "-ea",
+        getClass().getName(), "-url", url, "-user", user,
+        "-password", password };
 
         int len = getSize(2, 15);
         for (int i = 0; i < len; i++) {
@@ -81,7 +81,7 @@ public class TestKillRestart extends TestDb {
      * Wait for a subprocess with timeout.
      */
     private static void waitForTimeout(final Process p)
-            throws InterruptedException, IOException {
+    throws InterruptedException, IOException {
         final long pid = getPidOfProcess(p);
         if (pid == -1) {
             p.waitFor();
@@ -102,7 +102,7 @@ public class TestKillRestart extends TestDb {
         if (!latch.await(2, TimeUnit.MINUTES)) {
             String[] procDef = { "jstack", "-F", "-m", "-l", "" + pid };
             new ProcessBuilder().redirectErrorStream(true).command(procDef)
-                    .start();
+            .start();
             OutputCatcher catcher = new OutputCatcher(p.getInputStream());
             catcher.start();
             Thread.sleep(500);
@@ -151,16 +151,16 @@ public class TestKillRestart extends TestDb {
             }
         }
         System.out.println("#Started; driver: " + driver + " url: " + url +
-                " user: " + user + " password: " + password);
+        " user: " + user + " password: " + password);
         try {
             Class.forName(driver);
             System.out.println("#Opening...");
             Connection conn = DriverManager.getConnection(url, user, password);
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE IF NOT EXISTS TEST" +
-                    "(ID IDENTITY, NAME VARCHAR)");
+            "(ID IDENTITY, NAME VARCHAR)");
             stat.execute("CREATE TABLE IF NOT EXISTS TEST2" +
-                    "(ID IDENTITY, NAME VARCHAR)");
+            "(ID IDENTITY, NAME VARCHAR)");
             ResultSet rs = stat.executeQuery("SELECT * FROM TEST");
             while (rs.next()) {
                 rs.getLong("ID");
@@ -182,9 +182,9 @@ public class TestKillRestart extends TestDb {
             stat.execute("CREATE TABLE TEST2(ID IDENTITY, NAME VARCHAR)");
             stat.execute("CREATE TABLE TEST_META(ID INT)");
             PreparedStatement prep = conn.prepareStatement(
-                    "INSERT INTO TEST(NAME) VALUES(?)");
+            "INSERT INTO TEST(NAME) VALUES(?)");
             PreparedStatement prep2 = conn.prepareStatement(
-                    "INSERT INTO TEST2(NAME) VALUES(?)");
+            "INSERT INTO TEST2(NAME) VALUES(?)");
             Random r = new Random(0);
 //            Runnable stopper = new Runnable() {
 //                public void run() {
@@ -203,8 +203,8 @@ public class TestKillRestart extends TestDb {
                 }
                 if (r.nextInt(100) < 10) {
                     conn.createStatement().execute(
-                            "ALTER TABLE TEST_META " +
-                            "ALTER COLUMN ID INT DEFAULT 10");
+                    "ALTER TABLE TEST_META " +
+                    "ALTER COLUMN ID INT DEFAULT 10");
                 }
                 if (r.nextBoolean()) {
                     if (r.nextBoolean()) {
@@ -217,10 +217,10 @@ public class TestKillRestart extends TestDb {
                 } else {
                     if (r.nextBoolean()) {
                         conn.createStatement().execute(
-                                "UPDATE TEST SET NAME = NULL");
+                        "UPDATE TEST SET NAME = NULL");
                     } else {
                         conn.createStatement().execute(
-                                "UPDATE TEST2 SET NAME = NULL");
+                        "UPDATE TEST2 SET NAME = NULL");
                     }
                 }
             }

@@ -49,8 +49,8 @@ public class OffHeapStore extends RandomAccessStore {
         Entry<Long, ByteBuffer> memEntry = memory.floorEntry(pos);
         if (memEntry == null) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_READING_FAILED,
-                    "Could not read from position {0}", pos);
+            DataUtils.ERROR_READING_FAILED,
+            "Could not read from position {0}", pos);
         }
         readCount.incrementAndGet();
         readBytes.addAndGet(len);
@@ -70,8 +70,8 @@ public class OffHeapStore extends RandomAccessStore {
             // nothing was written (just allocated)
         } else if (buff.remaining() != length) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_READING_FAILED,
-                    "Partial remove is not supported at position {0}", pos);
+            DataUtils.ERROR_READING_FAILED,
+            "Partial remove is not supported at position {0}", pos);
         }
     }
 
@@ -91,9 +91,9 @@ public class OffHeapStore extends RandomAccessStore {
         if (prevPos == pos) {
             if (prevLength != length) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_READING_FAILED,
-                        "Could not write to position {0}; " +
-                        "partial overwrite is not supported", pos);
+                DataUtils.ERROR_READING_FAILED,
+                "Could not write to position {0}; " +
+                "partial overwrite is not supported", pos);
             }
             writeCount.incrementAndGet();
             writeBytes.addAndGet(length);
@@ -103,9 +103,9 @@ public class OffHeapStore extends RandomAccessStore {
         }
         if (prevPos + prevLength > pos) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_READING_FAILED,
-                    "Could not write to position {0}; " +
-                    "partial overwrite is not supported", pos);
+            DataUtils.ERROR_READING_FAILED,
+            "Could not write to position {0}; " +
+            "partial overwrite is not supported", pos);
         }
         writeNewEntry(pos, src);
     }
@@ -135,9 +135,9 @@ public class OffHeapStore extends RandomAccessStore {
                 ByteBuffer buff = memory.get(pos);
                 if (buff.capacity() > size) {
                     throw DataUtils.newMVStoreException(
-                            DataUtils.ERROR_READING_FAILED,
-                            "Could not truncate to {0}; " +
-                                    "partial truncate is not supported", pos);
+                    DataUtils.ERROR_READING_FAILED,
+                    "Could not truncate to {0}; " +
+                    "partial truncate is not supported", pos);
                 }
                 it.remove();
             }

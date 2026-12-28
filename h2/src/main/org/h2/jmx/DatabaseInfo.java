@@ -50,7 +50,7 @@ public class DatabaseInfo implements DatabaseInfoMBean {
      * @throws JMException if the ObjectName could not be created
      */
     private static ObjectName getObjectName(String name, String path)
-            throws JMException {
+    throws JMException {
         name = name.replace(':', '_');
         path = path.replace(':', '_');
         Hashtable<String, String> map = new Hashtable<>();
@@ -67,7 +67,7 @@ public class DatabaseInfo implements DatabaseInfoMBean {
      * @throws JMException on failure
      */
     public static void registerMBean(ConnectionInfo connectionInfo,
-            Database database) throws JMException {
+    Database database) throws JMException {
         String path = connectionInfo.getName();
         if (!MBEANS.containsKey(path)) {
             MBeanServer mbeanServer = ManagementFactory.getPlatformMBeanServer();
@@ -187,28 +187,28 @@ public class DatabaseInfo implements DatabaseInfoMBean {
         for (SessionLocal session : database.getSessions(false)) {
             buff.append("session id: ").append(session.getId());
             buff.append(" user: ").
-                    append(session.getUser().getName()).
-                    append('\n');
+            append(session.getUser().getName()).
+            append('\n');
             NetworkConnectionInfo networkConnectionInfo = session.getNetworkConnectionInfo();
             if (networkConnectionInfo != null) {
                 buff.append("server: ").append(networkConnectionInfo.getServer()).append('\n') //
-                        .append("clientAddr: ").append(networkConnectionInfo.getClient()).append('\n');
+                .append("clientAddr: ").append(networkConnectionInfo.getClient()).append('\n');
                 String clientInfo = networkConnectionInfo.getClientInfo();
                 if (clientInfo != null) {
                     buff.append("clientInfo: ").append(clientInfo).append('\n');
                 }
             }
             buff.append("connected: ").
-                    append(session.getSessionStart().getString()).
-                    append('\n');
+            append(session.getSessionStart().getString()).
+            append('\n');
             Command command = session.getCurrentCommand();
             if (command != null) {
                 buff.append("statement: ")
-                        .append(command)
-                        .append('\n')
-                        .append("started: ")
-                        .append(session.getCommandStartOrEnd().getString())
-                        .append('\n');
+                .append(command)
+                .append('\n')
+                .append("started: ")
+                .append(session.getCommandStartOrEnd().getString())
+                .append('\n');
             }
             for (Table table : session.getLocks()) {
                 if (table.isLockedExclusivelyBy(session)) {
@@ -217,8 +217,8 @@ public class DatabaseInfo implements DatabaseInfoMBean {
                     buff.append("read lock on ");
                 }
                 buff.append(table.getSchema().getName()).
-                        append('.').append(table.getName()).
-                        append('\n');
+                append('.').append(table.getName()).
+                append('\n');
             }
             buff.append('\n');
         }

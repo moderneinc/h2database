@@ -23,7 +23,7 @@ import org.xml.sax.helpers.DefaultHandler;
 /**
  * Parser of external authentication XML configuration file
  */
-public class H2AuthConfigXml extends DefaultHandler{
+public class H2AuthConfigXml extends DefaultHandler {
 
     private H2AuthConfig result;
     private HasConfigProperties lastConfigProperties;
@@ -31,44 +31,44 @@ public class H2AuthConfigXml extends DefaultHandler{
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
         switch (qName) {
-        case "h2Auth":
-            result = new H2AuthConfig();
-            result.setAllowUserRegistration("true".equals(
-                    getAttributeValueOr("allowUserRegistration",attributes,"false")));
-            result.setCreateMissingRoles("true".equals(
-                    getAttributeValueOr("createMissingRoles",attributes, "true")));
-            break;
-        case "realm":
-            RealmConfig realmConfig = new RealmConfig();
-            realmConfig.setName(getMandatoryAttributeValue("name", attributes));
-            realmConfig.setValidatorClass(getMandatoryAttributeValue("validatorClass", attributes));
-            result.getRealms().add(realmConfig);
-            lastConfigProperties=realmConfig;
-            break;
-        case "userToRolesMapper":
-            UserToRolesMapperConfig userToRolesMapperConfig = new UserToRolesMapperConfig();
-            userToRolesMapperConfig.setClassName(getMandatoryAttributeValue("className", attributes));
-            result.getUserToRolesMappers().add(userToRolesMapperConfig);
-            lastConfigProperties=userToRolesMapperConfig;
-            break;
-        case "property":
-            if (lastConfigProperties==null) {
-                throw new SAXException("property element in the wrong place");
-            }
-            lastConfigProperties.getProperties().add(new PropertyConfig(
-                    getMandatoryAttributeValue("name", attributes),
-                    getMandatoryAttributeValue("value", attributes)));
-            break;
-        default:
-            throw new SAXException("unexpected element "+qName);
+            case "h2Auth":
+                result = new H2AuthConfig();
+                result.setAllowUserRegistration("true".equals(
+                getAttributeValueOr("allowUserRegistration", attributes, "false")));
+                result.setCreateMissingRoles("true".equals(
+                getAttributeValueOr("createMissingRoles", attributes, "true")));
+                break;
+            case "realm":
+                RealmConfig realmConfig = new RealmConfig();
+                realmConfig.setName(getMandatoryAttributeValue("name", attributes));
+                realmConfig.setValidatorClass(getMandatoryAttributeValue("validatorClass", attributes));
+                result.getRealms().add(realmConfig);
+                lastConfigProperties = realmConfig;
+                break;
+            case "userToRolesMapper":
+                UserToRolesMapperConfig userToRolesMapperConfig = new UserToRolesMapperConfig();
+                userToRolesMapperConfig.setClassName(getMandatoryAttributeValue("className", attributes));
+                result.getUserToRolesMappers().add(userToRolesMapperConfig);
+                lastConfigProperties = userToRolesMapperConfig;
+                break;
+            case "property":
+                if (lastConfigProperties == null) {
+                    throw new SAXException("property element in the wrong place");
+                }
+                lastConfigProperties.getProperties().add(new PropertyConfig(
+                getMandatoryAttributeValue("name", attributes),
+                getMandatoryAttributeValue("value", attributes)));
+                break;
+            default:
+                throw new SAXException("unexpected element " + qName);
         }
 
     }
 
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
-        if (lastConfigProperties!=null && qName.equals("property")==false) {
-            lastConfigProperties=null;
+        if (lastConfigProperties != null && qName.equals("property") == false) {
+            lastConfigProperties = null;
         }
     }
 
@@ -78,17 +78,17 @@ public class H2AuthConfigXml extends DefaultHandler{
     }
 
     private static String getMandatoryAttributeValue(String attributeName, Attributes attributes) throws SAXException {
-        String attributeValue=attributes.getValue(attributeName);
-        if (attributeValue==null || attributeValue.trim().equals("")) {
-            throw new SAXException("missing attribute "+attributeName);
+        String attributeValue = attributes.getValue(attributeName);
+        if (attributeValue == null || attributeValue.trim().equals("")) {
+            throw new SAXException("missing attribute " + attributeName);
         }
         return attributeValue;
 
     }
 
     private static String getAttributeValueOr(String attributeName, Attributes attributes, String defaultValue) {
-        String attributeValue=attributes.getValue(attributeName);
-        if (attributeValue==null || attributeValue.trim().equals("")) {
+        String attributeValue = attributes.getValue(attributeName);
+        if (attributeValue == null || attributeValue.trim().equals("")) {
             return defaultValue;
         }
         return attributeValue;
@@ -113,7 +113,7 @@ public class H2AuthConfigXml extends DefaultHandler{
      * @throws IOException If an I/O error occurs
      */
     public static H2AuthConfig parseFrom(URL url)
-            throws SAXException, IOException, ParserConfigurationException {
+    throws SAXException, IOException, ParserConfigurationException {
         try (InputStream inputStream = url.openStream()) {
             return parseFrom(inputStream);
         }
@@ -129,7 +129,7 @@ public class H2AuthConfigXml extends DefaultHandler{
      * @throws IOException If an I/O error occurs
      */
     public static H2AuthConfig parseFrom(InputStream inputStream)
-            throws SAXException, IOException, ParserConfigurationException {
+    throws SAXException, IOException, ParserConfigurationException {
         SAXParserFactory spf = SAXParserFactory.newInstance();
         spf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
         spf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);

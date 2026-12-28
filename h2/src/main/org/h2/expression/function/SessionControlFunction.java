@@ -31,7 +31,7 @@ public final class SessionControlFunction extends Function1 {
     public static final int CANCEL_SESSION = ABORT_SESSION + 1;
 
     private static final String[] NAMES = { //
-            "ABORT_SESSION", "CANCEL_SESSION" //
+    "ABORT_SESSION", "CANCEL_SESSION" //
     };
 
     private final int function;
@@ -53,20 +53,20 @@ public final class SessionControlFunction extends Function1 {
             if (s.getId() == targetSessionId) {
                 Command c = s.getCurrentCommand();
                 switch (function) {
-                case ABORT_SESSION:
-                    if (c != null) {
-                        c.cancel();
-                    }
-                    s.close();
-                    return ValueBoolean.TRUE;
-                case CANCEL_SESSION:
-                    if (c != null) {
-                        c.cancel();
+                    case ABORT_SESSION:
+                        if (c != null) {
+                            c.cancel();
+                        }
+                        s.close();
                         return ValueBoolean.TRUE;
-                    }
-                    break loop;
-                default:
-                    throw DbException.getInternalError("function=" + function);
+                    case CANCEL_SESSION:
+                        if (c != null) {
+                            c.cancel();
+                            return ValueBoolean.TRUE;
+                        }
+                        break loop;
+                    default:
+                        throw DbException.getInternalError("function=" + function);
                 }
             }
         }
@@ -83,10 +83,10 @@ public final class SessionControlFunction extends Function1 {
     @Override
     public boolean isEverything(ExpressionVisitor visitor) {
         switch (visitor.getType()) {
-        case ExpressionVisitor.DETERMINISTIC:
-        case ExpressionVisitor.READONLY:
-        case ExpressionVisitor.QUERY_COMPARABLE:
-            return false;
+            case ExpressionVisitor.DETERMINISTIC:
+            case ExpressionVisitor.READONLY:
+            case ExpressionVisitor.QUERY_COMPARABLE:
+                return false;
         }
         return super.isEverything(visitor);
     }

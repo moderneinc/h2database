@@ -404,10 +404,10 @@ public final class GeometryUtils {
      */
     public static boolean intersects(double[] envelope1, double[] envelope2) {
         return envelope1 != null && envelope2 != null //
-                && envelope1[MAX_X] >= envelope2[MIN_X] //
-                && envelope1[MIN_X] <= envelope2[MAX_X] //
-                && envelope1[MAX_Y] >= envelope2[MIN_Y] //
-                && envelope1[MIN_Y] <= envelope2[MAX_Y];
+        && envelope1[MAX_X] >= envelope2[MIN_X] //
+        && envelope1[MIN_X] <= envelope2[MAX_X] //
+        && envelope1[MAX_Y] >= envelope2[MIN_Y] //
+        && envelope1[MIN_Y] <= envelope2[MAX_Y];
     }
 
     /**

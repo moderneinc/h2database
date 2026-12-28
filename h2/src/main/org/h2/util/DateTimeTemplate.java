@@ -50,7 +50,7 @@ public final class DateTimeTemplate {
         static final int YEAR = 0, ROUNDED_YEAR = 1, MONTH = 2, DAY_OF_MONTH = 3, DAY_OF_YEAR = 4;
 
         static final int HOUR12 = 5, HOUR24 = 6, MINUTE = 7, SECOND_OF_MINUTE = 8, SECOND_OF_DAY = 9, FRACTION = 10,
-                AMPM = 11;
+        AMPM = 11;
 
         static final int TIME_ZONE_HOUR = 12, TIME_ZONE_MINUTE = 13, TIME_ZONE_SECOND = 14;
 
@@ -160,8 +160,8 @@ public final class DateTimeTemplate {
     private static final class Delimiter extends Part {
 
         static final Delimiter MINUS_SIGN = new Delimiter('-'), PERIOD = new Delimiter('.'),
-                SOLIDUS = new Delimiter('/'), COMMA = new Delimiter(','), APOSTROPHE = new Delimiter('\''),
-                SEMICOLON = new Delimiter(';'), COLON = new Delimiter(':'), SPACE = new Delimiter(' ');
+        SOLIDUS = new Delimiter('/'), COMMA = new Delimiter(','), APOSTROPHE = new Delimiter('\''),
+        SEMICOLON = new Delimiter(';'), COLON = new Delimiter(':'), SPACE = new Delimiter(' ');
 
         private final char delimiter;
 
@@ -189,7 +189,7 @@ public final class DateTimeTemplate {
     private static final class Field extends Part {
 
         static final Field Y = new Field(YEAR, 1), YY = new Field(YEAR, 2), YYY = new Field(YEAR, 3),
-                YYYY = new Field(YEAR, 4);
+        YYYY = new Field(YEAR, 4);
 
         static final Field RR = new Field(ROUNDED_YEAR, 2), RRRR = new Field(ROUNDED_YEAR, 4);
 
@@ -221,7 +221,7 @@ public final class DateTimeTemplate {
 
         static {
             Field[] ff = new Field[9];
-            for (int i = 0; i < 9;) {
+            for (int i = 0; i < 9; ) {
                 ff[i] = new Field(FRACTION, ++i);
             }
             FF = ff;
@@ -248,82 +248,82 @@ public final class DateTimeTemplate {
         @Override
         void format(StringBuilder builder, long dateValue, long timeNanos, int offsetSeconds) {
             switch (type) {
-            case YEAR:
-            case ROUNDED_YEAR: {
-                int y = DateTimeUtils.yearFromDateValue(dateValue);
-                if (y < 0) {
-                    builder.append('-');
-                    y = -y;
-                }
-                switch (digits) {
-                case 1:
-                    y %= 10;
+                case YEAR:
+                case ROUNDED_YEAR: {
+                    int y = DateTimeUtils.yearFromDateValue(dateValue);
+                    if (y < 0) {
+                        builder.append('-');
+                        y = -y;
+                    }
+                    switch (digits) {
+                        case 1:
+                            y %= 10;
+                            break;
+                        case 2:
+                            y %= 100;
+                            break;
+                        case 3:
+                            y %= 1_000;
+                    }
+                    formatLast(builder, y, digits);
                     break;
-                case 2:
-                    y %= 100;
+                }
+                case MONTH:
+                    StringUtils.appendTwoDigits(builder, DateTimeUtils.monthFromDateValue(dateValue));
                     break;
-                case 3:
-                    y %= 1_000;
+                case DAY_OF_MONTH:
+                    StringUtils.appendTwoDigits(builder, DateTimeUtils.dayFromDateValue(dateValue));
+                    break;
+                case DAY_OF_YEAR:
+                    StringUtils.appendZeroPadded(builder, 3, DateTimeUtils.getDayOfYear(dateValue));
+                    break;
+                case HOUR12: {
+                    int h = (int) (timeNanos / NANOS_PER_HOUR);
+                    if (h == 0) {
+                        h = 12;
+                    } else if (h > 12) {
+                        h -= 12;
+                    }
+                    StringUtils.appendTwoDigits(builder, h);
+                    break;
                 }
-                formatLast(builder, y, digits);
-                break;
-            }
-            case MONTH:
-                StringUtils.appendTwoDigits(builder, DateTimeUtils.monthFromDateValue(dateValue));
-                break;
-            case DAY_OF_MONTH:
-                StringUtils.appendTwoDigits(builder, DateTimeUtils.dayFromDateValue(dateValue));
-                break;
-            case DAY_OF_YEAR:
-                StringUtils.appendZeroPadded(builder, 3, DateTimeUtils.getDayOfYear(dateValue));
-                break;
-            case HOUR12: {
-                int h = (int) (timeNanos / NANOS_PER_HOUR);
-                if (h == 0) {
-                    h = 12;
-                } else if (h > 12) {
-                    h -= 12;
+                case HOUR24:
+                    StringUtils.appendTwoDigits(builder, (int) (timeNanos / NANOS_PER_HOUR));
+                    break;
+                case MINUTE:
+                    StringUtils.appendTwoDigits(builder, (int) (timeNanos / NANOS_PER_MINUTE % 60));
+                    break;
+                case SECOND_OF_MINUTE:
+                    StringUtils.appendTwoDigits(builder, (int) (timeNanos / NANOS_PER_SECOND % 60));
+                    break;
+                case SECOND_OF_DAY:
+                    StringUtils.appendZeroPadded(builder, 5, (int) (timeNanos / NANOS_PER_SECOND));
+                    break;
+                case FRACTION:
+                    formatLast(builder, (int) (timeNanos % NANOS_PER_SECOND) / FRACTIONAL_SECONDS_TABLE[digits], digits);
+                    break;
+                case AMPM: {
+                    int h = (int) (timeNanos / NANOS_PER_HOUR);
+                    builder.append(h < 12 ? "A.M." : "P.M.");
+                    break;
                 }
-                StringUtils.appendTwoDigits(builder, h);
-                break;
-            }
-            case HOUR24:
-                StringUtils.appendTwoDigits(builder, (int) (timeNanos / NANOS_PER_HOUR));
-                break;
-            case MINUTE:
-                StringUtils.appendTwoDigits(builder, (int) (timeNanos / NANOS_PER_MINUTE % 60));
-                break;
-            case SECOND_OF_MINUTE:
-                StringUtils.appendTwoDigits(builder, (int) (timeNanos / NANOS_PER_SECOND % 60));
-                break;
-            case SECOND_OF_DAY:
-                StringUtils.appendZeroPadded(builder, 5, (int) (timeNanos / NANOS_PER_SECOND));
-                break;
-            case FRACTION:
-                formatLast(builder, (int) (timeNanos % NANOS_PER_SECOND) / FRACTIONAL_SECONDS_TABLE[digits], digits);
-                break;
-            case AMPM: {
-                int h = (int) (timeNanos / NANOS_PER_HOUR);
-                builder.append(h < 12 ? "A.M." : "P.M.");
-                break;
-            }
-            case TIME_ZONE_HOUR: {
-                int h = offsetSeconds / 3_600;
-                if (offsetSeconds >= 0) {
-                    builder.append('+');
-                } else {
-                    h = -h;
-                    builder.append('-');
+                case TIME_ZONE_HOUR: {
+                    int h = offsetSeconds / 3_600;
+                    if (offsetSeconds >= 0) {
+                        builder.append('+');
+                    } else {
+                        h = -h;
+                        builder.append('-');
+                    }
+                    StringUtils.appendTwoDigits(builder, h);
+                    break;
                 }
-                StringUtils.appendTwoDigits(builder, h);
-                break;
-            }
-            case TIME_ZONE_MINUTE:
-                StringUtils.appendTwoDigits(builder, Math.abs(offsetSeconds % 3_600 / 60));
-                break;
-            case TIME_ZONE_SECOND: {
-                StringUtils.appendTwoDigits(builder, Math.abs(offsetSeconds % 60));
-            }
+                case TIME_ZONE_MINUTE:
+                    StringUtils.appendTwoDigits(builder, Math.abs(offsetSeconds % 3_600 / 60));
+                    break;
+                case TIME_ZONE_SECOND: {
+                    StringUtils.appendTwoDigits(builder, Math.abs(offsetSeconds % 60));
+                }
             }
         }
 
@@ -338,88 +338,88 @@ public final class DateTimeTemplate {
         @Override
         void parse(int[] target, Scanner s, boolean delimited, int year) {
             switch (type) {
-            case YEAR:
-            case ROUNDED_YEAR: {
-                boolean negative = s.readCharIf('-');
-                if (!negative) {
-                    s.readCharIf('+');
+                case YEAR:
+                case ROUNDED_YEAR: {
+                    boolean negative = s.readCharIf('-');
+                    if (!negative) {
+                        s.readCharIf('+');
+                    }
+                    int v = s.readPositiveInt(digits, delimited);
+                    if (negative) {
+                        if (digits < 4 || type == ROUNDED_YEAR) {
+                            throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
+                        }
+                        v = -v;
+                    } else if (digits < 4) {
+                        if (digits == 1) {
+                            if (v > 9) {
+                                throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
+                            }
+                            v += year / 10 * 10;
+                        } else if (digits == 2) {
+                            if (v > 99) {
+                                throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
+                            }
+                            v += year / 100 * 100;
+                            if (type == ROUNDED_YEAR) {
+                                if (v > year + 50) {
+                                    v -= 100;
+                                } else if (v < year - 49) {
+                                    year += 100;
+                                }
+                            }
+                        } else if (digits == 3) {
+                            if (v > 999) {
+                                throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
+                            }
+                            v += year / 1_000 * 1_000;
+                        }
+                    }
+                    target[type] = v;
+                    break;
                 }
-                int v = s.readPositiveInt(digits, delimited);
-                if (negative) {
-                    if (digits < 4 || type == ROUNDED_YEAR) {
+                case MONTH:
+                case DAY_OF_MONTH:
+                case DAY_OF_YEAR:
+                case HOUR12:
+                case HOUR24:
+                case MINUTE:
+                case SECOND_OF_MINUTE:
+                case SECOND_OF_DAY:
+                case TIME_ZONE_MINUTE:
+                case TIME_ZONE_SECOND:
+                    target[type] = s.readPositiveInt(digits, delimited);
+                    break;
+                case FRACTION:
+                    target[FRACTION] = s.readNanos(digits, delimited);
+                    break;
+                case AMPM: {
+                    int v;
+                    if (s.readCharIf('A')) {
+                        v = 0;
+                    } else {
+                        s.readChar('P');
+                        v = 1;
+                    }
+                    s.readChar('.');
+                    s.readChar('M');
+                    s.readChar('.');
+                    target[AMPM] = v;
+                    break;
+                }
+                case TIME_ZONE_HOUR: {
+                    boolean negative = s.readCharIf('-');
+                    if (!negative) {
+                        if (!s.readCharIf('+')) {
+                            s.readChar(' ');
+                        }
+                    }
+                    int v = s.readPositiveInt(digits, delimited);
+                    if (v > 18) {
                         throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
                     }
-                    v = -v;
-                } else if (digits < 4) {
-                    if (digits == 1) {
-                        if (v > 9) {
-                            throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
-                        }
-                        v += year / 10 * 10;
-                    } else if (digits == 2) {
-                        if (v > 99) {
-                            throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
-                        }
-                        v += year / 100 * 100;
-                        if (type == ROUNDED_YEAR) {
-                            if (v > year + 50) {
-                                v -= 100;
-                            } else if (v < year - 49) {
-                                year += 100;
-                            }
-                        }
-                    } else if (digits == 3) {
-                        if (v > 999) {
-                            throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
-                        }
-                        v += year / 1_000 * 1_000;
-                    }
+                    target[TIME_ZONE_HOUR] = negative ? (v == 0 ? -100 : -v) : v;
                 }
-                target[type] = v;
-                break;
-            }
-            case MONTH:
-            case DAY_OF_MONTH:
-            case DAY_OF_YEAR:
-            case HOUR12:
-            case HOUR24:
-            case MINUTE:
-            case SECOND_OF_MINUTE:
-            case SECOND_OF_DAY:
-            case TIME_ZONE_MINUTE:
-            case TIME_ZONE_SECOND:
-                target[type] = s.readPositiveInt(digits, delimited);
-                break;
-            case FRACTION:
-                target[FRACTION] = s.readNanos(digits, delimited);
-                break;
-            case AMPM: {
-                int v;
-                if (s.readCharIf('A')) {
-                    v = 0;
-                } else {
-                    s.readChar('P');
-                    v = 1;
-                }
-                s.readChar('.');
-                s.readChar('M');
-                s.readChar('.');
-                target[AMPM] = v;
-                break;
-            }
-            case TIME_ZONE_HOUR: {
-                boolean negative = s.readCharIf('-');
-                if (!negative) {
-                    if (!s.readCharIf('+')) {
-                        s.readChar(' ');
-                    }
-                }
-                int v = s.readPositiveInt(digits, delimited);
-                if (v > 18) {
-                    throw DbException.get(ErrorCode.PARSE_ERROR_1, s.string);
-                }
-                target[TIME_ZONE_HOUR] = negative ? (v == 0 ? -100 : -v) : v;
-            }
             }
         }
 
@@ -445,163 +445,163 @@ public final class DateTimeTemplate {
         ArrayList<Part> parts = new ArrayList<>();
         Scanner s = new Scanner(template);
         int usedFields = 0;
-        for (int c; (c = s.readChar()) >= 0;) {
+        for (int c; (c = s.readChar()) >= 0; ) {
             Part part;
             switch (c) {
-            case '-':
-                part = Delimiter.MINUS_SIGN;
-                break;
-            case '.':
-                part = Delimiter.PERIOD;
-                break;
-            case '/':
-                part = Delimiter.SOLIDUS;
-                break;
-            case ',':
-                part = Delimiter.COMMA;
-                break;
-            case '\'':
-                part = Delimiter.APOSTROPHE;
-                break;
-            case ';':
-                part = Delimiter.SEMICOLON;
-                break;
-            case ':':
-                part = Delimiter.COLON;
-                break;
-            case ' ':
-                part = Delimiter.SPACE;
-                break;
-            case 'Y':
-                usedFields = checkUsed(usedFields, YEAR, template);
-                if (s.readCharIf('Y')) {
+                case '-':
+                    part = Delimiter.MINUS_SIGN;
+                    break;
+                case '.':
+                    part = Delimiter.PERIOD;
+                    break;
+                case '/':
+                    part = Delimiter.SOLIDUS;
+                    break;
+                case ',':
+                    part = Delimiter.COMMA;
+                    break;
+                case '\'':
+                    part = Delimiter.APOSTROPHE;
+                    break;
+                case ';':
+                    part = Delimiter.SEMICOLON;
+                    break;
+                case ':':
+                    part = Delimiter.COLON;
+                    break;
+                case ' ':
+                    part = Delimiter.SPACE;
+                    break;
+                case 'Y':
+                    usedFields = checkUsed(usedFields, YEAR, template);
                     if (s.readCharIf('Y')) {
-                        part = s.readCharIf('Y') ? Field.YYYY : Field.YYY;
+                        if (s.readCharIf('Y')) {
+                            part = s.readCharIf('Y') ? Field.YYYY : Field.YYY;
+                        } else {
+                            part = Field.YY;
+                        }
                     } else {
-                        part = Field.YY;
+                        part = Field.Y;
                     }
-                } else {
-                    part = Field.Y;
-                }
-                break;
-            case 'R':
-                // Year and rounded year may not be used together, mark both as
-                // YEAR
-                usedFields = checkUsed(usedFields, YEAR, template);
-                s.readChar('R');
-                if (s.readCharIf('R')) {
+                    break;
+                case 'R':
+                    // Year and rounded year may not be used together, mark both as
+                    // YEAR
+                    usedFields = checkUsed(usedFields, YEAR, template);
                     s.readChar('R');
-                    part = Field.RRRR;
-                } else {
-                    part = Field.RR;
-                }
-                break;
-            case 'M':
-                if (s.readCharIf('I')) {
-                    usedFields = checkUsed(usedFields, MINUTE, template);
-                    part = Field.MI;
-                } else {
-                    s.readChar('M');
-                    usedFields = checkUsed(usedFields, MONTH, template);
-                    part = Field.MM;
-                }
-                break;
-            case 'D':
-                s.readChar('D');
-                if (s.readCharIf('D')) {
-                    usedFields = checkUsed(usedFields, DAY_OF_YEAR, template);
-                    part = Field.DDD;
-                } else {
-                    usedFields = checkUsed(usedFields, DAY_OF_MONTH, template);
-                    part = Field.DD;
-                }
-                break;
-            case 'H':
-                s.readChar('H');
-                if (s.readCharIf('2')) {
-                    s.readChar('4');
-                    usedFields = checkUsed(usedFields, HOUR24, template);
-                    part = Field.HH24;
-                } else {
-                    if (s.readCharIf('1')) {
-                        s.readChar('2');
+                    if (s.readCharIf('R')) {
+                        s.readChar('R');
+                        part = Field.RRRR;
+                    } else {
+                        part = Field.RR;
                     }
-                    usedFields = checkUsed(usedFields, HOUR12, template);
-                    part = Field.HH12;
-                }
-                break;
-            case 'S':
-                s.readChar('S');
-                if (s.readCharIf('S')) {
+                    break;
+                case 'M':
+                    if (s.readCharIf('I')) {
+                        usedFields = checkUsed(usedFields, MINUTE, template);
+                        part = Field.MI;
+                    } else {
+                        s.readChar('M');
+                        usedFields = checkUsed(usedFields, MONTH, template);
+                        part = Field.MM;
+                    }
+                    break;
+                case 'D':
+                    s.readChar('D');
+                    if (s.readCharIf('D')) {
+                        usedFields = checkUsed(usedFields, DAY_OF_YEAR, template);
+                        part = Field.DDD;
+                    } else {
+                        usedFields = checkUsed(usedFields, DAY_OF_MONTH, template);
+                        part = Field.DD;
+                    }
+                    break;
+                case 'H':
+                    s.readChar('H');
+                    if (s.readCharIf('2')) {
+                        s.readChar('4');
+                        usedFields = checkUsed(usedFields, HOUR24, template);
+                        part = Field.HH24;
+                    } else {
+                        if (s.readCharIf('1')) {
+                            s.readChar('2');
+                        }
+                        usedFields = checkUsed(usedFields, HOUR12, template);
+                        part = Field.HH12;
+                    }
+                    break;
+                case 'S':
                     s.readChar('S');
-                    s.readChar('S');
-                    usedFields = checkUsed(usedFields, SECOND_OF_DAY, template);
-                    part = Field.SSSSS;
-                } else {
-                    usedFields = checkUsed(usedFields, SECOND_OF_MINUTE, template);
-                    part = Field.SS;
-                }
-                break;
-            case 'F':
-                s.readChar('F');
-                c = s.readChar();
-                if (c < '1' || c > '9') {
+                    if (s.readCharIf('S')) {
+                        s.readChar('S');
+                        s.readChar('S');
+                        usedFields = checkUsed(usedFields, SECOND_OF_DAY, template);
+                        part = Field.SSSSS;
+                    } else {
+                        usedFields = checkUsed(usedFields, SECOND_OF_MINUTE, template);
+                        part = Field.SS;
+                    }
+                    break;
+                case 'F':
+                    s.readChar('F');
+                    c = s.readChar();
+                    if (c < '1' || c > '9') {
+                        throw DbException.get(ErrorCode.PARSE_ERROR_1, template);
+                    }
+                    usedFields = checkUsed(usedFields, FRACTION, template);
+                    part = Field.ff(c - '0');
+                    break;
+                case 'A':
+                case 'P':
+                    s.readChar('.');
+                    s.readChar('M');
+                    s.readChar('.');
+                    usedFields = checkUsed(usedFields, AMPM, template);
+                    part = Field.AM_PM;
+                    break;
+                case 'T':
+                    s.readChar('Z');
+                    if (s.readCharIf('H')) {
+                        usedFields = checkUsed(usedFields, TIME_ZONE_HOUR, template);
+                        part = Field.TZH;
+                    } else if (s.readCharIf('M')) {
+                        usedFields = checkUsed(usedFields, TIME_ZONE_MINUTE, template);
+                        part = Field.TZM;
+                    } else {
+                        s.readChar('S');
+                        usedFields = checkUsed(usedFields, TIME_ZONE_SECOND, template);
+                        part = Field.TZS;
+                    }
+                    break;
+                default:
                     throw DbException.get(ErrorCode.PARSE_ERROR_1, template);
-                }
-                usedFields = checkUsed(usedFields, FRACTION, template);
-                part = Field.ff(c - '0');
-                break;
-            case 'A':
-            case 'P':
-                s.readChar('.');
-                s.readChar('M');
-                s.readChar('.');
-                usedFields = checkUsed(usedFields, AMPM, template);
-                part = Field.AM_PM;
-                break;
-            case 'T':
-                s.readChar('Z');
-                if (s.readCharIf('H')) {
-                    usedFields = checkUsed(usedFields, TIME_ZONE_HOUR, template);
-                    part = Field.TZH;
-                } else if (s.readCharIf('M')) {
-                    usedFields = checkUsed(usedFields, TIME_ZONE_MINUTE, template);
-                    part = Field.TZM;
-                } else {
-                    s.readChar('S');
-                    usedFields = checkUsed(usedFields, TIME_ZONE_SECOND, template);
-                    part = Field.TZS;
-                }
-                break;
-            default:
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, template);
             }
             parts.add(part);
         }
         if (((usedFields & (1 << DAY_OF_YEAR)) != 0 //
-                && (usedFields & (1 << MONTH | 1 << DAY_OF_MONTH)) != 0)
+        && (usedFields & (1 << MONTH | 1 << DAY_OF_MONTH)) != 0)
 
-                || (((usedFields & (1 << HOUR12)) != 0) //
-                        != ((usedFields & (1 << AMPM)) != 0))
+        || (((usedFields & (1 << HOUR12)) != 0) //
+        != ((usedFields & (1 << AMPM)) != 0))
 
-                || ((usedFields & (1 << HOUR24)) != 0 //
-                        && (usedFields & (1 << HOUR12)) != 0)
+        || ((usedFields & (1 << HOUR24)) != 0 //
+        && (usedFields & (1 << HOUR12)) != 0)
 
-                || ((usedFields & (1 << SECOND_OF_DAY)) != 0 //
-                        && ((usedFields & (1 << HOUR12 | 1 << HOUR24 | 1 << MINUTE | 1 << SECOND_OF_MINUTE)) != 0))
+        || ((usedFields & (1 << SECOND_OF_DAY)) != 0 //
+        && ((usedFields & (1 << HOUR12 | 1 << HOUR24 | 1 << MINUTE | 1 << SECOND_OF_MINUTE)) != 0))
 
-                || ((usedFields & (1 << TIME_ZONE_SECOND)) != 0 //
-                        && !((usedFields & (1 << TIME_ZONE_MINUTE)) != 0))
+        || ((usedFields & (1 << TIME_ZONE_SECOND)) != 0 //
+        && !((usedFields & (1 << TIME_ZONE_MINUTE)) != 0))
 
-                || ((usedFields & (1 << TIME_ZONE_MINUTE)) != 0 //
-                        && !((usedFields & (1 << TIME_ZONE_HOUR)) != 0))) {
+        || ((usedFields & (1 << TIME_ZONE_MINUTE)) != 0 //
+        && !((usedFields & (1 << TIME_ZONE_HOUR)) != 0))) {
             throw DbException.get(ErrorCode.PARSE_ERROR_1, template);
         }
         return new DateTimeTemplate(parts.toArray(new Part[0]), //
-                (usedFields & (1 << YEAR | 1 << MONTH | 1 << DAY_OF_MONTH | 1 << DAY_OF_YEAR)) != 0,
-                (usedFields & (1 << HOUR24 | 1 << HOUR12 | 1 << MINUTE | 1 << SECOND_OF_MINUTE | 1 << SECOND_OF_DAY
-                        | 1 << AMPM)) != 0,
-                (usedFields & (1 << TIME_ZONE_HOUR | 1 << TIME_ZONE_MINUTE | 1 << TIME_ZONE_SECOND)) != 0);
+        (usedFields & (1 << YEAR | 1 << MONTH | 1 << DAY_OF_MONTH | 1 << DAY_OF_YEAR)) != 0,
+        (usedFields & (1 << HOUR24 | 1 << HOUR12 | 1 << MINUTE | 1 << SECOND_OF_MINUTE | 1 << SECOND_OF_DAY
+        | 1 << AMPM)) != 0,
+        (usedFields & (1 << TIME_ZONE_HOUR | 1 << TIME_ZONE_MINUTE | 1 << TIME_ZONE_SECOND)) != 0);
     }
 
     private static int checkUsed(int usedFields, int type, String template) {
@@ -627,53 +627,53 @@ public final class DateTimeTemplate {
         long dateValue, nanoOfDay;
         int offsetSeconds;
         switch (value.getValueType()) {
-        case Value.NULL:
-            return null;
-        case Value.DATE:
-            if (containsTime || containsTimeZone) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "time or time zone fields with DATE");
+            case Value.NULL:
+                return null;
+            case Value.DATE:
+                if (containsTime || containsTimeZone) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "time or time zone fields with DATE");
+                }
+                dateValue = ((ValueDate) value).getDateValue();
+                nanoOfDay = 0L;
+                offsetSeconds = 0;
+                break;
+            case Value.TIME:
+                if (containsDate || containsTimeZone) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "date or time zone fields with TIME");
+                }
+                dateValue = 0L;
+                nanoOfDay = ((ValueTime) value).getNanos();
+                offsetSeconds = 0;
+                break;
+            case Value.TIME_TZ: {
+                if (containsDate) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "date fields with TIME WITH TIME ZONE");
+                }
+                ValueTimeTimeZone vt = (ValueTimeTimeZone) value;
+                dateValue = 0L;
+                nanoOfDay = vt.getNanos();
+                offsetSeconds = vt.getTimeZoneOffsetSeconds();
+                break;
             }
-            dateValue = ((ValueDate) value).getDateValue();
-            nanoOfDay = 0L;
-            offsetSeconds = 0;
-            break;
-        case Value.TIME:
-            if (containsDate || containsTimeZone) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "date or time zone fields with TIME");
+            case Value.TIMESTAMP: {
+                if (containsTimeZone) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "time zone fields with TIMESTAMP");
+                }
+                ValueTimestamp vt = (ValueTimestamp) value;
+                dateValue = vt.getDateValue();
+                nanoOfDay = vt.getTimeNanos();
+                offsetSeconds = 0;
+                break;
             }
-            dateValue = 0L;
-            nanoOfDay = ((ValueTime) value).getNanos();
-            offsetSeconds = 0;
-            break;
-        case Value.TIME_TZ: {
-            if (containsDate) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "date fields with TIME WITH TIME ZONE");
+            case Value.TIMESTAMP_TZ: {
+                ValueTimestampTimeZone vt = (ValueTimestampTimeZone) value;
+                dateValue = vt.getDateValue();
+                nanoOfDay = vt.getTimeNanos();
+                offsetSeconds = vt.getTimeZoneOffsetSeconds();
+                break;
             }
-            ValueTimeTimeZone vt = (ValueTimeTimeZone) value;
-            dateValue = 0L;
-            nanoOfDay = vt.getNanos();
-            offsetSeconds = vt.getTimeZoneOffsetSeconds();
-            break;
-        }
-        case Value.TIMESTAMP: {
-            if (containsTimeZone) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "time zone fields with TIMESTAMP");
-            }
-            ValueTimestamp vt = (ValueTimestamp) value;
-            dateValue = vt.getDateValue();
-            nanoOfDay = vt.getTimeNanos();
-            offsetSeconds = 0;
-            break;
-        }
-        case Value.TIMESTAMP_TZ: {
-            ValueTimestampTimeZone vt = (ValueTimestampTimeZone) value;
-            dateValue = vt.getDateValue();
-            nanoOfDay = vt.getTimeNanos();
-            offsetSeconds = vt.getTimeZoneOffsetSeconds();
-            break;
-        }
-        default:
-            throw DbException.getUnsupportedException(value.getType().getTraceSQL());
+            default:
+                throw DbException.getUnsupportedException(value.getType().getTraceSQL());
         }
         StringBuilder builder = new StringBuilder();
         for (Part part : parts) {
@@ -684,41 +684,41 @@ public final class DateTimeTemplate {
 
     public Value parse(String string, TypeInfo targetType, CastDataProvider provider) {
         switch (targetType.getValueType()) {
-        case Value.DATE: {
-            if (containsTime || containsTimeZone) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "time or time zone fields with DATE");
+            case Value.DATE: {
+                if (containsTime || containsTimeZone) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "time or time zone fields with DATE");
+                }
+                int[] yearMonth = yearMonth(provider);
+                return ValueDate.fromDateValue(constructDate(parse(string, yearMonth[0]), yearMonth));
             }
-            int[] yearMonth = yearMonth(provider);
-            return ValueDate.fromDateValue(constructDate(parse(string, yearMonth[0]), yearMonth));
-        }
-        case Value.TIME:
-            if (containsDate || containsTimeZone) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "date or time zone fields with TIME");
+            case Value.TIME:
+                if (containsDate || containsTimeZone) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "date or time zone fields with TIME");
+                }
+                return ValueTime.fromNanos(constructTime(parse(string, 0)));
+            case Value.TIME_TZ: {
+                if (containsDate) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "date fields with TIME WITH TIME ZONE");
+                }
+                int[] target = parse(string, 0);
+                return ValueTimeTimeZone.fromNanos(constructTime(target), constructOffset(target));
             }
-            return ValueTime.fromNanos(constructTime(parse(string, 0)));
-        case Value.TIME_TZ: {
-            if (containsDate) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "date fields with TIME WITH TIME ZONE");
+            case Value.TIMESTAMP: {
+                if (containsTimeZone) {
+                    throw DbException.get(ErrorCode.PARSE_ERROR_1, "time zone fields with TIMESTAMP");
+                }
+                int[] yearMonth = yearMonth(provider);
+                int[] target = parse(string, yearMonth[0]);
+                return ValueTimestamp.fromDateValueAndNanos(constructDate(target, yearMonth), constructTime(target));
             }
-            int[] target = parse(string, 0);
-            return ValueTimeTimeZone.fromNanos(constructTime(target), constructOffset(target));
-        }
-        case Value.TIMESTAMP: {
-            if (containsTimeZone) {
-                throw DbException.get(ErrorCode.PARSE_ERROR_1, "time zone fields with TIMESTAMP");
+            case Value.TIMESTAMP_TZ: {
+                int[] yearMonth = yearMonth(provider);
+                int[] target = parse(string, yearMonth[0]);
+                return ValueTimestampTimeZone.fromDateValueAndNanos(constructDate(target, yearMonth), //
+                constructTime(target), constructOffset(target));
             }
-            int[] yearMonth = yearMonth(provider);
-            int[] target = parse(string, yearMonth[0]);
-            return ValueTimestamp.fromDateValueAndNanos(constructDate(target, yearMonth), constructTime(target));
-        }
-        case Value.TIMESTAMP_TZ: {
-            int[] yearMonth = yearMonth(provider);
-            int[] target = parse(string, yearMonth[0]);
-            return ValueTimestampTimeZone.fromDateValueAndNanos(constructDate(target, yearMonth), //
-                    constructTime(target), constructOffset(target));
-        }
-        default:
-            throw DbException.getUnsupportedException(targetType.getTraceSQL());
+            default:
+                throw DbException.getUnsupportedException(targetType.getTraceSQL());
         }
     }
 
@@ -734,16 +734,16 @@ public final class DateTimeTemplate {
         for (int i = 0, l = parts.length - 1; i <= l; i++) {
             Part part = parts[i];
             part.parse(target, s, //
-                    // Left-delimited
-                    (i == 0 //
-                            || ((1 << part.type()) & (1 << AMPM | 1 << TIME_ZONE_HOUR)) != 0
-                            || ((1 << parts[i - 1].type()) & (1 << DELIMITER | 1 << AMPM)) != 0)
-                            // Right-delimited
-                            && (i == l //
-                                    || part.type() == AMPM //
-                                    || ((1 << parts[i + 1].type())
-                                            & (1 << DELIMITER | 1 << AMPM | 1 << TIME_ZONE_HOUR)) != 0),
-                    year);
+            // Left-delimited
+            (i == 0 //
+            || ((1 << part.type()) & (1 << AMPM | 1 << TIME_ZONE_HOUR)) != 0
+            || ((1 << parts[i - 1].type()) & (1 << DELIMITER | 1 << AMPM)) != 0)
+            // Right-delimited
+            && (i == l //
+            || part.type() == AMPM //
+            || ((1 << parts[i + 1].type())
+            & (1 << DELIMITER | 1 << AMPM | 1 << TIME_ZONE_HOUR)) != 0),
+            year);
         }
         return target;
     }
@@ -773,7 +773,7 @@ public final class DateTimeTemplate {
         }
         if (!DateTimeUtils.isValidDate(year, month, day)) {
             throw DbException.get(ErrorCode.PARSE_ERROR_1,
-                    "Invalid date, year=" + year + ", month=" + month + ", day=" + day);
+            "Invalid date, year=" + year + ", month=" + month + ", day=" + day);
         }
         return DateTimeUtils.dateValue(year, month, day);
     }

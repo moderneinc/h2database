@@ -65,10 +65,10 @@ public final class Transaction {
      * The status of a transaction that has been rolled back completely,
      * but undo operations are not finished yet.
      */
-    private static final int STATUS_ROLLED_BACK  = 5;
+    private static final int STATUS_ROLLED_BACK = 5;
 
     private static final String[] STATUS_NAMES = {
-            "CLOSED", "OPEN", "PREPARED", "COMMITTED", "ROLLING_BACK", "ROLLED_BACK"
+    "CLOSED", "OPEN", "PREPARED", "COMMITTED", "ROLLING_BACK", "ROLLED_BACK"
     };
     /**
      * How many bits of the "operation id" we store in the transaction belong to the
@@ -163,12 +163,12 @@ public final class Transaction {
     /**
      * RootReferences for undo log snapshots
      */
-    private RootReference<Long,Record<?,?>>[] undoLogRootReferences;
+    private RootReference<Long, Record<?, ?>>[] undoLogRootReferences;
 
     /**
      * Map of transactional maps for this transaction
      */
-    private final Map<Integer, TransactionMap<?,?>> transactionMaps = new HashMap<>();
+    private final Map<Integer, TransactionMap<?, ?>> transactionMaps = new HashMap<>();
 
     /**
      * The current isolation level.
@@ -177,8 +177,8 @@ public final class Transaction {
 
 
     Transaction(TransactionStore store, int transactionId, long sequenceNum, int status,
-                String name, long logId, int timeoutMillis, int ownerId,
-                IsolationLevel isolationLevel, TransactionStore.RollbackListener listener) {
+    String name, long logId, int timeoutMillis, int ownerId,
+    IsolationLevel isolationLevel, TransactionStore.RollbackListener listener) {
         this.store = store;
         this.transactionId = transactionId;
         this.sequenceNum = sequenceNum;
@@ -202,7 +202,7 @@ public final class Transaction {
         return getStatus(statusAndLogId.get());
     }
 
-    RootReference<Long,Record<?,?>>[] getUndoLogRootReferences() {
+    RootReference<Long, Record<?, ?>>[] getUndoLogRootReferences() {
         return undoLogRootReferences;
     }
 
@@ -226,19 +226,19 @@ public final class Transaction {
                     break;
                 case STATUS_COMMITTED:
                     valid = currentStatus == STATUS_OPEN ||
-                            currentStatus == STATUS_PREPARED ||
-                            // this case is only possible if called
-                            // from endLeftoverTransactions()
-                            currentStatus == STATUS_COMMITTED;
+                    currentStatus == STATUS_PREPARED ||
+                    // this case is only possible if called
+                    // from endLeftoverTransactions()
+                    currentStatus == STATUS_COMMITTED;
                     break;
                 case STATUS_ROLLED_BACK:
                     valid = currentStatus == STATUS_OPEN ||
-                            currentStatus == STATUS_PREPARED ||
-                            currentStatus == STATUS_ROLLING_BACK;
+                    currentStatus == STATUS_PREPARED ||
+                    currentStatus == STATUS_ROLLING_BACK;
                     break;
                 case STATUS_CLOSED:
                     valid = currentStatus == STATUS_COMMITTED ||
-                            currentStatus == STATUS_ROLLED_BACK;
+                    currentStatus == STATUS_ROLLED_BACK;
                     break;
                 case STATUS_OPEN:
                 default:
@@ -247,9 +247,9 @@ public final class Transaction {
             }
             if (!valid) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_TRANSACTION_ILLEGAL_STATE,
-                        "Transaction was illegally transitioned from {0} to {1}",
-                        getStatusName(currentStatus), getStatusName(status));
+                DataUtils.ERROR_TRANSACTION_ILLEGAL_STATE,
+                "Transaction was illegally transitioned from {0} to {1}",
+                getStatusName(currentStatus), getStatusName(status));
             }
             long newState = composeState(status, logId, hasRollback(currentState));
             if (statusAndLogId.compareAndSet(currentState, newState)) {
@@ -327,8 +327,8 @@ public final class Transaction {
      * @param maps
      *            set of maps used by transaction or statement is about to be executed
      */
-    @SuppressWarnings({"unchecked","rawtypes"})
-    public void markStatementStart(HashSet<MVMap<Object,VersionedValue<Object>>> maps) {
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void markStatementStart(HashSet<MVMap<Object, VersionedValue<Object>>> maps) {
         markStatementEnd();
         if (txCounter == null && store.store.isVersioningRequired()) {
             txCounter = store.store.registerVersionUsage();
@@ -341,8 +341,8 @@ public final class Transaction {
             BitSet committingTransactions;
             do {
                 committingTransactions = store.committingTransactions.get();
-                for (MVMap<Object,VersionedValue<Object>> map : maps) {
-                    TransactionMap<?,?> txMap = openMapX(map);
+                for (MVMap<Object, VersionedValue<Object>> map : maps) {
+                    TransactionMap<?, ?> txMap = openMapX(map);
                     txMap.setStatementSnapshot(new Snapshot(map.flushAndGetRoot(), committingTransactions));
                 }
                 if (isReadCommitted()) {
@@ -354,8 +354,8 @@ public final class Transaction {
             // and committingTransactions mask tells us which of seemingly uncommitted changes
             // should be considered as committed.
             // Subsequent processing uses this snapshot info only.
-            for (MVMap<Object,VersionedValue<Object>> map : maps) {
-                TransactionMap<?,?> txMap = openMapX(map);
+            for (MVMap<Object, VersionedValue<Object>> map : maps) {
+                TransactionMap<?, ?> txMap = openMapX(map);
                 txMap.promoteSnapshot();
             }
         }
@@ -396,14 +396,14 @@ public final class Transaction {
      *
      * @return key for the newly added undo log entry
      */
-    long log(Record<?,?> logRecord) {
+    long log(Record<?, ?> logRecord) {
         long currentState = statusAndLogId.getAndIncrement();
         long logId = getLogId(currentState);
         if (logId >= LOG_ID_LIMIT) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_TRANSACTION_TOO_BIG,
-                    "Transaction {0} has too many changes",
-                    transactionId);
+            DataUtils.ERROR_TRANSACTION_TOO_BIG,
+            "Transaction {0} has too many changes",
+            transactionId);
         }
         int currentStatus = getStatus(currentState);
         checkOpen(currentStatus);
@@ -419,9 +419,9 @@ public final class Transaction {
         long logId = getLogId(currentState);
         if (logId >= LOG_ID_LIMIT) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_TRANSACTION_CORRUPT,
-                    "Transaction {0} has internal error",
-                    transactionId);
+            DataUtils.ERROR_TRANSACTION_CORRUPT,
+            "Transaction {0} has internal error",
+            transactionId);
         }
         int currentStatus = getStatus(currentState);
         checkOpen(currentStatus);
@@ -451,8 +451,8 @@ public final class Transaction {
      * @return the transaction map
      */
     public <K, V> TransactionMap<K, V> openMap(String name,
-                                                DataType<K> keyType,
-                                                DataType<V> valueType) {
+    DataType<K> keyType,
+    DataType<V> valueType) {
         MVMap<K, VersionedValue<V>> map = store.openVersionedMap(name, keyType, valueType);
         return openMapX(map);
     }
@@ -466,10 +466,10 @@ public final class Transaction {
      * @return the transactional map
      */
     @SuppressWarnings("unchecked")
-    public <K, V> TransactionMap<K,V> openMapX(MVMap<K,VersionedValue<V>> map) {
+    public <K, V> TransactionMap<K, V> openMapX(MVMap<K, VersionedValue<V>> map) {
         checkNotClosed();
         int id = map.getId();
-        TransactionMap<K,V> transactionMap = (TransactionMap<K,V>)transactionMaps.get(id);
+        TransactionMap<K, V> transactionMap = (TransactionMap<K, V>) transactionMaps.get(id);
         if (transactionMap == null) {
             transactionMap = new TransactionMap<>(this, map);
             transactionMaps.put(id, transactionMap);
@@ -543,9 +543,9 @@ public final class Transaction {
         // this is moved outside of finally block to avert masking original exception, if any
         if (!success) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_TRANSACTION_ILLEGAL_STATE,
-                    "Transaction {0} concurrently modified while rollback to savepoint was in progress",
-                    transactionId);
+            DataUtils.ERROR_TRANSACTION_ILLEGAL_STATE,
+            "Transaction {0} concurrently modified while rollback to savepoint was in progress",
+            transactionId);
         }
     }
 
@@ -586,8 +586,8 @@ public final class Transaction {
 
     private static boolean isActive(int status) {
         return status != STATUS_CLOSED
-            && status != STATUS_COMMITTED
-            && status != STATUS_ROLLED_BACK;
+        && status != STATUS_COMMITTED
+        && status != STATUS_ROLLED_BACK;
     }
 
     /**
@@ -622,8 +622,8 @@ public final class Transaction {
     private void checkOpen(int status) {
         if (status != STATUS_OPEN) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_TRANSACTION_ILLEGAL_STATE,
-                    "Transaction {0} has status {1}, not OPEN", transactionId, getStatusName(status));
+            DataUtils.ERROR_TRANSACTION_ILLEGAL_STATE,
+            "Transaction {0} has status {1}, not OPEN", transactionId, getStatusName(status));
         }
     }
 
@@ -633,7 +633,7 @@ public final class Transaction {
     private void checkNotClosed() {
         if (getStatus() == STATUS_CLOSED) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_CLOSED, "Transaction {0} is closed", transactionId);
+            DataUtils.ERROR_CLOSED, "Transaction {0} is closed", transactionId);
         }
     }
 
@@ -644,7 +644,7 @@ public final class Transaction {
         transactionMaps.clear();
         long lastState = setStatus(STATUS_CLOSED);
         store.store.deregisterVersionUsage(txCounter);
-        if((hasChanges(lastState) || hasRollback(lastState))) {
+        if ((hasChanges(lastState) || hasRollback(lastState))) {
             notifyAllWaitingTransactions();
         }
     }
@@ -686,9 +686,9 @@ public final class Transaction {
         // the youngest transaction should be selected as a victim
         Transaction youngest = toWaitFor;
         int backstop = store.getMaxTransactionId();
-        for(Transaction tx = toWaitFor, nextTx;
-            (nextTx = tx.blockingTransaction) != null && tx.getStatus() == Transaction.STATUS_OPEN && backstop > 0;
-            tx = nextTx, --backstop) {
+        for (Transaction tx = toWaitFor, nextTx;
+             (nextTx = tx.blockingTransaction) != null && tx.getStatus() == Transaction.STATUS_OPEN && backstop > 0;
+             tx = nextTx, --backstop) {
 
             if (nextTx.sequenceNum > youngest.sequenceNum) {
                 youngest = nextTx;
@@ -712,13 +712,13 @@ public final class Transaction {
     private void tryThrowDeadLockException(boolean throwIt) {
         BitSet visited = new BitSet();
         StringBuilder details = new StringBuilder(
-                String.format("Transaction %d has been chosen as a deadlock victim. Details:%n", transactionId));
+        String.format("Transaction %d has been chosen as a deadlock victim. Details:%n", transactionId));
         for (Transaction tx = this, nextTx;
-                !visited.get(tx.transactionId) &&  (nextTx = tx.blockingTransaction) != null; tx = nextTx) {
+             !visited.get(tx.transactionId) && (nextTx = tx.blockingTransaction) != null; tx = nextTx) {
             visited.set(tx.transactionId);
             details.append(String.format(
-                    "Transaction %d attempts to update map <%s> entry with key <%s> modified by transaction %s%n",
-                    tx.transactionId, tx.blockingMapName, tx.blockingKey, tx.blockingTransaction));
+            "Transaction %d attempts to update map <%s> entry with key <%s> modified by transaction %s%n",
+            tx.transactionId, tx.blockingMapName, tx.blockingKey, tx.blockingTransaction));
             if (nextTx == this) {
                 throwIt = true;
             }
@@ -734,7 +734,7 @@ public final class Transaction {
         long state;
         int status;
         while ((status = getStatus(state = statusAndLogId.get())) != STATUS_CLOSED
-                && status != STATUS_ROLLED_BACK && !hasRollback(state)) {
+        && status != STATUS_ROLLED_BACK && !hasRollback(state)) {
             if (waiter.getStatus() != STATUS_OPEN) {
                 waiter.tryThrowDeadLockException(true);
             }
@@ -777,7 +777,7 @@ public final class Transaction {
 
 
     private static int getStatus(long state) {
-        return (int)(state >>> LOG_ID_BITS1) & STATUS_MASK;
+        return (int) (state >>> LOG_ID_BITS1) & STATUS_MASK;
     }
 
     private static long getLogId(long state) {
@@ -799,7 +799,7 @@ public final class Transaction {
         if (hasRollback) {
             status |= 1 << STATUS_BITS;
         }
-        return ((long)status << LOG_ID_BITS1) | logId;
+        return ((long) status << LOG_ID_BITS1) | logId;
     }
 
     private static String getStatusName(int status) {

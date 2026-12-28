@@ -85,19 +85,19 @@ public class TestBackup extends TestDb {
         };
         Connection conn2;
         conn2 = getConnection(url + ";database_event_listener='" +
-                BackupListener.class.getName() + "'");
+        BackupListener.class.getName() + "'");
         Statement stat2 = conn2.createStatement();
         task.execute();
         for (int i = 0; i < 10; i++) {
             updateEnd.set(System.nanoTime() + TimeUnit.SECONDS.toNanos(2));
-            stat2.execute("backup to '"+getBaseDir()+"/backup.zip'");
+            stat2.execute("backup to '" + getBaseDir() + "/backup.zip'");
             stat2.execute("checkpoint");
             Restore.execute(getBaseDir() + "/backup.zip", getBaseDir() + "/t" + i, "backup");
             Connection conn3 = getConnection("t" + i + "/backup");
             Statement stat3 = conn3.createStatement();
             stat3.execute("script");
             ResultSet rs = stat3.executeQuery(
-                    "select * from test where name='Hallo'");
+            "select * from test where name='Hallo'");
             while (rs.next()) {
                 fail();
             }
@@ -133,26 +133,26 @@ public class TestBackup extends TestDb {
         deleteDb("backup");
         Connection conn = getConnection("backup");
         conn.createStatement().execute(
-                "create table test(x clob) as select space(10000)");
+        "create table test(x clob) as select space(10000)");
         conn.close();
         Backup.execute(getBaseDir() + "/backup.zip",
-                getBaseDir(), "backup", true);
+        getBaseDir(), "backup", true);
         deleteDb("backup");
         Restore.execute(getBaseDir() + "/backup.zip",
-                getBaseDir(), "backup");
+        getBaseDir(), "backup");
     }
 
     private void testBackupRestoreLobStatement() throws SQLException {
         deleteDb("backup");
         Connection conn = getConnection("backup");
         conn.createStatement().execute(
-                "create table test(x clob) as select space(10000)");
+        "create table test(x clob) as select space(10000)");
         conn.createStatement().execute("backup to '" +
-                getBaseDir() + "/backup.zip"+"'");
+        getBaseDir() + "/backup.zip" + "'");
         conn.close();
         deleteDb("backup");
         Restore.execute(getBaseDir() + "/backup.zip",
-                getBaseDir(), "backup");
+        getBaseDir(), "backup");
     }
 
     private void testBackup() throws SQLException {
@@ -163,13 +163,13 @@ public class TestBackup extends TestDb {
         conn1 = getConnection("backup");
         stat1 = conn1.createStatement();
         stat1.execute("create table test" +
-                "(id int primary key, name varchar(255))");
+        "(id int primary key, name varchar(255))");
         stat1.execute("insert into test values" +
-                "(1, 'first'), (2, 'second')");
+        "(1, 'first'), (2, 'second')");
         stat1.execute("create table testlob" +
-                "(id int primary key, b blob, c clob)");
+        "(id int primary key, b blob, c clob)");
         stat1.execute("insert into testlob values" +
-                "(1, repeat(char(0), 10000), space(10000))");
+        "(1, repeat(char(0), 10000), space(10000))");
         conn2 = getConnection("backup");
         stat2 = conn2.createStatement();
         stat2.execute("insert into test values(3, 'third')");

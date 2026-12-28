@@ -125,7 +125,7 @@ public class Csv implements SimpleRowSource {
      * @throws SQLException on failure
      */
     public int write(String outputFileName, ResultSet rs, String charset)
-            throws SQLException {
+    throws SQLException {
         init(outputFileName, charset);
         try {
             initWrite();
@@ -147,7 +147,7 @@ public class Csv implements SimpleRowSource {
      * @throws SQLException on failure
      */
     public int write(Connection conn, String outputFileName, String sql,
-            String charset) throws SQLException {
+    String charset) throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(sql);
         int rows = write(outputFileName, rs, charset);
@@ -174,7 +174,7 @@ public class Csv implements SimpleRowSource {
      * @throws SQLException on failure
      */
     public ResultSet read(String inputFileName, String[] colNames,
-            String charset) throws SQLException {
+    String charset) throws SQLException {
         init(inputFileName, charset);
         try {
             return readResultSet(colNames);
@@ -197,7 +197,7 @@ public class Csv implements SimpleRowSource {
     public ResultSet read(Reader reader, String[] colNames) throws IOException {
         init(null, null);
         this.input = reader instanceof BufferedReader ? (BufferedReader) reader
-                : new BufferedReader(reader, Constants.IO_BUFFER_SIZE);
+        : new BufferedReader(reader, Constants.IO_BUFFER_SIZE);
         return readResultSet(colNames);
     }
 
@@ -243,7 +243,7 @@ public class Csv implements SimpleRowSource {
                 OutputStream out = FileUtils.newOutputStream(fileName, false);
                 out = new BufferedOutputStream(out, Constants.IO_BUFFER_SIZE);
                 output = new BufferedWriter(characterSet != null ?
-                        new OutputStreamWriter(out, characterSet) : new OutputStreamWriter(out));
+                new OutputStreamWriter(out, characterSet) : new OutputStreamWriter(out));
             } catch (Exception e) {
                 close();
                 throw DataUtils.convertToIOException(e);
@@ -306,7 +306,7 @@ public class Csv implements SimpleRowSource {
         if (input == null) {
             try {
                 input = FileUtils.newBufferedReader(fileName,
-                        characterSet != null ? Charset.forName(characterSet) : StandardCharsets.UTF_8);
+                characterSet != null ? Charset.forName(characterSet) : StandardCharsets.UTF_8);
             } catch (IOException e) {
                 close();
                 throw e;
@@ -446,7 +446,7 @@ public class Csv implements SimpleRowSource {
                     }
                 }
                 String s = new String(inputBuffer,
-                        inputBufferStart, inputBufferPos - inputBufferStart - sep);
+                inputBufferStart, inputBufferPos - inputBufferStart - sep);
                 if (containsEscape) {
                     s = unEscape(s);
                 }
@@ -494,7 +494,7 @@ public class Csv implements SimpleRowSource {
                     }
                 }
                 String s = new String(inputBuffer,
-                        inputBufferStart, inputBufferPos - inputBufferStart - 1);
+                inputBufferStart, inputBufferPos - inputBufferStart - 1);
                 if (!preserveWhitespace) {
                     s = s.trim();
                 }
@@ -568,8 +568,8 @@ public class Csv implements SimpleRowSource {
                     // to Number
                     if (quotedNulls) {
                         row[i++] = v != null && !v.equals(nullString)
-                                ? v
-                                : null;
+                        ? v
+                        : null;
                     } else {
                         row[i++] = v;
                     }

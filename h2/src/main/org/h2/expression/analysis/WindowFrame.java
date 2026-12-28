@@ -138,7 +138,7 @@ public final class WindowFrame {
         private final int end2, start2;
 
         TriItr(ArrayList<Value[]> orderedRows, int startIndex1, int endIndex1, int startIndex2, int endIndex2,
-                int startIndex3, int endIndex3) {
+        int startIndex3, int endIndex3) {
             super(orderedRows, startIndex1, endIndex1, startIndex2, endIndex3);
             end2 = endIndex2;
             start2 = startIndex3;
@@ -161,7 +161,7 @@ public final class WindowFrame {
         private final int end2, start2;
 
         TriReverseItr(ArrayList<Value[]> orderedRows, int startIndex1, int endIndex1, int startIndex2, int endIndex2,
-                int startIndex3, int endIndex3) {
+        int startIndex3, int endIndex3) {
             super(orderedRows, startIndex1, endIndex1, startIndex2, endIndex3);
             end2 = endIndex2;
             start2 = startIndex3;
@@ -206,15 +206,15 @@ public final class WindowFrame {
      * @return iterator
      */
     public static Iterator<Value[]> iterator(Window over, SessionLocal session, ArrayList<Value[]> orderedRows,
-            SortOrder sortOrder, int currentRow, boolean reverse) {
+    SortOrder sortOrder, int currentRow, boolean reverse) {
         WindowFrame frame = over.getWindowFrame();
         if (frame != null) {
             return frame.iterator(session, orderedRows, sortOrder, currentRow, reverse);
         }
         int endIndex = orderedRows.size() - 1;
         return plainIterator(orderedRows, 0,
-                over.getOrderBy() == null ? endIndex : toGroupEnd(orderedRows, sortOrder, currentRow, endIndex),
-                reverse);
+        over.getOrderBy() == null ? endIndex : toGroupEnd(orderedRows, sortOrder, currentRow, endIndex),
+        reverse);
     }
 
     /**
@@ -237,7 +237,7 @@ public final class WindowFrame {
      *             NO OTHERS
      */
     public static int getEndIndex(Window over, SessionLocal session, ArrayList<Value[]> orderedRows,
-            SortOrder sortOrder, int currentRow) {
+    SortOrder sortOrder, int currentRow) {
         WindowFrame frame = over.getWindowFrame();
         if (frame != null) {
             return frame.getEndIndex(session, orderedRows, sortOrder, currentRow);
@@ -247,25 +247,25 @@ public final class WindowFrame {
     }
 
     private static Iterator<Value[]> plainIterator(ArrayList<Value[]> orderedRows, int startIndex, int endIndex,
-            boolean reverse) {
+    boolean reverse) {
         if (endIndex < startIndex) {
             return Collections.emptyIterator();
         }
         return reverse ? new PlainReverseItr(orderedRows, startIndex, endIndex)
-                : new PlainItr(orderedRows, startIndex, endIndex);
+        : new PlainItr(orderedRows, startIndex, endIndex);
     }
 
     private static Iterator<Value[]> biIterator(ArrayList<Value[]> orderedRows, int startIndex1, int endIndex1,
-            int startIndex2, int endIndex2, boolean reverse) {
+    int startIndex2, int endIndex2, boolean reverse) {
         return reverse ? new BiReverseItr(orderedRows, startIndex1, endIndex1, startIndex2, endIndex2)
-                : new BiItr(orderedRows, startIndex1, endIndex1, startIndex2, endIndex2);
+        : new BiItr(orderedRows, startIndex1, endIndex1, startIndex2, endIndex2);
     }
 
     private static Iterator<Value[]> triIterator(ArrayList<Value[]> orderedRows, int startIndex1, int endIndex1,
-            int startIndex2, int endIndex2, int startIndex3, int endIndex3, boolean reverse) {
+    int startIndex2, int endIndex2, int startIndex3, int endIndex3, boolean reverse) {
         return reverse ? new TriReverseItr(orderedRows, startIndex1, endIndex1, startIndex2, endIndex2, //
-                startIndex3, endIndex3)
-                : new TriItr(orderedRows, startIndex1, endIndex1, startIndex2, endIndex2, startIndex3, endIndex3);
+        startIndex3, endIndex3)
+        : new TriItr(orderedRows, startIndex1, endIndex1, startIndex2, endIndex2, startIndex3, endIndex3);
     }
 
     private static int toGroupStart(ArrayList<Value[]> orderedRows, SortOrder sortOrder, int offset, int minOffset) {
@@ -313,7 +313,7 @@ public final class WindowFrame {
      *         and should be treated as UNLIMITED
      */
     private static Value[] getCompareRow(SessionLocal session, ArrayList<Value[]> orderedRows, SortOrder sortOrder,
-            int currentRow, WindowFrameBound bound, boolean add) {
+    int currentRow, WindowFrameBound bound, boolean add) {
         int sortIndex = sortOrder.getQueryColumnIndexes()[0];
         Value[] row = orderedRows.get(currentRow);
         Value currentValue = row[sortIndex];
@@ -321,52 +321,52 @@ public final class WindowFrame {
         Value newValue;
         Value range = getValueOffset(bound, orderedRows.get(currentRow), session);
         switch (type) {
-        case Value.NULL:
-            newValue = ValueNull.INSTANCE;
-            break;
-        case Value.TINYINT:
-        case Value.SMALLINT:
-        case Value.INTEGER:
-        case Value.BIGINT:
-        case Value.NUMERIC:
-        case Value.REAL:
-        case Value.DOUBLE:
-        case Value.DECFLOAT:
-        case Value.TIME:
-        case Value.TIME_TZ:
-        case Value.DATE:
-        case Value.TIMESTAMP:
-        case Value.TIMESTAMP_TZ:
-        case Value.INTERVAL_YEAR:
-        case Value.INTERVAL_MONTH:
-        case Value.INTERVAL_DAY:
-        case Value.INTERVAL_HOUR:
-        case Value.INTERVAL_MINUTE:
-        case Value.INTERVAL_SECOND:
-        case Value.INTERVAL_YEAR_TO_MONTH:
-        case Value.INTERVAL_DAY_TO_HOUR:
-        case Value.INTERVAL_DAY_TO_MINUTE:
-        case Value.INTERVAL_DAY_TO_SECOND:
-        case Value.INTERVAL_HOUR_TO_MINUTE:
-        case Value.INTERVAL_HOUR_TO_SECOND:
-        case Value.INTERVAL_MINUTE_TO_SECOND:
-            OpType opType = add ^ (sortOrder.getSortTypes()[0] & SortOrder.DESCENDING) != 0 ? OpType.PLUS
-                    : OpType.MINUS;
-            try {
-                newValue = new BinaryOperation(opType, ValueExpression.get(currentValue), ValueExpression.get(range))
-                        .optimize(session).getValue(session).convertTo(type);
-            } catch (DbException ex) {
-                switch (ex.getErrorCode()) {
-                case ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_1:
-                case ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_2:
-                    return null;
+            case Value.NULL:
+                newValue = ValueNull.INSTANCE;
+                break;
+            case Value.TINYINT:
+            case Value.SMALLINT:
+            case Value.INTEGER:
+            case Value.BIGINT:
+            case Value.NUMERIC:
+            case Value.REAL:
+            case Value.DOUBLE:
+            case Value.DECFLOAT:
+            case Value.TIME:
+            case Value.TIME_TZ:
+            case Value.DATE:
+            case Value.TIMESTAMP:
+            case Value.TIMESTAMP_TZ:
+            case Value.INTERVAL_YEAR:
+            case Value.INTERVAL_MONTH:
+            case Value.INTERVAL_DAY:
+            case Value.INTERVAL_HOUR:
+            case Value.INTERVAL_MINUTE:
+            case Value.INTERVAL_SECOND:
+            case Value.INTERVAL_YEAR_TO_MONTH:
+            case Value.INTERVAL_DAY_TO_HOUR:
+            case Value.INTERVAL_DAY_TO_MINUTE:
+            case Value.INTERVAL_DAY_TO_SECOND:
+            case Value.INTERVAL_HOUR_TO_MINUTE:
+            case Value.INTERVAL_HOUR_TO_SECOND:
+            case Value.INTERVAL_MINUTE_TO_SECOND:
+                OpType opType = add ^ (sortOrder.getSortTypes()[0] & SortOrder.DESCENDING) != 0 ? OpType.PLUS
+                : OpType.MINUS;
+                try {
+                    newValue = new BinaryOperation(opType, ValueExpression.get(currentValue), ValueExpression.get(range))
+                    .optimize(session).getValue(session).convertTo(type);
+                } catch (DbException ex) {
+                    switch (ex.getErrorCode()) {
+                        case ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_1:
+                        case ErrorCode.NUMERIC_VALUE_OUT_OF_RANGE_2:
+                            return null;
+                    }
+                    throw ex;
                 }
-                throw ex;
-            }
-            break;
-        default:
-            throw DbException.getInvalidValueException("unsupported type of sort key for RANGE units",
-                    currentValue.getTraceSQL());
+                break;
+            default:
+                throw DbException.getInvalidValueException("unsupported type of sort key for RANGE units",
+                currentValue.getTraceSQL());
         }
         Value[] newRow = row.clone();
         newRow[sortIndex] = newValue;
@@ -394,7 +394,7 @@ public final class WindowFrame {
      *            exclusion clause
      */
     public WindowFrame(WindowFrameUnits units, WindowFrameBound starting, WindowFrameBound following,
-            WindowFrameExclusion exclusion) {
+    WindowFrameExclusion exclusion) {
         this.units = units;
         this.starting = starting;
         if (following != null && following.getType() == WindowFrameBoundType.CURRENT_ROW) {
@@ -447,9 +447,9 @@ public final class WindowFrame {
      */
     public boolean isValid() {
         WindowFrameBoundType s = starting.getType(),
-                f = following != null ? following.getType() : WindowFrameBoundType.CURRENT_ROW;
+        f = following != null ? following.getType() : WindowFrameBoundType.CURRENT_ROW;
         return s != WindowFrameBoundType.UNBOUNDED_FOLLOWING && f != WindowFrameBoundType.UNBOUNDED_PRECEDING
-                && s.compareTo(f) <= 0;
+        && s.compareTo(f) <= 0;
     }
 
     /**
@@ -530,11 +530,11 @@ public final class WindowFrame {
      * @return iterator
      */
     public Iterator<Value[]> iterator(SessionLocal session, ArrayList<Value[]> orderedRows, SortOrder sortOrder,
-            int currentRow, boolean reverse) {
+    int currentRow, boolean reverse) {
         int startIndex = getIndex(session, orderedRows, sortOrder, currentRow, starting, false);
         int endIndex = following != null ? getIndex(session, orderedRows, sortOrder, currentRow, following, true)
-                : units == WindowFrameUnits.ROWS ? currentRow
-                        : toGroupEnd(orderedRows, sortOrder, currentRow, orderedRows.size() - 1);
+        : units == WindowFrameUnits.ROWS ? currentRow
+        : toGroupEnd(orderedRows, sortOrder, currentRow, orderedRows.size() - 1);
         if (endIndex < startIndex) {
             return Collections.emptyIterator();
         }
@@ -549,8 +549,8 @@ public final class WindowFrame {
             endIndex = size - 1;
         }
         return exclusion != WindowFrameExclusion.EXCLUDE_NO_OTHERS
-                ? complexIterator(orderedRows, sortOrder, currentRow, startIndex, endIndex, reverse)
-                : plainIterator(orderedRows, startIndex, endIndex, reverse);
+        ? complexIterator(orderedRows, sortOrder, currentRow, startIndex, endIndex, reverse)
+        : plainIterator(orderedRows, startIndex, endIndex, reverse);
     }
 
     /**
@@ -569,7 +569,7 @@ public final class WindowFrame {
      *             if exclusion clause is not EXCLUDE NO OTHERS
      */
     public int getStartIndex(SessionLocal session, ArrayList<Value[]> orderedRows, SortOrder sortOrder, //
-            int currentRow) {
+    int currentRow) {
         if (exclusion != WindowFrameExclusion.EXCLUDE_NO_OTHERS) {
             throw new UnsupportedOperationException();
         }
@@ -596,13 +596,13 @@ public final class WindowFrame {
      *             if exclusion clause is not EXCLUDE NO OTHERS
      */
     private int getEndIndex(SessionLocal session, ArrayList<Value[]> orderedRows, SortOrder sortOrder, //
-            int currentRow) {
+    int currentRow) {
         if (exclusion != WindowFrameExclusion.EXCLUDE_NO_OTHERS) {
             throw new UnsupportedOperationException();
         }
         int endIndex = following != null ? getIndex(session, orderedRows, sortOrder, currentRow, following, true)
-                : units == WindowFrameUnits.ROWS ? currentRow
-                        : toGroupEnd(orderedRows, sortOrder, currentRow, orderedRows.size() - 1);
+        : units == WindowFrameUnits.ROWS ? currentRow
+        : toGroupEnd(orderedRows, sortOrder, currentRow, orderedRows.size() - 1);
         int size = orderedRows.size();
         if (endIndex >= size) {
             endIndex = size - 1;
@@ -630,168 +630,168 @@ public final class WindowFrame {
      *         that side
      */
     private int getIndex(SessionLocal session, ArrayList<Value[]> orderedRows, SortOrder sortOrder, int currentRow,
-            WindowFrameBound bound, boolean forFollowing) {
+    WindowFrameBound bound, boolean forFollowing) {
         int size = orderedRows.size();
         int last = size - 1;
         int index;
         switch (bound.getType()) {
-        case UNBOUNDED_PRECEDING:
-            index = -1;
-            break;
-        case PRECEDING:
-            switch (units) {
-            case ROWS: {
-                int value = getIntOffset(bound, orderedRows.get(currentRow), session);
-                index = value > currentRow ? -1 : currentRow - value;
+            case UNBOUNDED_PRECEDING:
+                index = -1;
                 break;
-            }
-            case GROUPS: {
-                int value = getIntOffset(bound, orderedRows.get(currentRow), session);
-                if (!forFollowing) {
-                    index = toGroupStart(orderedRows, sortOrder, currentRow, 0);
-                    while (value > 0 && index > 0) {
-                        value--;
-                        index = toGroupStart(orderedRows, sortOrder, index - 1, 0);
+            case PRECEDING:
+                switch (units) {
+                    case ROWS: {
+                        int value = getIntOffset(bound, orderedRows.get(currentRow), session);
+                        index = value > currentRow ? -1 : currentRow - value;
+                        break;
                     }
-                    if (value > 0) {
-                        index = -1;
-                    }
-                } else {
-                    if (value == 0) {
-                        index = toGroupEnd(orderedRows, sortOrder, currentRow, last);
-                    } else {
-                        index = currentRow;
-                        while (value > 0 && index >= 0) {
-                            value--;
-                            index = toGroupStart(orderedRows, sortOrder, index, 0) - 1;
-                        }
-                    }
-                }
-                break;
-            }
-            case RANGE: {
-                index = currentRow;
-                Value[] row = getCompareRow(session, orderedRows, sortOrder, index, bound, false);
-                if (row != null) {
-                    index = Collections.binarySearch(orderedRows, row, sortOrder);
-                    if (index >= 0) {
+                    case GROUPS: {
+                        int value = getIntOffset(bound, orderedRows.get(currentRow), session);
                         if (!forFollowing) {
-                            while (index > 0 && sortOrder.compare(row, orderedRows.get(index - 1)) == 0) {
-                                index--;
+                            index = toGroupStart(orderedRows, sortOrder, currentRow, 0);
+                            while (value > 0 && index > 0) {
+                                value--;
+                                index = toGroupStart(orderedRows, sortOrder, index - 1, 0);
                             }
-                        } else {
-                            while (index < last && sortOrder.compare(row, orderedRows.get(index + 1)) == 0) {
-                                index++;
-                            }
-                        }
-                    } else {
-                        index = ~index;
-                        if (!forFollowing) {
-                            if (index == 0) {
+                            if (value > 0) {
                                 index = -1;
                             }
                         } else {
-                            index--;
+                            if (value == 0) {
+                                index = toGroupEnd(orderedRows, sortOrder, currentRow, last);
+                            } else {
+                                index = currentRow;
+                                while (value > 0 && index >= 0) {
+                                    value--;
+                                    index = toGroupStart(orderedRows, sortOrder, index, 0) - 1;
+                                }
+                            }
                         }
+                        break;
                     }
-                } else {
-                    index = -1;
-                }
-                break;
-            }
-            default:
-                throw DbException.getUnsupportedException("units=" + units);
-            }
-            break;
-        case CURRENT_ROW:
-            switch (units) {
-            case ROWS:
-                index = currentRow;
-                break;
-            case GROUPS:
-            case RANGE:
-                index = forFollowing ? toGroupEnd(orderedRows, sortOrder, currentRow, last)
-                        : toGroupStart(orderedRows, sortOrder, currentRow, 0);
-                break;
-            default:
-                throw DbException.getUnsupportedException("units=" + units);
-            }
-            break;
-        case FOLLOWING:
-            switch (units) {
-            case ROWS: {
-                int value = getIntOffset(bound, orderedRows.get(currentRow), session);
-                int rem = last - currentRow;
-                index = value > rem ? size : currentRow + value;
-                break;
-            }
-            case GROUPS: {
-                int value = getIntOffset(bound, orderedRows.get(currentRow), session);
-                if (forFollowing) {
-                    index = toGroupEnd(orderedRows, sortOrder, currentRow, last);
-                    while (value > 0 && index < last) {
-                        value--;
-                        index = toGroupEnd(orderedRows, sortOrder, index + 1, last);
-                    }
-                    if (value > 0) {
-                        index = size;
-                    }
-                } else {
-                    if (value == 0) {
-                        index = toGroupStart(orderedRows, sortOrder, currentRow, 0);
-                    } else {
+                    case RANGE: {
                         index = currentRow;
-                        while (value > 0 && index <= last) {
-                            value--;
-                            index = toGroupEnd(orderedRows, sortOrder, index, last) + 1;
-                        }
-                    }
-                }
-                break;
-            }
-            case RANGE: {
-                index = currentRow;
-                Value[] row = getCompareRow(session, orderedRows, sortOrder, index, bound, true);
-                if (row != null) {
-                    index = Collections.binarySearch(orderedRows, row, sortOrder);
-                    if (index >= 0) {
-                        if (forFollowing) {
-                            while (index < last && sortOrder.compare(row, orderedRows.get(index + 1)) == 0) {
-                                index++;
+                        Value[] row = getCompareRow(session, orderedRows, sortOrder, index, bound, false);
+                        if (row != null) {
+                            index = Collections.binarySearch(orderedRows, row, sortOrder);
+                            if (index >= 0) {
+                                if (!forFollowing) {
+                                    while (index > 0 && sortOrder.compare(row, orderedRows.get(index - 1)) == 0) {
+                                        index--;
+                                    }
+                                } else {
+                                    while (index < last && sortOrder.compare(row, orderedRows.get(index + 1)) == 0) {
+                                        index++;
+                                    }
+                                }
+                            } else {
+                                index = ~index;
+                                if (!forFollowing) {
+                                    if (index == 0) {
+                                        index = -1;
+                                    }
+                                } else {
+                                    index--;
+                                }
                             }
                         } else {
-                            while (index > 0 && sortOrder.compare(row, orderedRows.get(index - 1)) == 0) {
-                                index--;
-                            }
+                            index = -1;
                         }
-                    } else {
-                        index = ~index;
-                        if (forFollowing) {
-                            if (index != size) {
-                                index--;
-                            }
-                        }
+                        break;
                     }
-                } else {
-                    index = size;
+                    default:
+                        throw DbException.getUnsupportedException("units=" + units);
                 }
                 break;
-            }
+            case CURRENT_ROW:
+                switch (units) {
+                    case ROWS:
+                        index = currentRow;
+                        break;
+                    case GROUPS:
+                    case RANGE:
+                        index = forFollowing ? toGroupEnd(orderedRows, sortOrder, currentRow, last)
+                        : toGroupStart(orderedRows, sortOrder, currentRow, 0);
+                        break;
+                    default:
+                        throw DbException.getUnsupportedException("units=" + units);
+                }
+                break;
+            case FOLLOWING:
+                switch (units) {
+                    case ROWS: {
+                        int value = getIntOffset(bound, orderedRows.get(currentRow), session);
+                        int rem = last - currentRow;
+                        index = value > rem ? size : currentRow + value;
+                        break;
+                    }
+                    case GROUPS: {
+                        int value = getIntOffset(bound, orderedRows.get(currentRow), session);
+                        if (forFollowing) {
+                            index = toGroupEnd(orderedRows, sortOrder, currentRow, last);
+                            while (value > 0 && index < last) {
+                                value--;
+                                index = toGroupEnd(orderedRows, sortOrder, index + 1, last);
+                            }
+                            if (value > 0) {
+                                index = size;
+                            }
+                        } else {
+                            if (value == 0) {
+                                index = toGroupStart(orderedRows, sortOrder, currentRow, 0);
+                            } else {
+                                index = currentRow;
+                                while (value > 0 && index <= last) {
+                                    value--;
+                                    index = toGroupEnd(orderedRows, sortOrder, index, last) + 1;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                    case RANGE: {
+                        index = currentRow;
+                        Value[] row = getCompareRow(session, orderedRows, sortOrder, index, bound, true);
+                        if (row != null) {
+                            index = Collections.binarySearch(orderedRows, row, sortOrder);
+                            if (index >= 0) {
+                                if (forFollowing) {
+                                    while (index < last && sortOrder.compare(row, orderedRows.get(index + 1)) == 0) {
+                                        index++;
+                                    }
+                                } else {
+                                    while (index > 0 && sortOrder.compare(row, orderedRows.get(index - 1)) == 0) {
+                                        index--;
+                                    }
+                                }
+                            } else {
+                                index = ~index;
+                                if (forFollowing) {
+                                    if (index != size) {
+                                        index--;
+                                    }
+                                }
+                            }
+                        } else {
+                            index = size;
+                        }
+                        break;
+                    }
+                    default:
+                        throw DbException.getUnsupportedException("units=" + units);
+                }
+                break;
+            case UNBOUNDED_FOLLOWING:
+                index = size;
+                break;
             default:
-                throw DbException.getUnsupportedException("units=" + units);
-            }
-            break;
-        case UNBOUNDED_FOLLOWING:
-            index = size;
-            break;
-        default:
-            throw DbException.getUnsupportedException("window frame bound type=" + bound.getType());
+                throw DbException.getUnsupportedException("window frame bound type=" + bound.getType());
         }
         return index;
     }
 
     private Iterator<Value[]> complexIterator(ArrayList<Value[]> orderedRows, SortOrder sortOrder, int currentRow,
-            int startIndex, int endIndex, boolean reverse) {
+    int startIndex, int endIndex, boolean reverse) {
         if (exclusion == WindowFrameExclusion.EXCLUDE_CURRENT_ROW) {
             if (currentRow < startIndex || currentRow > endIndex) {
                 // Nothing to exclude
@@ -832,7 +832,7 @@ public final class WindowFrame {
                         return biIterator(orderedRows, startIndex, exStart - 1, currentRow, currentRow, reverse);
                     } else {
                         return triIterator(orderedRows, startIndex, exStart - 1, currentRow, currentRow, exEnd + 1,
-                                endIndex, reverse);
+                        endIndex, reverse);
                     }
                 }
             } else {

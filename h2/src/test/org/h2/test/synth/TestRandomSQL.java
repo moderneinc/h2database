@@ -54,7 +54,7 @@ public class TestRandomSQL extends TestDb {
         } catch (SQLException e) {
             if (e.getSQLState().equals("HY000")) {
                 TestBase.logError("new TestRandomSQL().init(test).testCase(" + seed + ");  " +
-                        "// FAIL: " + e.toString() + " sql: " + "connect", e);
+                "// FAIL: " + e.toString() + " sql: " + "connect", e);
             }
             conn = getConnection(getDatabaseName(seed));
         }
@@ -70,16 +70,16 @@ public class TestRandomSQL extends TestDb {
                     total++;
                     if (total % 100 == 0) {
                         printTime("total: " + total + " success: " +
-                                (100 * success / total) + "%");
+                        (100 * success / total) + "%");
                     }
                     stat.execute(sql);
                     success++;
                 } catch (SQLException e) {
                     if (e.getSQLState().equals("HY000")) {
                         TestBase.logError(
-                                "new TestRandomSQL().init(test).testCase(" +
-                                        seed + ");  " + "// FAIL: " +
-                                        e.toString() + " sql: " + sql, e);
+                        "new TestRandomSQL().init(test).testCase(" +
+                        seed + ");  " + "// FAIL: " +
+                        e.toString() + " sql: " + sql, e);
                     }
                 }
             }
@@ -92,7 +92,7 @@ public class TestRandomSQL extends TestDb {
         } catch (SQLException e) {
             if (e.getSQLState().equals("HY000")) {
                 TestBase.logError("new TestRandomSQL().init(test).testCase(" + seed + ");  " +
-                        "// FAIL: " + e.toString() + " sql: " + "conn.close", e);
+                "// FAIL: " + e.toString() + " sql: " + "conn.close", e);
             }
         }
     }
@@ -101,7 +101,7 @@ public class TestRandomSQL extends TestDb {
         String old = SysProperties.getScriptDirectory();
         try {
             System.setProperty(SysProperties.H2_SCRIPT_DIRECTORY,
-                    getBaseDir() + "/" + getTestName());
+            getBaseDir() + "/" + getTestName());
             printTime("seed: " + seed);
             deleteDb(seed);
             testWithSeed(seed);

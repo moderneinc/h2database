@@ -90,5 +90,6 @@ public interface LobStorageInterface {
     /**
      * Close LobStorage and release all resources
      */
-    default void close() {}
+    default void close() {
+    }
 }

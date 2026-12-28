@@ -101,20 +101,20 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
     @Override
     public void open(String fileName, boolean readOnly, char[] encryptionKey) {
         open(fileName, readOnly,
-                encryptionKey == null ? null
-                        : fileChannel -> new FileEncrypt(fileName, FilePathEncrypt.getPasswordBytes(encryptionKey),
-                                fileChannel));
+        encryptionKey == null ? null
+        : fileChannel -> new FileEncrypt(fileName, FilePathEncrypt.getPasswordBytes(encryptionKey),
+        fileChannel));
     }
 
     @Override
     public AppendOnlyMultiFileStore open(String fileName, boolean readOnly) {
         AppendOnlyMultiFileStore result = new AppendOnlyMultiFileStore(config);
         result.open(fileName, readOnly, originalFileChannel == null ? null :
-                fileChannel -> new FileEncrypt(fileName, (FileEncrypt)this.fileChannel, fileChannel));
+        fileChannel -> new FileEncrypt(fileName, (FileEncrypt) this.fileChannel, fileChannel));
         return result;
     }
 
-    private void open(String fileName, boolean readOnly, Function<FileChannel,FileChannel> encryptionTransformer) {
+    private void open(String fileName, boolean readOnly, Function<FileChannel, FileChannel> encryptionTransformer) {
         if (fileChannel != null && fileChannel.isOpen()) {
             return;
         }
@@ -124,7 +124,7 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
         FilePath parent = f.getParent();
         if (parent != null && !parent.exists()) {
             throw DataUtils.newIllegalArgumentException(
-                    "Directory does not exist: {0}", parent);
+            "Directory does not exist: {0}", parent);
         }
         if (f.exists() && !f.canWrite()) {
             readOnly = true;
@@ -140,14 +140,17 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
                 fileLock = fileChannel.tryLock(0L, Long.MAX_VALUE, readOnly);
             } catch (OverlappingFileLockException e) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_FILE_LOCKED,
-                        "The file is locked: {0}", fileName, e);
+                DataUtils.ERROR_FILE_LOCKED,
+                "The file is locked: {0}", fileName, e);
             }
             if (fileLock == null) {
-                try { close(); } catch (Exception ignore) {}
+                try {
+                    close();
+                } catch (Exception ignore) {
+                }
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_FILE_LOCKED,
-                        "The file is locked: {0}", fileName);
+                DataUtils.ERROR_FILE_LOCKED,
+                "The file is locked: {0}", fileName);
             }
             saveChunkLock.lock();
             try {
@@ -156,10 +159,13 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
                 saveChunkLock.unlock();
             }
         } catch (IOException e) {
-            try { close(); } catch (Exception ignore) {}
+            try {
+                close();
+            } catch (Exception ignore) {
+            }
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_READING_FAILED,
-                    "Could not open file {0}", fileName, e);
+            DataUtils.ERROR_READING_FAILED,
+            "Could not open file {0}", fileName, e);
         }
     }
 
@@ -169,7 +175,7 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
     @Override
     public void close() {
         try {
-            if(fileChannel.isOpen()) {
+            if (fileChannel.isOpen()) {
                 if (fileLock != null) {
                     fileLock.release();
                 }
@@ -177,8 +183,8 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
             }
         } catch (Exception e) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_WRITING_FAILED,
-                    "Closing failed for file {0}", getFileName(), e);
+            DataUtils.ERROR_WRITING_FAILED,
+            "Closing failed for file {0}", getFileName(), e);
         } finally {
             fileLock = null;
             super.close();
@@ -215,14 +221,14 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
             HashMap<String, String> m = DataUtils.parseChecksummedMap(buff);
             if (m == null) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_FILE_CORRUPT,
-                        "Store header is corrupt: {0}", this);
+                DataUtils.ERROR_FILE_CORRUPT,
+                "Store header is corrupt: {0}", this);
             }
             storeHeader.putAll(m);
         } catch (Exception ignore) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_FILE_CORRUPT,
-                    "Store header is corrupt: {0}", this);
+            DataUtils.ERROR_FILE_CORRUPT,
+            "Store header is corrupt: {0}", this);
         }
 
         processCommonHeaderAttributes();
@@ -271,7 +277,8 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
     }
 
     @Override
-    protected void doHousekeeping(MVStore mvStore) throws InterruptedException {}
+    protected void doHousekeeping(MVStore mvStore) throws InterruptedException {
+    }
 
     @Override
     public int getFillRate() {
@@ -279,13 +286,16 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
     }
 
     @Override
-    protected void shrinkStoreIfPossible(int minPercent) {}
+    protected void shrinkStoreIfPossible(int minPercent) {
+    }
 
     @Override
-    public void markUsed(long pos, int length) {}
+    public void markUsed(long pos, int length) {
+    }
 
     @Override
-    protected void freeChunkSpace(Iterable<MFChunk> chunks) {}
+    protected void freeChunkSpace(Iterable<MFChunk> chunks) {
+    }
 
     @Override
     protected boolean validateFileLength(String msg) {

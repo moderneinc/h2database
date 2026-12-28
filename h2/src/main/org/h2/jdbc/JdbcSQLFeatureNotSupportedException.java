@@ -15,7 +15,7 @@ import org.h2.message.DbException;
  * Represents a database exception.
  */
 public final class JdbcSQLFeatureNotSupportedException extends SQLFeatureNotSupportedException
-        implements JdbcException {
+implements JdbcException {
 
     private static final long serialVersionUID = 1L;
 
@@ -35,7 +35,7 @@ public final class JdbcSQLFeatureNotSupportedException extends SQLFeatureNotSupp
      * @param stackTrace the stack trace
      */
     public JdbcSQLFeatureNotSupportedException(String message, String sql, String state,
-            int errorCode, Throwable cause, String stackTrace) {
+    int errorCode, Throwable cause, String stackTrace) {
         super(message, state, errorCode);
         this.originalMessage = message;
         this.stackTrace = stackTrace;

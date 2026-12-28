@@ -134,7 +134,7 @@ public class GUIConsole extends Console implements ActionListener, MouseListener
         try {
             // SystemTray.isSupported();
             boolean supported = (Boolean) Utils.callStaticMethod(
-                    "java.awt.SystemTray.isSupported");
+            "java.awt.SystemTray.isSupported");
             if (!supported) {
                 return false;
             }
@@ -182,7 +182,7 @@ public class GUIConsole extends Console implements ActionListener, MouseListener
             // trayIcon = new TrayIcon(image, "H2 Database Engine",
             //         menuConsole);
             trayIcon = Utils.newInstance("java.awt.TrayIcon",
-                    icon, "H2 Database Engine", menuConsole);
+            icon, "H2 Database Engine", menuConsole);
 
             // trayIcon.addMouseListener(this);
             Utils.callMethod(trayIcon, "addMouseListener", this);
@@ -268,7 +268,7 @@ public class GUIConsole extends Console implements ActionListener, MouseListener
         statusFrame.setSize(width, height);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         statusFrame.setLocation((screenSize.width - width) / 2,
-                (screenSize.height - height) / 2);
+        (screenSize.height - height) / 2);
         try {
             statusFrame.setVisible(true);
         } catch (Throwable t) {
@@ -456,7 +456,7 @@ public class GUIConsole extends Console implements ActionListener, MouseListener
             return;
         }
         String path = pathField.getText(), user = userField.getText(), password = passwordField.getText(),
-                passwordConfirmation = passwordConfirmationField.getText();
+        passwordConfirmation = passwordConfirmationField.getText();
         if (!password.equals(passwordConfirmation)) {
             errorArea.setForeground(Color.RED);
             errorArea.setText("Passwords don't match");
@@ -472,8 +472,8 @@ public class GUIConsole extends Console implements ActionListener, MouseListener
             new JdbcConnection(url, null, user, password, false).close();
             errorArea.setForeground(new Color(0, 0x99, 0));
             errorArea.setText("Database was created successfully.\n\n"
-                    + "JDBC URL for H2 Console:\n"
-                    + url);
+            + "JDBC URL for H2 Console:\n"
+            + url);
         } catch (Exception ex) {
             errorArea.setForeground(Color.RED);
             errorArea.setText(ex.getMessage());

@@ -26,7 +26,7 @@ public class SelfDestructor {
      */
     public static void startCountdown(int defaultMinutes) {
         final int minutes = Integer.parseInt(
-                System.getProperty(PROPERTY_NAME, "" + defaultMinutes));
+        System.getProperty(PROPERTY_NAME, "" + defaultMinutes));
         if (minutes == 0) {
             return;
         }
@@ -51,12 +51,12 @@ public class SelfDestructor {
                 }
                 try {
                     String time = new Timestamp(
-                            System.currentTimeMillis()).toString();
+                    System.currentTimeMillis()).toString();
                     System.out.println(time + " Killing the process after " +
-                            minutes + " minute(s)");
+                    minutes + " minute(s)");
                     try {
                         ThreadDeadlockDetector.dumpAllThreadsAndLocks(
-                                "SelfDestructor timed out", System.err);
+                        "SelfDestructor timed out", System.err);
                         try {
                             Thread.sleep(1000);
                         } catch (Exception e) {

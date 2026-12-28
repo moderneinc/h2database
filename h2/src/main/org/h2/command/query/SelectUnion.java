@@ -132,8 +132,8 @@ public class SelectUnion extends Query {
         }
         int columnCount = left.getColumnCount();
         if (session.isLazyQueryExecution() && unionType == UnionType.UNION_ALL && !distinct &&
-                sort == null && !randomAccessResult && forUpdate == null &&
-                offset == 0 && !fetchPercent && !withTies && isReadOnly()) {
+        sort == null && !randomAccessResult && forUpdate == null &&
+        offset == 0 && !fetchPercent && !withTies && isReadOnly()) {
             // limit 0 means no rows
             if (fetch != 0) {
                 LazyResultUnion lazyResult = new LazyResultUnion(expressionArray, columnCount);
@@ -153,62 +153,62 @@ public class SelectUnion extends Query {
             result.setDistinct();
         }
         switch (unionType) {
-        case UNION:
-        case EXCEPT:
-            left.setDistinctIfPossible();
-            right.setDistinctIfPossible();
-            result.setDistinct();
-            break;
-        case UNION_ALL:
-            break;
-        case INTERSECT:
-            left.setDistinctIfPossible();
-            right.setDistinctIfPossible();
-            break;
-        default:
-            throw DbException.getInternalError("type=" + unionType);
+            case UNION:
+            case EXCEPT:
+                left.setDistinctIfPossible();
+                right.setDistinctIfPossible();
+                result.setDistinct();
+                break;
+            case UNION_ALL:
+                break;
+            case INTERSECT:
+                left.setDistinctIfPossible();
+                right.setDistinctIfPossible();
+                break;
+            default:
+                throw DbException.getInternalError("type=" + unionType);
         }
         ResultInterface l = left.query(0);
         ResultInterface r = right.query(0);
         l.reset();
         r.reset();
         switch (unionType) {
-        case UNION_ALL:
-        case UNION: {
-            while (l.next()) {
-                result.addRow(convert(l.currentRow(), columnCount));
-            }
-            while (r.next()) {
-                result.addRow(convert(r.currentRow(), columnCount));
-            }
-            break;
-        }
-        case EXCEPT: {
-            while (l.next()) {
-                result.addRow(convert(l.currentRow(), columnCount));
-            }
-            while (r.next()) {
-                result.removeDistinct(convert(r.currentRow(), columnCount));
-            }
-            break;
-        }
-        case INTERSECT: {
-            LocalResult temp = createLocalResult(columnCount);
-            temp.setDistinct();
-            while (l.next()) {
-                temp.addRow(convert(l.currentRow(), columnCount));
-            }
-            while (r.next()) {
-                Value[] values = convert(r.currentRow(), columnCount);
-                if (temp.containsDistinct(values)) {
-                    result.addRow(values);
+            case UNION_ALL:
+            case UNION: {
+                while (l.next()) {
+                    result.addRow(convert(l.currentRow(), columnCount));
                 }
+                while (r.next()) {
+                    result.addRow(convert(r.currentRow(), columnCount));
+                }
+                break;
             }
-            temp.close();
-            break;
-        }
-        default:
-            throw DbException.getInternalError("type=" + unionType);
+            case EXCEPT: {
+                while (l.next()) {
+                    result.addRow(convert(l.currentRow(), columnCount));
+                }
+                while (r.next()) {
+                    result.removeDistinct(convert(r.currentRow(), columnCount));
+                }
+                break;
+            }
+            case INTERSECT: {
+                LocalResult temp = createLocalResult(columnCount);
+                temp.setDistinct();
+                while (l.next()) {
+                    temp.addRow(convert(l.currentRow(), columnCount));
+                }
+                while (r.next()) {
+                    Value[] values = convert(r.currentRow(), columnCount);
+                    if (temp.containsDistinct(values)) {
+                        result.addRow(values);
+                    }
+                }
+                temp.close();
+                break;
+            }
+            default:
+                throw DbException.getInternalError("type=" + unionType);
         }
         l.close();
         r.close();
@@ -316,22 +316,22 @@ public class SelectUnion extends Query {
 
     @Override
     public void addGlobalCondition(Parameter param, int columnId,
-            int comparisonType) {
+    int comparisonType) {
         addParameter(param);
         switch (unionType) {
-        case UNION_ALL:
-        case UNION:
-        case INTERSECT: {
-            left.addGlobalCondition(param, columnId, comparisonType);
-            right.addGlobalCondition(param, columnId, comparisonType);
-            break;
-        }
-        case EXCEPT: {
-            left.addGlobalCondition(param, columnId, comparisonType);
-            break;
-        }
-        default:
-            throw DbException.getInternalError("type=" + unionType);
+            case UNION_ALL:
+            case UNION:
+            case INTERSECT: {
+                left.addGlobalCondition(param, columnId, comparisonType);
+                right.addGlobalCondition(param, columnId, comparisonType);
+                break;
+            }
+            case EXCEPT: {
+                left.addGlobalCondition(param, columnId, comparisonType);
+                break;
+            }
+            default:
+                throw DbException.getInternalError("type=" + unionType);
         }
     }
 
@@ -340,20 +340,20 @@ public class SelectUnion extends Query {
         writeWithList(builder, sqlFlags);
         left.getPlanSQL(builder.append('('), sqlFlags).append(')');
         switch (unionType) {
-        case UNION_ALL:
-            builder.append("\nUNION ALL\n");
-            break;
-        case UNION:
-            builder.append("\nUNION\n");
-            break;
-        case INTERSECT:
-            builder.append("\nINTERSECT\n");
-            break;
-        case EXCEPT:
-            builder.append("\nEXCEPT\n");
-            break;
-        default:
-            throw DbException.getInternalError("type=" + unionType);
+            case UNION_ALL:
+                builder.append("\nUNION ALL\n");
+                break;
+            case UNION:
+                builder.append("\nUNION\n");
+                break;
+            case INTERSECT:
+                builder.append("\nINTERSECT\n");
+                break;
+            case EXCEPT:
+                builder.append("\nEXCEPT\n");
+                break;
+            default:
+                throw DbException.getInternalError("type=" + unionType);
         }
         right.getPlanSQL(builder.append('('), sqlFlags).append(')');
         appendEndOfQueryToSQL(builder, sqlFlags, expressions.toArray(new Expression[0]));

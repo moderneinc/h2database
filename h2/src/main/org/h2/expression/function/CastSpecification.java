@@ -71,8 +71,8 @@ public final class CastSpecification extends Function1_2 {
             }
         }
         throw DbException.getUnsupportedException(
-                type.getSQL(v.getType().getSQL(new StringBuilder("CAST with template from "), HasSQL.TRACE_SQL_FLAGS)
-                        .append(" to "), HasSQL.DEFAULT_SQL_FLAGS).toString());
+        type.getSQL(v.getType().getSQL(new StringBuilder("CAST with template from "), HasSQL.TRACE_SQL_FLAGS)
+        .append(" to "), HasSQL.DEFAULT_SQL_FLAGS).toString());
     }
 
     @Override
@@ -98,46 +98,46 @@ public final class CastSpecification extends Function1_2 {
     @Override
     public boolean isConstant() {
         return left instanceof ValueExpression && (right == null || right.isConstant())
-                && canOptimizeCast(left.getType().getValueType(), type.getValueType());
+        && canOptimizeCast(left.getType().getValueType(), type.getValueType());
     }
 
     private static boolean canOptimizeCast(int src, int dst) {
         switch (src) {
-        case Value.TIME:
-            switch (dst) {
-            case Value.TIME_TZ:
-            case Value.TIMESTAMP:
-            case Value.TIMESTAMP_TZ:
-                return false;
-            }
-            break;
-        case Value.TIME_TZ:
-            switch (dst) {
             case Value.TIME:
-            case Value.TIMESTAMP:
-            case Value.TIMESTAMP_TZ:
-                return false;
-            }
-            break;
-        case Value.DATE:
-            if (dst == Value.TIMESTAMP_TZ) {
-                return false;
-            }
-            break;
-        case Value.TIMESTAMP:
-            switch (dst) {
+                switch (dst) {
+                    case Value.TIME_TZ:
+                    case Value.TIMESTAMP:
+                    case Value.TIMESTAMP_TZ:
+                        return false;
+                }
+                break;
             case Value.TIME_TZ:
-            case Value.TIMESTAMP_TZ:
-                return false;
-            }
-            break;
-        case Value.TIMESTAMP_TZ:
-            switch (dst) {
-            case Value.TIME:
+                switch (dst) {
+                    case Value.TIME:
+                    case Value.TIMESTAMP:
+                    case Value.TIMESTAMP_TZ:
+                        return false;
+                }
+                break;
             case Value.DATE:
+                if (dst == Value.TIMESTAMP_TZ) {
+                    return false;
+                }
+                break;
             case Value.TIMESTAMP:
-                return false;
-            }
+                switch (dst) {
+                    case Value.TIME_TZ:
+                    case Value.TIMESTAMP_TZ:
+                        return false;
+                }
+                break;
+            case Value.TIMESTAMP_TZ:
+                switch (dst) {
+                    case Value.TIME:
+                    case Value.DATE:
+                    case Value.TIMESTAMP:
+                        return false;
+                }
         }
         return true;
     }
@@ -146,7 +146,7 @@ public final class CastSpecification extends Function1_2 {
     public StringBuilder getUnenclosedSQL(StringBuilder builder, int sqlFlags) {
         builder.append("CAST(");
         left.getUnenclosedSQL(builder, left instanceof ValueExpression ? sqlFlags | NO_CASTS : sqlFlags) //
-                .append(" AS ");
+        .append(" AS ");
         (domain != null ? domain : type).getSQL(builder, sqlFlags);
         if (right != null) {
             right.getSQL(builder.append(" FORMAT "), sqlFlags);

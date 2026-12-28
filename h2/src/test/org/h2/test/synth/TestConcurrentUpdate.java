@@ -67,13 +67,13 @@ public class TestConcurrentUpdate extends TestDb {
                         Random r = new Random(threadId);
                         try (Connection conn = getConnection(url)) {
                             PreparedStatement insert = conn.prepareStatement(
-                                    "merge into test values(?, ?)");
+                            "merge into test values(?, ?)");
                             PreparedStatement update = conn.prepareStatement(
-                                    "update test set name = ? where id = ?");
+                            "update test set name = ? where id = ?");
                             PreparedStatement delete = conn.prepareStatement(
-                                    "delete from test where id = ?");
+                            "delete from test where id = ?");
                             PreparedStatement select = conn.prepareStatement(
-                                    "select * from test where id = ?");
+                            "select * from test where id = ?");
                             while (!stop) {
                                 int x = r.nextInt(ROW_COUNT);
                                 String data = "x" + r.nextInt(ROW_COUNT);

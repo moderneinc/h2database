@@ -31,7 +31,7 @@ import org.h2.security.auth.ConfigProperties;
  */
 public class JaasCredentialsValidator implements CredentialsValidator {
 
-    public static final String DEFAULT_APPNAME="h2";
+    public static final String DEFAULT_APPNAME = "h2";
 
     private String appName;
 
@@ -44,12 +44,12 @@ public class JaasCredentialsValidator implements CredentialsValidator {
      * @param appName = name of JAAS configuration
      */
     public JaasCredentialsValidator(String appName) {
-        this.appName=appName;
+        this.appName = appName;
     }
 
     @Override
     public void configure(ConfigProperties configProperties) {
-        appName=configProperties.getStringValue("appName",appName);
+        appName = configProperties.getStringValue("appName", appName);
     }
 
     static class AuthenticationInfoCallbackHandler implements CallbackHandler {
@@ -76,7 +76,7 @@ public class JaasCredentialsValidator implements CredentialsValidator {
     @Override
     public boolean validateCredentials(AuthenticationInfo authenticationInfo) throws Exception {
         LoginContext loginContext = new LoginContext(appName,
-                new AuthenticationInfoCallbackHandler(authenticationInfo));
+        new AuthenticationInfoCallbackHandler(authenticationInfo));
         loginContext.login();
         authenticationInfo.setNestedIdentity(loginContext.getSubject());
         return true;

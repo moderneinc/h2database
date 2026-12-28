@@ -30,7 +30,7 @@ public class DropDomain extends AlterDomain {
     public DropDomain(SessionLocal session, Schema schema) {
         super(session, schema);
         dropAction = getDatabase().getSettings().dropRestrict ? ConstraintActionType.RESTRICT
-                : ConstraintActionType.CASCADE;
+        : ConstraintActionType.CASCADE;
     }
 
     public void setDropAction(ConstraintActionType dropAction) {
@@ -55,7 +55,7 @@ public class DropDomain extends AlterDomain {
             for (ConstraintDomain constraint : constraints) {
                 Expression checkCondition = constraint.getCheckConstraint(session, columnName);
                 AlterTableAddConstraint check = new AlterTableAddConstraint(session, targetTable.getSchema(),
-                        CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_CHECK, false);
+                CommandInterface.ALTER_TABLE_ADD_CONSTRAINT_CHECK, false);
                 check.setTableName(targetTable.getName());
                 check.setCheckExpression(checkCondition);
                 check.update();
@@ -74,7 +74,7 @@ public class DropDomain extends AlterDomain {
             for (ConstraintDomain constraint : constraints) {
                 Expression checkCondition = constraint.getCheckConstraint(session, null);
                 AlterDomainAddConstraint check = new AlterDomainAddConstraint(session, targetDomain.getSchema(), //
-                        false);
+                false);
                 check.setDomainName(targetDomain.getName());
                 check.setCheckExpression(checkCondition);
                 check.update();

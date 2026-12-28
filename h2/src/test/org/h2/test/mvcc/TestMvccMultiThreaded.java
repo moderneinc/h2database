@@ -83,7 +83,7 @@ public class TestMvccMultiThreaded extends TestDb {
         stat.execute("create table test(x int primary key, y int unique)");
         stat.execute("insert into test values(1, 1)");
         assertThrows(ErrorCode.DUPLICATE_KEY_1, stat).
-                execute("merge into test values(2, 1)");
+        execute("merge into test values(2, 1)");
         stat.execute("merge into test values(1, 2)");
         conn.close();
 
@@ -95,12 +95,12 @@ public class TestMvccMultiThreaded extends TestDb {
         final Connection[] connList = new Connection[len];
         for (int i = 0; i < len; i++) {
             Connection conn = getConnection(
-                    getTestName() + ";LOCK_TIMEOUT=500");
+            getTestName() + ";LOCK_TIMEOUT=500");
             connList[i] = conn;
         }
         Connection conn = connList[0];
         conn.createStatement().execute(
-                "create table test(id int primary key, name varchar)");
+        "create table test(id int primary key, name varchar)");
         Task[] tasks = new Task[len];
         for (int i = 0; i < len; i++) {
             final Connection c = connList[i];
@@ -110,7 +110,7 @@ public class TestMvccMultiThreaded extends TestDb {
                 public void call() throws Exception {
                     while (!stop) {
                         c.createStatement().execute(
-                                "merge into test values(1, 'x')");
+                        "merge into test values(1, 'x')");
                         c.commit();
                     }
                 }
@@ -136,9 +136,9 @@ public class TestMvccMultiThreaded extends TestDb {
         }
         Connection conn = connList[0];
         conn.createStatement().execute(
-                "create table test(id int primary key, v int)");
+        "create table test(id int primary key, v int)");
         conn.createStatement().execute(
-                "insert into test values(0, 0)");
+        "insert into test values(0, 0)");
         final int count = 1000;
         Task[] tasks = new Task[len];
 
@@ -154,10 +154,10 @@ public class TestMvccMultiThreaded extends TestDb {
                 public void call() throws Exception {
                     for (int a = 0; a < count; a++) {
                         ResultSet rs = connList[x].createStatement().executeQuery(
-                                "select v from test for update");
+                        "select v from test for update");
                         assertTrue(rs.next());
                         connList[x].createStatement().execute(
-                                "update test set v=v+1");
+                        "update test set v=v+1");
                         connList[x].commit();
                         barrier.await();
                     }

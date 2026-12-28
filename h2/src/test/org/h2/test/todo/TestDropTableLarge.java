@@ -37,9 +37,9 @@ public class TestDropTableLarge {
         conn.setAutoCommit(true);
         // use two tables to make sure the data stored on disk is not too simple
         PreparedStatement prep1 = conn.prepareStatement(
-                "insert into test1(name) values(space(255))");
+        "insert into test1(name) values(space(255))");
         PreparedStatement prep2 = conn.prepareStatement(
-                "insert into test2(name) values(space(255))");
+        "insert into test2(name) values(space(255))");
         for (int i = 0; i < 50000; i++) {
             if (i % 7 != 0) {
                 prep1.execute();

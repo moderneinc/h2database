@@ -48,7 +48,7 @@ public final class ValueTimestampTimeZone extends Value {
         }
         if (timeNanos < 0 || timeNanos >= DateTimeUtils.NANOS_PER_DAY) {
             throw new IllegalArgumentException(
-                    "timeNanos out of range " + timeNanos);
+            "timeNanos out of range " + timeNanos);
         }
         /*
          * Some current and historic time zones have offsets larger than 12 hours.
@@ -56,9 +56,9 @@ public final class ValueTimestampTimeZone extends Value {
          * we use this limit too for compatibility.
          */
         if (timeZoneOffsetSeconds < (-18 * 60 * 60)
-                || timeZoneOffsetSeconds > (18 * 60 * 60)) {
+        || timeZoneOffsetSeconds > (18 * 60 * 60)) {
             throw new IllegalArgumentException(
-                    "timeZoneOffsetSeconds out of range " + timeZoneOffsetSeconds);
+            "timeZoneOffsetSeconds out of range " + timeZoneOffsetSeconds);
         }
         this.dateValue = dateValue;
         this.timeNanos = timeNanos;
@@ -75,9 +75,9 @@ public final class ValueTimestampTimeZone extends Value {
      * @return the value
      */
     public static ValueTimestampTimeZone fromDateValueAndNanos(long dateValue, long timeNanos,
-            int timeZoneOffsetSeconds) {
+    int timeZoneOffsetSeconds) {
         return (ValueTimestampTimeZone) Value.cache(new ValueTimestampTimeZone(
-                dateValue, timeNanos, timeZoneOffsetSeconds));
+        dateValue, timeNanos, timeZoneOffsetSeconds));
     }
 
     /**
@@ -207,13 +207,13 @@ public final class ValueTimestampTimeZone extends Value {
         }
         ValueTimestampTimeZone x = (ValueTimestampTimeZone) other;
         return dateValue == x.dateValue && timeNanos == x.timeNanos
-                && timeZoneOffsetSeconds == x.timeZoneOffsetSeconds;
+        && timeZoneOffsetSeconds == x.timeZoneOffsetSeconds;
     }
 
     @Override
     public int hashCode() {
         return (int) (dateValue ^ (dateValue >>> 32) ^ timeNanos
-                ^ (timeNanos >>> 32) ^ timeZoneOffsetSeconds);
+        ^ (timeNanos >>> 32) ^ timeZoneOffsetSeconds);
     }
 
 }

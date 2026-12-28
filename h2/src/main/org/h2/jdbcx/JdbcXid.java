@@ -49,8 +49,8 @@ public final class JdbcXid extends TraceObject implements Xid {
      */
     static StringBuilder toString(StringBuilder builder, Xid xid) {
         return builder.append(PREFIX).append('|').append(xid.getFormatId()) //
-                .append('|').append(ENCODER.encodeToString(xid.getBranchQualifier())) //
-                .append('|').append(ENCODER.encodeToString(xid.getGlobalTransactionId()));
+        .append('|').append(ENCODER.encodeToString(xid.getBranchQualifier())) //
+        .append('|').append(ENCODER.encodeToString(xid.getGlobalTransactionId()));
     }
 
     /**

@@ -41,7 +41,7 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
         this.conn = conn;
         Session session = conn.getSession();
         meta = session.isOldInformationSchema() ? new DatabaseMetaLegacy(session)
-                : conn.getSession().getDatabaseMeta();
+        : conn.getSession().getDatabaseMeta();
     }
 
     /**
@@ -146,11 +146,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getTables(String catalog, String schemaPattern, String tableNamePattern, String[] types)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getTables(" + quote(catalog) + ", " + quote(schemaPattern) + ", " + quote(tableNamePattern)
-                        + ", " + quoteArray(types) + ')');
+                + ", " + quoteArray(types) + ')');
             }
             return getResultSet(meta.getTables(catalog, schemaPattern, tableNamePattern, types));
         } catch (Exception e) {
@@ -202,13 +202,13 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getColumns(String catalog, String schemaPattern, String tableNamePattern,
-            String columnNamePattern) throws SQLException {
+    String columnNamePattern) throws SQLException {
         try {
             if (isDebugEnabled()) {
-                debugCode("getColumns(" + quote(catalog)+", "
-                        +quote(schemaPattern)+", "
-                        +quote(tableNamePattern)+", "
-                        +quote(columnNamePattern)+')');
+                debugCode("getColumns(" + quote(catalog) + ", "
+                + quote(schemaPattern) + ", "
+                + quote(tableNamePattern) + ", "
+                + quote(columnNamePattern) + ')');
             }
             return getResultSet(meta.getColumns(catalog, schemaPattern, tableNamePattern, columnNamePattern));
         } catch (Exception e) {
@@ -252,11 +252,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getIndexInfo(String catalog, String schema, String table, boolean unique, boolean approximate)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getIndexInfo(" + quote(catalog) + ", " + quote(schema) + ", " + quote(table) + ", " + unique
-                        + ", " + approximate + ')');
+                + ", " + approximate + ')');
             }
             return getResultSet(meta.getIndexInfo(catalog, schema, table, unique, approximate));
         } catch (Exception e) {
@@ -468,13 +468,13 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getProcedures(String catalog, String schemaPattern,
-            String procedureNamePattern) throws SQLException {
+    String procedureNamePattern) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getProcedures("
-                        +quote(catalog)+", "
-                        +quote(schemaPattern)+", "
-                        +quote(procedureNamePattern)+')');
+                + quote(catalog) + ", "
+                + quote(schemaPattern) + ", "
+                + quote(procedureNamePattern) + ')');
             }
             return getResultSet(meta.getProcedures(catalog, schemaPattern, procedureNamePattern));
         } catch (Exception e) {
@@ -526,15 +526,15 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getProcedureColumns(String catalog, String schemaPattern, String procedureNamePattern,
-            String columnNamePattern) throws SQLException {
+    String columnNamePattern) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getProcedureColumns(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(procedureNamePattern) + ", " + quote(columnNamePattern) + ')');
+                + quote(procedureNamePattern) + ", " + quote(columnNamePattern) + ')');
             }
             checkClosed();
             return getResultSet(
-                    meta.getProcedureColumns(catalog, schemaPattern, procedureNamePattern, columnNamePattern));
+            meta.getProcedureColumns(catalog, schemaPattern, procedureNamePattern, columnNamePattern));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -631,11 +631,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getColumnPrivileges(String catalog, String schema, String table, String columnNamePattern)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getColumnPrivileges(" + quote(catalog) + ", " + quote(schema) + ", " + quote(table) + ", "
-                        + quote(columnNamePattern) + ')');
+                + quote(columnNamePattern) + ')');
             }
             return getResultSet(meta.getColumnPrivileges(catalog, schema, table, columnNamePattern));
         } catch (Exception e) {
@@ -669,11 +669,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getTablePrivileges(String catalog, String schemaPattern, String tableNamePattern)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getTablePrivileges(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(tableNamePattern) + ')');
+                + quote(tableNamePattern) + ')');
             }
             checkClosed();
             return getResultSet(meta.getTablePrivileges(catalog, schemaPattern, tableNamePattern));
@@ -709,11 +709,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getBestRowIdentifier(String catalog, String schema, String table, int scope, boolean nullable)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getBestRowIdentifier(" + quote(catalog) + ", " + quote(schema) + ", " + quote(table) + ", "
-                        + scope + ", " + nullable + ')');
+                + scope + ", " + nullable + ')');
             }
             return getResultSet(meta.getBestRowIdentifier(catalog, schema, table, scope, nullable));
         } catch (Exception e) {
@@ -880,15 +880,15 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getCrossReference(String primaryCatalog, String primarySchema, String primaryTable,
-            String foreignCatalog, String foreignSchema, String foreignTable) throws SQLException {
+    String foreignCatalog, String foreignSchema, String foreignTable) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getCrossReference(" + quote(primaryCatalog) + ", " + quote(primarySchema) + ", "
-                        + quote(primaryTable) + ", " + quote(foreignCatalog) + ", " + quote(foreignSchema) + ", "
-                        + quote(foreignTable) + ')');
+                + quote(primaryTable) + ", " + quote(foreignCatalog) + ", " + quote(foreignSchema) + ", "
+                + quote(foreignTable) + ')');
             }
             return getResultSet(meta.getCrossReference(primaryCatalog, primarySchema, primaryTable, foreignCatalog,
-                    foreignSchema, foreignTable));
+            foreignSchema, foreignTable));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -917,14 +917,14 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getUDTs(String catalog, String schemaPattern,
-            String typeNamePattern, int[] types) throws SQLException {
+    String typeNamePattern, int[] types) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getUDTs("
-                        +quote(catalog)+", "
-                        +quote(schemaPattern)+", "
-                        +quote(typeNamePattern)+", "
-                        +quoteIntArray(types)+')');
+                + quote(catalog) + ", "
+                + quote(schemaPattern) + ", "
+                + quote(typeNamePattern) + ", "
+                + quoteIntArray(types) + ')');
             }
             return getResultSet(meta.getUDTs(catalog, schemaPattern, typeNamePattern, types));
         } catch (Exception e) {
@@ -1771,14 +1771,14 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
     public boolean supportsTransactionIsolationLevel(int level) throws SQLException {
         debugCodeCall("supportsTransactionIsolationLevel");
         switch (level) {
-        case Connection.TRANSACTION_READ_UNCOMMITTED:
-        case Connection.TRANSACTION_READ_COMMITTED:
-        case Connection.TRANSACTION_REPEATABLE_READ:
-        case Constants.TRANSACTION_SNAPSHOT:
-        case Connection.TRANSACTION_SERIALIZABLE:
-            return true;
-        default:
-            return false;
+            case Connection.TRANSACTION_READ_UNCOMMITTED:
+            case Connection.TRANSACTION_READ_COMMITTED:
+            case Connection.TRANSACTION_REPEATABLE_READ:
+            case Constants.TRANSACTION_SNAPSHOT:
+            case Connection.TRANSACTION_SERIALIZABLE:
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -2368,7 +2368,7 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
         try {
             if (isDebugEnabled()) {
                 debugCode("getSuperTypes(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(typeNamePattern) + ')');
+                + quote(typeNamePattern) + ')');
             }
             return getResultSet(meta.getSuperTypes(catalog, schemaPattern, typeNamePattern));
         } catch (Exception e) {
@@ -2395,11 +2395,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getSuperTables(String catalog, String schemaPattern, String tableNamePattern) //
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getSuperTables(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(tableNamePattern) + ')');
+                + quote(tableNamePattern) + ')');
             }
             return getResultSet(meta.getSuperTables(catalog, schemaPattern, tableNamePattern));
         } catch (Exception e) {
@@ -2412,11 +2412,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getAttributes(String catalog, String schemaPattern, String typeNamePattern,
-            String attributeNamePattern) throws SQLException {
+    String attributeNamePattern) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getAttributes(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(typeNamePattern) + ", " + quote(attributeNamePattern) + ')');
+                + quote(typeNamePattern) + ", " + quote(attributeNamePattern) + ')');
             }
             return getResultSet(meta.getAttributes(catalog, schemaPattern, typeNamePattern, attributeNamePattern));
         } catch (Exception e) {
@@ -2567,7 +2567,7 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getSchemas(String catalogPattern, String schemaPattern)
-            throws SQLException {
+    throws SQLException {
         try {
             debugCodeCall("getSchemas(String,String)");
             return getResultSet(meta.getSchemas(catalogPattern, schemaPattern));
@@ -2612,7 +2612,7 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
         result.addColumn("VALUE", TypeInfo.TYPE_VARCHAR);
         for (Entry<Object, Object> entry : clientInfo.entrySet()) {
             result.addRow(ValueVarchar.get((String) entry.getKey()), ValueInteger.get(Integer.MAX_VALUE),
-                    ValueVarchar.EMPTY, ValueVarchar.EMPTY, ValueVarchar.get((String) entry.getValue()));
+            ValueVarchar.EMPTY, ValueVarchar.EMPTY, ValueVarchar.get((String) entry.getValue()));
         }
         int id = getNextId(TraceObject.RESULT_SET);
         debugCodeAssign("ResultSet", TraceObject.RESULT_SET, id, "getClientInfoProperties()");
@@ -2654,14 +2654,14 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getFunctionColumns(String catalog, String schemaPattern, String functionNamePattern,
-            String columnNamePattern) throws SQLException {
+    String columnNamePattern) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getFunctionColumns(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(functionNamePattern) + ", " + quote(columnNamePattern) + ')');
+                + quote(functionNamePattern) + ", " + quote(columnNamePattern) + ')');
             }
             return getResultSet(
-                    meta.getFunctionColumns(catalog, schemaPattern, functionNamePattern, columnNamePattern));
+            meta.getFunctionColumns(catalog, schemaPattern, functionNamePattern, columnNamePattern));
         } catch (Exception e) {
             throw logAndConvert(e);
         }
@@ -2672,11 +2672,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getFunctions(String catalog, String schemaPattern, String functionNamePattern)
-            throws SQLException {
+    throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getFunctions(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(functionNamePattern) + ')');
+                + quote(functionNamePattern) + ')');
             }
             return getResultSet(meta.getFunctions(catalog, schemaPattern, functionNamePattern));
         } catch (Exception e) {
@@ -2728,11 +2728,11 @@ public final class JdbcDatabaseMetaData extends TraceObject implements DatabaseM
      */
     @Override
     public ResultSet getPseudoColumns(String catalog, String schemaPattern, String tableNamePattern,
-            String columnNamePattern) throws SQLException {
+    String columnNamePattern) throws SQLException {
         try {
             if (isDebugEnabled()) {
                 debugCode("getPseudoColumns(" + quote(catalog) + ", " + quote(schemaPattern) + ", "
-                        + quote(tableNamePattern) + ", " + quote(columnNamePattern) + ')');
+                + quote(tableNamePattern) + ", " + quote(columnNamePattern) + ')');
             }
             return getResultSet(meta.getPseudoColumns(catalog, schemaPattern, tableNamePattern, columnNamePattern));
         } catch (Exception e) {

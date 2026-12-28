@@ -39,15 +39,15 @@ public class TestWrite {
         testFile("rwd", true);
         testFile("rws", true);
         testDatabase("org.h2.Driver",
-                "jdbc:h2:./test", "sa", "");
+        "jdbc:h2:./test", "sa", "");
         testDatabase("org.hsqldb.jdbcDriver",
-                "jdbc:hsqldb:test4", "sa", "");
+        "jdbc:hsqldb:test4", "sa", "");
         testDatabase("org.apache.derby.iapi.jdbc.AutoloadedDriver",
-                "jdbc:derby:test;create=true", "sa", "");
+        "jdbc:derby:test;create=true", "sa", "");
         testDatabase("com.mysql.cj.jdbc.Driver",
-                "jdbc:mysql://localhost/test", "sa", "sa");
+        "jdbc:mysql://localhost/test", "sa", "sa");
         testDatabase("org.postgresql.Driver",
-                "jdbc:postgresql:test", "sa", "sa");
+        "jdbc:postgresql:test", "sa", "sa");
     }
 
     private static void testFile(String mode, boolean flush) throws Exception {
@@ -63,7 +63,7 @@ public class TestWrite {
         file.write(data);
         int i = 0;
         if (flush) {
-            for (;; i++) {
+            for (; ; i++) {
                 file.seek(0);
                 file.write(data);
                 fd.sync();
@@ -75,7 +75,7 @@ public class TestWrite {
                 }
             }
         } else {
-            for (;; i++) {
+            for (; ; i++) {
                 file.seek(0);
                 file.write(data);
                 if ((i & 1023) == 0) {
@@ -96,7 +96,7 @@ public class TestWrite {
     }
 
     private static void testDatabase(String driver, String url, String user,
-            String password) throws Exception {
+    String password) throws Exception {
         Class.forName(driver);
         Connection conn = DriverManager.getConnection(url, user, password);
         System.out.println("Testing Database, URL=" + url);
@@ -108,10 +108,10 @@ public class TestWrite {
         }
         stat.execute("CREATE TABLE TEST(ID INT)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?)");
+        "INSERT INTO TEST VALUES(?)");
         long start = System.nanoTime();
         int i = 0;
-        for (;; i++) {
+        for (; ; i++) {
             prep.setInt(1, i);
             // autocommit is on by default, so this commits as well
             prep.execute();

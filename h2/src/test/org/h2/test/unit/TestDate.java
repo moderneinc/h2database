@@ -94,15 +94,15 @@ public class TestDate extends TestBase {
 
     private void testValueDate() {
         assertEquals("2000-01-01",
-                LegacyDateTimeUtils.fromDate(null, null, Date.valueOf("2000-01-01")).getString());
+        LegacyDateTimeUtils.fromDate(null, null, Date.valueOf("2000-01-01")).getString());
         assertEquals("0000-00-00",
-                ValueDate.fromDateValue(0).getString());
+        ValueDate.fromDateValue(0).getString());
         assertEquals("9999-12-31",
-                ValueDate.parse("9999-12-31").getString());
+        ValueDate.parse("9999-12-31").getString());
         assertEquals("-9999-12-31",
-                ValueDate.parse("-9999-12-31").getString());
+        ValueDate.parse("-9999-12-31").getString());
         ValueDate d1 = ValueDate.parse("2001-01-01");
-        assertEquals("2001-01-01", LegacyDateTimeUtils.toDate(null,  null, d1).toString());
+        assertEquals("2001-01-01", LegacyDateTimeUtils.toDate(null, null, d1).toString());
         assertEquals("DATE '2001-01-01'", d1.getTraceSQL());
         assertEquals("DATE '2001-01-01'", d1.toString());
         assertEquals(Value.DATE, d1.getValueType());
@@ -136,7 +136,7 @@ public class TestDate extends TestBase {
         assertThrows(ErrorCode.INVALID_DATETIME_CONSTANT_2, () -> ValueTime.parse("-00:00:00.000000001", null));
         assertThrows(ErrorCode.INVALID_DATETIME_CONSTANT_2, () -> ValueTime.parse("24:00:00", null));
         ValueTime t1 = ValueTime.parse("11:11:11", null);
-        assertEquals("11:11:11", LegacyDateTimeUtils.toTime(null,  null, t1).toString());
+        assertEquals("11:11:11", LegacyDateTimeUtils.toTime(null, null, t1).toString());
         assertEquals("TIME '11:11:11'", t1.getTraceSQL());
         assertEquals("TIME '11:11:11'", t1.toString());
         assertEquals("05:35:35.5", t1.multiply(ValueDouble.get(0.5)).getString());
@@ -170,8 +170,8 @@ public class TestDate extends TestBase {
             for (int d = 1; d <= 28; d++) {
                 for (int h = 0; h <= 23; h++) {
                     String s = "2011-" + (m < 10 ? "0" : "") + m +
-                            "-" + (d < 10 ? "0" : "") + d + " " +
-                            (h < 10 ? "0" : "") + h + ":00:00";
+                    "-" + (d < 10 ? "0" : "") + d + " " +
+                    (h < 10 ? "0" : "") + h + ":00:00";
                     ValueTimestamp ts = ValueTimestamp.parse(s + "Z", null);
                     String s2 = ts.getString();
                     ValueTimestamp ts2 = ValueTimestamp.parse(s2, null);
@@ -184,30 +184,30 @@ public class TestDate extends TestBase {
     @SuppressWarnings("unlikely-arg-type")
     private void testValueTimestamp() {
         assertEquals(
-                "2001-02-03 04:05:06",
-                LegacyDateTimeUtils.fromTimestamp(null, null, Timestamp.valueOf("2001-02-03 04:05:06")).getString());
+        "2001-02-03 04:05:06",
+        LegacyDateTimeUtils.fromTimestamp(null, null, Timestamp.valueOf("2001-02-03 04:05:06")).getString());
         assertEquals(
-                "2001-02-03 04:05:06.001002003",
-                LegacyDateTimeUtils.fromTimestamp(null, null, Timestamp.valueOf("2001-02-03 04:05:06.001002003"))
-                .getString());
+        "2001-02-03 04:05:06.001002003",
+        LegacyDateTimeUtils.fromTimestamp(null, null, Timestamp.valueOf("2001-02-03 04:05:06.001002003"))
+        .getString());
         assertEquals(
-                "0000-00-00 00:00:00", ValueTimestamp.fromDateValueAndNanos(0, 0).getString());
+        "0000-00-00 00:00:00", ValueTimestamp.fromDateValueAndNanos(0, 0).getString());
         assertEquals(
-                "9999-12-31 23:59:59",
-                ValueTimestamp.parse("9999-12-31 23:59:59", null).getString());
+        "9999-12-31 23:59:59",
+        ValueTimestamp.parse("9999-12-31 23:59:59", null).getString());
 
         ValueTimestamp t1 = ValueTimestamp.parse("2001-01-01 01:01:01.111", null);
-        assertEquals("2001-01-01 01:01:01.111", LegacyDateTimeUtils.toTimestamp(null,  null, t1).toString());
-        assertEquals("2001-01-01", LegacyDateTimeUtils.toDate(null,  null, t1).toString());
-        assertEquals("01:01:01", LegacyDateTimeUtils.toTime(null,  null, t1).toString());
+        assertEquals("2001-01-01 01:01:01.111", LegacyDateTimeUtils.toTimestamp(null, null, t1).toString());
+        assertEquals("2001-01-01", LegacyDateTimeUtils.toDate(null, null, t1).toString());
+        assertEquals("01:01:01", LegacyDateTimeUtils.toTime(null, null, t1).toString());
         assertEquals("TIMESTAMP '2001-01-01 01:01:01.111'", t1.getTraceSQL());
         assertEquals("TIMESTAMP '2001-01-01 01:01:01.111'", t1.toString());
         assertEquals(Value.TIMESTAMP, t1.getValueType());
         long dateValue = t1.getDateValue();
         long nanos = t1.getTimeNanos();
         assertEquals((int) ((dateValue >>> 32) ^ dateValue ^
-                (nanos >>> 32) ^ nanos),
-                t1.hashCode());
+        (nanos >>> 32) ^ nanos),
+        t1.hashCode());
         // Literals return maximum precision
         TypeInfo type = t1.getType();
         assertEquals(ValueTimestamp.MAXIMUM_PRECISION, type.getDisplaySize());
@@ -231,64 +231,64 @@ public class TestDate extends TestBase {
         SimpleCastDataProvider provider = new SimpleCastDataProvider();
         t1 = ValueTimestamp.parse("2001-01-01 01:01:01.123456789", null);
         assertEquals("2001-01-01 01:01:01.123456789",
-                t1.getString());
+        t1.getString());
         assertEquals("2001-01-01 01:01:01.123456789",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 9, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 9, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.12345679",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 8, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 8, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.1234568",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 7, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 7, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.123457",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 6, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 6, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.12346",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 5, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 5, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.1235",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 4, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 4, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.123",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 3, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 3, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.12",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 2, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 2, null), provider).getString());
         assertEquals("2001-01-01 01:01:01.1",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 1, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 1, null), provider).getString());
         assertEquals("2001-01-01 01:01:01",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 0, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 0, null), provider).getString());
         t1 = ValueTimestamp.parse("-2001-01-01 01:01:01.123456789", null);
         assertEquals("-2001-01-01 01:01:01.123457",
-                t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 6, null), provider).getString());
+        t1.castTo(TypeInfo.getTypeInfo(Value.TIMESTAMP, 0L, 6, null), provider).getString());
         // classes do not match
         assertFalse(ValueTimestamp.parse("2001-01-01", null).
-                equals(ValueDate.parse("2001-01-01")));
+        equals(ValueDate.parse("2001-01-01")));
 
         provider.currentTimestamp = ValueTimestampTimeZone.fromDateValueAndNanos(DateTimeUtils.EPOCH_DATE_VALUE, 0,
-                provider.currentTimeZone.getTimeZoneOffsetUTC(0L));
+        provider.currentTimeZone.getTimeZoneOffsetUTC(0L));
         assertEquals("2001-01-01 01:01:01",
-                ValueTimestamp.parse("2001-01-01", null).add(
-                ValueTime.parse("01:01:01", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
+        ValueTimestamp.parse("2001-01-01", null).add(
+        ValueTime.parse("01:01:01", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
         assertEquals("1010-10-10 00:00:00",
-                ValueTimestamp.parse("1010-10-10 10:10:10", null).subtract(
-                ValueTime.parse("10:10:10", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
+        ValueTimestamp.parse("1010-10-10 10:10:10", null).subtract(
+        ValueTime.parse("10:10:10", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
         assertEquals("-2001-01-01 01:01:01",
-                ValueTimestamp.parse("-2001-01-01", null).add(
-                ValueTime.parse("01:01:01", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
+        ValueTimestamp.parse("-2001-01-01", null).add(
+        ValueTime.parse("01:01:01", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
         assertEquals("-1010-10-10 00:00:00",
-                ValueTimestamp.parse("-1010-10-10 10:10:10", null).subtract(
-                ValueTime.parse("10:10:10", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
+        ValueTimestamp.parse("-1010-10-10 10:10:10", null).subtract(
+        ValueTime.parse("10:10:10", null).convertTo(TypeInfo.TYPE_TIMESTAMP, provider)).getString());
 
         assertEquals(0, DateTimeUtils.absoluteDayFromDateValue(
-                ValueTimestamp.parse("1970-01-01", null).getDateValue()));
+        ValueTimestamp.parse("1970-01-01", null).getDateValue()));
         assertEquals(0, ValueTimestamp.parse("1970-01-01", null).getTimeNanos());
         assertEquals(0, LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("1970-01-01 00:00:00.000 UTC", null)).getTime());
+        ValueTimestamp.parse("1970-01-01 00:00:00.000 UTC", null)).getTime());
         assertEquals(0, LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("+1970-01-01T00:00:00.000Z", null)).getTime());
+        ValueTimestamp.parse("+1970-01-01T00:00:00.000Z", null)).getTime());
         assertEquals(0, LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("1970-01-01T00:00:00.000+00:00", null)).getTime());
+        ValueTimestamp.parse("1970-01-01T00:00:00.000+00:00", null)).getTime());
         assertEquals(0, LegacyDateTimeUtils.toTimestamp(null, null,
-                ValueTimestamp.parse("1970-01-01T00:00:00.000-00:00", null)).getTime());
+        ValueTimestamp.parse("1970-01-01T00:00:00.000-00:00", null)).getTime());
         assertThrows(ErrorCode.INVALID_DATETIME_CONSTANT_2,
-                () -> ValueTimestamp.parse("1970-01-01 00:00:00.000 ABC", null));
+        () -> ValueTimestamp.parse("1970-01-01 00:00:00.000 ABC", null));
         assertThrows(ErrorCode.INVALID_DATETIME_CONSTANT_2,
-                () -> ValueTimestamp.parse("1970-01-01T00:00:00.000+ABC", null));
+        () -> ValueTimestamp.parse("1970-01-01T00:00:00.000+ABC", null));
     }
 
     private void testAbsoluteDay() {
@@ -352,7 +352,7 @@ public class TestDate extends TestBase {
                         }
                         if (expected != valid) {
                             fail(y + "-" + m + "-" + d +
-                                    " expected: " + expected + " got: " + valid);
+                            " expected: " + expected + " got: " + valid);
                         }
                     }
                 }
@@ -389,14 +389,14 @@ public class TestDate extends TestBase {
 
     private static void testDate(int y, int m, int day) {
         long millis = LegacyDateTimeUtils.getMillis(null, TimeZone.getDefault(), DateTimeUtils.dateValue(y, m, day),
-                0);
+        0);
         String st = new Date(millis).toString();
         int y2 = Integer.parseInt(st.substring(0, 4));
         int m2 = Integer.parseInt(st.substring(5, 7));
         int d2 = Integer.parseInt(st.substring(8, 10));
         if (y != y2 || m != m2 || day != d2) {
             String s = y + "-" + (m < 10 ? "0" + m : m) +
-                    "-" + (day < 10 ? "0" + day : day);
+            "-" + (day < 10 ? "0" + day : day);
             System.out.println(s + "<>" + st + " " + TimeZone.getDefault().getID());
         }
     }
@@ -446,9 +446,9 @@ public class TestDate extends TestBase {
             assertEquals("13:14:15.16", t2.getString());
             TimeZone timeZone = TimeZone.getDefault();
             ValueTimestamp ts1a = LegacyDateTimeUtils.fromTimestamp(null, timeZone,
-                    LegacyDateTimeUtils.toTimestamp(null,  null, ts1));
+            LegacyDateTimeUtils.toTimestamp(null, null, ts1));
             ValueTimestamp ts2a = LegacyDateTimeUtils.fromTimestamp(null, timeZone,
-                    LegacyDateTimeUtils.toTimestamp(null,  null, ts2));
+            LegacyDateTimeUtils.toTimestamp(null, null, ts2));
             assertEquals("-0999-08-07 13:14:15.16", ts1a.getString());
             assertEquals("19999-08-07 13:14:15.16", ts2a.getString());
         } finally {

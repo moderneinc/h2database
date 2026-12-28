@@ -31,7 +31,7 @@ public class FileFunctions {
         Statement stat = conn.createStatement();
         stat.execute("CREATE ALIAS READ_TEXT_FILE FOR 'org.h2.samples.FileFunctions.readTextFile'");
         stat.execute("CREATE ALIAS READ_TEXT_FILE_WITH_ENCODING " +
-                "FOR 'org.h2.samples.FileFunctions.readTextFileWithEncoding'");
+        "FOR 'org.h2.samples.FileFunctions.readTextFileWithEncoding'");
         stat.execute("CREATE ALIAS READ_FILE FOR 'org.h2.samples.FileFunctions.readFile'");
         ResultSet rs = stat.executeQuery("CALL READ_FILE('test.txt')");
         rs.next();
@@ -68,7 +68,7 @@ public class FileFunctions {
      * @throws IOException on failure
      */
     public static String readTextFileWithEncoding(String fileName,
-            String encoding) throws IOException {
+    String encoding) throws IOException {
         byte[] buff = readFile(fileName);
         String s = new String(buff, encoding);
         return s;

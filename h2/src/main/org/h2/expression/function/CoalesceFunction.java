@@ -34,7 +34,7 @@ public final class CoalesceFunction extends FunctionN {
     public static final int LEAST = GREATEST + 1;
 
     private static final String[] NAMES = { //
-            "COALESCE", "GREATEST", "LEAST" //
+    "COALESCE", "GREATEST", "LEAST" //
     };
 
     private final int function;
@@ -58,22 +58,22 @@ public final class CoalesceFunction extends FunctionN {
     public Value getValue(SessionLocal session) {
         Value v;
         switch (function) {
-        case COALESCE:
-            v = ValueNull.INSTANCE;
-            for (int i = 0, l = args.length; i < l; i++) {
-                Value v2 = args[i].getValue(session);
-                if (v2 != ValueNull.INSTANCE) {
-                    v = v2.convertTo(type, session);
-                    break;
+            case COALESCE:
+                v = ValueNull.INSTANCE;
+                for (int i = 0, l = args.length; i < l; i++) {
+                    Value v2 = args[i].getValue(session);
+                    if (v2 != ValueNull.INSTANCE) {
+                        v = v2.convertTo(type, session);
+                        break;
+                    }
                 }
-            }
-            break;
-        case GREATEST:
-        case LEAST:
-            v = greatestOrLeast(session);
-            break;
-        default:
-            throw DbException.getInternalError("function=" + function);
+                break;
+            case GREATEST:
+            case LEAST:
+                v = greatestOrLeast(session);
+                break;
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         return v;
     }

@@ -66,14 +66,14 @@ public final class JSONStringSource extends JSONTextSource {
         while (index < length) {
             char ch = string.charAt(index++);
             switch (ch) {
-            case '\t':
-            case '\n':
-            case '\r':
-            case ' ':
-                break;
-            default:
-                this.index = index;
-                return ch;
+                case '\t':
+                case '\n':
+                case '\r':
+                case ' ':
+                    break;
+                default:
+                    this.index = index;
+                    return ch;
             }
         }
         return -1;

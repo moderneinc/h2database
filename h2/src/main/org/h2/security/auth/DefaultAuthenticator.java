@@ -209,7 +209,7 @@ public class DefaultAuthenticator implements Authenticator {
                 if (configFile != null) {
                     if (trace.isDebugEnabled()) {
                         trace.debug("DefaultAuthenticator.config: configuration read from system property"
-                                + " h2auth.configurationfile={0}", configFile);
+                        + " h2auth.configurationfile={0}", configFile);
                     }
                     h2AuthenticatorConfigurationUrl = new URL(configFile);
                 }
@@ -223,9 +223,9 @@ public class DefaultAuthenticator implements Authenticator {
                 }
             } catch (Exception e) {
                 trace.error(e, "DefaultAuthenticator.config: an error occurred during configuration from {0} ",
-                        h2AuthenticatorConfigurationUrl);
+                h2AuthenticatorConfigurationUrl);
                 throw new AuthConfigException(
-                        "Failed to configure authentication from " + h2AuthenticatorConfigurationUrl, e);
+                "Failed to configure authentication from " + h2AuthenticatorConfigurationUrl, e);
             }
             initialized = true;
         }
@@ -253,7 +253,7 @@ public class DefaultAuthenticator implements Authenticator {
      * @throws ParserConfigurationException on failure
      */
     public void configureFromUrl(URL configUrl) throws AuthenticationException,
-            SAXException, IOException, ParserConfigurationException {
+    SAXException, IOException, ParserConfigurationException {
         H2AuthConfig config = H2AuthConfigXml.parseFrom(configUrl);
         configureFrom(config);
     }
@@ -271,7 +271,7 @@ public class DefaultAuthenticator implements Authenticator {
             CredentialsValidator currentValidator = null;
             try {
                 currentValidator = (CredentialsValidator) Class.forName(currentRealmConfig.getValidatorClass())
-                        .getDeclaredConstructor().newInstance();
+                .getDeclaredConstructor().newInstance();
             } catch (Exception e) {
                 throw new AuthenticationException("invalid validator class fo realm " + currentRealmName, e);
             }
@@ -286,7 +286,7 @@ public class DefaultAuthenticator implements Authenticator {
             UserToRolesMapper currentUserToRolesMapper = null;
             try {
                 currentUserToRolesMapper = (UserToRolesMapper) Class
-                        .forName(currentUserToRolesMapperConfig.getClassName()).getDeclaredConstructor().newInstance();
+                .forName(currentUserToRolesMapperConfig.getClassName()).getDeclaredConstructor().newInstance();
             } catch (Exception e) {
                 throw new AuthenticationException("Invalid class in UserToRolesMapperConfig", e);
             }
@@ -297,7 +297,7 @@ public class DefaultAuthenticator implements Authenticator {
     }
 
     private boolean updateRoles(AuthenticationInfo authenticationInfo, User user, Database database)
-            throws AuthenticationException {
+    throws AuthenticationException {
         boolean updatedDb = false;
         Set<String> roles = new HashSet<>();
         for (UserToRolesMapper currentUserToRolesMapper : userToRolesMappers) {
@@ -338,7 +338,7 @@ public class DefaultAuthenticator implements Authenticator {
 
     @Override
     public final User authenticate(AuthenticationInfo authenticationInfo, Database database)
-            throws AuthenticationException {
+    throws AuthenticationException {
         String userName = authenticationInfo.getFullyQualifiedName();
         User user = database.findUser(userName);
         if (user == null && !isAllowUserRegistration()) {

@@ -93,10 +93,10 @@ abstract class ValueStringBase extends Value {
     public final boolean getBoolean() {
         String s = value.trim();
         if (s.equalsIgnoreCase("true") || s.equalsIgnoreCase("t") || s.equalsIgnoreCase("yes")
-                || s.equalsIgnoreCase("y")) {
+        || s.equalsIgnoreCase("y")) {
             return true;
         } else if (s.equalsIgnoreCase("false") || s.equalsIgnoreCase("f") || s.equalsIgnoreCase("no")
-                || s.equalsIgnoreCase("n")) {
+        || s.equalsIgnoreCase("n")) {
             return false;
         }
         try {

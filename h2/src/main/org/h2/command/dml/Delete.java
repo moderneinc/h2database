@@ -88,7 +88,7 @@ public final class Delete extends FilteredDataChangeStatement {
                 table.removeRow(session, row);
             }
             if (table.fireRow()) {
-                for (rows.reset(); rows.next();) {
+                for (rows.reset(); rows.next(); ) {
                     table.fireAfterRow(session, rows.currentRowForTable(), null, false);
                 }
             }

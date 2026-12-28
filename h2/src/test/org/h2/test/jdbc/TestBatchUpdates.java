@@ -24,25 +24,25 @@ import org.h2.test.TestDb;
 public class TestBatchUpdates extends TestDb {
 
     private static final String COFFEE_UPDATE =
-            "UPDATE TEST SET PRICE=PRICE*20 WHERE TYPE_ID=?";
+    "UPDATE TEST SET PRICE=PRICE*20 WHERE TYPE_ID=?";
     private static final String COFFEE_SELECT =
-            "SELECT PRICE FROM TEST WHERE KEY_ID=?";
+    "SELECT PRICE FROM TEST WHERE KEY_ID=?";
     // private static final String COFFEE_QUERY =
     //  "SELECT C_NAME,PRICE FROM TEST WHERE TYPE_ID=?";
     // private static final String COFFEE_DELETE =
     //  "DELETE FROM TEST WHERE KEY_ID=?";
     private static final String COFFEE_INSERT1 =
-            "INSERT INTO TEST VALUES(9,'COFFEE-9',9.0,5)";
+    "INSERT INTO TEST VALUES(9,'COFFEE-9',9.0,5)";
     private static final String COFFEE_DELETE1 =
-            "DELETE FROM TEST WHERE KEY_ID=9";
+    "DELETE FROM TEST WHERE KEY_ID=9";
     private static final String COFFEE_UPDATE1 =
-            "UPDATE TEST SET PRICE=PRICE*20 WHERE TYPE_ID=1";
+    "UPDATE TEST SET PRICE=PRICE*20 WHERE TYPE_ID=1";
     private static final String COFFEE_SELECT1 =
-            "SELECT PRICE FROM TEST WHERE KEY_ID>4";
+    "SELECT PRICE FROM TEST WHERE KEY_ID>4";
     private static final String COFFEE_UPDATE_SET =
-            "UPDATE TEST SET KEY_ID=?, C_NAME=? WHERE C_NAME=?";
+    "UPDATE TEST SET KEY_ID=?, C_NAME=? WHERE C_NAME=?";
     private static final String COFFEE_SELECT_CONTINUED =
-            "SELECT COUNT(*) FROM TEST WHERE C_NAME='Continue-1'";
+    "SELECT COUNT(*) FROM TEST WHERE C_NAME='Continue-1'";
 
     private static final int COFFEE_SIZE = 10;
     private static final int COFFEE_TYPE = 11;
@@ -164,7 +164,7 @@ public class TestBatchUpdates extends TestDb {
         DatabaseMetaData meta = conn.getMetaData();
         assertTrue(meta.supportsBatchUpdates());
         stat.executeUpdate("CREATE TABLE TEST(KEY_ID INT PRIMARY KEY,"
-                + "C_NAME VARCHAR(255),PRICE DECIMAL(20,2),TYPE_ID INT)");
+        + "C_NAME VARCHAR(255),PRICE DECIMAL(20,2),TYPE_ID INT)");
         String newName = null;
         float newPrice = 0;
         int newType = 0;

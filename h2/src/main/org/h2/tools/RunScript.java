@@ -153,7 +153,7 @@ public class RunScript extends Tool {
      * @throws SQLException on failure
      */
     public static ResultSet execute(Connection conn, Reader reader)
-            throws SQLException {
+    throws SQLException {
         // can not close the statement because we return a result set from it
         Statement stat = conn.createStatement();
         ResultSet rs = null;
@@ -179,8 +179,8 @@ public class RunScript extends Tool {
     }
 
     private void process(Connection conn, String fileName,
-            boolean continueOnError, Charset charset) throws SQLException,
-            IOException {
+    boolean continueOnError, Charset charset) throws SQLException,
+    IOException {
         BufferedReader reader = FileUtils.newBufferedReader(fileName, charset);
         try {
             process(conn, continueOnError, FileUtils.getParent(fileName), reader, charset);
@@ -190,7 +190,7 @@ public class RunScript extends Tool {
     }
 
     private void process(Connection conn, boolean continueOnError, String path,
-            Reader reader, Charset charset) throws SQLException, IOException {
+    Reader reader, Charset charset) throws SQLException, IOException {
         Statement stat = conn.createStatement();
         ScriptReader r = new ScriptReader(reader);
         while (true) {
@@ -203,7 +203,7 @@ public class RunScript extends Tool {
                 continue;
             }
             if (trim.startsWith("@") && StringUtils.toUpperEnglish(trim).
-                    startsWith("@INCLUDE")) {
+            startsWith("@INCLUDE")) {
                 sql = StringUtils.trimSubstring(sql, "@INCLUDE".length());
                 if (!FileUtils.isAbsolute(sql)) {
                     sql = path + File.separatorChar + sql;
@@ -245,8 +245,8 @@ public class RunScript extends Tool {
                                     expected = StringUtils.replaceAll(expected, " ", "+");
                                     result = StringUtils.replaceAll(result, " ", "+");
                                     throw new SQLException(
-                                            "Unexpected output for:\n" + sql.trim() +
-                                            "\nGot:\n" + result + "\nExpected:\n" + expected);
+                                    "Unexpected output for:\n" + sql.trim() +
+                                    "\nGot:\n" + result + "\nExpected:\n" + expected);
                                 }
                             }
 
@@ -266,9 +266,9 @@ public class RunScript extends Tool {
     }
 
     private static void processRunscript(String url, String user, String password, String fileName, String options)
-            throws SQLException {
+    throws SQLException {
         try (Connection conn = JdbcUtils.getConnection(null, url, user, password);
-            Statement stat = conn.createStatement()) {
+             Statement stat = conn.createStatement()) {
             String sql = "RUNSCRIPT FROM '" + fileName + "' " + options;
             stat.execute(sql);
         }
@@ -287,10 +287,10 @@ public class RunScript extends Tool {
      * @throws SQLException on failure
      */
     public static void execute(String url, String user, String password,
-            String fileName, Charset charset, boolean continueOnError)
-            throws SQLException {
+    String fileName, Charset charset, boolean continueOnError)
+    throws SQLException {
         new RunScript().process(url, user, password, fileName, charset,
-                continueOnError);
+        continueOnError);
     }
 
     /**
@@ -305,7 +305,7 @@ public class RunScript extends Tool {
      *            occurs
      */
     void process(String url, String user, String password, String fileName, Charset charset, boolean continueOnError)
-            throws SQLException {
+    throws SQLException {
         if (charset == null) {
             charset = StandardCharsets.UTF_8;
         }

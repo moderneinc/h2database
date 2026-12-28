@@ -44,7 +44,7 @@ public final class RecursiveIndex extends QueryExpressionIndex {
      *            the session
      */
     public RecursiveIndex(QueryExpressionTable table, String querySQL, ArrayList<Parameter> originalParameters,
-            SessionLocal session) {
+    SessionLocal session) {
         super(table, querySQL, originalParameters);
         this.createSession = session;
     }
@@ -56,7 +56,7 @@ public final class RecursiveIndex extends QueryExpressionIndex {
 
     @Override
     public double getCost(SessionLocal session, int[] masks, TableFilter[] filters, int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    AllColumnsForPlan allColumnsSet) {
         return 1000d;
     }
 

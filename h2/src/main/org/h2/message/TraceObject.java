@@ -105,8 +105,8 @@ public abstract class TraceObject {
     private static final AtomicIntegerArray ID = new AtomicIntegerArray(LAST);
 
     private static final String[] PREFIX = { "call", "conn", "dbMeta", "prep",
-            "rs", "rsMeta", "sp", "ex", "stat", "blob", "clob", "pMeta", "ds",
-            "xads", "xares", "xid", "ar", "sqlxml" };
+    "rs", "rsMeta", "sp", "ex", "stat", "blob", "clob", "pMeta", "ds",
+    "xads", "xares", "xid", "ar", "sqlxml" };
 
     private static final SQLException SQL_OOME = DbException.SQL_OOME;
 
@@ -187,7 +187,7 @@ public abstract class TraceObject {
     protected final void debugCodeAssign(String className, int newType, int newId, String value) {
         if (trace.isDebugEnabled()) {
             trace.debugCode(className + ' ' + PREFIX[newType] + newId + " = " + getTraceObjectName() + '.' + value
-                    + ';');
+            + ';');
         }
     }
 
@@ -315,7 +315,7 @@ public abstract class TraceObject {
             return "null";
         }
         StringBuilder builder = new StringBuilder(x.length * 2 + 45)
-                .append("org.h2.util.StringUtils.convertHexToBytes(\"");
+        .append("org.h2.util.StringUtils.convertHexToBytes(\"");
         return StringUtils.convertBytesToHex(builder, x).append("\")").toString();
     }
 
@@ -376,7 +376,7 @@ public abstract class TraceObject {
                     trace.error(e, "exception");
                 }
             }
-        } catch(Throwable another) {
+        } catch (Throwable another) {
             if (e == null) {
                 try {
                     e = new SQLException("GeneralError", "HY000", ErrorCode.GENERAL_ERROR_1, ex);

@@ -83,8 +83,8 @@ public class TestCluster extends TestDb {
                 String serverList = "localhost:" + port1 + ",localhost:" + port2;
                 String urlCluster = getURL("jdbc:h2:tcp://" + serverList + "/test", true);
                 CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                        "-user", user, "-password", password, "-serverList",
-                        serverList);
+                "-user", user, "-password", password, "-serverList",
+                serverList);
 
                 Connection conn = getConnection(urlCluster, user, password);
                 conn.close();
@@ -108,10 +108,10 @@ public class TestCluster extends TestDb {
 
 
         Server server1 = Server.createTcpServer("-ifNotExists", "-baseDir", getBaseDir() + "/node1")
-                .start();
+        .start();
         int port1 = server1.getPort();
         Server server2 = Server.createTcpServer("-ifNotExists", "-baseDir", getBaseDir() + "/node2")
-                .start();
+        .start();
         int port2 = server2.getPort();
 
         String url1 = getURL("jdbc:h2:tcp://localhost:" + port1 + "/test", true);
@@ -120,8 +120,8 @@ public class TestCluster extends TestDb {
         String urlCluster = getURL("jdbc:h2:tcp://" + serverList + "/test", true);
 
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         conn = getConnection(urlCluster, user, password);
         stat = conn.createStatement();
@@ -140,10 +140,10 @@ public class TestCluster extends TestDb {
         assertEquals(5, rs.getInt(1));
 
         server2 = Server.createTcpServer("-ifNotExists", "-tcpPort",
-                "" + port2 , "-baseDir", getBaseDir() + "/node2").start();
+        "" + port2, "-baseDir", getBaseDir() + "/node2").start();
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         conn.close();
 
@@ -179,8 +179,8 @@ public class TestCluster extends TestDb {
         String urlCluster = getURL("jdbc:h2:tcp://" + serverList + "/test", true);
 
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         conn = getConnection(urlCluster, user, password);
         stat = conn.createStatement();
@@ -223,8 +223,8 @@ public class TestCluster extends TestDb {
         String urlCluster = getURL("jdbc:h2:tcp://" + serverList + "/test", true);
 
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         conn = getConnection(urlCluster, user, password);
         stat = conn.createStatement();
@@ -275,8 +275,8 @@ public class TestCluster extends TestDb {
         String urlCluster = getURL("jdbc:h2:tcp://" + serverList + "/test", true);
 
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         conn = getConnection(urlCluster, user, password);
         Properties p = conn.getClientInfo();
@@ -321,7 +321,7 @@ public class TestCluster extends TestDb {
         conn = getConnection(url1, user, password);
         stat = conn.createStatement();
         stat.execute("create table test(id int primary key, name varchar) as " +
-                "select x, 'Data' || x from system_range(0, " + (len - 1) + ")");
+        "select x, 'Data' || x from system_range(0, " + (len - 1) + ")");
         stat.execute("create user test password 'test'");
         stat.execute("grant all on test to test");
 
@@ -333,18 +333,18 @@ public class TestCluster extends TestDb {
         // copy the database and initialize the cluster
         String serverList = "localhost:" + port1 + ",localhost:" + port2;
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         // check the original connection is closed
         assertThrows(ErrorCode.CONNECTION_BROKEN_1, stat).
-                execute("select * from test");
+        execute("select * from test");
         JdbcUtils.closeSilently(conn);
 
         // test the cluster connection
         String urlCluster = getURL("jdbc:h2:tcp://" + serverList + "/test", false);
         Connection connApp = getConnection(urlCluster +
-                ";AUTO_RECONNECT=TRUE", user, password);
+        ";AUTO_RECONNECT=TRUE", user, password);
         check(connApp, len, "'" + serverList + "'");
 
         // delete the rows, but don't commit
@@ -362,10 +362,10 @@ public class TestCluster extends TestDb {
 
         // re-create the cluster
         n2 = Server.createTcpServer("-ifNotExists", "-tcpPort", "" + port2,
-                "-baseDir", getBaseDir() + "/node2").start();
+        "-baseDir", getBaseDir() + "/node2").start();
         CreateCluster.main("-urlSource", url1, "-urlTarget", url2,
-                "-user", user, "-password", password, "-serverList",
-                serverList);
+        "-user", user, "-password", password, "-serverList",
+        serverList);
 
         // test the cluster connection
         check(connApp, len, "'" + serverList + "'");
@@ -381,12 +381,12 @@ public class TestCluster extends TestDb {
 
         // test non-admin cluster connection if only one server runs
         Connection connApp2 = getConnection(urlCluster +
-                ";AUTO_RECONNECT=TRUE", user2, password2);
+        ";AUTO_RECONNECT=TRUE", user2, password2);
         check(connApp2, len, "''");
         connApp2.close();
         // test non-admin cluster connection if only one server runs
         connApp2 = getConnection(urlCluster +
-                ";AUTO_RECONNECT=TRUE", user2, password2);
+        ";AUTO_RECONNECT=TRUE", user2, password2);
         check(connApp2, len, "''");
         connApp2.close();
 
@@ -412,7 +412,7 @@ public class TestCluster extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         int len = getSize(10, 1000);
         for (int i = 0; i < len; i++) {
             prep.setInt(1, i);
@@ -424,25 +424,25 @@ public class TestCluster extends TestDb {
 
         // copy the database and initialize the cluster
         CreateCluster.main("-urlSource", urlNode1, "-urlTarget",
-                urlNode2, "-user", user, "-password", password, "-serverList",
-                serverList);
+        urlNode2, "-user", user, "-password", password, "-serverList",
+        serverList);
 
         // start both servers
         Server n1 = Server.createTcpServer("-tcpPort", "" +
-                port1, "-baseDir", getBaseDir() + "/node1").start();
+        port1, "-baseDir", getBaseDir() + "/node1").start();
         Server n2 = Server.createTcpServer("-tcpPort", "" +
-                port2, "-baseDir", getBaseDir() + "/node2").start();
+        port2, "-baseDir", getBaseDir() + "/node2").start();
 
         // try to connect in standalone mode - should fail
         // should not be able to connect in standalone mode
         assertThrows(ErrorCode.CLUSTER_ERROR_DATABASE_RUNS_CLUSTERED_1,
-                () -> getConnection("jdbc:h2:tcp://localhost:" + port1 + "/test", user, password));
+        () -> getConnection("jdbc:h2:tcp://localhost:" + port1 + "/test", user, password));
         assertThrows(ErrorCode.CLUSTER_ERROR_DATABASE_RUNS_CLUSTERED_1,
-                () -> getConnection("jdbc:h2:tcp://localhost:" + port2 + "/test", user, password));
+        () -> getConnection("jdbc:h2:tcp://localhost:" + port2 + "/test", user, password));
 
         // test a cluster connection
         conn = getConnection("jdbc:h2:tcp://" + serverList + "/test", user, password);
-        check(conn, len, "'"+serverList+"'");
+        check(conn, len, "'" + serverList + "'");
         conn.close();
 
         // stop server 2, and test if only one server is available
@@ -455,20 +455,20 @@ public class TestCluster extends TestDb {
         conn.close();
 
         // disable the cluster
-        conn = getConnection("jdbc:h2:tcp://localhost:"+
-                port1+"/test;CLUSTER=''", user, password);
+        conn = getConnection("jdbc:h2:tcp://localhost:" +
+        port1 + "/test;CLUSTER=''", user, password);
         conn.close();
         n1.stop();
 
         // re-create the cluster
         DeleteDbFiles.main("-dir", getBaseDir() + "/node2", "-quiet");
         CreateCluster.main("-urlSource", urlNode1, "-urlTarget",
-                urlNode2, "-user", user, "-password", password, "-serverList",
-                serverList);
+        urlNode2, "-user", user, "-password", password, "-serverList",
+        serverList);
         n1 = Server.createTcpServer("-tcpPort", "" +
-                port1, "-baseDir", getBaseDir() + "/node1").start();
+        port1, "-baseDir", getBaseDir() + "/node1").start();
         n2 = Server.createTcpServer("-tcpPort", "" +
-                port2, "-baseDir", getBaseDir() + "/node2").start();
+        port2, "-baseDir", getBaseDir() + "/node2").start();
 
         conn = getConnection("jdbc:h2:tcp://" + serverList + "/test", user, password);
         stat = conn.createStatement();
@@ -481,17 +481,17 @@ public class TestCluster extends TestDb {
         n2.stop();
 
         n1 = Server.createTcpServer("-tcpPort", "" +
-                port1, "-baseDir", getBaseDir() + "/node1").start();
-        conn = getConnection("jdbc:h2:tcp://localhost:"+
-                port1+"/test;CLUSTER=''", user, password);
+        port1, "-baseDir", getBaseDir() + "/node1").start();
+        conn = getConnection("jdbc:h2:tcp://localhost:" +
+        port1 + "/test;CLUSTER=''", user, password);
         check(conn, len, "''");
         conn.close();
         n1.stop();
 
         n2 = Server.createTcpServer("-tcpPort", "" +
-                port2, "-baseDir", getBaseDir() + "/node2").start();
+        port2, "-baseDir", getBaseDir() + "/node2").start();
         conn = getConnection("jdbc:h2:tcp://localhost:" +
-                port2 + "/test;CLUSTER=''", user, password);
+        port2 + "/test;CLUSTER=''", user, password);
         check(conn, len, "''");
         conn.createStatement().execute("SELECT * FROM A");
         conn.close();
@@ -507,7 +507,7 @@ public class TestCluster extends TestDb {
     }
 
     private void check(Connection conn, int len, String expectedCluster)
-            throws SQLException {
+    throws SQLException {
         PreparedStatement prep = conn.prepareStatement("SELECT * FROM TEST WHERE ID=?");
         for (int i = 0; i < len; i++) {
             prep.setInt(1, i);
@@ -517,7 +517,7 @@ public class TestCluster extends TestDb {
             assertFalse(rs.next());
         }
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'CLUSTER'");
+        "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'CLUSTER'");
         String cluster = rs.next() ? rs.getString(1) : "''";
         assertEquals(expectedCluster, cluster);
     }

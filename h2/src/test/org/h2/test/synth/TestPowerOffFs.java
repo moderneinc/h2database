@@ -37,7 +37,7 @@ public class TestPowerOffFs extends TestDb {
         test(Integer.MAX_VALUE);
         System.out.println(Integer.MAX_VALUE - fs.getPowerOffCount());
         System.out.println("done");
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             boolean end = test(i);
             if (end) {
                 break;
@@ -50,8 +50,8 @@ public class TestPowerOffFs extends TestDb {
         deleteDb("memFS:", null);
         fs.setPowerOffCount(x);
         String url = "jdbc:h2:debug:memFS:powerOffFs;" +
-                "FILE_LOCK=NO;TRACE_LEVEL_FILE=0;" +
-                "WRITE_DELAY=0;CACHE_SIZE=4096";
+        "FILE_LOCK=NO;TRACE_LEVEL_FILE=0;" +
+        "WRITE_DELAY=0;CACHE_SIZE=4096";
         Connection conn = null;
         Statement stat = null;
         try {

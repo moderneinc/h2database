@@ -25,11 +25,11 @@ public final class FunctionsDB2Derby extends ModeFunction {
     private static final HashMap<String, FunctionInfo> FUNCTIONS = new HashMap<>();
 
     private static final TypeInfo IDENTITY_VAL_LOCAL_TYPE = TypeInfo.getTypeInfo(Value.NUMERIC, 31, 0,
-            ExtTypeInfoNumeric.DECIMAL);
+    ExtTypeInfoNumeric.DECIMAL);
 
     static {
         FUNCTIONS.put("IDENTITY_VAL_LOCAL",
-                new FunctionInfo("IDENTITY_VAL_LOCAL", IDENTITY_VAL_LOCAL, 0, Value.BIGINT, true, false));
+        new FunctionInfo("IDENTITY_VAL_LOCAL", IDENTITY_VAL_LOCAL, 0, Value.BIGINT, true, false));
     }
 
     /**
@@ -51,21 +51,21 @@ public final class FunctionsDB2Derby extends ModeFunction {
     @Override
     public Value getValue(SessionLocal session) {
         switch (info.type) {
-        case IDENTITY_VAL_LOCAL:
-            return session.getLastIdentity().convertTo(type);
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case IDENTITY_VAL_LOCAL:
+                return session.getLastIdentity().convertTo(type);
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
     }
 
     @Override
     public Expression optimize(SessionLocal session) {
         switch (info.type) {
-        case IDENTITY_VAL_LOCAL:
-            type = IDENTITY_VAL_LOCAL_TYPE;
-            break;
-        default:
-            throw DbException.getInternalError("type=" + info.type);
+            case IDENTITY_VAL_LOCAL:
+                type = IDENTITY_VAL_LOCAL_TYPE;
+                break;
+            default:
+                throw DbException.getInternalError("type=" + info.type);
         }
         return this;
     }

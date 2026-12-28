@@ -60,7 +60,7 @@ public class DropIndex extends SchemaCommand {
                         for (Constraint c : constraints) {
                             if (c.getReferencedConstraint() == cons) {
                                 throw DbException.get(ErrorCode.INDEX_BELONGS_TO_CONSTRAINT_2, indexName,
-                                        cons.getName());
+                                cons.getName());
                             }
                         }
                         pkConstraint = cons;

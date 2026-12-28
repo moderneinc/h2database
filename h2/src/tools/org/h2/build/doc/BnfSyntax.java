@@ -54,23 +54,23 @@ public class BnfSyntax implements BnfVisitor {
                 if (s.length() == 1) {
                     char c = s.charAt(0);
                     switch (c) {
-                    case '[':
-                        deque.addLast(']');
-                        break;
-                    case '{':
-                        deque.addLast('}');
-                        break;
-                    case ']':
-                    case '}':
-                        char c2 = deque.removeLast();
-                        if (c != c2) {
-                            throw new AssertionError("Expected " + c2 + " got " + c);
-                        }
-                        break;
-                    default:
-                        if (deque.isEmpty()) {
-                            deque.add('*');
-                        }
+                        case '[':
+                            deque.addLast(']');
+                            break;
+                        case '{':
+                            deque.addLast('}');
+                            break;
+                        case ']':
+                        case '}':
+                            char c2 = deque.removeLast();
+                            if (c != c2) {
+                                throw new AssertionError("Expected " + c2 + " got " + c);
+                            }
+                            break;
+                        default:
+                            if (deque.isEmpty()) {
+                                deque.add('*');
+                            }
                     }
                 } else if (deque.isEmpty()) {
                     deque.add('*');
@@ -131,7 +131,8 @@ public class BnfSyntax implements BnfVisitor {
         String section = found.getSection();
         if (section.startsWith("Commands")) {
             page = "commands.html";
-        } if (section.startsWith("Data Types") || section.startsWith("Interval Data Types")) {
+        }
+        if (section.startsWith("Data Types") || section.startsWith("Interval Data Types")) {
             page = "datatypes.html";
         } else if (section.startsWith("Functions")) {
             page = "functions.html";

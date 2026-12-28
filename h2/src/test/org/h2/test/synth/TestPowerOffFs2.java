@@ -46,8 +46,8 @@ public class TestPowerOffFs2 extends TestDb {
     public void test() throws Exception {
         fs = FilePathDebug.register();
         url = "jdbc:h2:debug:memFS:powerOffFs;FILE_LOCK=NO;" +
-                "TRACE_LEVEL_FILE=0;WRITE_DELAY=0;CACHE_SIZE=32";
-        for (int i = 0;; i++) {
+        "TRACE_LEVEL_FILE=0;WRITE_DELAY=0;CACHE_SIZE=32";
+        for (int i = 0; ; i++) {
             test(i);
         }
     }
@@ -87,7 +87,7 @@ public class TestPowerOffFs2 extends TestDb {
         connections.clear();
         tables.clear();
         Random random = new Random(x);
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             if (i > 200 && connections.size() > 1 && tables.size() > 1) {
                 fs.setPowerOffCount(100);
             }
@@ -107,7 +107,7 @@ public class TestPowerOffFs2 extends TestDb {
                 // 1%: close connection
                 if (connections.size() > 1) {
                     Connection conn = connections.remove(
-                            random.nextInt(connections.size()));
+                    random.nextInt(connections.size()));
                     conn.close();
                 }
             } else if ((p -= 10) <= 0) {
@@ -117,13 +117,13 @@ public class TestPowerOffFs2 extends TestDb {
                 // 20% large insert, delete, or update
                 if (tables.size() > 0) {
                     Connection conn = connections.get(
-                            random.nextInt(connections.size()));
+                    random.nextInt(connections.size()));
                     Statement stat = conn.createStatement();
                     String table = tables.get(random.nextInt(tables.size()));
                     if (random.nextBoolean()) {
                         // 10% insert
                         stat.execute("INSERT INTO " + table +
-                                "(NAME) SELECT 'Hello ' || X FROM SYSTEM_RANGE(0, 20)");
+                        "(NAME) SELECT 'Hello ' || X FROM SYSTEM_RANGE(0, 20)");
                     } else if (random.nextBoolean()) {
                         // 5% update
                         stat.execute("UPDATE " + table + " SET NAME='Hallo Welt'");
@@ -136,7 +136,7 @@ public class TestPowerOffFs2 extends TestDb {
                 // 5% truncate or drop table
                 if (tables.size() > 0) {
                     Connection conn = connections.get(
-                            random.nextInt(connections.size()));
+                    random.nextInt(connections.size()));
                     Statement stat = conn.createStatement();
                     String table = tables.get(random.nextInt(tables.size()));
                     if (random.nextBoolean()) {
@@ -150,7 +150,7 @@ public class TestPowerOffFs2 extends TestDb {
                 // 30% insert
                 if (tables.size() > 0) {
                     Connection conn = connections.get(
-                            random.nextInt(connections.size()));
+                    random.nextInt(connections.size()));
                     Statement stat = conn.createStatement();
                     String table = tables.get(random.nextInt(tables.size()));
                     int spaces = random.nextInt(4) * 30;
@@ -159,7 +159,7 @@ public class TestPowerOffFs2 extends TestDb {
                     }
                     int name = random.nextInt(20);
                     stat.execute("INSERT INTO " + table +
-                            "(NAME) VALUES('" + name + "' || space( " + spaces + " ))");
+                    "(NAME) VALUES('" + name + "' || space( " + spaces + " ))");
                 }
             } else {
                 // 32% delete
@@ -168,7 +168,7 @@ public class TestPowerOffFs2 extends TestDb {
                     Statement stat = conn.createStatement();
                     String table = tables.get(random.nextInt(tables.size()));
                     stat.execute("DELETE FROM " + table +
-                            " WHERE ID = SELECT MIN(ID) FROM " + table);
+                    " WHERE ID = SELECT MIN(ID) FROM " + table);
                 }
             }
         }
@@ -218,8 +218,8 @@ public class TestPowerOffFs2 extends TestDb {
                 }
             } catch (SQLException e) {
                 if (e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1 ||
-                        e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1 ||
-                        e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_WITH_CANDIDATES_2
+                e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1 ||
+                e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_WITH_CANDIDATES_2
                 ) {
                     // ok
                 } else {

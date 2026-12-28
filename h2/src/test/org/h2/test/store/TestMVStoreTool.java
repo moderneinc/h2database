@@ -56,8 +56,8 @@ public class TestMVStoreTool extends TestBase {
         // store with a very small page size, to make sure
         // there are many leaf pages
         MVStore s = new MVStore.Builder().
-                pageSplitSize(1000).
-                fileName(fileName).autoCommitDisabled().open();
+        pageSplitSize(1000).
+        fileName(fileName).autoCommitDisabled().open();
         s.setRetentionTime(0);
         long start = System.currentTimeMillis();
         MVMap<Integer, String> map = s.openMap("data");
@@ -105,7 +105,7 @@ public class TestMVStoreTool extends TestBase {
         long size2 = FileUtils.size(fileNameNew);
         long size3 = FileUtils.size(fileNameCompressed);
         assertTrue("size1: " + size1 + " size2: " + size2 + " size3: " + size3,
-                size2 < size1 && size3 < size2);
+        size2 < size1 && size3 < size2);
 
         start = System.currentTimeMillis();
         MVStoreTool.compact(fileNameNew, false);
@@ -116,11 +116,11 @@ public class TestMVStoreTool extends TestBase {
 
         start = System.currentTimeMillis();
         MVStore s1 = new MVStore.Builder().
-                fileName(fileName).readOnly().open();
+        fileName(fileName).readOnly().open();
         MVStore s2 = new MVStore.Builder().
-                fileName(fileNameNew).readOnly().open();
+        fileName(fileNameNew).readOnly().open();
         MVStore s3 = new MVStore.Builder().
-                fileName(fileNameCompressed).readOnly().open();
+        fileName(fileNameCompressed).readOnly().open();
         assertEquals(s1, s2);
         assertEquals(s1, s3);
         s1.close();
@@ -134,9 +134,9 @@ public class TestMVStoreTool extends TestBase {
         for (String mapName : a.getMapNames()) {
             if (mapName.startsWith("rtree")) {
                 MVRTreeMap<String> ma = a.openMap(
-                        mapName, new MVRTreeMap.Builder<String>());
+                mapName, new MVRTreeMap.Builder<String>());
                 MVRTreeMap<String> mb = b.openMap(
-                        mapName, new MVRTreeMap.Builder<String>());
+                mapName, new MVRTreeMap.Builder<String>());
                 assertEquals(ma.sizeAsLong(), mb.sizeAsLong());
                 for (Entry<Spatial, String> e : ma.entrySet()) {
                     Object x = mb.get(e.getKey());
@@ -162,8 +162,8 @@ public class TestMVStoreTool extends TestBase {
         // store with a very small page size, to make sure
         // there are many leaf pages
         MVStore s = new MVStore.Builder().
-                pageSplitSize(1000).
-                fileName(fileName).autoCommitDisabled().open();
+        pageSplitSize(1000).
+        fileName(fileName).autoCommitDisabled().open();
         s.setRetentionTime(0);
         MVMap<Integer, String> map = s.openMap("data");
 
@@ -193,8 +193,8 @@ public class TestMVStoreTool extends TestBase {
         // store with a very small page size, to make sure
         // there are many leaf pages
         MVStore s = new MVStore.Builder().
-                pageSplitSize(1000).
-                fileName(fileName).autoCommitDisabled().open();
+        pageSplitSize(1000).
+        fileName(fileName).autoCommitDisabled().open();
         s.setRetentionTime(0);
         MVMap<Integer, String> map = s.openMap("data");
 
@@ -213,13 +213,13 @@ public class TestMVStoreTool extends TestBase {
         StringWriter dumpWriter = new StringWriter();
         try {
             MVStoreTool.rollback(fileName, Long.MAX_VALUE, dumpWriter);
-        } catch (NullPointerException ex ) {
+        } catch (NullPointerException ex) {
             fail("No NullPointerException expected");
         }
     }
 
     private static int nbOfOccurrences(String str, String pattern) {
-        return str.split(pattern,-1).length - 1;
+        return str.split(pattern, -1).length - 1;
     }
 
 }

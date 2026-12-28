@@ -81,14 +81,14 @@ public class TestBitStream extends TestBase {
             buff.append("\n");
         }
         assertEquals(
-                "0: 0\n" +
-                "1: 110\n" +
-                "2: 100\n" +
-                "3: 1110\n" +
-                "4: 1011\n" +
-                "5: 1010\n" +
-                "6: 11111\n" +
-                "7: 11110\n", buff.toString());
+        "0: 0\n" +
+        "1: 110\n" +
+        "2: 100\n" +
+        "3: 1110\n" +
+        "4: 1011\n" +
+        "5: 1010\n" +
+        "6: 11111\n" +
+        "7: 11110\n", buff.toString());
     }
 
     private void testGolomb(String expected, int div, int value) {
@@ -143,7 +143,7 @@ public class TestBitStream extends TestBase {
             }
             out.close();
             In in = new In(new ByteArrayInputStream(
-                    buff.toByteArray()));
+            buff.toByteArray()));
             r2 = new Random(seed);
             int i = 0;
             for (; i < len; i++) {

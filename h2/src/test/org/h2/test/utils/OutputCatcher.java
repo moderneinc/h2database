@@ -60,15 +60,15 @@ public class OutputCatcher {
         file.getParentFile().mkdirs();
         PrintWriter writer = new PrintWriter(new FileOutputStream(file));
         writer.write("<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 " +
-                "Strict//EN\" " +
-                "\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n");
+        "Strict//EN\" " +
+        "\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n");
         writer.write("<html xmlns=\"http://www.w3.org/1999/xhtml\" " +
-                "lang=\"en\" xml:lang=\"en\">\n");
+        "lang=\"en\" xml:lang=\"en\">\n");
         writer.write("<head><meta http-equiv=\"Content-Type\" " +
-                "content=\"text/html;charset=utf-8\" /><title>\n");
+        "content=\"text/html;charset=utf-8\" /><title>\n");
         writer.print(title);
         writer.print("</title><link rel=\"stylesheet\" " +
-                "type=\"text/css\" href=\"stylesheet.css\" />\n");
+        "type=\"text/css\" href=\"stylesheet.css\" />\n");
         writer.print("</head><body style=\"margin: 20px;\">\n");
         writer.print("<h1>" + title + "</h1><br />\n");
         writer.print(output);
@@ -179,37 +179,37 @@ public class OutputCatcher {
         void write(boolean errorStream, int b) throws IOException {
             setError(errorStream);
             switch (b) {
-            case '\n':
-                super.write(BR);
-                convertSpace = true;
-                break;
-            case '\t':
-                super.write(NBSP);
-                super.write(NBSP);
-                break;
-            case ' ':
-                if (convertSpace) {
+                case '\n':
+                    super.write(BR);
+                    convertSpace = true;
+                    break;
+                case '\t':
                     super.write(NBSP);
-                } else {
-                    super.write(b);
-                }
-                break;
-            case '<':
-                super.write(LT);
-                break;
-            case '>':
-                super.write(GT);
-                break;
-            case '&':
-                super.write(AMP);
-                break;
-            default:
-                if (b >= 128) {
-                    super.write(("&#" + b + ";").getBytes());
-                } else {
-                    super.write(b);
-                }
-                convertSpace = false;
+                    super.write(NBSP);
+                    break;
+                case ' ':
+                    if (convertSpace) {
+                        super.write(NBSP);
+                    } else {
+                        super.write(b);
+                    }
+                    break;
+                case '<':
+                    super.write(LT);
+                    break;
+                case '>':
+                    super.write(GT);
+                    break;
+                case '&':
+                    super.write(AMP);
+                    break;
+                default:
+                    if (b >= 128) {
+                        super.write(("&#" + b + ";").getBytes());
+                    } else {
+                        super.write(b);
+                    }
+                    convertSpace = false;
             }
         }
 

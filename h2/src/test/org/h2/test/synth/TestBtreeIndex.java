@@ -53,8 +53,8 @@ public class TestBtreeIndex extends TestDb {
             stat.execute("CREATE TABLE TEST(ID bigint primary key)");
             int count = 1000;
             stat.execute(
-                    "insert into test select x from system_range(1, " +
-                    count + ")");
+            "insert into test select x from system_range(1, " +
+            count + ")");
             if (!config.memory) {
                 conn.close();
                 conn = getConnection(getTestName());
@@ -108,11 +108,11 @@ public class TestBtreeIndex extends TestDb {
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE a(text VARCHAR PRIMARY KEY)");
             PreparedStatement prepInsert = conn.prepareStatement(
-                    "INSERT INTO a VALUES(?)");
+            "INSERT INTO a VALUES(?)");
             PreparedStatement prepDelete = conn.prepareStatement(
-                    "DELETE FROM a WHERE text=?");
+            "DELETE FROM a WHERE text=?");
             PreparedStatement prepDeleteAllButOne = conn.prepareStatement(
-                    "DELETE FROM a WHERE text <> ?");
+            "DELETE FROM a WHERE text <> ?");
             int count = 0;
             for (int i = 0; i < 1000; i++) {
                 int y = random.nextInt(distinct);
@@ -159,9 +159,9 @@ public class TestBtreeIndex extends TestDb {
             int testCount;
             testCount = 0;
             ResultSet rs = stat.executeQuery(
-                    "SELECT text FROM a ORDER BY text");
+            "SELECT text FROM a ORDER BY text");
             ResultSet rs2 = conn.createStatement().executeQuery(
-                    "SELECT text FROM a ORDER BY 'x' || text");
+            "SELECT text FROM a ORDER BY 'x' || text");
 
 //System.out.println("-----------");
 //while(rs.next()) {
@@ -186,7 +186,7 @@ public class TestBtreeIndex extends TestDb {
                 printError(seed, "count:" + count + " testCount:" + testCount);
             }
             rs = stat.executeQuery("SELECT text, count(*) FROM a " +
-                    "GROUP BY text HAVING COUNT(*)>1");
+            "GROUP BY text HAVING COUNT(*)>1");
             if (rs.next()) {
                 printError(seed, "testCount:" + testCount + " " + rs.getString(1));
             }
@@ -196,7 +196,7 @@ public class TestBtreeIndex extends TestDb {
 
     private void printError(int seed, String message) {
         TestBase.logError("new TestBtreeIndex().init(test).testCase(" +
-                seed + "); // " + message, null);
+        seed + "); // " + message, null);
         fail(message);
     }
 

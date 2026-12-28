@@ -86,10 +86,10 @@ public class TestKillRestartMulti extends TestDb {
         // Inherit error so that the stacktraces reported from SelfDestructor
         // show up in our log.
         ProcessBuilder pb = new ProcessBuilder().redirectError(Redirect.INHERIT)
-                .command(getJVM(), selfDestruct, "-cp", getClassPath(),
-                        "-ea",
-                        getClass().getName(), "-url", url, "-user", user,
-                        "-password", password);
+        .command(getJVM(), selfDestruct, "-cp", getClassPath(),
+        "-ea",
+        getClass().getName(), "-url", url, "-user", user,
+        "-password", password);
         deleteDb("killRestartMulti");
         int len = getSize(3, 10);
         Random random = new Random();
@@ -130,17 +130,17 @@ public class TestKillRestartMulti extends TestDb {
                 }
             }
             String backup = getBaseDir() + "/killRestartMulti-" +
-                    System.currentTimeMillis() + ".zip";
+            System.currentTimeMillis() + ".zip";
             try {
                 Backup.execute(backup, getBaseDir(), "killRestartMulti", true);
                 Connection conn = null;
-                for (int j = 0;; j++) {
+                for (int j = 0; ; j++) {
                     try {
                         conn = openConnection();
                         break;
                     } catch (SQLException e2) {
                         if (e2.getErrorCode() == ErrorCode.DATABASE_ALREADY_OPEN_1
-                                && j < 3) {
+                        && j < 3) {
                             Thread.sleep(100);
                         } else {
                             throw e2;
@@ -175,7 +175,7 @@ public class TestKillRestartMulti extends TestDb {
             }
         }
         System.out.println("#Started; driver: " + driver + " url: " + url +
-                " user: " + user + " password: " + password);
+        " user: " + user + " password: " + password);
         try {
             System.out.println("#Starting...");
             Random random = new Random();
@@ -183,7 +183,7 @@ public class TestKillRestartMulti extends TestDb {
             for (int i = 0; i < 3000; i++) {
                 if (i > 1000 && connections.size() > 1 && tables.size() > 1) {
                     System.out.println("#Running connections: " +
-                            connections.size() + " tables: " + tables.size());
+                    connections.size() + " tables: " + tables.size());
                     wasRunning = true;
                 }
                 if (connections.size() < 1) {
@@ -202,7 +202,7 @@ public class TestKillRestartMulti extends TestDb {
                     // 1%: close connection
                     if (connections.size() > 1) {
                         Connection conn = connections.remove(
-                                random.nextInt(connections.size()));
+                        random.nextInt(connections.size()));
                         if (random.nextBoolean()) {
                             conn.close();
                         }
@@ -214,13 +214,13 @@ public class TestKillRestartMulti extends TestDb {
                     // 20% large insert, delete, or update
                     if (tables.size() > 0) {
                         Connection conn = connections.get(
-                                random.nextInt(connections.size()));
+                        random.nextInt(connections.size()));
                         Statement stat = conn.createStatement();
                         String table = tables.get(random.nextInt(tables.size()));
                         if (random.nextBoolean()) {
                             // 10% insert
                             stat.execute("INSERT INTO " + table +
-                                    "(NAME) SELECT 'Hello ' || X FROM SYSTEM_RANGE(0, 20)");
+                            "(NAME) SELECT 'Hello ' || X FROM SYSTEM_RANGE(0, 20)");
                         } else if (random.nextBoolean()) {
                             // 5% update
                             stat.execute("UPDATE " + table + " SET NAME='Hallo Welt'");
@@ -258,7 +258,7 @@ public class TestKillRestartMulti extends TestDb {
                         Statement stat = conn.createStatement();
                         String table = tables.get(random.nextInt(tables.size()));
                         stat.execute("DELETE FROM " + table +
-                                " WHERE ID = SELECT MIN(ID) FROM " + table);
+                        " WHERE ID = SELECT MIN(ID) FROM " + table);
                     }
                 }
             }
@@ -266,7 +266,7 @@ public class TestKillRestartMulti extends TestDb {
             System.out.println("#End");
         } catch (Throwable e) {
             System.out.println("#Fail: openCount=" +
-                    openCount + " url=" + url + " " + e.toString());
+            openCount + " url=" + url + " " + e.toString());
             e.printStackTrace(System.out);
             System.out.println("#End");
         }
@@ -317,8 +317,8 @@ public class TestKillRestartMulti extends TestDb {
                 }
             } catch (SQLException e) {
                 if (e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1 ||
-                        e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1 ||
-                        e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_WITH_CANDIDATES_2
+                e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1 ||
+                e.getErrorCode() == ErrorCode.TABLE_OR_VIEW_NOT_FOUND_WITH_CANDIDATES_2
                 ) {
                     // ok
                 } else {

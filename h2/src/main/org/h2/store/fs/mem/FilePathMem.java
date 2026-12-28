@@ -20,7 +20,7 @@ import org.h2.store.fs.FilePath;
 public class FilePathMem extends FilePath {
 
     private static final TreeMap<String, FileMemData> MEMORY_FILES =
-            new TreeMap<>();
+    new TreeMap<>();
     private static final FileMemData DIRECTORY = new FileMemData("", false);
 
     @Override
@@ -39,7 +39,7 @@ public class FilePathMem extends FilePath {
     public void moveTo(FilePath newName, boolean atomicReplace) {
         synchronized (MEMORY_FILES) {
             if (!atomicReplace && !newName.name.equals(name) &&
-                    MEMORY_FILES.containsKey(newName.name)) {
+            MEMORY_FILES.containsKey(newName.name)) {
                 throw DbException.get(ErrorCode.FILE_RENAME_FAILED_2, name, newName + " (exists)");
             }
             FileMemData f = getMemoryFile();
@@ -158,7 +158,7 @@ public class FilePathMem extends FilePath {
     public void createDirectory() {
         if (exists()) {
             throw DbException.get(ErrorCode.FILE_CREATION_FAILED_1,
-                    name + " (a file with this name already exists)");
+            name + " (a file with this name already exists)");
         }
         synchronized (MEMORY_FILES) {
             MEMORY_FILES.put(name, DIRECTORY);
@@ -176,7 +176,7 @@ public class FilePathMem extends FilePath {
             FileMemData m = MEMORY_FILES.get(name);
             if (m == DIRECTORY) {
                 throw DbException.get(ErrorCode.FILE_CREATION_FAILED_1,
-                        name + " (a directory with this name already exists)");
+                name + " (a directory with this name already exists)");
             }
             if (m == null) {
                 m = new FileMemData(name, compressed());

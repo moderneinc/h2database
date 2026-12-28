@@ -316,7 +316,7 @@ public final class Interval {
             throw new IllegalArgumentException();
         }
         return new Interval(IntervalQualifier.DAY_TO_SECOND, negative, days,
-                (hours * 60L + minutes) * NANOS_PER_MINUTE + nanos);
+        (hours * 60L + minutes) * NANOS_PER_MINUTE + nanos);
     }
 
     /**
@@ -623,13 +623,13 @@ public final class Interval {
         }
         Interval other = (Interval) obj;
         return qualifier == other.qualifier && negative == other.negative && leading == other.leading
-                && remaining == other.remaining;
+        && remaining == other.remaining;
     }
 
     @Override
     public String toString() {
         return IntervalUtils.appendInterval(new StringBuilder(), getQualifier(), negative, leading, remaining)
-                .toString();
+        .toString();
     }
 
 }

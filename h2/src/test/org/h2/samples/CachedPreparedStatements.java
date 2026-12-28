@@ -35,12 +35,12 @@ public class CachedPreparedStatements {
     private void run() throws Exception {
         Class.forName("org.h2.Driver");
         conn = DriverManager.getConnection(
-                "jdbc:h2:mem:", "sa", "");
+        "jdbc:h2:mem:", "sa", "");
         stat = conn.createStatement();
         stat.execute(
-                "create table test(id int primary key, name varchar)");
+        "create table test(id int primary key, name varchar)");
         PreparedStatement prep = prepare(
-                "insert into test values(?, ?)");
+        "insert into test values(?, ?)");
         prep.setInt(1, 1);
         prep.setString(2, "Hello");
         prep.execute();
@@ -48,7 +48,7 @@ public class CachedPreparedStatements {
     }
 
     private PreparedStatement prepare(String sql)
-            throws SQLException {
+    throws SQLException {
         PreparedStatement prep = prepared.get(sql);
         if (prep == null) {
             prep = conn.prepareStatement(sql);

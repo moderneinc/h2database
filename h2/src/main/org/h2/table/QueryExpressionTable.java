@@ -153,7 +153,7 @@ public abstract class QueryExpressionTable extends Table {
 
     @Override
     public final Index addIndex(SessionLocal session, String indexName, int indexId, IndexColumn[] cols,
-            int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
+    int uniqueColumnCount, IndexType indexType, boolean create, String indexComment) {
         throw DbException.getUnsupportedException(getClass().getSimpleName() + ".addIndex");
     }
 
@@ -164,7 +164,7 @@ public abstract class QueryExpressionTable extends Table {
 
     @Override
     public final PlanItem getBestPlanItem(SessionLocal session, int[] masks, TableFilter[] filters, int filter,
-            SortOrder sortOrder, AllColumnsForPlan allColumnsSet) {
+    SortOrder sortOrder, AllColumnsForPlan allColumnsSet) {
         final CacheKey cacheKey = new CacheKey(masks, this);
         Map<Object, QueryExpressionIndex> indexCache = session.getViewIndexCache(getTableType() == null);
         QueryExpressionIndex i = indexCache.get(cacheKey);
@@ -276,7 +276,7 @@ public abstract class QueryExpressionTable extends Table {
 
     @Override
     public Index getScanIndex(SessionLocal session, int[] masks, TableFilter[] filters, int filter, //
-            SortOrder sortOrder, AllColumnsForPlan allColumnsSet) {
+    SortOrder sortOrder, AllColumnsForPlan allColumnsSet) {
         return getBestPlanItem(session, masks, filters, filter, sortOrder, allColumnsSet).getIndex();
     }
 

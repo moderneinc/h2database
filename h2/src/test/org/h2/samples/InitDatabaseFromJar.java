@@ -54,7 +54,7 @@ public class InitDatabaseFromJar {
         InputStream in = getClass().getResourceAsStream("script.sql");
         if (in == null) {
             System.out.println("Please add the file script.sql to the classpath, package "
-                    + getClass().getPackage().getName());
+            + getClass().getPackage().getName());
         } else {
             Connection conn = DriverManager.getConnection("jdbc:h2:mem:test");
             RunScript.execute(conn, new InputStreamReader(in));

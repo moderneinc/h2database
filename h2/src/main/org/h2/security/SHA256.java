@@ -105,7 +105,7 @@ public class SHA256 {
      * @return the result
      */
     public static byte[] getPBKDF2(byte[] password, byte[] salt,
-            int iterations, int resultLen) {
+    int iterations, int resultLen) {
         byte[] result = new byte[resultLen];
         Mac mac = initMac(password);
         int len = 64 + Math.max(32, salt.length + 4);

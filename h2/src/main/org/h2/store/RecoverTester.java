@@ -37,7 +37,7 @@ public class RecoverTester implements Recorder {
     private int writeCount = Utils.getProperty("h2.recoverTestOffset", 0);
     private int testEvery = Utils.getProperty("h2.recoverTest", 64);
     private final long maxFileSize = Utils.getProperty(
-            "h2.recoverTestMaxFileSize", Integer.MAX_VALUE) * 1024L * 1024;
+    "h2.recoverTestMaxFileSize", Integer.MAX_VALUE) * 1024L * 1024;
     private int verifyCount;
     private final HashSet<String> knownErrors = new HashSet<>();
     private volatile boolean testing;
@@ -78,8 +78,8 @@ public class RecoverTester implements Recorder {
         PrintWriter out = null;
         try {
             out = new PrintWriter(
-                    new OutputStreamWriter(
-                    FileUtils.newOutputStream(fileName + ".log", true)));
+            new OutputStreamWriter(
+            FileUtils.newOutputStream(fileName + ".log", true)));
             testDatabase(fileName, out);
         } catch (IOException e) {
             throw DbException.convertIOException(e, null);
@@ -96,7 +96,7 @@ public class RecoverTester implements Recorder {
             verifyCount++;
             // avoid using the Engine class to avoid deadlocks
             ConnectionInfo ci = new ConnectionInfo("jdbc:h2:" + testDatabase +
-                    ";FILE_LOCK=NO;TRACE_LEVEL_FILE=0", null, "", "");
+            ";FILE_LOCK=NO;TRACE_LEVEL_FILE=0", null, "", "");
             Database database = new Database(ci, null);
             // close the database
             SessionLocal sysSession = database.getSystemSession();
@@ -138,7 +138,7 @@ public class RecoverTester implements Recorder {
             IOUtils.copyFiles(fileName, testDatabase + Constants.SUFFIX_MV_FILE);
             // avoid using the Engine class to avoid deadlocks
             ConnectionInfo ci = new ConnectionInfo("jdbc:h2:" +
-                        testDatabase + ";FILE_LOCK=NO", null, null, null);
+            testDatabase + ";FILE_LOCK=NO", null, null, null);
             Database database = new Database(ci, null);
             // close the database
             database.removeSession(null);

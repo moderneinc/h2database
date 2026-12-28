@@ -34,7 +34,7 @@ public final class DayMonthNameFunction extends Function1 {
     public static final int MONTHNAME = DAYNAME + 1;
 
     private static final String[] NAMES = { //
-            "DAYNAME", "MONTHNAME" //
+    "DAYNAME", "MONTHNAME" //
     };
 
     /**
@@ -58,14 +58,14 @@ public final class DayMonthNameFunction extends Function1 {
         long dateValue = DateTimeUtils.dateAndTimeFromValue(v, session)[0];
         String result;
         switch (function) {
-        case DAYNAME:
-            result = getMonthsAndWeeks(1)[DateTimeUtils.getDayOfWeek(dateValue, 0)];
-            break;
-        case MONTHNAME:
-            result = getMonthsAndWeeks(0)[DateTimeUtils.monthFromDateValue(dateValue) - 1];
-            break;
-        default:
-            throw DbException.getInternalError("function=" + function);
+            case DAYNAME:
+                result = getMonthsAndWeeks(1)[DateTimeUtils.getDayOfWeek(dateValue, 0)];
+                break;
+            case MONTHNAME:
+                result = getMonthsAndWeeks(0)[DateTimeUtils.monthFromDateValue(dateValue) - 1];
+                break;
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         return ValueVarchar.get(result, session);
     }

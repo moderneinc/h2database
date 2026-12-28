@@ -120,16 +120,16 @@ public final class SessionRemote extends Session implements DataHandler {
         ArrayList<String> serverList = new ArrayList<>();
         for (Transfer transfer : transferList) {
             serverList.add(transfer.getSocket().getInetAddress().
-                    getHostAddress() + ":" +
-                    transfer.getSocket().getPort());
+            getHostAddress() + ":" +
+            transfer.getSocket().getPort());
         }
         return serverList;
     }
 
     private Transfer initTransfer(ConnectionInfo ci, String db, String server)
-            throws IOException {
+    throws IOException {
         Socket socket = NetUtils.createSocket(server, Constants.DEFAULT_TCP_PORT, ci.isSSL(),
-                ci.getProperty("NETWORK_TIMEOUT", 0));
+        ci.getProperty("NETWORK_TIMEOUT", 0));
         Transfer trans = new Transfer(this, socket);
         trans.setSSL(ci.isSSL());
         trans.init();
@@ -177,7 +177,7 @@ public final class SessionRemote extends Session implements DataHandler {
             try {
                 traceOperation("SESSION_HAS_PENDING_TRANSACTION", 0);
                 transfer.writeInt(
-                        SessionRemote.SESSION_HAS_PENDING_TRANSACTION);
+                SessionRemote.SESSION_HAS_PENDING_TRANSACTION);
                 done(transfer);
                 return transfer.readInt() != 0;
             } catch (IOException e) {
@@ -222,7 +222,7 @@ public final class SessionRemote extends Session implements DataHandler {
         if (autoCommit && transferList.size() > 1) {
             setAutoCommitSend(false);
             CommandInterface c = prepareCommand(
-                    "SET CLUSTER " + serverList, Integer.MAX_VALUE);
+            "SET CLUSTER " + serverList, Integer.MAX_VALUE);
             // this will set autoCommit to false
             c.executeUpdate(null);
             // so we need to switch it on
@@ -273,7 +273,7 @@ public final class SessionRemote extends Session implements DataHandler {
                 try {
                     traceOperation("SESSION_SET_AUTOCOMMIT", autoCommit ? 1 : 0);
                     transfer.writeInt(SessionRemote.SESSION_SET_AUTOCOMMIT).
-                            writeBoolean(autoCommit);
+                    writeBoolean(autoCommit);
                     done(transfer);
                 } catch (IOException e) {
                     removeServer(e, i--, ++count);
@@ -375,16 +375,16 @@ public final class SessionRemote extends Session implements DataHandler {
         String server = name.substring(0, idx);
         traceSystem = new TraceSystem(null);
         String traceLevelFile = ci.getProperty(
-                SetTypes.TRACE_LEVEL_FILE, null);
+        SetTypes.TRACE_LEVEL_FILE, null);
         if (traceLevelFile != null) {
             int level = Integer.parseInt(traceLevelFile);
             String prefix = getFilePrefix(
-                    SysProperties.CLIENT_TRACE_DIRECTORY);
+            SysProperties.CLIENT_TRACE_DIRECTORY);
             try {
                 traceSystem.setLevelFile(level);
                 if (level > 0 && level < 4) {
                     String file = FileUtils.createTempFile(prefix,
-                            Constants.SUFFIX_TRACE_FILE, false);
+                    Constants.SUFFIX_TRACE_FILE, false);
                     traceSystem.setFileName(file);
                 }
             } catch (IOException e) {
@@ -392,7 +392,7 @@ public final class SessionRemote extends Session implements DataHandler {
             }
         }
         String traceLevelSystemOut = ci.getProperty(
-                SetTypes.TRACE_LEVEL_SYSTEM_OUT, null);
+        SetTypes.TRACE_LEVEL_SYSTEM_OUT, null);
         if (traceLevelSystemOut != null) {
             int level = Integer.parseInt(traceLevelSystemOut);
             traceSystem.setLevelSystemOut(level);
@@ -408,7 +408,7 @@ public final class SessionRemote extends Session implements DataHandler {
         boolean autoServer = ci.getProperty("AUTO_SERVER", false);
         if (autoServer && serverList != null) {
             throw DbException
-                    .getUnsupportedException("autoServer && serverList != null");
+            .getUnsupportedException("autoServer && serverList != null");
         }
         autoReconnect |= autoServer;
         if (autoReconnect) {
@@ -417,7 +417,7 @@ public final class SessionRemote extends Session implements DataHandler {
                 className = StringUtils.trim(className, true, true, '\'');
                 try {
                     eventListener = (DatabaseEventListener) JdbcUtils
-                            .loadUserClass(className).getDeclaredConstructor().newInstance();
+                    .loadUserClass(className).getDeclaredConstructor().newInstance();
                 } catch (Throwable e) {
                     throw DbException.convert(e);
                 }
@@ -539,7 +539,7 @@ public final class SessionRemote extends Session implements DataHandler {
         recreateSessionState();
         if (eventListener != null) {
             eventListener.setProgress(DatabaseEventListener.STATE_RECONNECTED,
-                    databaseName, count, SysProperties.MAX_RECONNECT);
+            databaseName, count, SysProperties.MAX_RECONNECT);
         }
         return true;
     }
@@ -616,20 +616,20 @@ public final class SessionRemote extends Session implements DataHandler {
         transfer.flush();
         int status = transfer.readInt();
         switch (status) {
-        case STATUS_ERROR:
-            throw readException(transfer);
-        case STATUS_OK:
-            break;
-        case STATUS_CLOSED:
-            transferList = null;
-            break;
-        case STATUS_OK_STATE_CHANGED:
-            sessionStateChanged = true;
-            currentSchemaName = null;
-            dynamicSettings = null;
-            break;
-        default:
-            throw DbException.get(ErrorCode.CONNECTION_BROKEN_1, "unexpected status " + status);
+            case STATUS_ERROR:
+                throw readException(transfer);
+            case STATUS_OK:
+                break;
+            case STATUS_CLOSED:
+                transferList = null;
+                break;
+            case STATUS_OK_STATE_CHANGED:
+                sessionStateChanged = true;
+                currentSchemaName = null;
+                dynamicSettings = null;
+                break;
+            default:
+                throw DbException.get(ErrorCode.CONNECTION_BROKEN_1, "unexpected status " + status);
         }
     }
 
@@ -832,7 +832,7 @@ public final class SessionRemote extends Session implements DataHandler {
             lock();
             try {
                 try (CommandInterface command = prepareCommand("CALL SCHEMA()", 1);
-                        ResultInterface result = command.executeQuery(1, false)) {
+                     ResultInterface result = command.executeQuery(1, false)) {
                     result.next();
                     currentSchemaName = schema = result.currentRow()[0].getString();
                 }
@@ -849,7 +849,7 @@ public final class SessionRemote extends Session implements DataHandler {
         try {
             currentSchemaName = null;
             try (CommandInterface command = prepareCommand(
-                    StringUtils.quoteIdentifier(new StringBuilder("SET SCHEMA "), schema).toString(), 0)) {
+                 StringUtils.quoteIdentifier(new StringBuilder("SET SCHEMA "), schema).toString(), 0)) {
                 command.executeUpdate(null);
                 currentSchemaName = schema;
             }
@@ -867,15 +867,15 @@ public final class SessionRemote extends Session implements DataHandler {
     public IsolationLevel getIsolationLevel() {
         if (clientVersion >= Constants.TCP_PROTOCOL_VERSION_19) {
             try (CommandInterface command = prepareCommand(!isOldInformationSchema()
-                    ? "SELECT ISOLATION_LEVEL FROM INFORMATION_SCHEMA.SESSIONS WHERE SESSION_ID = SESSION_ID()"
-                    : "SELECT ISOLATION_LEVEL FROM INFORMATION_SCHEMA.SESSIONS WHERE ID = SESSION_ID()", 1);
-                    ResultInterface result = command.executeQuery(1, false)) {
+                 ? "SELECT ISOLATION_LEVEL FROM INFORMATION_SCHEMA.SESSIONS WHERE SESSION_ID = SESSION_ID()"
+                 : "SELECT ISOLATION_LEVEL FROM INFORMATION_SCHEMA.SESSIONS WHERE ID = SESSION_ID()", 1);
+                 ResultInterface result = command.executeQuery(1, false)) {
                 result.next();
                 return IsolationLevel.fromSql(result.currentRow()[0].getString());
             }
         } else {
             try (CommandInterface command = prepareCommand("CALL LOCK_MODE()", 1);
-                    ResultInterface result = command.executeQuery(1, false)) {
+                 ResultInterface result = command.executeQuery(1, false)) {
                 result.next();
                 return IsolationLevel.fromLockMode(result.currentRow()[0].getInt());
             }
@@ -886,7 +886,7 @@ public final class SessionRemote extends Session implements DataHandler {
     public void setIsolationLevel(IsolationLevel isolationLevel) {
         if (clientVersion >= Constants.TCP_PROTOCOL_VERSION_19) {
             try (CommandInterface command = prepareCommand(
-                    "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL " + isolationLevel.getSQL(), 0)) {
+                 "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL " + isolationLevel.getSQL(), 0)) {
                 command.executeUpdate(null);
             }
         } else {
@@ -912,14 +912,14 @@ public final class SessionRemote extends Session implements DataHandler {
                         Value[] row = result.currentRow();
                         String value = row[1].getString();
                         switch (row[0].getString()) {
-                        case "DATABASE_TO_UPPER":
-                            databaseToUpper = Boolean.valueOf(value);
-                            break;
-                        case "DATABASE_TO_LOWER":
-                            databaseToLower = Boolean.valueOf(value);
-                            break;
-                        case "CASE_INSENSITIVE_IDENTIFIERS":
-                            caseInsensitiveIdentifiers = Boolean.valueOf(value);
+                            case "DATABASE_TO_UPPER":
+                                databaseToUpper = Boolean.valueOf(value);
+                                break;
+                            case "DATABASE_TO_LOWER":
+                                databaseToLower = Boolean.valueOf(value);
+                                break;
+                            case "CASE_INSENSITIVE_IDENTIFIERS":
+                                caseInsensitiveIdentifiers = Boolean.valueOf(value);
                         }
                     }
                 }
@@ -928,7 +928,7 @@ public final class SessionRemote extends Session implements DataHandler {
                 caseInsensitiveIdentifiers = !databaseToUpper;
             }
             staticSettings = settings = new StaticSettings(databaseToUpper, databaseToLower,
-                    caseInsensitiveIdentifiers);
+            caseInsensitiveIdentifiers);
         }
         return settings;
     }
@@ -950,14 +950,14 @@ public final class SessionRemote extends Session implements DataHandler {
                         Value[] row = result.currentRow();
                         String value = row[1].getString();
                         switch (row[0].getString()) {
-                        case "MODE":
-                            modeName = value;
-                            break;
-                        case "TIME ZONE":
-                            timeZone = TimeZoneProvider.ofId(value);
-                            break;
-                        case "JAVA_OBJECT_SERIALIZER":
-                            javaObjectSerializerName = value;
+                            case "MODE":
+                                modeName = value;
+                                break;
+                            case "TIME ZONE":
+                                timeZone = TimeZoneProvider.ofId(value);
+                                break;
+                            case "JAVA_OBJECT_SERIALIZER":
+                                javaObjectSerializerName = value;
                         }
                     }
                 }
@@ -968,11 +968,11 @@ public final class SessionRemote extends Session implements DataHandler {
             }
             dynamicSettings = settings = new DynamicSettings(mode, timeZone);
             if (javaObjectSerializerName != null
-                    && !(javaObjectSerializerName = javaObjectSerializerName.trim()).isEmpty()
-                    && !javaObjectSerializerName.equals("null")) {
+            && !(javaObjectSerializerName = javaObjectSerializerName.trim()).isEmpty()
+            && !javaObjectSerializerName.equals("null")) {
                 try {
                     javaObjectSerializer = (JavaObjectSerializer) JdbcUtils
-                            .loadUserClass(javaObjectSerializerName).getDeclaredConstructor().newInstance();
+                    .loadUserClass(javaObjectSerializerName).getDeclaredConstructor().newInstance();
                 } catch (Exception e) {
                     throw DbException.convert(e);
                 }
@@ -985,10 +985,10 @@ public final class SessionRemote extends Session implements DataHandler {
 
     private CommandInterface getSettingsCommand(String args) {
         return prepareCommand(
-                (!isOldInformationSchema()
-                        ? "SELECT SETTING_NAME, SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME"
-                        : "SELECT NAME, `VALUE` FROM INFORMATION_SCHEMA.SETTINGS WHERE NAME") + args,
-                Integer.MAX_VALUE);
+        (!isOldInformationSchema()
+        ? "SELECT SETTING_NAME, SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME"
+        : "SELECT NAME, `VALUE` FROM INFORMATION_SCHEMA.SETTINGS WHERE NAME") + args,
+        Integer.MAX_VALUE);
     }
 
     @Override
@@ -1009,7 +1009,7 @@ public final class SessionRemote extends Session implements DataHandler {
     @Override
     public DatabaseMeta getDatabaseMeta() {
         return clientVersion >= Constants.TCP_PROTOCOL_VERSION_20 ? new DatabaseMetaRemote(this, transferList)
-                : new DatabaseMetaLegacy(this);
+        : new DatabaseMetaLegacy(this);
     }
 
     @Override

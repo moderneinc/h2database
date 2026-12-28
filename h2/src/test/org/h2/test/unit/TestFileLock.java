@@ -69,7 +69,7 @@ public class TestFileLock extends TestDb implements Runnable {
     private void testFsFileLock() throws Exception {
         deleteDb("fileLock");
         String url = "jdbc:h2:" + getBaseDir() +
-                "/fileLock;FILE_LOCK=FS;OPEN_NEW=TRUE";
+        "/fileLock;FILE_LOCK=FS;OPEN_NEW=TRUE";
         Connection conn = getConnection(url);
         assertThrows(ErrorCode.DATABASE_ALREADY_OPEN_1, () -> getConnection(url));
         conn.close();
@@ -81,7 +81,7 @@ public class TestFileLock extends TestDb implements Runnable {
         assertTrue(f.createNewFile());
         f.setLastModified(System.currentTimeMillis() + 10000);
         FileLock lock = new FileLock(new TraceSystem(null), getFile(),
-                Constants.LOCK_SLEEP);
+        Constants.LOCK_SLEEP);
         lock.lock(FileLockMethod.FILE);
         lock.unlock();
     }
@@ -130,12 +130,12 @@ public class TestFileLock extends TestDb implements Runnable {
             lock = new FileLock(new TraceSystem(null), getFile(), 100);
             try {
                 lock.lock(allowSockets ? FileLockMethod.SOCKET
-                        : FileLockMethod.FILE);
+                : FileLockMethod.FILE);
                 base.trace(lock + " locked");
                 locks++;
                 if (locks > 1) {
                     System.err.println("ERROR! LOCKS=" + locks + " sockets=" +
-                            allowSockets);
+                    allowSockets);
                     stop = true;
                 }
                 Thread.sleep(wait + (int) (Math.random() * wait));

@@ -70,6 +70,6 @@ final class DefaultSpatial implements Spatial
 
     @Override
     public boolean equalsIgnoringId(Spatial o) {
-        return Arrays.equals(minMax, ((DefaultSpatial)o).minMax);
+        return Arrays.equals(minMax, ((DefaultSpatial) o).minMax);
     }
 }

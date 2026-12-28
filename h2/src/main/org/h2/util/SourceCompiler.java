@@ -62,7 +62,7 @@ public class SourceCompiler {
     private static final Class<?> JAVAC_SUN;
 
     private static final String COMPILE_DIR =
-            Utils.getProperty("java.io.tmpdir", ".");
+    Utils.getProperty("java.io.tmpdir", ".");
 
     /**
      * The class name to source code map.
@@ -131,7 +131,7 @@ public class SourceCompiler {
      * @throws ClassNotFoundException on failure
      */
     public Class<?> getClass(String packageAndClassName)
-            throws ClassNotFoundException {
+    throws ClassNotFoundException {
 
         Class<?> compiledClass = compiled.get(packageAndClassName);
         if (compiledClass != null) {
@@ -310,7 +310,7 @@ public class SourceCompiler {
      * @return the full source code
      */
     static String getCompleteSourceCode(String packageName, String className,
-            String source) {
+    String source) {
         if (source.startsWith("package ")) {
             return source;
         }
@@ -320,18 +320,18 @@ public class SourceCompiler {
         }
         int endImport = source.indexOf("@CODE");
         String importCode =
-            "import java.util.*;\n" +
-            "import java.math.*;\n" +
-            "import java.sql.*;\n";
+        "import java.util.*;\n" +
+        "import java.math.*;\n" +
+        "import java.sql.*;\n";
         if (endImport >= 0) {
             importCode = source.substring(0, endImport);
             source = source.substring("@CODE".length() + endImport);
         }
         buff.append(importCode);
         buff.append("public class ").append(className).append(
-                " {\n" +
-                "    public static ").append(source).append("\n" +
-                "}\n");
+        " {\n" +
+        "    public static ").append(source).append("\n" +
+        "}\n");
         return buff.toString();
     }
 
@@ -347,18 +347,18 @@ public class SourceCompiler {
         String fullClassName = packageName + "." + className;
         StringWriter writer = new StringWriter();
         try (JavaFileManager fileManager = new
-                ClassFileManager(JAVA_COMPILER
-                    .getStandardFileManager(null, null, null))) {
+             ClassFileManager(JAVA_COMPILER
+             .getStandardFileManager(null, null, null))) {
             ArrayList<JavaFileObject> compilationUnits = new ArrayList<>();
             compilationUnits.add(new StringJavaFileObject(fullClassName, source));
             // cannot concurrently compile
             final boolean ok;
             synchronized (JAVA_COMPILER) {
                 ok = JAVA_COMPILER.getTask(writer, fileManager, null, null,
-                        null, compilationUnits).call();
+                null, compilationUnits).call();
             }
             String output = writer.toString();
-            handleSyntaxError(output, (ok? 0: 1));
+            handleSyntaxError(output, (ok ? 0 : 1));
             return fileManager.getClassLoader(null).loadClass(fullClassName);
         } catch (ClassNotFoundException | IOException e) {
             throw DbException.convert(e);
@@ -367,10 +367,10 @@ public class SourceCompiler {
 
     private static void javacProcess(Path javaFile) {
         exec("javac",
-                "-sourcepath", COMPILE_DIR,
-                "-d", COMPILE_DIR,
-                "-encoding", "UTF-8",
-                javaFile.toAbsolutePath().toString());
+        "-sourcepath", COMPILE_DIR,
+        "-d", COMPILE_DIR,
+        "-encoding", "UTF-8",
+        javaFile.toAbsolutePath().toString());
     }
 
     private static int exec(String... args) {
@@ -416,12 +416,12 @@ public class SourceCompiler {
             // Bugfix: Here we should check exit status value instead of parsing javac output text.
             // Because of the output text is different in different locale environment.
             // @since 2018-07-20 little-pan
-            final Integer status = (Integer)compile.invoke(javac, (Object) new String[] {
-                    "-sourcepath", COMPILE_DIR,
-                    // "-Xlint:unchecked",
-                    "-d", COMPILE_DIR,
-                    "-encoding", "UTF-8",
-                    javaFile.toAbsolutePath().toString() });
+            final Integer status = (Integer) compile.invoke(javac, (Object) new String[] {
+            "-sourcepath", COMPILE_DIR,
+            // "-Xlint:unchecked",
+            "-d", COMPILE_DIR,
+            "-encoding", "UTF-8",
+            javaFile.toAbsolutePath().toString() });
             String output = buff.toString(StandardCharsets.UTF_8);
             handleSyntaxError(output, status);
         } catch (Exception e) {
@@ -432,17 +432,17 @@ public class SourceCompiler {
     }
 
     private static void handleSyntaxError(String output, int exitStatus) {
-        if(0 == exitStatus){
+        if (0 == exitStatus) {
             return;
         }
         boolean syntaxError = false;
         final BufferedReader reader = new BufferedReader(new StringReader(output));
         try {
-            for (String line; (line = reader.readLine()) != null;) {
+            for (String line; (line = reader.readLine()) != null; ) {
                 if (line.endsWith("warning") || line.endsWith("warnings")) {
                     // ignore summary line
                 } else if (line.startsWith("Note:")
-                        || line.startsWith("warning:")) {
+                || line.startsWith("warning:")) {
                     // just a warning (e.g. unchecked or unsafe operations)
                 } else {
                     syntaxError = true;
@@ -475,16 +475,16 @@ public class SourceCompiler {
             try {
                 // Create an instance of ImportCustomizer
                 Class<?> importCustomizerClass = Class.forName(
-                        "org.codehaus.groovy.control.customizers.ImportCustomizer");
+                "org.codehaus.groovy.control.customizers.ImportCustomizer");
                 Object importCustomizer = Utils.newInstance(
-                        "org.codehaus.groovy.control.customizers.ImportCustomizer");
+                "org.codehaus.groovy.control.customizers.ImportCustomizer");
                 // Call the method ImportCustomizer.addImports(String[])
                 String[] importsArray = {
-                        "java.sql.Connection",
-                        "java.sql.Types",
-                        "java.sql.ResultSet",
-                        "groovy.sql.Sql",
-                        "org.h2.tools.SimpleResultSet"
+                "java.sql.Connection",
+                "java.sql.Types",
+                "java.sql.ResultSet",
+                "groovy.sql.Sql",
+                "org.h2.tools.SimpleResultSet"
                 };
                 Utils.callMethod(importCustomizer, "addImports", new Object[] { importsArray });
 
@@ -494,13 +494,13 @@ public class SourceCompiler {
                 Object importCustomizerArray = Array.newInstance(importCustomizerClass, 1);
                 Array.set(importCustomizerArray, 0, importCustomizer);
                 Object configuration = Utils.newInstance(
-                        "org.codehaus.groovy.control.CompilerConfiguration");
+                "org.codehaus.groovy.control.CompilerConfiguration");
                 Utils.callMethod(configuration,
-                        "addCompilationCustomizers", importCustomizerArray);
+                "addCompilationCustomizers", importCustomizerArray);
 
                 ClassLoader parent = GroovyCompiler.class.getClassLoader();
                 loader = Utils.newInstance(
-                        "groovy.lang.GroovyClassLoader", parent, configuration);
+                "groovy.lang.GroovyClassLoader", parent, configuration);
             } catch (Exception ex) {
                 initFailException = ex;
             }
@@ -509,17 +509,17 @@ public class SourceCompiler {
         }
 
         public static Class<?> parseClass(String source,
-                String packageAndClassName) {
+        String packageAndClassName) {
             if (LOADER == null) {
                 throw new RuntimeException(
-                        "Compile fail: no Groovy jar in the classpath", INIT_FAIL_EXCEPTION);
+                "Compile fail: no Groovy jar in the classpath", INIT_FAIL_EXCEPTION);
             }
             try {
                 Object codeSource = Utils.newInstance("groovy.lang.GroovyCodeSource",
-                        source, packageAndClassName + ".groovy", "UTF-8");
+                source, packageAndClassName + ".groovy", "UTF-8");
                 Utils.callMethod(codeSource, "setCachable", false);
                 return (Class<?>) Utils.callMethod(
-                        LOADER, "parseClass", codeSource);
+                LOADER, "parseClass", codeSource);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -535,7 +535,7 @@ public class SourceCompiler {
 
         public StringJavaFileObject(String className, String sourceCode) {
             super(URI.create("string:///" + className.replace('.', '/')
-                + Kind.SOURCE.extension), Kind.SOURCE);
+            + Kind.SOURCE.extension), Kind.SOURCE);
             this.sourceCode = sourceCode;
         }
 
@@ -555,7 +555,7 @@ public class SourceCompiler {
 
         public JavaClassObject(String name, Kind kind) {
             super(URI.create("string:///" + name.replace('.', '/')
-                + kind.extension), kind);
+            + kind.extension), kind);
         }
 
         public byte[] getBytes() {
@@ -572,7 +572,7 @@ public class SourceCompiler {
      * An in-memory class file manager.
      */
     static class ClassFileManager extends
-            ForwardingJavaFileManager<StandardJavaFileManager> {
+    ForwardingJavaFileManager<StandardJavaFileManager> {
 
         /**
          * We use map because there can be nested, anonymous etc classes.
@@ -583,10 +583,10 @@ public class SourceCompiler {
 
             @Override
             protected Class<?> findClass(String name)
-                    throws ClassNotFoundException {
+            throws ClassNotFoundException {
                 byte[] bytes = classObjectsByName.get(name).getBytes();
                 return super.defineClass(name, bytes, 0,
-                        bytes.length);
+                bytes.length);
             }
         };
 
@@ -601,7 +601,7 @@ public class SourceCompiler {
 
         @Override
         public JavaFileObject getJavaFileForOutput(Location location,
-                String className, Kind kind, FileObject sibling) throws IOException {
+        String className, Kind kind, FileObject sibling) throws IOException {
             JavaClassObject classObject = new JavaClassObject(className, kind);
             classObjectsByName.put(className, classObject);
             return classObject;

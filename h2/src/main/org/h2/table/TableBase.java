@@ -49,19 +49,19 @@ public abstract class TableBase extends Table {
             return SearchRow.ROWID_INDEX;
         }
         switch (first.column.getType().getValueType()) {
-        case Value.TINYINT:
-        case Value.SMALLINT:
-        case Value.INTEGER:
-        case Value.BIGINT:
-            return first.column.getColumnId();
-        default:
-            return SearchRow.ROWID_INDEX;
+            case Value.TINYINT:
+            case Value.SMALLINT:
+            case Value.INTEGER:
+            case Value.BIGINT:
+                return first.column.getColumnId();
+            default:
+                return SearchRow.ROWID_INDEX;
         }
     }
 
     public TableBase(CreateTableData data) {
         super(data.schema, data.id, data.tableName,
-                data.persistIndexes, data.persistData);
+        data.persistIndexes, data.persistData);
         this.tableEngine = data.tableEngine;
         this.globalTemporary = data.globalTemporary;
         if (data.tableEngineParams != null) {

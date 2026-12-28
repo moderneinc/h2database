@@ -58,15 +58,15 @@ public final class Format extends Operation1 {
      */
     public static Value applyJSON(Value value) {
         switch (value.getValueType()) {
-        case Value.NULL:
-            return ValueNull.INSTANCE;
-        case Value.VARCHAR:
-        case Value.VARCHAR_IGNORECASE:
-        case Value.CHAR:
-        case Value.CLOB:
-            return ValueJson.fromJson(value.getString());
-        default:
-            return value.convertToJson(TypeInfo.TYPE_JSON, Value.CONVERT_TO, null);
+            case Value.NULL:
+                return ValueNull.INSTANCE;
+            case Value.VARCHAR:
+            case Value.VARCHAR_IGNORECASE:
+            case Value.CHAR:
+            case Value.CLOB:
+                return ValueJson.fromJson(value.getString());
+            default:
+                return value.convertToJson(TypeInfo.TYPE_JSON, Value.CONVERT_TO, null);
         }
     }
 

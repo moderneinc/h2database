@@ -128,7 +128,7 @@ public class FilePathDisk extends FilePath {
      */
     public static String expandUserHomeDirectory(String fileName) {
         if (fileName.startsWith("~") && (fileName.length() == 1 ||
-                fileName.startsWith("~/"))) {
+        fileName.startsWith("~/"))) {
             String userDir = SysProperties.USER_HOME;
             fileName = userDir + fileName.substring(1);
         }
@@ -153,7 +153,7 @@ public class FilePathDisk extends FilePath {
             }
         }
         CopyOption[] copyOptions = atomicReplace ? new CopyOption[] { StandardCopyOption.REPLACE_EXISTING }
-                : new CopyOption[0];
+        : new CopyOption[0];
         IOException cause;
         try {
             Files.move(oldFile, newFile, copyOptions);
@@ -229,7 +229,7 @@ public class FilePathDisk extends FilePath {
                 try {
                     FileStore fileStore = Files.getFileStore(file);
                     if (!fileStore.supportsFileAttributeView(PosixFileAttributeView.class)
-                        && fileStore.supportsFileAttributeView(DosFileAttributeView.class)) {
+                    && fileStore.supportsFileAttributeView(DosFileAttributeView.class)) {
                         Files.setAttribute(file, "dos:readonly", false);
                         Files.delete(file);
                     }
@@ -280,12 +280,12 @@ public class FilePathDisk extends FilePath {
                 HashSet<PosixFilePermission> permissions = new HashSet<>();
                 for (PosixFilePermission p : Files.getPosixFilePermissions(f)) {
                     switch (p) {
-                    case OWNER_WRITE:
-                    case GROUP_WRITE:
-                    case OTHERS_WRITE:
-                        break;
-                    default:
-                        permissions.add(p);
+                        case OWNER_WRITE:
+                        case GROUP_WRITE:
+                        case OTHERS_WRITE:
+                            break;
+                        default:
+                            permissions.add(p);
                     }
                 }
                 Files.setPosixFilePermissions(f, permissions);
@@ -382,7 +382,7 @@ public class FilePathDisk extends FilePath {
                     Files.createDirectory(dir);
                 } catch (FileAlreadyExistsException ex) {
                     throw DbException.get(ErrorCode.FILE_CREATION_FAILED_1,
-                            name + " (a file with this name already exists)");
+                    name + " (a file with this name already exists)");
                 } catch (IOException ex) {
                     cause = ex;
                 }
@@ -396,8 +396,8 @@ public class FilePathDisk extends FilePath {
     public OutputStream newOutputStream(boolean append) throws IOException {
         Path file = Paths.get(name);
         OpenOption[] options = append //
-                ? new OpenOption[] { StandardOpenOption.CREATE, StandardOpenOption.APPEND }
-                : new OpenOption[0];
+        ? new OpenOption[] { StandardOpenOption.CREATE, StandardOpenOption.APPEND }
+        : new OpenOption[0];
         try {
             Path parent = file.getParent();
             if (parent != null) {
@@ -428,7 +428,7 @@ public class FilePathDisk extends FilePath {
                 if (in == null) {
                     // ClassLoader.getResourceAsStream doesn't need leading "/"
                     in = Thread.currentThread().getContextClassLoader().
-                            getResourceAsStream(fileName.substring(1));
+                    getResourceAsStream(fileName.substring(1));
                 }
                 if (in == null) {
                     throw new FileNotFoundException("resource " + fileName);

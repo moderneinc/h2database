@@ -26,8 +26,8 @@ public class SpatialDataType extends BasicDataType<Spatial> {
         // min-max-flag in the read/write method
         // the number of dimensions must be < 32.
         DataUtils.checkArgument(
-                dimensions >= 1 && dimensions < 32,
-                "Dimensions must be between 1 and 31, is {0}", dimensions);
+        dimensions >= 1 && dimensions < 32,
+        "Dimensions must be between 1 and 31, is {0}", dimensions);
         this.dimensions = dimensions;
     }
 
@@ -183,15 +183,15 @@ public class SpatialDataType extends BasicDataType<Spatial> {
         float min = bounds.min(0);
         float max = bounds.max(0);
         float areaOld = max - min;
-        min = Math.min(min,  add.min(0));
-        max = Math.max(max,  add.max(0));
+        min = Math.min(min, add.min(0));
+        max = Math.max(max, add.max(0));
         float areaNew = max - min;
         for (int i = 1; i < dimensions; i++) {
             min = bounds.min(i);
             max = bounds.max(i);
             areaOld *= max - min;
-            min = Math.min(min,  add.min(i));
-            max = Math.max(max,  add.max(i));
+            min = Math.min(min, add.min(i));
+            max = Math.max(max, add.max(i));
             areaNew *= max - min;
         }
         return areaNew - areaOld;
@@ -212,8 +212,8 @@ public class SpatialDataType extends BasicDataType<Spatial> {
         }
         float area = 1;
         for (int i = 0; i < dimensions; i++) {
-            float min = Math.min(a.min(i),  b.min(i));
-            float max = Math.max(a.max(i),  b.max(i));
+            float min = Math.min(a.min(i), b.min(i));
+            float max = Math.max(a.max(i), b.max(i));
             area *= max - min;
         }
         return area;
@@ -326,7 +326,7 @@ public class SpatialDataType extends BasicDataType<Spatial> {
         float max = boundsInner.max(bestDim);
         int firstIndex = -1, lastIndex = -1;
         for (int i = 0; i < list.size() &&
-                (firstIndex < 0 || lastIndex < 0); i++) {
+        (firstIndex < 0 || lastIndex < 0); i++) {
             Spatial o = list.get(i);
             if (firstIndex < 0 && o.max(bestDim) == min) {
                 firstIndex = i;

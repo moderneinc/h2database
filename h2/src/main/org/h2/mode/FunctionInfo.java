@@ -59,7 +59,7 @@ public final class FunctionInfo {
      *            parameters
      */
     public FunctionInfo(String name, int type, int parameterCount, int returnDataType, boolean nullIfParameterIsNull,
-            boolean deterministic) {
+    boolean deterministic) {
         this.name = name;
         this.type = type;
         this.parameterCount = parameterCount;

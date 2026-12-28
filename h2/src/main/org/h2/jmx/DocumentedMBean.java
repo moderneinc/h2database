@@ -32,7 +32,7 @@ public class DocumentedMBean extends StandardMBean {
      * for Management Interfaces, or if the given implementation does not implement the specified interface.
      */
     public <T> DocumentedMBean(T impl, Class<T> mbeanInterface)
-            throws NotCompliantMBeanException {
+    throws NotCompliantMBeanException {
         super(impl, mbeanInterface);
         this.interfaceName = impl.getClass().getName() + "MBean";
     }
@@ -69,7 +69,7 @@ public class DocumentedMBean extends StandardMBean {
     protected String getDescription(MBeanAttributeInfo info) {
         String prefix = info.isIs() ? "is" : "get";
         String s = getResources().getProperty(
-                interfaceName + "." + prefix + info.getName());
+        interfaceName + "." + prefix + info.getName());
         return s == null ? super.getDescription(info) : s;
     }
 

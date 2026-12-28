@@ -121,8 +121,8 @@ public final class SetClauseList implements HasSQL {
     }
 
     boolean prepareUpdate(Table table, SessionLocal session, ResultTarget deltaChangeCollector,
-            ResultOption deltaChangeCollectionMode, LocalResult rows, Row oldRow,
-            boolean updateToCurrentValuesReturnsZero) {
+    ResultOption deltaChangeCollectionMode, LocalResult rows, Row oldRow,
+    boolean updateToCurrentValuesReturnsZero) {
         Column[] columns = table.getColumns();
         int columnCount = columns.length;
         Row newRow = table.getTemplateRow();
@@ -140,7 +140,7 @@ public final class SetClauseList implements HasSQL {
                     newValue = !column.isIdentity() ? null : oldValue;
                 } else if (column.isGeneratedAlways()) {
                     throw DbException.get(ErrorCode.GENERATED_COLUMN_CANNOT_BE_ASSIGNED_1,
-                            column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
+                    column.getSQLWithTable(new StringBuilder(), TRACE_SQL_FLAGS).toString());
                 }
             }
             newRow.setValue(i, newValue);
@@ -346,7 +346,7 @@ public final class SetClauseList implements HasSQL {
             int cardinality = Constants.MAX_ARRAY_CARDINALITY;
             if (index < 0 || index > cardinality) {
                 throw DbException.get(ErrorCode.ARRAY_ELEMENT_ERROR_2, Integer.toString(index),
-                        "1.." + cardinality);
+                "1.." + cardinality);
             }
             Value[] values;
             if (oldValue == null) {
@@ -358,7 +358,7 @@ public final class SetClauseList implements HasSQL {
                 throw DbException.get(ErrorCode.NULL_VALUE_IN_ARRAY_TARGET);
             } else if (oldValue.getValueType() != Value.ARRAY) {
                 throw DbException.get(ErrorCode.ARRAY_ELEMENT_ERROR_2, oldValue.getType().getTraceSQL(),
-                        "ARRAY");
+                "ARRAY");
             } else {
                 values = ((ValueArray) oldValue).getList();
                 int length = values.length;
@@ -372,7 +372,7 @@ public final class SetClauseList implements HasSQL {
                 }
             }
             values[index - 1] = indexNumber == arrayIndexes.length ? newValue
-                    : updateArray(session, values[index - 1], newValue, indexNumber);
+            : updateArray(session, values[index - 1], newValue, indexNumber);
             return ValueArray.get(values, session);
         }
 

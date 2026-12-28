@@ -33,7 +33,7 @@ public final class BetweenPredicate extends Condition {
     private Expression a, b;
 
     public BetweenPredicate(Expression left, boolean not, boolean whenOperand, boolean symmetric, Expression a,
-            Expression b) {
+    Expression b) {
         this.left = left;
         this.not = not;
         this.whenOperand = whenOperand;
@@ -77,8 +77,8 @@ public final class BetweenPredicate extends Condition {
             return this;
         }
         Value value = left.isConstant() ? left.getValue(session) : null,
-                aValue = a.isConstant() ? a.getValue(session) : null,
-                bValue = b.isConstant() ? b.getValue(session) : null;
+        aValue = a.isConstant() ? a.getValue(session) : null,
+        bValue = b.isConstant() ? b.getValue(session) : null;
         if (value != null) {
             if (value == ValueNull.INSTANCE) {
                 return TypedValueExpression.UNKNOWN;
@@ -129,7 +129,7 @@ public final class BetweenPredicate extends Condition {
             return symmetric || cmp1 <= 0 ? ValueNull.INSTANCE : ValueBoolean.get(not);
         } else {
             return ValueBoolean.get(not ^ //
-                    (symmetric ? cmp1 <= 0 && cmp2 <= 0 || cmp1 >= 0 && cmp2 >= 0 : cmp1 <= 0 && cmp2 <= 0));
+            (symmetric ? cmp1 <= 0 && cmp2 <= 0 || cmp1 >= 0 && cmp2 >= 0 : cmp1 <= 0 && cmp2 <= 0));
         }
     }
 
@@ -193,14 +193,14 @@ public final class BetweenPredicate extends Condition {
     @Override
     public Expression getSubexpression(int index) {
         switch (index) {
-        case 0:
-            return left;
-        case 1:
-            return a;
-        case 2:
-            return b;
-        default:
-            throw new IndexOutOfBoundsException();
+            case 0:
+                return left;
+            case 1:
+                return a;
+            case 2:
+                return b;
+            default:
+                throw new IndexOutOfBoundsException();
         }
     }
 

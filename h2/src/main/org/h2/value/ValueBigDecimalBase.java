@@ -24,7 +24,7 @@ abstract class ValueBigDecimalBase extends Value {
         if (value != null) {
             if (value.getClass() != BigDecimal.class) {
                 throw DbException.get(ErrorCode.INVALID_CLASS_2, BigDecimal.class.getName(),
-                        value.getClass().getName());
+                value.getClass().getName());
             }
             int length = value.precision();
             if (length > Constants.MAX_NUMERIC_PRECISION) {

@@ -30,7 +30,7 @@ public final class CTE extends QueryExpressionTable {
     private ResultInterface recursiveResult;
 
     public CTE(String name, Query query, String querySQL, ArrayList<Parameter> params, Column[] columnTemplates,
-            SessionLocal session, boolean recursive, QueryScope queryScope) {
+    SessionLocal session, boolean recursive, QueryScope queryScope) {
         super(session.getDatabase().getMainSchema(), 0, name);
         setTemporary(true);
         this.queryScope = queryScope;
@@ -45,7 +45,7 @@ public final class CTE extends QueryExpressionTable {
     @Override
     protected QueryExpressionIndex createIndex(SessionLocal session, int[] masks) {
         return recursive ? new RecursiveIndex(this, querySQL, originalParameters, session)
-                : new RegularQueryExpressionIndex(this, querySQL, originalParameters, session, masks);
+        : new RegularQueryExpressionIndex(this, querySQL, originalParameters, session, masks);
     }
 
     @Override

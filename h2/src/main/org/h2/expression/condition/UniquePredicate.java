@@ -56,21 +56,21 @@ public class UniquePredicate extends PredicateWithSubquery {
                 return;
             }
             check: switch (nullsDistinct) {
-            case DISTINCT:
-                for (int i = 0; i < columnCount; i++) {
-                    if (values[i] == ValueNull.INSTANCE) {
-                        return;
+                case DISTINCT:
+                    for (int i = 0; i < columnCount; i++) {
+                        if (values[i] == ValueNull.INSTANCE) {
+                            return;
+                        }
                     }
-                }
-                break;
-            case ALL_DISTINCT:
-                for (int i = 0; i < columnCount; i++) {
-                    if (values[i] != ValueNull.INSTANCE) {
-                        break check;
+                    break;
+                case ALL_DISTINCT:
+                    for (int i = 0; i < columnCount; i++) {
+                        if (values[i] != ValueNull.INSTANCE) {
+                            break check;
+                        }
                     }
-                }
-                return;
-            default:
+                    return;
+                default:
             }
             if (values.length != columnCount) {
                 values = Arrays.copyOf(values, columnCount);
@@ -105,7 +105,7 @@ public class UniquePredicate extends PredicateWithSubquery {
         query.setSession(session);
         int columnCount = query.getColumnCount();
         LocalResult result = new LocalResult(session,
-                query.getExpressions().toArray(new Expression[0]), columnCount, columnCount);
+        query.getExpressions().toArray(new Expression[0]), columnCount, columnCount);
         result.setDistinct();
         Target target = new Target(columnCount, nullsDistinct, result);
         query.query(Integer.MAX_VALUE, target);

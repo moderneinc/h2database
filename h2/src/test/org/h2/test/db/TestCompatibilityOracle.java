@@ -128,9 +128,9 @@ public class TestCompatibilityOracle extends TestDb {
         assertResult("2", stat, "SELECT COUNT(*) FROM A WHERE TRIM(X) IS NULL");
         assertResult("0", stat, "SELECT COUNT(*) FROM A WHERE X = ''");
         assertResult(new Object[][] { { 1, "a" }, { 2, null }, { 3, " " } },
-                stat, "SELECT * FROM A");
+        stat, "SELECT * FROM A");
         assertResult(new Object[][] { { 1, "a" }, { 2, null }, { 3, null } },
-                stat, "SELECT ID, TRIM(X) FROM A");
+        stat, "SELECT ID, TRIM(X) FROM A");
 
         stat.execute("CREATE TABLE B (ID NUMBER, X NUMBER)");
         stat.execute("INSERT INTO B VALUES (1, '5')");
@@ -139,7 +139,7 @@ public class TestCompatibilityOracle extends TestDb {
         assertResult("1", stat, "SELECT COUNT(*) FROM B WHERE X IS NULL");
         assertResult("0", stat, "SELECT COUNT(*) FROM B WHERE X = ''");
         assertResult(new Object[][] { { 1, 5 }, { 2, null } },
-                stat, "SELECT * FROM B");
+        stat, "SELECT * FROM B");
 
         stat.execute("CREATE TABLE C (ID NUMBER, X TIMESTAMP)");
         stat.execute("INSERT INTO C VALUES (1, '1979-11-12')");
@@ -148,7 +148,7 @@ public class TestCompatibilityOracle extends TestDb {
         assertResult("1", stat, "SELECT COUNT(*) FROM C WHERE X IS NULL");
         assertResult("0", stat, "SELECT COUNT(*) FROM C WHERE X = ''");
         assertResult(new Object[][] { { 1, "1979-11-12 00:00:00.0" }, { 2, null } },
-                stat, "SELECT * FROM C");
+        stat, "SELECT * FROM C");
 
         stat.execute("CREATE TABLE D (ID NUMBER, X VARCHAR2(1))");
         stat.execute("INSERT INTO D VALUES (1, 'a')");
@@ -158,7 +158,7 @@ public class TestCompatibilityOracle extends TestDb {
         assertResult("1", stat, "SELECT COUNT(*) FROM D WHERE X IS NULL");
         assertResult("0", stat, "SELECT COUNT(*) FROM D WHERE X = ''");
         assertResult(new Object[][] { { 1, "a" }, { 2, null } },
-                stat, "SELECT * FROM D");
+        stat, "SELECT * FROM D");
 
         stat.execute("CREATE TABLE E (ID NUMBER, X RAW(1))");
         stat.execute("INSERT INTO E VALUES (1, HEXTORAW('0A'))");
@@ -167,18 +167,18 @@ public class TestCompatibilityOracle extends TestDb {
         assertResult("1", stat, "SELECT COUNT(*) FROM E WHERE X IS NULL");
         assertResult("0", stat, "SELECT COUNT(*) FROM E WHERE X = ''");
         assertResult(new Object[][] { { 1, new byte[] { 10 } }, { 2, null } },
-                stat, "SELECT * FROM E");
+        stat, "SELECT * FROM E");
 
         stat.execute("CREATE TABLE F (ID NUMBER, X VARCHAR2(1))");
         stat.execute("INSERT INTO F VALUES (1, 'a')");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO F VALUES (2, ?)");
+        "INSERT INTO F VALUES (2, ?)");
         prep.setString(1, "");
         prep.execute();
         assertResult("2", stat, "SELECT COUNT(*) FROM F");
         assertResult("1", stat, "SELECT COUNT(*) FROM F WHERE X IS NULL");
         assertResult("0", stat, "SELECT COUNT(*) FROM F WHERE X = ''");
-        assertResult(new Object[][]{{1, "a"}, {2, null}}, stat, "SELECT * FROM F");
+        assertResult(new Object[][] { { 1, "a" }, { 2, null } }, stat, "SELECT * FROM F");
 
         conn.close();
     }
@@ -194,7 +194,7 @@ public class TestCompatibilityOracle extends TestDb {
         stat.execute("INSERT INTO A VALUES (3, '6.78')");
         assertResult("3", stat, "SELECT COUNT(*) FROM A");
         assertResult(new Object[][] { { 1, 2 }, { 2, 4.3 }, { 3, 6.78 } },
-                stat, "SELECT * FROM A");
+        stat, "SELECT * FROM A");
 
         conn.close();
     }
@@ -208,9 +208,9 @@ public class TestCompatibilityOracle extends TestDb {
         Statement stat = conn.createStatement();
 
         stat.execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY, U##NAME VARCHAR(255))");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY, U##NAME VARCHAR(255))");
         stat.execute(
-                "INSERT INTO TEST VALUES(1, 'Hello'), (2, 'HelloWorld'), (3, 'HelloWorldWorld')");
+        "INSERT INTO TEST VALUES(1, 'Hello'), (2, 'HelloWorld'), (3, 'HelloWorldWorld')");
 
         assertResult("1", stat, "SELECT ID FROM TEST where U##NAME ='Hello'");
 
@@ -227,14 +227,14 @@ public class TestCompatibilityOracle extends TestDb {
 
         stat.execute("CREATE TABLE DATE_TABLE (ID NUMBER PRIMARY KEY, TEST_VAL TIMESTAMP)");
         stat.execute("INSERT INTO DATE_TABLE VALUES (1, " +
-                "to_date('31-DEC-9999 23:59:59','DD-MON-RRRR HH24:MI:SS'))");
+        "to_date('31-DEC-9999 23:59:59','DD-MON-RRRR HH24:MI:SS'))");
         stat.execute("INSERT INTO DATE_TABLE VALUES (2, " +
-                "to_date('01-JAN-0001 00:00:00','DD-MON-RRRR HH24:MI:SS'))");
+        "to_date('01-JAN-0001 00:00:00','DD-MON-RRRR HH24:MI:SS'))");
 
         assertResultDate("9999-12-31T23:59:59", stat,
-                "SELECT TEST_VAL FROM DATE_TABLE WHERE ID=1");
+        "SELECT TEST_VAL FROM DATE_TABLE WHERE ID=1");
         assertResultDate("0001-01-01T00:00:00", stat,
-                "SELECT TEST_VAL FROM DATE_TABLE WHERE ID=2");
+        "SELECT TEST_VAL FROM DATE_TABLE WHERE ID=2");
 
         conn.close();
     }
@@ -279,14 +279,14 @@ public class TestCompatibilityOracle extends TestDb {
     }
 
     private void checkSequenceTypeWithMode(String mode, int expectedType, boolean usePseudoColumn)
-            throws SQLException {
+    throws SQLException {
         deleteDb("oracle");
         Connection conn = getConnection("oracle;MODE=" + mode);
         Statement stat = conn.createStatement();
 
         stat.execute("CREATE SEQUENCE seq");
         ResultSet rs = stat.executeQuery(
-                usePseudoColumn ? "SELECT seq.NEXTVAL FROM DUAL" : "VALUES NEXT VALUE FOR seq");
+        usePseudoColumn ? "SELECT seq.NEXTVAL FROM DUAL" : "VALUES NEXT VALUE FOR seq");
         // Check type:
         assertEquals(rs.getMetaData().getColumnType(1), expectedType);
         conn.close();
@@ -352,7 +352,7 @@ public class TestCompatibilityOracle extends TestDb {
     }
 
     private void assertResultDate(String expected, Statement stat, String sql)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = stat.executeQuery(sql);
         if (rs.next()) {
             assertEquals(LocalDateTime.parse(expected), rs.getObject(1, LocalDateTime.class));
@@ -362,12 +362,12 @@ public class TestCompatibilityOracle extends TestDb {
     }
 
     private void assertResult(Object[][] expectedRowsOfValues, Statement stat,
-            String sql) throws SQLException {
+    String sql) throws SQLException {
         assertResult(newSimpleResultSet(expectedRowsOfValues), stat, sql);
     }
 
     private void assertResult(ResultSet expected, Statement stat, String sql)
-            throws SQLException {
+    throws SQLException {
         ResultSet actual = stat.executeQuery(sql);
         int expectedColumnCount = expected.getMetaData().getColumnCount();
         assertEquals(expectedColumnCount, actual.getMetaData().getColumnCount());

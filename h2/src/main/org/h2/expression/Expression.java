@@ -70,7 +70,7 @@ public abstract class Expression implements HasSQL, Typed {
      * @return the specified string builder
      */
     public static StringBuilder writeExpressions(StringBuilder builder, List<? extends Expression> expressions,
-            int sqlFlags) {
+    int sqlFlags) {
         for (int i = 0, length = expressions.size(); i < length; i++) {
             if (i > 0) {
                 builder.append(", ");
@@ -199,8 +199,8 @@ public abstract class Expression implements HasSQL, Typed {
      */
     public final StringBuilder getSQL(StringBuilder builder, int sqlFlags, int parentheses) {
         return parentheses == WITH_PARENTHESES || parentheses != WITHOUT_PARENTHESES && needParentheses()
-                ? getUnenclosedSQL(builder.append('('), sqlFlags).append(')')
-                : getUnenclosedSQL(builder, sqlFlags);
+        ? getUnenclosedSQL(builder.append('('), sqlFlags).append(')')
+        : getUnenclosedSQL(builder, sqlFlags);
     }
 
     /**
@@ -412,24 +412,24 @@ public abstract class Expression implements HasSQL, Typed {
      */
     public String getAlias(SessionLocal session, int columnIndex) {
         switch (session.getMode().expressionNames) {
-        default: {
-            String sql = getSQL(QUOTE_ONLY_WHEN_REQUIRED | NO_CASTS, WITHOUT_PARENTHESES);
-            if (sql.length() <= Constants.MAX_IDENTIFIER_LENGTH) {
-                return sql;
+            default: {
+                String sql = getSQL(QUOTE_ONLY_WHEN_REQUIRED | NO_CASTS, WITHOUT_PARENTHESES);
+                if (sql.length() <= Constants.MAX_IDENTIFIER_LENGTH) {
+                    return sql;
+                }
             }
-        }
-        //$FALL-THROUGH$
-        case C_NUMBER:
-            return "C" + (columnIndex + 1);
-        case EMPTY:
-            return "";
-        case NUMBER:
-            return Integer.toString(columnIndex + 1);
-        case POSTGRESQL_STYLE:
-            if (this instanceof NamedExpression) {
-                return StringUtils.toLowerEnglish(((NamedExpression) this).getName());
-            }
-            return "?column?";
+            //$FALL-THROUGH$
+            case C_NUMBER:
+                return "C" + (columnIndex + 1);
+            case EMPTY:
+                return "";
+            case NUMBER:
+                return Integer.toString(columnIndex + 1);
+            case POSTGRESQL_STYLE:
+                if (this instanceof NamedExpression) {
+                    return StringUtils.toLowerEnglish(((NamedExpression) this).getName());
+                }
+                return "?column?";
         }
     }
 
@@ -442,18 +442,18 @@ public abstract class Expression implements HasSQL, Typed {
      */
     public String getColumnNameForView(SessionLocal session, int columnIndex) {
         switch (session.getMode().viewExpressionNames) {
-        case AS_IS:
-        default:
-            return getAlias(session, columnIndex);
-        case EXCEPTION:
-            throw DbException.get(ErrorCode.COLUMN_ALIAS_IS_NOT_SPECIFIED_1, getTraceSQL());
-        case MYSQL_STYLE: {
-            String name = getSQL(QUOTE_ONLY_WHEN_REQUIRED | NO_CASTS, WITHOUT_PARENTHESES);
-            if (name.length() > 64) {
-                name = "Name_exp_" + (columnIndex + 1);
+            case AS_IS:
+            default:
+                return getAlias(session, columnIndex);
+            case EXCEPTION:
+                throw DbException.get(ErrorCode.COLUMN_ALIAS_IS_NOT_SPECIFIED_1, getTraceSQL());
+            case MYSQL_STYLE: {
+                String name = getSQL(QUOTE_ONLY_WHEN_REQUIRED | NO_CASTS, WITHOUT_PARENTHESES);
+                if (name.length() > 64) {
+                    name = "Name_exp_" + (columnIndex + 1);
+                }
+                return name;
             }
-            return name;
-        }
         }
     }
 

@@ -154,7 +154,7 @@ public class ScriptCommand extends ScriptBase {
 
     private LocalResult createResult() {
         return new LocalResult(session, new Expression[] {
-                new ExpressionColumn(getDatabase(), new Column("SCRIPT", TypeInfo.TYPE_VARCHAR)) }, 1, 1);
+        new ExpressionColumn(getDatabase(), new Column("SCRIPT", TypeInfo.TYPE_VARCHAR)) }, 1, 1);
     }
 
     @Override
@@ -167,7 +167,7 @@ public class ScriptCommand extends ScriptBase {
                 Schema schema = db.findSchema(schemaName);
                 if (schema == null) {
                     throw DbException.get(ErrorCode.SCHEMA_NOT_FOUND_1,
-                            schemaName);
+                    schemaName);
                 }
             }
         }
@@ -184,7 +184,7 @@ public class ScriptCommand extends ScriptBase {
             if (settings) {
                 for (Setting setting : db.getAllSettings()) {
                     if (setting.getName().equals(SetTypes.getTypeName(
-                            SetTypes.CREATE_BUILD))) {
+                    SetTypes.CREATE_BUILD))) {
                         // don't add CREATE_BUILD to the script
                         // (it is only set when creating the database)
                         continue;
@@ -257,7 +257,7 @@ public class ScriptCommand extends ScriptBase {
             }
             for (Schema schema : schemas) {
                 for (UserDefinedFunction userDefinedFunction : sorted(schema.getAllFunctionsAndAggregates(),
-                        UserDefinedFunction.class)) {
+                UserDefinedFunction.class)) {
                     if (drop) {
                         add(userDefinedFunction.getDropSQL(), false);
                     }
@@ -304,8 +304,8 @@ public class ScriptCommand extends ScriptBase {
                 if (TableType.TABLE == tableType) {
                     if (table.canGetRowCount(session)) {
                         StringBuilder builder = new StringBuilder("-- ")
-                                .append(table.getRowCountApproximation(session))
-                                .append(" +/- SELECT COUNT(*) FROM ");
+                        .append(table.getRowCountApproximation(session))
+                        .append(" +/- SELECT COUNT(*) FROM ");
                         table.getSQL(builder, HasSQL.TRACE_SQL_FLAGS);
                         add(builder.toString(), false);
                     }
@@ -565,11 +565,11 @@ public class ScriptCommand extends ScriptBase {
     private int writeLobStream(Value v) throws IOException {
         if (!tempLobTableCreated) {
             add("CREATE CACHED LOCAL TEMPORARY TABLE IF NOT EXISTS SYSTEM_LOB_STREAM" +
-                    "(ID INT NOT NULL, PART INT NOT NULL, " +
-                    "CDATA VARCHAR, BDATA VARBINARY)",
-                    true);
+            "(ID INT NOT NULL, PART INT NOT NULL, " +
+            "CDATA VARCHAR, BDATA VARBINARY)",
+            true);
             add("ALTER TABLE SYSTEM_LOB_STREAM ADD CONSTRAINT SYSTEM_LOB_STREAM_PRIMARY_KEY PRIMARY KEY(ID, PART)",
-                    true);
+            true);
             String className = getClass().getName();
             add("CREATE ALIAS IF NOT EXISTS " + "SYSTEM_COMBINE_CLOB FOR '" + className + ".combineClob'", true);
             add("CREATE ALIAS IF NOT EXISTS " + "SYSTEM_COMBINE_BLOB FOR '" + className + ".combineBlob'", true);
@@ -577,46 +577,46 @@ public class ScriptCommand extends ScriptBase {
         }
         int id = nextLobId++;
         switch (v.getValueType()) {
-        case Value.BLOB: {
-            byte[] bytes = new byte[lobBlockSize];
-            try (InputStream input = v.getInputStream()) {
-                for (int i = 0;; i++) {
-                    StringBuilder buff = new StringBuilder(lobBlockSize * 2);
-                    buff.append("INSERT INTO SYSTEM_LOB_STREAM VALUES(").append(id)
-                            .append(", ").append(i).append(", NULL, X'");
-                    int len = IOUtils.readFully(input, bytes, lobBlockSize);
-                    if (len <= 0) {
-                        break;
+            case Value.BLOB: {
+                byte[] bytes = new byte[lobBlockSize];
+                try (InputStream input = v.getInputStream()) {
+                    for (int i = 0; ; i++) {
+                        StringBuilder buff = new StringBuilder(lobBlockSize * 2);
+                        buff.append("INSERT INTO SYSTEM_LOB_STREAM VALUES(").append(id)
+                        .append(", ").append(i).append(", NULL, X'");
+                        int len = IOUtils.readFully(input, bytes, lobBlockSize);
+                        if (len <= 0) {
+                            break;
+                        }
+                        StringUtils.convertBytesToHex(buff, bytes, len).append("')");
+                        String sql = buff.toString();
+                        add(sql, true);
                     }
-                    StringUtils.convertBytesToHex(buff, bytes, len).append("')");
-                    String sql = buff.toString();
-                    add(sql, true);
                 }
+                break;
             }
-            break;
-        }
-        case Value.CLOB: {
-            char[] chars = new char[lobBlockSize];
+            case Value.CLOB: {
+                char[] chars = new char[lobBlockSize];
 
-            try (Reader reader = v.getReader()) {
-                for (int i = 0;; i++) {
-                    StringBuilder buff = new StringBuilder(lobBlockSize * 2);
-                    buff.append("INSERT INTO SYSTEM_LOB_STREAM VALUES(").append(id).append(", ").append(i)
-                            .append(", ");
-                    int len = IOUtils.readFully(reader, chars, lobBlockSize);
-                    if (len == 0) {
-                        break;
-                    }
-                    StringUtils.quoteStringSQL(buff, new String(chars, 0, len)).
+                try (Reader reader = v.getReader()) {
+                    for (int i = 0; ; i++) {
+                        StringBuilder buff = new StringBuilder(lobBlockSize * 2);
+                        buff.append("INSERT INTO SYSTEM_LOB_STREAM VALUES(").append(id).append(", ").append(i)
+                        .append(", ");
+                        int len = IOUtils.readFully(reader, chars, lobBlockSize);
+                        if (len == 0) {
+                            break;
+                        }
+                        StringUtils.quoteStringSQL(buff, new String(chars, 0, len)).
                         append(", NULL)");
-                    String sql = buff.toString();
-                    add(sql, true);
+                        String sql = buff.toString();
+                        add(sql, true);
+                    }
                 }
+                break;
             }
-            break;
-        }
-        default:
-            throw DbException.getInternalError("type:" + v.getValueType());
+            default:
+                throw DbException.getInternalError("type:" + v.getValueType());
         }
         return id;
     }
@@ -632,7 +632,7 @@ public class ScriptCommand extends ScriptBase {
      * @throws SQLException on failure
      */
     public static InputStream combineBlob(Connection conn, int id)
-            throws SQLException {
+    throws SQLException {
         if (id < 0) {
             return null;
         }
@@ -640,6 +640,7 @@ public class ScriptCommand extends ScriptBase {
         return new InputStream() {
             private InputStream current;
             private boolean closed;
+
             @Override
             public int read() throws IOException {
                 while (true) {
@@ -665,6 +666,7 @@ public class ScriptCommand extends ScriptBase {
                     }
                 }
             }
+
             @Override
             public void close() throws IOException {
                 if (closed) {
@@ -697,6 +699,7 @@ public class ScriptCommand extends ScriptBase {
         return new Reader() {
             private Reader current;
             private boolean closed;
+
             @Override
             public int read() throws IOException {
                 while (true) {
@@ -722,6 +725,7 @@ public class ScriptCommand extends ScriptBase {
                     }
                 }
             }
+
             @Override
             public void close() throws IOException {
                 if (closed) {
@@ -734,6 +738,7 @@ public class ScriptCommand extends ScriptBase {
                     throw DataUtils.convertToIOException(e);
                 }
             }
+
             @Override
             public int read(char[] buffer, int off, int len) throws IOException {
                 if (len == 0) {
@@ -758,9 +763,9 @@ public class ScriptCommand extends ScriptBase {
     }
 
     private static ResultSet getLobStream(Connection conn, String column, int id)
-            throws SQLException {
+    throws SQLException {
         PreparedStatement prep = conn.prepareStatement("SELECT " + column +
-                " FROM SYSTEM_LOB_STREAM WHERE ID=? ORDER BY PART");
+        " FROM SYSTEM_LOB_STREAM WHERE ID=? ORDER BY PART");
         prep.setInt(1, id);
         return prep.executeQuery();
     }
@@ -803,7 +808,7 @@ public class ScriptCommand extends ScriptBase {
         if (out != null) {
             byte[] buff = s.getBytes(charset);
             int len = MathUtils.roundUpInt(buff.length +
-                    lineSeparator.length, Constants.FILE_BLOCK_SIZE);
+            lineSeparator.length, Constants.FILE_BLOCK_SIZE);
             buffer = Utils.copy(buff, buffer);
 
             if (len > buffer.length) {

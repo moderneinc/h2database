@@ -55,20 +55,20 @@ public final class CardinalityExpression extends Function1 {
                 return ValueNull.INSTANCE;
             }
             switch (v.getValueType()) {
-            case Value.JSON: {
-                JSONValue value = v.convertToAnyJson().getDecomposition();
-                if (value instanceof JSONArray) {
-                    result = ((JSONArray) value).length();
-                } else {
-                    return ValueNull.INSTANCE;
+                case Value.JSON: {
+                    JSONValue value = v.convertToAnyJson().getDecomposition();
+                    if (value instanceof JSONArray) {
+                        result = ((JSONArray) value).length();
+                    } else {
+                        return ValueNull.INSTANCE;
+                    }
+                    break;
                 }
-                break;
-            }
-            case Value.ARRAY:
-                result = ((ValueArray) v).getList().length;
-                break;
-            default:
-                throw DbException.getInvalidValueException("array", v.getTraceSQL());
+                case Value.ARRAY:
+                    result = ((ValueArray) v).getList().length;
+                    break;
+                default:
+                    throw DbException.getInvalidValueException("array", v.getTraceSQL());
             }
         }
         return ValueInteger.get(result);

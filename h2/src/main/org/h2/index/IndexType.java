@@ -43,13 +43,13 @@ public class IndexType {
      * @return the index type
      */
     public static IndexType createUnique(boolean persistent, boolean hash, int uniqueColumnCount,
-            NullsDistinct nullsDistinct) {
+    NullsDistinct nullsDistinct) {
         IndexType type = new IndexType();
         type.persistent = persistent;
         type.hash = hash;
         type.nullsDistinct = uniqueColumnCount == 1 && nullsDistinct == NullsDistinct.ALL_DISTINCT
-                ? NullsDistinct.DISTINCT
-                : Objects.requireNonNull(nullsDistinct);
+        ? NullsDistinct.DISTINCT
+        : Objects.requireNonNull(nullsDistinct);
         return type;
     }
 
@@ -72,7 +72,7 @@ public class IndexType {
      * @return the index type
      */
     public static IndexType createNonUnique(boolean persistent, boolean hash,
-            boolean spatial) {
+    boolean spatial) {
         IndexType type = new IndexType();
         type.persistent = persistent;
         type.hash = hash;

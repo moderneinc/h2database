@@ -36,14 +36,14 @@ public class TriggerSample {
         stat.execute("INSERT INTO INVOICE_SUM VALUES(0.0)");
 
         stat.execute("CREATE TRIGGER INV_INS " +
-                "AFTER INSERT ON INVOICE FOR EACH ROW " +
-                "CALL \"org.h2.samples.TriggerSample$MyTrigger\" ");
+        "AFTER INSERT ON INVOICE FOR EACH ROW " +
+        "CALL \"org.h2.samples.TriggerSample$MyTrigger\" ");
         stat.execute("CREATE TRIGGER INV_UPD " +
-                "AFTER UPDATE ON INVOICE FOR EACH ROW " +
-                "CALL \"org.h2.samples.TriggerSample$MyTrigger\" ");
+        "AFTER UPDATE ON INVOICE FOR EACH ROW " +
+        "CALL \"org.h2.samples.TriggerSample$MyTrigger\" ");
         stat.execute("CREATE TRIGGER INV_DEL " +
-                "AFTER DELETE ON INVOICE FOR EACH ROW " +
-                "CALL \"org.h2.samples.TriggerSample$MyTrigger\" ");
+        "AFTER DELETE ON INVOICE FOR EACH ROW " +
+        "CALL \"org.h2.samples.TriggerSample$MyTrigger\" ");
 
         stat.execute("INSERT INTO INVOICE VALUES(1, 10.0)");
         stat.execute("INSERT INTO INVOICE VALUES(2, 19.95)");
@@ -78,7 +78,7 @@ public class TriggerSample {
          */
         @Override
         public void init(Connection conn, String schemaName,
-                String triggerName, String tableName, boolean before, int type) {
+        String triggerName, String tableName, boolean before, int type) {
             // initialize the trigger object is necessary
         }
 
@@ -94,8 +94,8 @@ public class TriggerSample {
          */
         @Override
         public void fire(Connection conn,
-                Object[] oldRow, Object[] newRow)
-                throws SQLException {
+        Object[] oldRow, Object[] newRow)
+        throws SQLException {
             BigDecimal diff = null;
             if (newRow != null) {
                 diff = (BigDecimal) newRow[1];
@@ -105,7 +105,7 @@ public class TriggerSample {
                 diff = diff == null ? m.negate() : diff.subtract(m);
             }
             PreparedStatement prep = conn.prepareStatement(
-                    "UPDATE INVOICE_SUM SET AMOUNT=AMOUNT+?");
+            "UPDATE INVOICE_SUM SET AMOUNT=AMOUNT+?");
             prep.setBigDecimal(1, diff);
             prep.execute();
         }

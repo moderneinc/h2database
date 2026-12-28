@@ -53,9 +53,9 @@ public class TestInit extends TestDb {
         // Make the database connection, and run the two scripts
         deleteDb("initDb");
         Connection conn = getConnection("initDb;" +
-                "INIT=" +
-                "RUNSCRIPT FROM '" + init1 + "'\\;" +
-                "RUNSCRIPT FROM '" + init2 + "'");
+        "INIT=" +
+        "RUNSCRIPT FROM '" + init1 + "'\\;" +
+        "RUNSCRIPT FROM '" + init2 + "'");
 
         Statement stat = conn.createStatement();
 

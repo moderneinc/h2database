@@ -309,7 +309,7 @@ public final class DataUtils {
      * @param len the number of characters
      */
     public static void writeStringData(ByteBuffer buff,
-            String s, int len) {
+    String s, int len) {
         for (int i = 0; i < len; i++) {
             int c = s.charAt(i);
             if (c < 0x80) {
@@ -350,7 +350,7 @@ public final class DataUtils {
                 chars[i] = (char) x;
             } else if (x >= 0xe0) {
                 chars[i] = (char) (((x & 0xf) << 12)
-                        + ((buff.get() & 0x3f) << 6) + (buff.get() & 0x3f));
+                + ((buff.get() & 0x3f) << 6) + (buff.get() & 0x3f));
             } else {
                 chars[i] = (char) (((x & 0x1f) << 6) + (buff.get() & 0x3f));
             }
@@ -380,7 +380,7 @@ public final class DataUtils {
      * @throws IOException if some data could not be written
      */
     public static void writeVarLong(OutputStream out, long x)
-            throws IOException {
+    throws IOException {
         while ((x & ~0x7f) != 0) {
             out.write((byte) (x | 0x80));
             x >>>= 7;
@@ -397,13 +397,13 @@ public final class DataUtils {
      * @param gapIndex the index of the gap
      */
     public static void copyWithGap(Object src, Object dst, int oldSize,
-            int gapIndex) {
+    int gapIndex) {
         if (gapIndex > 0) {
             System.arraycopy(src, 0, dst, 0, gapIndex);
         }
         if (gapIndex < oldSize) {
             System.arraycopy(src, gapIndex, dst, gapIndex + 1, oldSize
-                    - gapIndex);
+            - gapIndex);
         }
     }
 
@@ -416,13 +416,13 @@ public final class DataUtils {
      * @param removeIndex the index of the entry to remove
      */
     public static void copyExcept(Object src, Object dst, int oldSize,
-            int removeIndex) {
+    int removeIndex) {
         if (removeIndex > 0 && oldSize > 0) {
             System.arraycopy(src, 0, dst, 0, removeIndex);
         }
         if (removeIndex < oldSize) {
             System.arraycopy(src, removeIndex + 1, dst, removeIndex, oldSize
-                    - removeIndex - 1);
+            - removeIndex - 1);
         }
     }
 
@@ -453,10 +453,10 @@ public final class DataUtils {
                 size = -1;
             }
             throw newMVStoreException(
-                    ERROR_READING_FAILED,
-                    "Reading from file {0} failed at {1} (length {2}), " +
-                    "read {3}, remaining {4}",
-                    file, pos, size, dst.position(), dst.remaining(), e);
+            ERROR_READING_FAILED,
+            "Reading from file {0} failed at {1} (length {2}), " +
+            "read {3}, remaining {4}",
+            file, pos, size, dst.position(), dst.remaining(), e);
         }
     }
 
@@ -476,9 +476,9 @@ public final class DataUtils {
             } while (src.remaining() > 0);
         } catch (IOException e) {
             throw newMVStoreException(
-                    ERROR_WRITING_FAILED,
-                    "Writing to {0} failed; length {1} at {2}",
-                    file, src.remaining(), pos, e);
+            ERROR_WRITING_FAILED,
+            "Writing to {0} failed; length {1} at {2}",
+            file, src.remaining(), pos, e);
         }
     }
 
@@ -801,7 +801,7 @@ public final class DataUtils {
     public static HashMap<String, String> parseMap(String s) {
         HashMap<String, String> map = new HashMap<>();
         StringBuilder buff = new StringBuilder();
-        for (int i = 0, size = s.length(); i < size;) {
+        for (int i = 0, size = s.length(); i < size; ) {
             int startKey = i;
             i = s.indexOf(':', i);
             if (i < 0) {
@@ -833,7 +833,7 @@ public final class DataUtils {
         String s = new String(bytes, start, end - start, StandardCharsets.ISO_8859_1);
         HashMap<String, String> map = new HashMap<>();
         StringBuilder buff = new StringBuilder();
-        for (int i = 0, size = s.length(); i < size;) {
+        for (int i = 0, size = s.length(); i < size; ) {
             int startKey = i;
             i = s.indexOf(':', i);
             if (i < 0) {
@@ -879,7 +879,7 @@ public final class DataUtils {
      */
     public static String getFromMap(String s, String key) {
         int keyLength = key.length();
-        for (int i = 0, size = s.length(); i < size;) {
+        for (int i = 0, size = s.length(); i < size; ) {
             int startKey = i;
             i = s.indexOf(':', i);
             if (i < 0) {
@@ -925,7 +925,7 @@ public final class DataUtils {
         int i = offset, len = offset + (length & ~1);
         while (i < len) {
             // reduce after 360 words (each word is two bytes)
-            for (int end = Math.min(i + 720, len); i < end;) {
+            for (int end = Math.min(i + 720, len); i < end; ) {
                 int x = ((bytes[i++] & 0xff) << 8) | (bytes[i++] & 0xff);
                 s2 += s1 += x;
             }
@@ -951,7 +951,7 @@ public final class DataUtils {
      * @throws IllegalArgumentException if the argument is invalid
      */
     public static void checkArgument(boolean test, String message,
-            Object... arguments) {
+    Object... arguments) {
         if (!test) {
             throw newIllegalArgumentException(message, arguments);
         }
@@ -965,10 +965,10 @@ public final class DataUtils {
      * @return the exception
      */
     public static IllegalArgumentException newIllegalArgumentException(
-            String message, Object... arguments) {
+    String message, Object... arguments) {
         return initCause(new IllegalArgumentException(
-                formatMessage(0, message, arguments)),
-                arguments);
+        formatMessage(0, message, arguments)),
+        arguments);
     }
 
     /**
@@ -978,7 +978,7 @@ public final class DataUtils {
      * @return the exception
      */
     public static UnsupportedOperationException
-            newUnsupportedOperationException(String message) {
+    newUnsupportedOperationException(String message) {
         return new UnsupportedOperationException(formatMessage(0, message));
     }
 
@@ -991,10 +991,10 @@ public final class DataUtils {
      * @return the exception
      */
     public static MVStoreException newMVStoreException(
-            int errorCode, String message, Object... arguments) {
+    int errorCode, String message, Object... arguments) {
         return initCause(new MVStoreException(errorCode,
-                formatMessage(errorCode, message, arguments)),
-                arguments);
+        formatMessage(errorCode, message, arguments)),
+        arguments);
     }
 
     private static <T extends Exception> T initCause(T e, Object... arguments) {
@@ -1017,7 +1017,7 @@ public final class DataUtils {
      * @return the formatted message
      */
     public static String formatMessage(int errorCode, String message,
-            Object... arguments) {
+    Object... arguments) {
         // convert arguments to strings, to avoid locale specific formatting
         arguments = arguments.clone();
         for (int i = 0; i < arguments.length; i++) {
@@ -1031,9 +1031,9 @@ public final class DataUtils {
             }
         }
         return MessageFormat.format(message, arguments) +
-                " [" + Constants.VERSION_MAJOR + "." +
-                Constants.VERSION_MINOR + "." + Constants.BUILD_ID +
-                "/" + errorCode + "]";
+        " [" + Constants.VERSION_MAJOR + "." +
+        Constants.VERSION_MINOR + "." + Constants.BUILD_ID +
+        "/" + errorCode + "]";
     }
 
     /**
@@ -1056,7 +1056,7 @@ public final class DataUtils {
             return parseHexLong((String) v);
         } catch (NumberFormatException e) {
             throw newMVStoreException(ERROR_FILE_CORRUPT,
-                    "Error parsing the value {0}", v, e);
+            "Error parsing the value {0}", v, e);
         }
     }
 
@@ -1073,12 +1073,12 @@ public final class DataUtils {
                 // avoid problems with overflow
                 // in Java 8, this special case is not needed
                 return (Long.parseLong(x.substring(0, 8), 16) << 32) |
-                        Long.parseLong(x.substring(8, 16), 16);
+                Long.parseLong(x.substring(8, 16), 16);
             }
             return Long.parseLong(x, 16);
         } catch (NumberFormatException e) {
             throw newMVStoreException(ERROR_FILE_CORRUPT,
-                    "Error parsing the value {0}", x, e);
+            "Error parsing the value {0}", x, e);
         }
     }
 
@@ -1096,7 +1096,7 @@ public final class DataUtils {
             return (int) Long.parseLong(x, 16);
         } catch (NumberFormatException e) {
             throw newMVStoreException(ERROR_FILE_CORRUPT,
-                    "Error parsing the value {0}", x, e);
+            "Error parsing the value {0}", x, e);
         }
     }
 
@@ -1121,7 +1121,7 @@ public final class DataUtils {
             return (int) Long.parseLong((String) v, 16);
         } catch (NumberFormatException e) {
             throw newMVStoreException(ERROR_FILE_CORRUPT,
-                    "Error parsing the value {0}", v, e);
+            "Error parsing the value {0}", v, e);
         }
     }
 
@@ -1137,7 +1137,7 @@ public final class DataUtils {
         if (v == null) {
             return null;
         }
-        return StringUtils.convertHexToBytes((String)v);
+        return StringUtils.convertHexToBytes((String) v);
     }
 
     /**

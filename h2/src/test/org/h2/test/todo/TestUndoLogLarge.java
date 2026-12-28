@@ -38,7 +38,7 @@ public class TestUndoLogLarge {
         stat.execute("create table test(id identity, name varchar)");
         conn.setAutoCommit(false);
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test(name) values(space(1024*1024))");
+        "insert into test(name) values(space(1024*1024))");
         long time = System.nanoTime();
         for (int i = 0; i < 2500; i++) {
             prep.execute();

@@ -37,9 +37,9 @@ public class TestRecoverKillLoop extends TestBase {
         Random random = new Random(1);
         for (int i = 0; i < count; i++) {
             String[] procDef = {
-                    getJVM(), "-cp", getClassPath(),
-                    "-Dtest.dir=data/db",
-                    TestRecover.class.getName()
+            getJVM(), "-cp", getClassPath(),
+            "-Dtest.dir=data/db",
+            TestRecover.class.getName()
             };
             Process p = Runtime.getRuntime().exec(procDef);
             InputStream in = p.getInputStream();

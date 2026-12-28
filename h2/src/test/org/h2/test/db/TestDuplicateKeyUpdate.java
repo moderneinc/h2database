@@ -51,30 +51,30 @@ public class TestDuplicateKeyUpdate extends TestDb {
         ResultSet rs;
 
         stat.execute("CREATE TABLE table_test (\n" +
-                "  id bigint(20) NOT NULL ,\n" +
-                "  a_text varchar(254) NOT NULL,\n" +
-                "  some_text varchar(254) NULL,\n" +
-                "  PRIMARY KEY (id)\n" +
-                ") ;");
+        "  id bigint(20) NOT NULL ,\n" +
+        "  a_text varchar(254) NOT NULL,\n" +
+        "  some_text varchar(254) NULL,\n" +
+        "  PRIMARY KEY (id)\n" +
+        ") ;");
 
         stat.execute("INSERT INTO table_test ( id, a_text, some_text ) VALUES " +
-                "(1, 'aaaaaaaaaa', 'aaaaaaaaaa'), " +
-                "(2, 'bbbbbbbbbb', 'bbbbbbbbbb'), "+
-                "(3, 'cccccccccc', 'cccccccccc'), " +
-                "(4, 'dddddddddd', 'dddddddddd'), " +
-                "(5, 'eeeeeeeeee', 'eeeeeeeeee')");
+        "(1, 'aaaaaaaaaa', 'aaaaaaaaaa'), " +
+        "(2, 'bbbbbbbbbb', 'bbbbbbbbbb'), " +
+        "(3, 'cccccccccc', 'cccccccccc'), " +
+        "(4, 'dddddddddd', 'dddddddddd'), " +
+        "(5, 'eeeeeeeeee', 'eeeeeeeeee')");
 
         stat.execute("INSERT INTO table_test ( id , a_text, some_text ) " +
-                "VALUES (1, 'zzzzzzzzzz', 'abcdefghij') " +
-                "ON DUPLICATE KEY UPDATE some_text='UPDATE'");
+        "VALUES (1, 'zzzzzzzzzz', 'abcdefghij') " +
+        "ON DUPLICATE KEY UPDATE some_text='UPDATE'");
 
         rs = stat.executeQuery("SELECT some_text FROM table_test where id = 1");
         rs.next();
         assertEquals("UPDATE", rs.getNString(1));
 
         stat.execute("INSERT INTO table_test ( id , a_text, some_text ) " +
-                "VALUES (3, 'zzzzzzzzzz', 'SOME TEXT') " +
-                "ON DUPLICATE KEY UPDATE some_text=values(some_text)");
+        "VALUES (3, 'zzzzzzzzzz', 'SOME TEXT') " +
+        "ON DUPLICATE KEY UPDATE some_text=values(some_text)");
         rs = stat.executeQuery("SELECT some_text FROM table_test where id = 3");
         rs.next();
         assertEquals("SOME TEXT", rs.getNString(1));
@@ -85,39 +85,39 @@ public class TestDuplicateKeyUpdate extends TestDb {
         ResultSet rs;
 
         stat.execute("CREATE TABLE table_test2 (\n"
-                + "  id bigint(20) NOT NULL AUTO_INCREMENT,\n"
-                + "  a_text varchar(254) NOT NULL,\n"
-                + "  some_text varchar(254) NOT NULL,\n"
-                + "  updatable_text varchar(254) NULL,\n"
-                + "  PRIMARY KEY (id)\n" + ") ;");
+        + "  id bigint(20) NOT NULL AUTO_INCREMENT,\n"
+        + "  a_text varchar(254) NOT NULL,\n"
+        + "  some_text varchar(254) NOT NULL,\n"
+        + "  updatable_text varchar(254) NULL,\n"
+        + "  PRIMARY KEY (id)\n" + ") ;");
 
         stat.execute("CREATE UNIQUE INDEX index_name \n"
-                + "ON table_test2 (a_text, some_text);");
+        + "ON table_test2 (a_text, some_text);");
 
         stat.execute("INSERT INTO table_test2 " +
-                "( a_text, some_text, updatable_text ) VALUES ('a', 'a', '1')");
+        "( a_text, some_text, updatable_text ) VALUES ('a', 'a', '1')");
         stat.execute("INSERT INTO table_test2 " +
-                "( a_text, some_text, updatable_text ) VALUES ('b', 'b', '2')");
+        "( a_text, some_text, updatable_text ) VALUES ('b', 'b', '2')");
         stat.execute("INSERT INTO table_test2 " +
-                "( a_text, some_text, updatable_text ) VALUES ('c', 'c', '3')");
+        "( a_text, some_text, updatable_text ) VALUES ('c', 'c', '3')");
         stat.execute("INSERT INTO table_test2 " +
-                "( a_text, some_text, updatable_text ) VALUES ('d', 'd', '4')");
+        "( a_text, some_text, updatable_text ) VALUES ('d', 'd', '4')");
         stat.execute("INSERT INTO table_test2 " +
-                "( a_text, some_text, updatable_text ) VALUES ('e', 'e', '5')");
+        "( a_text, some_text, updatable_text ) VALUES ('e', 'e', '5')");
 
         stat.execute("INSERT INTO table_test2 ( a_text, some_text ) " +
-                "VALUES ('e', 'e') ON DUPLICATE KEY UPDATE updatable_text='UPDATE'");
+        "VALUES ('e', 'e') ON DUPLICATE KEY UPDATE updatable_text='UPDATE'");
 
         rs = stat.executeQuery("SELECT updatable_text " +
-                "FROM table_test2 where a_text = 'e'");
+        "FROM table_test2 where a_text = 'e'");
         rs.next();
         assertEquals("UPDATE", rs.getNString(1));
 
         stat.execute("INSERT INTO table_test2 (a_text, some_text, updatable_text ) " +
-                "VALUES ('b', 'b', 'test'), ('c', 'c', 'test2') " +
-                "ON DUPLICATE KEY UPDATE updatable_text=values(updatable_text)");
+        "VALUES ('b', 'b', 'test'), ('c', 'c', 'test2') " +
+        "ON DUPLICATE KEY UPDATE updatable_text=values(updatable_text)");
         rs = stat.executeQuery("SELECT updatable_text " +
-                "FROM table_test2 where a_text in ('b', 'c') order by a_text");
+        "FROM table_test2 where a_text in ('b', 'c') order by a_text");
         rs.next();
         assertEquals("test", rs.getNString(1));
         rs.next();
@@ -129,18 +129,18 @@ public class TestDuplicateKeyUpdate extends TestDb {
         ResultSet rs;
 
         stat.execute("CREATE TABLE table_test3 (\n" +
-                "  id bigint(20) NOT NULL ,\n" +
-                "  a_text varchar(254) NOT NULL,\n" +
-                "  some_text varchar(254) NULL,\n" +
-                "  PRIMARY KEY (id)\n" +
-                ") ;");
+        "  id bigint(20) NOT NULL ,\n" +
+        "  a_text varchar(254) NOT NULL,\n" +
+        "  some_text varchar(254) NULL,\n" +
+        "  PRIMARY KEY (id)\n" +
+        ") ;");
 
         stat.execute("INSERT INTO table_test3 ( id, a_text, some_text ) " +
-                "VALUES (1, 'aaaaaaaaaa', 'aaaaaaaaaa')");
+        "VALUES (1, 'aaaaaaaaaa', 'aaaaaaaaaa')");
 
         stat.execute("INSERT INTO table_test3 ( id , a_text, some_text ) " +
-                "VALUES (1, 'zzzzzzzzzz', 'SOME TEXT') " +
-                "ON DUPLICATE KEY UPDATE some_text=values(some_text)");
+        "VALUES (1, 'zzzzzzzzzz', 'SOME TEXT') " +
+        "ON DUPLICATE KEY UPDATE some_text=values(some_text)");
         rs = stat.executeQuery("SELECT some_text FROM table_test3 where id = 1");
         rs.next();
         assertEquals("SOME TEXT", rs.getNString(1));
@@ -148,8 +148,8 @@ public class TestDuplicateKeyUpdate extends TestDb {
         // Execute twice the same query to use the one from cache without
         // parsing, caused the values parameter to be seen as ambiguous
         stat.execute("INSERT INTO table_test3 ( id , a_text, some_text ) " +
-                "VALUES (1, 'zzzzzzzzzz', 'SOME TEXT') " +
-                "ON DUPLICATE KEY UPDATE some_text=values(some_text)");
+        "VALUES (1, 'zzzzzzzzzz', 'SOME TEXT') " +
+        "ON DUPLICATE KEY UPDATE some_text=values(some_text)");
         rs = stat.executeQuery("SELECT some_text FROM table_test3 where id = 1");
         rs.next();
         assertEquals("SOME TEXT", rs.getNString(1));
@@ -160,46 +160,46 @@ public class TestDuplicateKeyUpdate extends TestDb {
         ResultSet rs;
 
         stat.execute("CREATE TABLE table_test4 (\n" +
-                "  id bigint(20) NOT NULL ,\n" +
-                "  a_text varchar(254) NOT NULL,\n" +
-                "  some_value int(10) NULL,\n" +
-                "  PRIMARY KEY (id)\n" +
-                ") ;");
+        "  id bigint(20) NOT NULL ,\n" +
+        "  a_text varchar(254) NOT NULL,\n" +
+        "  some_value int(10) NULL,\n" +
+        "  PRIMARY KEY (id)\n" +
+        ") ;");
 
         stat.execute("INSERT INTO table_test4 ( id, a_text, some_value ) " +
-                "VALUES (1, 'aaaaaaaaaa', 5)");
+        "VALUES (1, 'aaaaaaaaaa', 5)");
         stat.execute("INSERT INTO table_test4 ( id, a_text, some_value ) " +
-                "VALUES (2, 'aaaaaaaaaa', 5)");
+        "VALUES (2, 'aaaaaaaaaa', 5)");
 
         stat.execute("INSERT INTO table_test4 ( id , a_text, some_value ) " +
-                "VALUES (1, 'b', 1) " +
-                "ON DUPLICATE KEY UPDATE some_value=some_value + values(some_value)");
+        "VALUES (1, 'b', 1) " +
+        "ON DUPLICATE KEY UPDATE some_value=some_value + values(some_value)");
         stat.execute("INSERT INTO table_test4 ( id , a_text, some_value ) " +
-                "VALUES (1, 'b', 1) " +
-                "ON DUPLICATE KEY UPDATE some_value=some_value + 100");
+        "VALUES (1, 'b', 1) " +
+        "ON DUPLICATE KEY UPDATE some_value=some_value + 100");
         stat.execute("INSERT INTO table_test4 ( id , a_text, some_value ) " +
-                "VALUES (2, 'b', 1) " +
-                "ON DUPLICATE KEY UPDATE some_value=values(some_value) + 1");
+        "VALUES (2, 'b', 1) " +
+        "ON DUPLICATE KEY UPDATE some_value=values(some_value) + 1");
         rs = stat.executeQuery("SELECT some_value FROM table_test4 where id = 1");
         rs.next();
         assertEquals(106, rs.getInt(1));
         rs = stat.executeQuery(
-                "SELECT some_value FROM table_test4 where id = 2");
+        "SELECT some_value FROM table_test4 where id = 2");
         rs.next();
         assertEquals(2, rs.getInt(1));
     }
 
     private void testOnDuplicateKeyInsertBatch(Connection conn)
-            throws SQLException {
+    throws SQLException {
         Statement stat = conn.createStatement();
         stat.execute("create table test " +
-                "(id varchar(1) primary key, count int not null)");
+        "(id varchar(1) primary key, count int not null)");
 
         // Insert multiple values as a batch
         for (int i = 0; i <= 2; ++i) {
             PreparedStatement prep = conn.prepareStatement(
-                    "insert into test(id, count) values(?, ?) " +
-                    "on duplicate key update count = count + 1");
+            "insert into test(id, count) values(?, ?) " +
+            "on duplicate key update count = count + 1");
             prep.setString(1, "a");
             prep.setInt(2, 1);
             prep.addBatch();
@@ -214,7 +214,7 @@ public class TestDuplicateKeyUpdate extends TestDb {
 
         // Check result
         ResultSet rs = stat.executeQuery(
-                "select count from test where id = 'a'");
+        "select count from test where id = 'a'");
         rs.next();
         assertEquals(3, rs.getInt(1));
 
@@ -222,16 +222,16 @@ public class TestDuplicateKeyUpdate extends TestDb {
     }
 
     private void testOnDuplicateKeyInsertMultiValue(Connection conn)
-            throws SQLException {
+    throws SQLException {
         Statement stat = conn.createStatement();
         stat.execute("create table test" +
-                "(id varchar(1) primary key, count int not null)");
+        "(id varchar(1) primary key, count int not null)");
 
         // Insert multiple values in single insert operation
         for (int i = 0; i <= 2; ++i) {
             PreparedStatement prep = conn.prepareStatement(
-                    "insert into test(id, count) values(?, ?), (?, ?), (?, ?) " +
-                    "on duplicate key update count = count + 1");
+            "insert into test(id, count) values(?, ?), (?, ?), (?, ?) " +
+            "on duplicate key update count = count + 1");
             prep.setString(1, "a");
             prep.setInt(2, 1);
             prep.setString(3, "b");
@@ -253,10 +253,10 @@ public class TestDuplicateKeyUpdate extends TestDb {
     private void testPrimaryKeyAndUniqueKey(Connection conn) throws SQLException {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE test (id INT, dup INT, " +
-                "counter INT, PRIMARY KEY(id), UNIQUE(dup))");
+        "counter INT, PRIMARY KEY(id), UNIQUE(dup))");
         stat.execute("INSERT INTO test (id, dup, counter) VALUES (1, 1, 1)");
         stat.execute("INSERT INTO test (id, dup, counter) VALUES (2, 1, 1) " +
-                "ON DUPLICATE KEY UPDATE counter = counter + VALUES(counter)");
+        "ON DUPLICATE KEY UPDATE counter = counter + VALUES(counter)");
 
         // Check result
         ResultSet rs = stat.executeQuery("SELECT counter FROM test ORDER BY id");
@@ -274,11 +274,11 @@ public class TestDuplicateKeyUpdate extends TestDb {
         stat.execute("create table s2.test(id int primary key, name varchar(255))");
         stat.execute("insert into s2.test(id, name) values(1, 'a')");
         assertEquals(2, stat.executeUpdate("insert into s2.test(id, name) values(1, 'b') " +
-                "on duplicate key update name = values(name)"));
+        "on duplicate key update name = values(name)"));
         assertEquals(0, stat.executeUpdate("insert into s2.test(id, name) values(1, 'b') " +
-                "on duplicate key update name = values(name)"));
+        "on duplicate key update name = values(name)"));
         assertEquals(1, stat.executeUpdate("insert into s2.test(id, name) values(2, 'c') " +
-                "on duplicate key update name = values(name)"));
+        "on duplicate key update name = values(name)"));
         ResultSet rs = stat.executeQuery("select id, name from s2.test order by id");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
@@ -289,15 +289,15 @@ public class TestDuplicateKeyUpdate extends TestDb {
         assertFalse(rs.next());
         // Check qualified names in ON UPDATE case
         assertEquals(2, stat.executeUpdate("insert into s2.test(id, name) values(2, 'd') " +
-                "on duplicate key update test.name = values(name)"));
+        "on duplicate key update test.name = values(name)"));
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_1, stat)
-                .executeUpdate("insert into s2.test(id, name) values(2, 'd') " +
-                        "on duplicate key update test2.name = values(name)");
+        .executeUpdate("insert into s2.test(id, name) values(2, 'd') " +
+        "on duplicate key update test2.name = values(name)");
         assertEquals(2, stat.executeUpdate("insert into s2.test(id, name) values(2, 'e') " +
-                "on duplicate key update s2.test.name = values(name)"));
+        "on duplicate key update s2.test.name = values(name)"));
         assertThrows(ErrorCode.SCHEMA_NAME_MUST_MATCH, stat)
-                .executeUpdate("insert into s2.test(id, name) values(2, 'd') " +
-                        "on duplicate key update s3.test.name = values(name)");
+        .executeUpdate("insert into s2.test(id, name) values(2, 'd') " +
+        "on duplicate key update s3.test.name = values(name)");
         stat.execute("drop schema s2 cascade");
     }
 

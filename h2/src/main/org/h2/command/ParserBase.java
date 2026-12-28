@@ -95,7 +95,7 @@ public class ParserBase {
             return "";
         }
         StringBuilder builder = new StringBuilder();
-        for (int i = -1; (i = nonKeywords.nextSetBit(i + 1)) >= 0;) {
+        for (int i = -1; (i = nonKeywords.nextSetBit(i + 1)) >= 0; ) {
             if (i >= FIRST_KEYWORD && i <= LAST_KEYWORD) {
                 if (builder.length() > 0) {
                     builder.append(',');
@@ -290,7 +290,7 @@ public class ParserBase {
         if (tokens == null) {
             BitSet usedParameters = new BitSet();
             this.tokens = new Tokenizer(database, identifiersToUpper, identifiersToLower, nonKeywords).tokenize(sql,
-                    stopOnCloseParen, usedParameters);
+            stopOnCloseParen, usedParameters);
             if (parameters == null) {
                 int l = usedParameters.length();
                 if (l > Constants.MAX_PARAMETER_INDEX) {
@@ -346,7 +346,7 @@ public class ParserBase {
         int size = innerUsedParameters.cardinality();
         ArrayList<Parameter> params = new ArrayList<>(size);
         if (size > 0) {
-            for (int i = -1; (i = innerUsedParameters.nextSetBit(i + 1)) >= 0;) {
+            for (int i = -1; (i = innerUsedParameters.nextSetBit(i + 1)) >= 0; ) {
                 params.add(parameters.get(i));
             }
         }
@@ -605,7 +605,7 @@ public class ParserBase {
             currentToken = token.asIdentifier();
             if (currentToken != null && currentToken.length() > Constants.MAX_IDENTIFIER_LENGTH) {
                 throw DbException.get(ErrorCode.NAME_TOO_LONG_2, currentToken.substring(0, 32),
-                        "" + Constants.MAX_IDENTIFIER_LENGTH);
+                "" + Constants.MAX_IDENTIFIER_LENGTH);
             } else if (currentTokenType == LITERAL) {
                 checkLiterals();
             }
@@ -618,8 +618,8 @@ public class ParserBase {
         if (!literalsChecked && session != null && !session.getAllowLiterals()) {
             int allowed = database.getAllowLiterals();
             if (allowed == Constants.ALLOW_LITERALS_NONE
-                    || ((token instanceof Token.CharacterStringToken || token instanceof Token.BinaryStringToken)
-                            && allowed != Constants.ALLOW_LITERALS_ALL)) {
+            || ((token instanceof Token.CharacterStringToken || token instanceof Token.BinaryStringToken)
+            && allowed != Constants.ALLOW_LITERALS_ALL)) {
                 throw DbException.get(ErrorCode.LITERALS_ARE_NOT_ALLOWED);
             }
         }
@@ -698,17 +698,17 @@ public class ParserBase {
 
     final boolean readBooleanSetting() {
         switch (currentTokenType) {
-        case ON:
-        case TRUE:
-            read();
-            return true;
-        case FALSE:
-            read();
-            return false;
-        case LITERAL:
-            boolean result = token.value(session).getBoolean();
-            read();
-            return result;
+            case ON:
+            case TRUE:
+                read();
+                return true;
+            case FALSE:
+                read();
+                return false;
+            case LITERAL:
+                boolean result = token.value(session).getBoolean();
+                read();
+                return result;
         }
         if (readIf("OFF")) {
             return false;

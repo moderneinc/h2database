@@ -59,7 +59,7 @@ public class TcpServer implements Service {
     private ShutdownHandler shutdownHandler;
     private ServerSocket serverSocket;
     private final Set<TcpServerThread> running =
-            Collections.synchronizedSet(new HashSet<TcpServerThread>());
+    Collections.synchronizedSet(new HashSet<TcpServerThread>());
     private String baseDir;
     private boolean allowOthers;
     private boolean isDaemon;
@@ -90,18 +90,18 @@ public class TcpServer implements Service {
         }
         // avoid using the driver manager
         JdbcConnection conn = new JdbcConnection("jdbc:h2:" + getManagementDbName(port), null, "", managementPassword,
-                false);
+        false);
         managementDb = conn;
 
         try (Statement stat = conn.createStatement()) {
             stat.execute("CREATE ALIAS IF NOT EXISTS STOP_SERVER FOR '" + TcpServer.class.getName() + ".stopServer'");
             stat.execute("CREATE TABLE IF NOT EXISTS SESSIONS" +
-                    "(ID INT PRIMARY KEY, URL VARCHAR, `USER` VARCHAR, " +
-                    "CONNECTED TIMESTAMP(9) WITH TIME ZONE)");
+            "(ID INT PRIMARY KEY, URL VARCHAR, `USER` VARCHAR, " +
+            "CONNECTED TIMESTAMP(9) WITH TIME ZONE)");
             managementDbAdd = conn.prepareStatement(
-                    "INSERT INTO SESSIONS VALUES(?, ?, ?, CURRENT_TIMESTAMP(9))");
+            "INSERT INTO SESSIONS VALUES(?, ?, ?, CURRENT_TIMESTAMP(9))");
             managementDbRemove = conn.prepareStatement(
-                    "DELETE FROM SESSIONS WHERE ID=?");
+            "DELETE FROM SESSIONS WHERE ID=?");
         }
         SERVERS.put(port, this);
     }
@@ -185,7 +185,7 @@ public class TcpServer implements Service {
                 allowOthers = true;
             } else if (Tool.isOption(a, "-tcpDaemon")) {
                 isDaemon = true;
-            } else if (Tool.isOption(a,  "-tcpVirtualThreads")) {
+            } else if (Tool.isOption(a, "-tcpVirtualThreads")) {
                 virtualThreads = Utils.parseBoolean(args[++i], virtualThreads, true);
             } else if (Tool.isOption(a, "-ifExists")) {
                 ifExists = true;
@@ -405,6 +405,7 @@ public class TcpServer implements Service {
             System.out.println(s);
         }
     }
+
     /**
      * Print a stack trace if the trace flag is enabled.
      *
@@ -446,7 +447,7 @@ public class TcpServer implements Service {
      * @throws SQLException on failure
      */
     public static synchronized void shutdown(String url, String password,
-            boolean force, boolean all) throws SQLException {
+    boolean force, boolean all) throws SQLException {
         try {
             int port = Constants.DEFAULT_TCP_PORT;
             int idx = url.lastIndexOf(':');

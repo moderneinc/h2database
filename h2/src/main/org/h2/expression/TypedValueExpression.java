@@ -21,7 +21,7 @@ public class TypedValueExpression extends ValueExpression {
      * The expression represents the SQL UNKNOWN value.
      */
     public static final TypedValueExpression UNKNOWN = new TypedValueExpression(ValueNull.INSTANCE,
-            TypeInfo.TYPE_BOOLEAN);
+    TypeInfo.TYPE_BOOLEAN);
 
     /**
      * Create a new expression with the given value and type.
@@ -53,10 +53,10 @@ public class TypedValueExpression extends ValueExpression {
     private static ValueExpression getImpl(Value value, TypeInfo type, boolean preserveStrictType) {
         if (value == ValueNull.INSTANCE) {
             switch (type.getValueType()) {
-            case Value.NULL:
-                return ValueExpression.NULL;
-            case Value.BOOLEAN:
-                return UNKNOWN;
+                case Value.NULL:
+                    return ValueExpression.NULL;
+                case Value.BOOLEAN:
+                    return UNKNOWN;
             }
             return new TypedValueExpression(value, type);
         }
@@ -64,8 +64,8 @@ public class TypedValueExpression extends ValueExpression {
             DataType dt = DataType.getDataType(type.getValueType());
             TypeInfo vt = value.getType();
             if (dt.supportsPrecision && type.getPrecision() != vt.getPrecision()
-                    || dt.supportsScale && type.getScale() != vt.getScale()
-                    || !Objects.equals(type.getExtTypeInfo(), vt.getExtTypeInfo())) {
+            || dt.supportsScale && type.getScale() != vt.getScale()
+            || !Objects.equals(type.getExtTypeInfo(), vt.getExtTypeInfo())) {
                 return new TypedValueExpression(value, type);
             }
         }

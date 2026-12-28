@@ -58,12 +58,12 @@ public class RecoverLobTest extends TestDb {
         Recover.main("-dir", getBaseDir(), "-db", "recovery");
         DeleteDbFiles.execute(getBaseDir(), "recovery", true);
         conn = getConnection(
-                "recovery;init=runscript from '" +
-                getBaseDir() + "/recovery.h2.sql'");
+        "recovery;init=runscript from '" +
+        getBaseDir() + "/recovery.h2.sql'");
         stat = conn.createStatement();
 
         ResultSet rs = stat.executeQuery("select * from test");
-        while(rs.next()){
+        while (rs.next()) {
 
             int id = rs.getInt(1);
             String data = rs.getString(2);
@@ -75,7 +75,6 @@ public class RecoverLobTest extends TestDb {
         rs.close();
         conn.close();
     }
-
 
 
 }

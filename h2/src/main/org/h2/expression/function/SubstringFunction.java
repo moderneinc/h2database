@@ -101,7 +101,7 @@ public final class SubstringFunction extends FunctionN {
         }
         p = Math.max(0, p);
         type = TypeInfo.getTypeInfo(
-                DataType.isBinaryStringType(argType.getValueType()) ? Value.VARBINARY : Value.VARCHAR, p, 0, null);
+        DataType.isBinaryStringType(argType.getValueType()) ? Value.VARBINARY : Value.VARCHAR, p, 0, null);
         if (allConst) {
             return TypedValueExpression.getTypedIfNull(getValue(session), type);
         }

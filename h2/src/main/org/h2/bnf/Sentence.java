@@ -86,7 +86,7 @@ public class Sentence {
      * @param type the token type
      */
     public void add(String n, String string, int type) {
-        next.put(type+"#"+n, string);
+        next.put(type + "#" + n, string);
     }
 
     /**

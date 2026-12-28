@@ -70,7 +70,7 @@ public class CheckJavadoc {
     private void checkJavadoc(Path file) throws IOException {
         List<String> lines = Files.readAllLines(file);
         boolean inComment = false, hasJavadoc = false;
-        for (int lineNumber = 0, size = lines.size(); lineNumber < size;) {
+        for (int lineNumber = 0, size = lines.size(); lineNumber < size; ) {
             String rawLine = lines.get(lineNumber++);
             String line = rawLine.trim();
             if (line.startsWith("/*")) {
@@ -86,24 +86,24 @@ public class CheckJavadoc {
                     inComment = false;
                 }
                 if (i == rawLength - 2 && rawLength > MAX_COMMENT_LINE_SIZE
-                        && !line.trim().startsWith("* http://")
-                        && !line.trim().startsWith("* https://")) {
+                && !line.trim().startsWith("* http://")
+                && !line.trim().startsWith("* https://")) {
                     System.out.println("Long line: " + file.toAbsolutePath()
-                            + " (" + file.getFileName() + ":" + lineNumber + ")");
+                    + " (" + file.getFileName() + ":" + lineNumber + ")");
                     errorCount++;
                 }
             }
             if (!inComment && line.startsWith("//")) {
                 if (rawLength > MAX_COMMENT_LINE_SIZE
-                        && !line.trim().startsWith("// http://")
-                        && !line.trim().startsWith("// https://")) {
+                && !line.trim().startsWith("// http://")
+                && !line.trim().startsWith("// https://")) {
                     System.out.println("Long line: " + file.toAbsolutePath()
-                            + " (" + file.getFileName() + ":" + lineNumber + ")");
+                    + " (" + file.getFileName() + ":" + lineNumber + ")");
                     errorCount++;
                 }
             } else if (!inComment && rawLength > MAX_SOURCE_LINE_SIZE) {
                 System.out.println("Long line: " + file.toAbsolutePath()
-                        + " (" + file.getFileName() + ":" + lineNumber + ")");
+                + " (" + file.getFileName() + ":" + lineNumber + ")");
                 errorCount++;
             }
         }

@@ -125,8 +125,8 @@ public abstract class Prepared {
         // parser: currently, compiling every create/drop/... twice
         // because needRecompile return true even for the first execution
         return prepareAlways ||
-                modificationMetaId < db.getModificationMetaId() ||
-                db.getSettings().recompileAlways;
+        modificationMetaId < db.getModificationMetaId() ||
+        db.getSettings().recompileAlways;
     }
 
     /**
@@ -421,7 +421,7 @@ public abstract class Prepared {
     private void setProgress() {
         if ((currentRowNumber & 127) == 0) {
             getDatabase().setProgress(DatabaseEventListener.STATE_STATEMENT_PROGRESS, sqlStatement,
-                    currentRowNumber, 0L);
+            currentRowNumber, 0L);
         }
     }
 
@@ -479,7 +479,8 @@ public abstract class Prepared {
      *
      * @param dependencies collection of dependencies to populate
      */
-    public void collectDependencies(HashSet<DbObject> dependencies) {}
+    public void collectDependencies(HashSet<DbObject> dependencies) {
+    }
 
     protected final Database getDatabase() {
         return session.getDatabase();

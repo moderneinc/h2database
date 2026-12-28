@@ -37,11 +37,11 @@ public class TableLinkConnection {
      * How many times the connection is used.
      */
     private int useCounter;
-    private boolean autocommit =true;
+    private boolean autocommit = true;
 
     private TableLinkConnection(
-            HashMap<TableLinkConnection, TableLinkConnection> map,
-            String driver, String url, String user, String password) {
+    HashMap<TableLinkConnection, TableLinkConnection> map,
+    String driver, String url, String user, String password) {
         this.map = map;
         this.driver = driver;
         this.url = url;
@@ -62,11 +62,11 @@ public class TableLinkConnection {
      * @return a connection
      */
     public static TableLinkConnection open(
-            HashMap<TableLinkConnection, TableLinkConnection> map,
-            String driver, String url, String user, String password,
-            boolean shareLinkedConnections) {
+    HashMap<TableLinkConnection, TableLinkConnection> map,
+    String driver, String url, String user, String password,
+    boolean shareLinkedConnections) {
         TableLinkConnection t = new TableLinkConnection(map, driver, url,
-                user, password);
+        user, password);
         if (!shareLinkedConnections) {
             t.open();
             return t;
@@ -96,9 +96,9 @@ public class TableLinkConnection {
     @Override
     public int hashCode() {
         return Objects.hashCode(driver)
-                ^ Objects.hashCode(url)
-                ^ Objects.hashCode(user)
-                ^ Objects.hashCode(password);
+        ^ Objects.hashCode(url)
+        ^ Objects.hashCode(user)
+        ^ Objects.hashCode(password);
     }
 
     @Override
@@ -106,9 +106,9 @@ public class TableLinkConnection {
         if (o instanceof TableLinkConnection) {
             TableLinkConnection other = (TableLinkConnection) o;
             return Objects.equals(driver, other.driver)
-                    && Objects.equals(url, other.url)
-                    && Objects.equals(user, other.user)
-                    && Objects.equals(password, other.password);
+            && Objects.equals(url, other.url)
+            && Objects.equals(user, other.user)
+            && Objects.equals(password, other.password);
         }
         return false;
     }
@@ -149,14 +149,14 @@ public class TableLinkConnection {
      * @param mode to set
      */
     public void setAutoCommit(boolean mode) {
-        this.autocommit= mode;
+        this.autocommit = mode;
     }
 
     /**
      * The autocommit mode
      * @return true if autocommit is on
      */
-    public boolean getAutocommit(){
+    public boolean getAutocommit() {
         return autocommit;
     }
 

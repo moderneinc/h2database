@@ -120,19 +120,19 @@ class WebSession {
         try {
             Bnf newBnf = Bnf.getInstance(null);
             DbContextRule columnRule =
-                    new DbContextRule(contents, DbContextRule.COLUMN);
+            new DbContextRule(contents, DbContextRule.COLUMN);
             DbContextRule newAliasRule =
-                    new DbContextRule(contents, DbContextRule.NEW_TABLE_ALIAS);
+            new DbContextRule(contents, DbContextRule.NEW_TABLE_ALIAS);
             DbContextRule aliasRule =
-                    new DbContextRule(contents, DbContextRule.TABLE_ALIAS);
+            new DbContextRule(contents, DbContextRule.TABLE_ALIAS);
             DbContextRule tableRule =
-                    new DbContextRule(contents, DbContextRule.TABLE);
+            new DbContextRule(contents, DbContextRule.TABLE);
             DbContextRule schemaRule =
-                    new DbContextRule(contents, DbContextRule.SCHEMA);
+            new DbContextRule(contents, DbContextRule.SCHEMA);
             DbContextRule columnAliasRule =
-                    new DbContextRule(contents, DbContextRule.COLUMN_ALIAS);
+            new DbContextRule(contents, DbContextRule.COLUMN_ALIAS);
             DbContextRule procedure =
-                    new DbContextRule(contents, DbContextRule.PROCEDURE);
+            new DbContextRule(contents, DbContextRule.PROCEDURE);
             newBnf.updateTopic("procedure", procedure);
             newBnf.updateTopic("column_name", columnRule);
             newBnf.updateTopic("new_table_alias", newAliasRule);
@@ -204,13 +204,13 @@ class WebSession {
         m.put("lastAccess", new Timestamp(lastAccess).toString());
         try {
             m.put("url", conn == null ?
-                    "${text.admin.notConnected}" : conn.getMetaData().getURL());
+            "${text.admin.notConnected}" : conn.getMetaData().getURL());
             m.put("user", conn == null ?
-                    "-" : conn.getMetaData().getUserName());
+            "-" : conn.getMetaData().getUserName());
             m.put("lastQuery", commandHistory.isEmpty() ?
-                    "" : commandHistory.get(0));
+            "" : commandHistory.get(0));
             m.put("executing", executingStatement == null ?
-                    "${text.admin.no}" : "${text.admin.yes}");
+            "${text.admin.no}" : "${text.admin.yes}");
         } catch (SQLException e) {
             DbException.traceThrowable(e);
         }

@@ -84,7 +84,7 @@ public class CompressTool {
     }
 
     private static int compress(byte[] in, int len, Compressor compress,
-            byte[] out) {
+    byte[] out) {
         out[0] = (byte) compress.getAlgorithm();
         int start = 1 + writeVariableInt(out, 1, len);
         int newLen = compress.compress(in, 0, len, out, start);
@@ -154,14 +154,14 @@ public class CompressTool {
         }
         if (x < 0xe0) {
             return ((x & 0x1f) << 16) +
-                    ((buff[pos++] & 0xff) << 8) +
-                    (buff[pos] & 0xff);
+            ((buff[pos++] & 0xff) << 8) +
+            (buff[pos] & 0xff);
         }
         if (x < 0xf0) {
             return ((x & 0xf) << 24) +
-                    ((buff[pos++] & 0xff) << 16) +
-                    ((buff[pos++] & 0xff) << 8) +
-                    (buff[pos] & 0xff);
+            ((buff[pos++] & 0xff) << 16) +
+            ((buff[pos++] & 0xff) << 8) +
+            (buff[pos] & 0xff);
         }
         return (int) INT_VH_BE.get(buff, pos);
     }
@@ -256,23 +256,23 @@ public class CompressTool {
             return Compressor.DEFLATE;
         } else {
             throw DbException.get(
-                    ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
-                    algorithm);
+            ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
+            algorithm);
         }
     }
 
     private static Compressor getCompressor(int algorithm) {
         switch (algorithm) {
-        case Compressor.NO:
-            return new CompressNo();
-        case Compressor.LZF:
-            return new CompressLZF();
-        case Compressor.DEFLATE:
-            return new CompressDeflate();
-        default:
-            throw DbException.get(
-                    ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
-                    Integer.toString(algorithm));
+            case Compressor.NO:
+                return new CompressNo();
+            case Compressor.LZF:
+                return new CompressLZF();
+            case Compressor.DEFLATE:
+                return new CompressDeflate();
+            default:
+                throw DbException.get(
+                ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
+                Integer.toString(algorithm));
         }
     }
 
@@ -284,7 +284,7 @@ public class CompressTool {
      * @return compressed stream
      */
     public static OutputStream wrapOutputStream(OutputStream out,
-            String compressionAlgorithm, String entryName) {
+    String compressionAlgorithm, String entryName) {
         try {
             if ("GZIP".equals(compressionAlgorithm)) {
                 out = new GZIPOutputStream(out);
@@ -298,8 +298,8 @@ public class CompressTool {
                 out = new LZFOutputStream(out);
             } else if (compressionAlgorithm != null) {
                 throw DbException.get(
-                        ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
-                        compressionAlgorithm);
+                ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
+                compressionAlgorithm);
             }
             return out;
         } catch (IOException e) {
@@ -315,7 +315,7 @@ public class CompressTool {
      * @return in stream or null if there is no such entry
      */
     public static InputStream wrapInputStream(InputStream in,
-            String compressionAlgorithm, String entryName) {
+    String compressionAlgorithm, String entryName) {
         try {
             if ("GZIP".equals(compressionAlgorithm)) {
                 in = new GZIPInputStream(in);
@@ -337,8 +337,8 @@ public class CompressTool {
                 in = new LZFInputStream(in);
             } else if (compressionAlgorithm != null) {
                 throw DbException.get(
-                        ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
-                        compressionAlgorithm);
+                ErrorCode.UNSUPPORTED_COMPRESSION_ALGORITHM_1,
+                compressionAlgorithm);
             }
             return in;
         } catch (IOException e) {

@@ -42,13 +42,13 @@ public class ReadOnlyDatabaseInZip {
         // the prefix split:22: is used, which means each part is
         // 2^22 bytes long
         conn = DriverManager.getConnection(
-                "jdbc:h2:split:22:~/temp/test");
+        "jdbc:h2:split:22:~/temp/test");
 
         System.out.println("adding test data...");
         Statement stat = conn.createStatement();
         stat.execute(
-                "create table test(id int primary key, name varchar) " +
-                "as select x, space(1000) from system_range(1, 2000)");
+        "create table test(id int primary key, name varchar) " +
+        "as select x, space(1000) from system_range(1, 2000)");
 
         System.out.println("defrag to reduce random access...");
         stat.execute("shutdown defrag");
@@ -62,7 +62,7 @@ public class ReadOnlyDatabaseInZip {
 
         System.out.println("open the database from the zip file...");
         conn = DriverManager.getConnection(
-                "jdbc:h2:split:zip:~/temp/test.zip!/test");
+        "jdbc:h2:split:zip:~/temp/test.zip!/test");
         // the database can now be used
         conn.close();
     }

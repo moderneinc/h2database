@@ -122,7 +122,7 @@ public class TestCases extends TestDb {
         stat.execute("create table b(id int)");
         stat.execute("drop table a");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, stat).
-            execute("create table a(id int check id < select max(id) from b)");
+        execute("create table a(id int check id < select max(id) from b)");
         stat.execute("drop table b");
         stat.execute("create table b(id int)");
         stat.execute("create table a(id int check id < select max(id) from b)");
@@ -150,7 +150,7 @@ public class TestCases extends TestDb {
         stat.execute("alter table a add unique(id)");
         stat.execute("create table b(id int primary key, a_id int) as select 1, 1");
         stat.execute("alter table b add constraint x " +
-                "foreign key(a_id) references a(id)");
+        "foreign key(a_id) references a(id)");
         stat.execute("update a set x=200");
         stat.execute("drop table if exists a, b cascade");
         conn.close();
@@ -178,9 +178,9 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute(
-                "create view test as select 0 v, 'x' name from dual");
+        "create view test as select 0 v, 'x' name from dual");
         PreparedStatement prep = conn.prepareStatement(
-                "select 1 from test where name=? and v=? and v<=?");
+        "select 1 from test where name=? and v=? and v<=?");
         prep.setString(1, "x");
         prep.setInt(2, 0);
         prep.setInt(3, 1);
@@ -225,7 +225,7 @@ public class TestCases extends TestDb {
         stat.execute("create index idx on test(a)");
         stat.execute("insert into test values (1, 9), (2, 9), (3, 9)");
         ResultSet rs = stat.executeQuery("select (select count(*)" +
-                " from test where a = t.a and b = 0) from test t group by a");
+        " from test where a = t.a and b = 0) from test t group by a");
         rs.next();
         assertEquals(0, rs.getInt(1));
         conn.close();
@@ -236,7 +236,7 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int not null) as " +
-                "select 1 from system_range(1, 10)");
+        "select 1 from system_range(1, 10)");
         ResultSet rs = stat.executeQuery("select count(distinct id) from test");
         rs.next();
         assertEquals(1, rs.getInt(1));
@@ -251,17 +251,17 @@ public class TestCases extends TestDb {
         // avoid endless recursion when adding dependencies
         stat.execute("create table test(id int primary key, parent int)");
         stat.execute("alter table test add constraint test check " +
-                "(select count(*) from test) < 10");
+        "(select count(*) from test) < 10");
         stat.execute("create table b()");
         stat.execute("drop table b");
         stat.execute("drop table test");
 
         // ensure the dependency is detected
         stat.execute("create alias is_positive as " +
-                "'boolean isPositive(int x) { return x > 0; }'");
+        "'boolean isPositive(int x) { return x > 0; }'");
         stat.execute("create table a(a integer, constraint test check is_positive(a))");
         assertThrows(ErrorCode.CANNOT_DROP_2, stat).
-                execute("drop alias is_positive");
+        execute("drop alias is_positive");
         stat.execute("drop table a");
         stat.execute("drop alias is_positive");
 
@@ -269,8 +269,8 @@ public class TestCases extends TestDb {
         // (otherwise re-opening the database is not possible)
         stat.execute("create table test(id int primary key)");
         assertThrows(ErrorCode.COLUMN_IS_REFERENCED_1, stat).
-                execute("alter table test alter column id " +
-                        "set default ifnull((select max(id) from test)+1, 0)");
+        execute("alter table test alter column id " +
+        "set default ifnull((select max(id) from test)+1, 0)");
         stat.execute("drop table test");
         conn.close();
     }
@@ -301,16 +301,16 @@ public class TestCases extends TestDb {
     private void testMaxMemoryRows() throws SQLException {
         deleteDb("cases");
         Connection conn = getConnection(
-                "cases;MAX_MEMORY_ROWS=1");
+        "cases;MAX_MEMORY_ROWS=1");
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key)");
         stat.execute("insert into test values(1), (2)");
         stat.execute("select * from system_range(1, 1) where x not in " +
-                "(select id from test order by id)");
+        "(select id from test order by id)");
         stat.execute("select * from system_range(1, 1) where x not in " +
-                "(select id from test union select id from test)");
+        "(select id from test union select id from test)");
         stat.execute("(select id from test order by id) " +
-                "intersect (select id from test order by id)");
+        "intersect (select id from test order by id)");
         conn.close();
     }
 
@@ -321,7 +321,7 @@ public class TestCases extends TestDb {
         stat.execute("create table test(id identity, name text)");
         String[] data = { "\uff1e", "\ud848\udf1e" };
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test(name) values(?)");
+        "insert into test(name) values(?)");
         for (int i = 0; i < data.length; i++) {
             prep.setString(1, data[i]);
             prep.execute();
@@ -345,7 +345,7 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute("create alias is_email as " +
-                "'boolean isEmail(String x) { return x != null && x.indexOf(''@'') > 0; }'");
+        "'boolean isEmail(String x) { return x != null && x.indexOf(''@'') > 0; }'");
         stat.execute("create domain email as varchar check is_email(value)");
         stat.execute("create table test(e email)");
         conn.close();
@@ -360,7 +360,7 @@ public class TestCases extends TestDb {
         stat.execute("create table parent(p int primary key) as select 1");
         stat.execute("create table child(c int primary key, pc int) as select 2, 1");
         ResultSet rs = stat.executeQuery("select * from parent " +
-                "left outer join child on p = pc where c is null");
+        "left outer join child on p = pc where c is null");
         assertFalse(rs.next());
         stat.execute("drop all objects");
         conn.close();
@@ -373,9 +373,9 @@ public class TestCases extends TestDb {
         stat.execute("create schema cases");
         stat.execute("create table cases.cases(cases int)");
         stat.execute("comment on column " +
-                "cases.cases.cases is 'schema.table.column'");
+        "cases.cases.cases is 'schema.table.column'");
         stat.execute("comment on column " +
-                "cases.cases.cases.cases is 'db.schema.table.column'");
+        "cases.cases.cases.cases is 'db.schema.table.column'");
         conn.close();
     }
 
@@ -399,17 +399,17 @@ public class TestCases extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create table parent(id identity) as select 0");
         stat.execute("create table child(id identity, " +
-                "parent int references parent(id)) as select 0, 0");
+        "parent int references parent(id)) as select 0, 0");
         assertThrows(ErrorCode.CANNOT_TRUNCATE_1, stat).
-                execute("truncate table parent");
+        execute("truncate table parent");
         assertThrows(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_CHILD_EXISTS_1, stat).
-                execute("delete from parent");
+        execute("delete from parent");
         stat.execute("alter table parent set referential_integrity false");
         stat.execute("delete from parent");
         stat.execute("truncate table parent");
         stat.execute("alter table parent set referential_integrity true");
         assertThrows(ErrorCode.CANNOT_TRUNCATE_1, stat).
-                execute("truncate table parent");
+        execute("truncate table parent");
         stat.execute("set referential_integrity false");
         stat.execute("truncate table parent");
         conn.close();
@@ -424,8 +424,8 @@ public class TestCases extends TestDb {
         stat.execute("insert into test values(2, 'World')");
 
         PreparedStatement ps = conn.prepareStatement(
-                "select name from test where id in " +
-                "(select id from test where name = ?)");
+        "select name from test where id in " +
+        "(select id from test where name = ?)");
         ps.setString(1, "Hello");
         ResultSet rs = ps.executeQuery();
         if (rs.next()) {
@@ -457,7 +457,7 @@ public class TestCases extends TestDb {
         stat.execute("create table test(id int)");
         stat.execute("insert into test values(1)");
         String sql = "select ?, ?, (select count(*) from test inner join " +
-            "(select id from test where 0=?) as t2 on t2.id=test.id) from test";
+        "(select id from test where 0=?) as t2 on t2.id=test.id) from test";
         ResultSet rs;
         rs = stat.executeQuery(sql.replace('?', '0'));
         rs.next();
@@ -488,7 +488,7 @@ public class TestCases extends TestDb {
     }
 
     private void testCompareDoubleWithIntColumn(Statement stat, boolean pk,
-            double x, boolean prepared) throws SQLException {
+    double x, boolean prepared) throws SQLException {
         if (pk) {
             stat.execute("create table test(id int primary key)");
         } else {
@@ -498,7 +498,7 @@ public class TestCases extends TestDb {
         ResultSet rs;
         if (prepared) {
             PreparedStatement prep = stat.getConnection().prepareStatement(
-                    "select * from test where id > ?");
+            "select * from test where id > ?");
             prep.setDouble(1, x);
             rs = prep.executeQuery();
         } else {
@@ -516,9 +516,9 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE IF NOT EXISTS test " +
-                "(rowid INTEGER PRIMARY KEY AUTO_INCREMENT, txt VARCHAR(64000));");
+        "(rowid INTEGER PRIMARY KEY AUTO_INCREMENT, txt VARCHAR(64000));");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test (txt) values(space(?))");
+        "insert into test (txt) values(space(?))");
         for (int i = 0; i < 3000; i++) {
             prep.setInt(1, i * 3);
             prep.execute();
@@ -565,11 +565,11 @@ public class TestCases extends TestDb {
         conn.createStatement().execute("set MAX_MEMORY_UNDO 1");
         conn.createStatement().execute("create table test(id number primary key)");
         conn.createStatement().execute(
-                "insert into test(id) select x from system_range(1, 2)");
+        "insert into test(id) select x from system_range(1, 2)");
         Connection conn2 = getConnection("cases");
         conn2.setAutoCommit(false);
         assertEquals(2, conn2.createStatement().executeUpdate(
-                "delete from test"));
+        "delete from test"));
         conn2.close();
         conn.close();
 
@@ -579,7 +579,7 @@ public class TestCases extends TestDb {
         conn.createStatement().execute("create table test(id number primary key)");
         conn.setAutoCommit(false);
         conn.createStatement().execute(
-                "insert into test select x from system_range(1, 10)");
+        "insert into test select x from system_range(1, 10)");
         conn.createStatement().execute("delete from test");
         conn.rollback();
         conn.close();
@@ -603,7 +603,7 @@ public class TestCases extends TestDb {
         conn = getConnection("cases");
         conn.createStatement().execute("CREATE TABLE test(id int PRIMARY KEY);");
         conn.createStatement().execute(
-                "INSERT INTO test SELECT X FROM SYSTEM_RANGE(1, 77)");
+        "INSERT INTO test SELECT X FROM SYSTEM_RANGE(1, 77)");
         conn.createStatement().execute("DELETE from test");
         conn.close();
         conn = getConnection("cases");
@@ -619,11 +619,11 @@ public class TestCases extends TestDb {
         deleteDb("cases");
         Connection conn = getConnection("cases");
         conn.createStatement().execute(
-                "create table t(i identity, n varchar) as select 1, 'x'");
+        "create table t(i identity, n varchar) as select 1, 'x'");
         PreparedStatement prep = conn.prepareStatement(
-                "select 1 from dual " +
-                "inner join(select n from t where i=?) a on a.n='x' " +
-                "inner join(select n from t where i=?) b on b.n='x'");
+        "select 1 from dual " +
+        "inner join(select n from t where i=?) a on a.n='x' " +
+        "inner join(select n from t where i=?) b on b.n='x'");
         prep.setInt(1, 1);
         prep.setInt(2, 1);
         prep.execute();
@@ -635,15 +635,15 @@ public class TestCases extends TestDb {
         String key = "key";
         String value = "Hello World";
         PreparedStatement prep = conn.prepareStatement(
-                "CALL ENCRYPT('AES', RAWTOHEX(?), STRINGTOUTF8(?))");
+        "CALL ENCRYPT('AES', RAWTOHEX(?), STRINGTOUTF8(?))");
         prep.setCharacterStream(1, new StringReader(key), -1);
         prep.setCharacterStream(2, new StringReader(value), -1);
         ResultSet rs = prep.executeQuery();
         rs.next();
         byte[] encrypted = rs.getBytes(1);
         PreparedStatement prep2 = conn.prepareStatement(
-                "CALL TRIM(CHAR(0) FROM " +
-                "UTF8TOSTRING(DECRYPT('AES', RAWTOHEX(?), ?)))");
+        "CALL TRIM(CHAR(0) FROM " +
+        "UTF8TOSTRING(DECRYPT('AES', RAWTOHEX(?), ?)))");
         prep2.setCharacterStream(1, new StringReader(key), -1);
         prep2.setBinaryStream(2, new ByteArrayInputStream(encrypted), -1);
         ResultSet rs2 = prep2.executeQuery();
@@ -710,7 +710,7 @@ public class TestCases extends TestDb {
         stat.execute("create table test(id int primary key, x int)");
         stat.execute("insert into test values(0, 0), (1, 1), (2, 2)");
         stat.execute("delete from test where id not in " +
-                "(select min(x) from test group by id)");
+        "(select min(x) from test group by id)");
         conn.close();
     }
 
@@ -719,40 +719,40 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         assertThrows(ErrorCode.SYNTAX_ERROR_2, stat).
-                execute("create table address" +
-                        "(id identity, name varchar check? instr(value, '@') > 1)");
+        execute("create table address" +
+        "(id identity, name varchar check? instr(value, '@') > 1)");
         stat.execute("SET AUTOCOMMIT OFF; \n//" +
-                "create sequence if not exists object_id;\n");
+        "create sequence if not exists object_id;\n");
         stat.execute("SET AUTOCOMMIT OFF;\n//" +
-                "create sequence if not exists object_id;\n");
+        "create sequence if not exists object_id;\n");
         stat.execute("SET AUTOCOMMIT OFF; //" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF;//" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF \n//" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF\n//" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF //" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF//" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF; \n///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF;\n///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF; ///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF;///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF \n///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF\n///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF ///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         stat.execute("SET AUTOCOMMIT OFF///" +
-                "create sequence if not exists object_id;");
+        "create sequence if not exists object_id;");
         conn.close();
     }
 
@@ -814,7 +814,7 @@ public class TestCases extends TestDb {
         conn.close();
         conn = getConnection("cases");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT * FROM S.TEST");
+        "SELECT * FROM S.TEST");
         while (rs.next()) {
             // ignore
         }
@@ -837,12 +837,12 @@ public class TestCases extends TestDb {
             try {
                 long time = System.nanoTime();
                 ResultSet rs = stat.executeQuery("SELECT MAX(T.ID) " +
-                        "FROM TEST T, TEST, TEST, TEST, TEST, " +
-                        "TEST, TEST, TEST, TEST, TEST, TEST");
+                "FROM TEST T, TEST, TEST, TEST, TEST, " +
+                "TEST, TEST, TEST, TEST, TEST, TEST");
                 rs.next();
                 time = System.nanoTime() - time;
                 TestBase.logError("query was too quick; result: " +
-                        rs.getInt(1) + " time:" + TimeUnit.NANOSECONDS.toMillis(time), null);
+                rs.getInt(1) + " time:" + TimeUnit.NANOSECONDS.toMillis(time), null);
             } catch (SQLException e) {
                 stopped[0] = e;
                 // ok
@@ -872,13 +872,13 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "SELECT ? FROM DUAL {1: 'Hello'}");
+        "SELECT ? FROM DUAL {1: 'Hello'}");
         rs.next();
         assertEquals("Hello", rs.getString(1));
         assertFalse(rs.next());
 
         rs = stat.executeQuery("SELECT ? FROM DUAL UNION ALL " +
-                "SELECT ? FROM DUAL {1: 'Hello', 2:'World' }");
+        "SELECT ? FROM DUAL {1: 'Hello', 2:'World' }");
         rs.next();
         assertEquals("Hello", rs.getString(1));
         rs.next();
@@ -902,139 +902,139 @@ public class TestCases extends TestDb {
         Statement stat = conn.createStatement();
 
         stat.execute("CREATE TABLE ORGANIZATION" +
-                "(id int primary key, name varchar(100))");
+        "(id int primary key, name varchar(100))");
         stat.execute("CREATE TABLE PERSON" +
-                "(id int primary key, orgId int, name varchar(100), salary int)");
+        "(id int primary key, orgId int, name varchar(100), salary int)");
 
         checkExplain(stat, "/* bla-bla */ EXPLAIN SELECT ID FROM ORGANIZATION WHERE id = ?",
-            "SELECT\n" +
-                "    \"ID\"\n" +
-                "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
-                "WHERE \"ID\" = ?1");
+        "SELECT\n" +
+        "    \"ID\"\n" +
+        "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
+        "WHERE \"ID\" = ?1");
 
         checkExplain(stat, "EXPLAIN SELECT ID FROM ORGANIZATION WHERE id = 1",
-            "SELECT\n" +
-                "    \"ID\"\n" +
-                "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = 1 */\n" +
-                "WHERE \"ID\" = 1");
+        "SELECT\n" +
+        "    \"ID\"\n" +
+        "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = 1 */\n" +
+        "WHERE \"ID\" = 1");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON WHERE id = ?",
-            "SELECT\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_8: ID = ?1 */\n" +
-                "WHERE \"ID\" = ?1");
+        "SELECT\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_8: ID = ?1 */\n" +
+        "WHERE \"ID\" = ?1");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON WHERE id = 50",
-            "SELECT\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_8: ID = 50 */\n" +
-                "WHERE \"ID\" = 50");
+        "SELECT\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_8: ID = 50 */\n" +
+        "WHERE \"ID\" = 50");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON WHERE salary > ? and salary < ?",
-            "SELECT\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\"\n" +
-                "    /* PUBLIC.PERSON.tableScan */\n" +
-                "WHERE (\"SALARY\" > ?1)\n" +
-                "    AND (\"SALARY\" < ?2)");
+        "SELECT\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\"\n" +
+        "    /* PUBLIC.PERSON.tableScan */\n" +
+        "WHERE (\"SALARY\" > ?1)\n" +
+        "    AND (\"SALARY\" < ?2)");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON WHERE salary > 1000 and salary < 2000",
-            "SELECT\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\"\n" +
-                "    /* PUBLIC.PERSON.tableScan */\n" +
-                "WHERE (\"SALARY\" > 1000)\n" +
-                "    AND (\"SALARY\" < 2000)");
+        "SELECT\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\"\n" +
+        "    /* PUBLIC.PERSON.tableScan */\n" +
+        "WHERE (\"SALARY\" > 1000)\n" +
+        "    AND (\"SALARY\" < 2000)");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON WHERE name = lower(?)",
-            "SELECT\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\"\n" +
-                "    /* PUBLIC.PERSON.tableScan */\n" +
-                "WHERE \"NAME\" = LOWER(?1)");
+        "SELECT\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\"\n" +
+        "    /* PUBLIC.PERSON.tableScan */\n" +
+        "WHERE \"NAME\" = LOWER(?1)");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON WHERE name = lower('Smith')",
-            "SELECT\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
-                "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\"\n" +
-                "    /* PUBLIC.PERSON.tableScan */\n" +
-                "WHERE \"NAME\" = 'smith'");
+        "SELECT\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"ORGID\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"NAME\",\n" +
+        "    \"PUBLIC\".\"PERSON\".\"SALARY\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\"\n" +
+        "    /* PUBLIC.PERSON.tableScan */\n" +
+        "WHERE \"NAME\" = 'smith'");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON p " +
-            "INNER JOIN ORGANIZATION o ON p.id = o.id WHERE o.id = ? AND p.salary > ?",
-            "SELECT\n" +
-                "    \"P\".\"ID\",\n" +
-                "    \"P\".\"ORGID\",\n" +
-                "    \"P\".\"NAME\",\n" +
-                "    \"P\".\"SALARY\",\n" +
-                "    \"O\".\"ID\",\n" +
-                "    \"O\".\"NAME\"\n" +
-                "FROM \"PUBLIC\".\"ORGANIZATION\" \"O\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
-                "    /* WHERE O.ID = ?1\n" +
-                "    */\n" +
-                "INNER JOIN \"PUBLIC\".\"PERSON\" \"P\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_8: ID = O.ID */\n" +
-                "    ON 1=1\n" +
-                "WHERE (\"P\".\"ID\" = \"O\".\"ID\")\n" +
-                "    AND (\"O\".\"ID\" = ?1)\n" +
-                "    AND (\"P\".\"SALARY\" > ?2)");
+        "INNER JOIN ORGANIZATION o ON p.id = o.id WHERE o.id = ? AND p.salary > ?",
+        "SELECT\n" +
+        "    \"P\".\"ID\",\n" +
+        "    \"P\".\"ORGID\",\n" +
+        "    \"P\".\"NAME\",\n" +
+        "    \"P\".\"SALARY\",\n" +
+        "    \"O\".\"ID\",\n" +
+        "    \"O\".\"NAME\"\n" +
+        "FROM \"PUBLIC\".\"ORGANIZATION\" \"O\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
+        "    /* WHERE O.ID = ?1\n" +
+        "    */\n" +
+        "INNER JOIN \"PUBLIC\".\"PERSON\" \"P\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_8: ID = O.ID */\n" +
+        "    ON 1=1\n" +
+        "WHERE (\"P\".\"ID\" = \"O\".\"ID\")\n" +
+        "    AND (\"O\".\"ID\" = ?1)\n" +
+        "    AND (\"P\".\"SALARY\" > ?2)");
 
         checkExplain(stat, "EXPLAIN SELECT * FROM PERSON p " +
-            "INNER JOIN ORGANIZATION o ON p.id = o.id WHERE o.id = 10 AND p.salary > 1000",
-            "SELECT\n" +
-                "    \"P\".\"ID\",\n" +
-                "    \"P\".\"ORGID\",\n" +
-                "    \"P\".\"NAME\",\n" +
-                "    \"P\".\"SALARY\",\n" +
-                "    \"O\".\"ID\",\n" +
-                "    \"O\".\"NAME\"\n" +
-                "FROM \"PUBLIC\".\"ORGANIZATION\" \"O\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = 10 */\n" +
-                "    /* WHERE O.ID = 10\n" +
-                "    */\n" +
-                "INNER JOIN \"PUBLIC\".\"PERSON\" \"P\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_8: ID = O.ID */\n" +
-                "    ON 1=1\n" +
-                "WHERE (\"P\".\"ID\" = \"O\".\"ID\")\n" +
-                "    AND (\"O\".\"ID\" = 10)\n" +
-                "    AND (\"P\".\"SALARY\" > 1000)");
+        "INNER JOIN ORGANIZATION o ON p.id = o.id WHERE o.id = 10 AND p.salary > 1000",
+        "SELECT\n" +
+        "    \"P\".\"ID\",\n" +
+        "    \"P\".\"ORGID\",\n" +
+        "    \"P\".\"NAME\",\n" +
+        "    \"P\".\"SALARY\",\n" +
+        "    \"O\".\"ID\",\n" +
+        "    \"O\".\"NAME\"\n" +
+        "FROM \"PUBLIC\".\"ORGANIZATION\" \"O\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = 10 */\n" +
+        "    /* WHERE O.ID = 10\n" +
+        "    */\n" +
+        "INNER JOIN \"PUBLIC\".\"PERSON\" \"P\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_8: ID = O.ID */\n" +
+        "    ON 1=1\n" +
+        "WHERE (\"P\".\"ID\" = \"O\".\"ID\")\n" +
+        "    AND (\"O\".\"ID\" = 10)\n" +
+        "    AND (\"P\".\"SALARY\" > 1000)");
 
         PreparedStatement pStat = conn.prepareStatement(
-                "/* bla-bla */ EXPLAIN SELECT ID FROM ORGANIZATION WHERE id = ?");
+        "/* bla-bla */ EXPLAIN SELECT ID FROM ORGANIZATION WHERE id = ?");
 
         ResultSet rs = pStat.executeQuery();
 
         assertTrue(rs.next());
 
         assertEquals("SELECT\n" +
-                "    \"ID\"\n" +
-                "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
-                "WHERE \"ID\" = ?1",
-            rs.getString(1));
+        "    \"ID\"\n" +
+        "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
+        "WHERE \"ID\" = ?1",
+        rs.getString(1));
 
         conn.close();
     }
@@ -1045,9 +1045,9 @@ public class TestCases extends TestDb {
         Statement stat = conn.createStatement();
 
         stat.execute("CREATE TABLE ORGANIZATION" +
-                "(id int primary key, name varchar(100))");
+        "(id int primary key, name varchar(100))");
         stat.execute("CREATE TABLE PERSON" +
-                "(id int primary key, orgId int, name varchar(100), salary int)");
+        "(id int primary key, orgId int, name varchar(100), salary int)");
 
         stat.execute("INSERT INTO ORGANIZATION VALUES(1, 'org1')");
         stat.execute("INSERT INTO ORGANIZATION VALUES(2, 'org2')");
@@ -1058,10 +1058,10 @@ public class TestCases extends TestDb {
         stat.execute("INSERT INTO PERSON VALUES(4, 2, 'person4', 4000)");
 
         assertThrows(ErrorCode.PARAMETER_NOT_SET_1, stat,
-                "/* bla-bla */ EXPLAIN ANALYZE SELECT ID FROM ORGANIZATION WHERE id = ?");
+        "/* bla-bla */ EXPLAIN ANALYZE SELECT ID FROM ORGANIZATION WHERE id = ?");
 
         PreparedStatement pStat = conn.prepareStatement(
-                "/* bla-bla */ EXPLAIN ANALYZE SELECT ID FROM ORGANIZATION WHERE id = ?");
+        "/* bla-bla */ EXPLAIN ANALYZE SELECT ID FROM ORGANIZATION WHERE id = ?");
 
         assertThrows(ErrorCode.PARAMETER_NOT_SET_1, pStat).executeQuery();
 
@@ -1072,15 +1072,15 @@ public class TestCases extends TestDb {
         assertTrue(rs.next());
 
         assertEquals("SELECT\n" +
-                "    \"ID\"\n" +
-                "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
-                "    /* scanCount: 2 */\n" +
-                "WHERE \"ID\" = ?1",
-            rs.getString(1));
+        "    \"ID\"\n" +
+        "FROM \"PUBLIC\".\"ORGANIZATION\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1 */\n" +
+        "    /* scanCount: 2 */\n" +
+        "WHERE \"ID\" = ?1",
+        rs.getString(1));
 
         pStat = conn.prepareStatement("EXPLAIN ANALYZE SELECT * FROM PERSON p " +
-            "INNER JOIN ORGANIZATION o ON o.id = p.id WHERE o.id = ?");
+        "INNER JOIN ORGANIZATION o ON o.id = p.id WHERE o.id = ?");
 
         assertThrows(ErrorCode.PARAMETER_NOT_SET_1, pStat).executeQuery();
 
@@ -1091,24 +1091,24 @@ public class TestCases extends TestDb {
         assertTrue(rs.next());
 
         assertEquals("SELECT\n" +
-                "    \"P\".\"ID\",\n" +
-                "    \"P\".\"ORGID\",\n" +
-                "    \"P\".\"NAME\",\n" +
-                "    \"P\".\"SALARY\",\n" +
-                "    \"O\".\"ID\",\n" +
-                "    \"O\".\"NAME\"\n" +
-                "FROM \"PUBLIC\".\"PERSON\" \"P\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_8: ID = ?1 */\n" +
-                "    /* scanCount: 2 */\n" +
-                "INNER JOIN \"PUBLIC\".\"ORGANIZATION\" \"O\"\n" +
-                "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1\n" +
-                "        AND ID = P.ID\n" +
-                "     */\n" +
-                "    ON 1=1\n" +
-                "    /* scanCount: 2 */\n" +
-                "WHERE (\"O\".\"ID\" = ?1)\n" +
-                "    AND (\"O\".\"ID\" = \"P\".\"ID\")",
-            rs.getString(1));
+        "    \"P\".\"ID\",\n" +
+        "    \"P\".\"ORGID\",\n" +
+        "    \"P\".\"NAME\",\n" +
+        "    \"P\".\"SALARY\",\n" +
+        "    \"O\".\"ID\",\n" +
+        "    \"O\".\"NAME\"\n" +
+        "FROM \"PUBLIC\".\"PERSON\" \"P\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_8: ID = ?1 */\n" +
+        "    /* scanCount: 2 */\n" +
+        "INNER JOIN \"PUBLIC\".\"ORGANIZATION\" \"O\"\n" +
+        "    /* PUBLIC.PRIMARY_KEY_D: ID = ?1\n" +
+        "        AND ID = P.ID\n" +
+        "     */\n" +
+        "    ON 1=1\n" +
+        "    /* scanCount: 2 */\n" +
+        "WHERE (\"O\".\"ID\" = ?1)\n" +
+        "    AND (\"O\".\"ID\" = \"P\".\"ID\")",
+        rs.getString(1));
 
         conn.close();
     }
@@ -1120,11 +1120,11 @@ public class TestCases extends TestDb {
         stat.execute("create table test(id identity);");
         stat.execute("insert into test values(1);");
         assertThrows(ErrorCode.NULL_NOT_ALLOWED, stat).
-                execute("alter table test add column name varchar not null;");
+        execute("alter table test add column name varchar not null;");
         conn.close();
         conn = getConnection("cases");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT * FROM TEST");
+        "SELECT * FROM TEST");
         rs.next();
         assertEquals("1", rs.getString(1));
         assertFalse(rs.next());
@@ -1144,7 +1144,7 @@ public class TestCases extends TestDb {
         stat.execute("create table test(id identity)");
         stat.execute("insert into test values(1)");
         assertThrows(ErrorCode.DATA_CONVERSION_ERROR_1, stat).
-                execute("alter table test alter column id date");
+        execute("alter table test alter column id date");
         conn.close();
         conn = getConnection("cases");
         rs = conn.createStatement().executeQuery("SELECT * FROM TEST");
@@ -1160,9 +1160,9 @@ public class TestCases extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("SET COLLATION ENGLISH STRENGTH PRIMARY");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, " +
-                "NAME VARCHAR(255))");
+        "NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello'), " +
-                "(2, 'World'), (3, 'WORLD'), (4, 'HELLO')");
+        "(2, 'World'), (3, 'WORLD'), (4, 'HELLO')");
         stat.execute("create index idxname on test(name)");
         ResultSet rs;
         rs = stat.executeQuery("select name from test order by name");
@@ -1188,15 +1188,15 @@ public class TestCases extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("SET COLLATION de_DE");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, " +
-                "NAME VARCHAR)");
+        "NAME VARCHAR)");
         stat.execute("CREATE INDEX IDXNAME ON TEST(NAME)");
         // \u00f6 = oe
         stat.execute("INSERT INTO TEST VALUES(1, 'B\u00f6hlen'), " +
-                "(2, 'Bach'), (3, 'Bucher')");
+        "(2, 'Bach'), (3, 'Bucher')");
         conn.close();
         conn = getConnection("cases");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT NAME FROM TEST ORDER BY NAME");
+        "SELECT NAME FROM TEST ORDER BY NAME");
         rs.next();
         assertEquals("Bach", rs.getString(1));
         rs.next();
@@ -1211,14 +1211,14 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ORDER_ID INT PRIMARY KEY, " +
-                "ORDER_DATE DATETIME, " +
-                "USER_ID INT, DESCRIPTION VARCHAR, STATE VARCHAR, " +
-                "TRACKING_ID VARCHAR)");
+        "ORDER_DATE DATETIME, " +
+        "USER_ID INT, DESCRIPTION VARCHAR, STATE VARCHAR, " +
+        "TRACKING_ID VARCHAR)");
         Timestamp orderDate = Timestamp.valueOf("2005-05-21 17:46:00");
         String sql = "insert into TEST (ORDER_ID,ORDER_DATE," +
-                "USER_ID,DESCRIPTION,STATE,TRACKING_ID) " +
-                "select cast(? as int),cast(? as date),cast(? as int),cast(? as varchar)," +
-                "cast(? as varchar),cast(? as varchar) union all select ?,?,?,?,?,?";
+        "USER_ID,DESCRIPTION,STATE,TRACKING_ID) " +
+        "select cast(? as int),cast(? as date),cast(? as int),cast(? as varchar)," +
+        "cast(? as varchar),cast(? as varchar) union all select ?,?,?,?,?,?";
         PreparedStatement ps = conn.prepareStatement(sql);
         ps.setInt(1, 5555);
         ps.setTimestamp(2, orderDate);
@@ -1249,7 +1249,7 @@ public class TestCases extends TestDb {
         conn = getConnection("cases");
         stat = conn.createStatement();
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1, stat).
-                execute("select * from abc");
+        execute("select * from abc");
         conn.close();
     }
 
@@ -1261,7 +1261,7 @@ public class TestCases extends TestDb {
         stat.execute("create table parent(id int)");
         stat.execute("insert into parent values(1)");
         stat.execute("create table test(id int default " +
-                "(select max(id) from parent), name varchar)");
+        "(select max(id) from parent), name varchar)");
 
         conn.close();
         conn = getConnection("cases");
@@ -1284,7 +1284,7 @@ public class TestCases extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT, TEXT VARCHAR, TEXT_C CLOB)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?, ?)");
+        "INSERT INTO TEST VALUES(?, ?, ?)");
         int len = getSize(1000, 66000);
         char[] buff = new char[len];
 
@@ -1338,7 +1338,7 @@ public class TestCases extends TestDb {
         stat.execute("drop table if exists child");
         stat.execute("create table parent(id int primary key)");
         stat.execute("create table child(c_id int, p_id int, " +
-                "foreign key(p_id) references parent(id))");
+        "foreign key(p_id) references parent(id))");
         stat.execute("insert into parent values(1), (2)");
         stat.execute("insert into child values(1, 1)");
         stat.execute("insert into child values(2, 2)");
@@ -1360,7 +1360,7 @@ public class TestCases extends TestDb {
         stat.execute("SET WRITE_DELAY 0");
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
+        "(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         stat.execute("INSERT INTO TEST VALUES(1, 'Hello')");
         conn.setAutoCommit(false);
         stat.execute("INSERT INTO TEST VALUES(2, 'World')");
@@ -1389,16 +1389,16 @@ public class TestCases extends TestDb {
         deleteDb("cases");
         Connection conn = getConnection("cases");
         conn.createStatement().execute("CREATE TABLE TEST_SEQ" +
-                "(ID INT GENERATED BY DEFAULT AS IDENTITY, NAME VARCHAR(255))");
+        "(ID INT GENERATED BY DEFAULT AS IDENTITY, NAME VARCHAR(255))");
         conn.createStatement().execute("CREATE TABLE TEST" +
-                "(ID INT PRIMARY KEY)");
+        "(ID INT PRIMARY KEY)");
         conn.createStatement().execute("ALTER TABLE TEST RENAME TO TEST2");
         conn.createStatement().execute("CREATE TABLE TEST_B" +
-                "(ID INT PRIMARY KEY, NAME VARCHAR, UNIQUE(NAME))");
+        "(ID INT PRIMARY KEY, NAME VARCHAR, UNIQUE(NAME))");
         conn.close();
         conn = getConnection("cases");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT ID FROM FINAL TABLE(INSERT INTO TEST_SEQ(NAME) VALUES('Hi'))");
+        "SELECT ID FROM FINAL TABLE(INSERT INTO TEST_SEQ(NAME) VALUES('Hi'))");
         rs.next();
         assertEquals(1, rs.getInt(1));
         conn.createStatement().execute("SELECT * FROM TEST2");
@@ -1408,7 +1408,7 @@ public class TestCases extends TestDb {
         conn = getConnection("cases");
         conn.createStatement().execute("SELECT * FROM TEST_B2");
         rs = conn.createStatement().executeQuery(
-                "SELECT ID FROM FINAL TABLE(INSERT INTO TEST_SEQ(NAME) VALUES('World'))");
+        "SELECT ID FROM FINAL TABLE(INSERT INTO TEST_SEQ(NAME) VALUES('World'))");
         rs.next();
         assertEquals(2, rs.getInt(1));
         conn.close();
@@ -1426,7 +1426,7 @@ public class TestCases extends TestDb {
         Connection conn2 = getConnection("cases");
         Statement stat2 = conn2.createStatement();
         assertThrows(ErrorCode.LOCK_TIMEOUT_1, stat2).
-                execute("UPDATE TEST SET ID=2");
+        execute("UPDATE TEST SET ID=2");
         conn1.commit();
         stat2.execute("UPDATE TEST SET ID=2");
         conn1.close();
@@ -1440,9 +1440,9 @@ public class TestCases extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT, D DATE, T TIME, TS TIMESTAMP)");
         stat.execute("INSERT INTO TEST VALUES(1, '2001-01-01', " +
-                "'20:00:00', '2002-02-02 22:22:22.2')");
+        "'20:00:00', '2002-02-02 22:22:22.2')");
         stat.execute("INSERT INTO TEST VALUES(1, '2001-01-01', " +
-                "'20:00:00', '2002-02-02 22:22:22.2')");
+        "'20:00:00', '2002-02-02 22:22:22.2')");
         ResultSet rs = stat.executeQuery("SELECT * FROM TEST");
         rs.next();
         Date d1 = rs.getDate("D");
@@ -1468,10 +1468,10 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute("create table employee(id int, firstName VARCHAR(50), "
-                + "salary decimal(10, 2), "
-                + "superior_id int, CONSTRAINT PK_employee PRIMARY KEY (id), "
-                + "CONSTRAINT FK_superior FOREIGN KEY (superior_id) "
-                + "REFERENCES employee(ID))");
+        + "salary decimal(10, 2), "
+        + "superior_id int, CONSTRAINT PK_employee PRIMARY KEY (id), "
+        + "CONSTRAINT FK_superior FOREIGN KEY (superior_id) "
+        + "REFERENCES employee(ID))");
         stat.execute("DROP TABLE employee");
         conn.close();
         conn = getConnection("cases");
@@ -1485,16 +1485,16 @@ public class TestCases extends TestDb {
         Connection c0 = getConnection("cases");
         c0.createStatement().executeUpdate("SET AUTOCOMMIT FALSE");
         c0.createStatement().executeUpdate(
-                "create table australia (ID  INTEGER NOT NULL, " +
-                "Name VARCHAR(100), firstName VARCHAR(100), " +
-                "Points INTEGER, LicenseID INTEGER, PRIMARY KEY(ID))");
+        "create table australia (ID  INTEGER NOT NULL, " +
+        "Name VARCHAR(100), firstName VARCHAR(100), " +
+        "Points INTEGER, LicenseID INTEGER, PRIMARY KEY(ID))");
         c0.createStatement().executeUpdate("COMMIT");
         c0.close();
 
         c0 = getConnection("cases");
         c0.createStatement().executeUpdate("SET AUTOCOMMIT FALSE");
         PreparedStatement p15 = c0.prepareStatement("insert into australia"
-                + "(id, Name, firstName, Points, LicenseID) values (?, ?, ?, ?, ?)");
+        + "(id, Name, firstName, Points, LicenseID) values (?, ?, ?, ?, ?)");
         int len = getSize(1, 1000);
         for (int i = 0; i < len; i++) {
             p15.setInt(1, i);
@@ -1524,17 +1524,17 @@ public class TestCases extends TestDb {
         c0.createStatement().executeUpdate("SET AUTOCOMMIT FALSE");
         c0.createStatement().executeUpdate("drop table australia");
         c0.createStatement().executeUpdate("create table australia " +
-                "(ID  INTEGER NOT NULL, Name VARCHAR(100), " +
-                "firstName VARCHAR(100), Points INTEGER, " +
-                "LicenseID INTEGER, PRIMARY KEY(ID))");
+        "(ID  INTEGER NOT NULL, Name VARCHAR(100), " +
+        "firstName VARCHAR(100), Points INTEGER, " +
+        "LicenseID INTEGER, PRIMARY KEY(ID))");
         c0.createStatement().executeUpdate("COMMIT");
         c0.close();
 
         c0 = getConnection("cases");
         c0.createStatement().executeUpdate("SET AUTOCOMMIT FALSE");
         PreparedStatement p65 = c0.prepareStatement(
-                "insert into australia" +
-                "(id, Name, FirstName, Points, LicenseID) values (?, ?, ?, ?, ?)");
+        "insert into australia" +
+        "(id, Name, FirstName, Points, LicenseID) values (?, ?, ?, ?, ?)");
         len = getSize(1, 1000);
         for (int i = 0; i < len; i++) {
             p65.setInt(1, i);
@@ -1559,11 +1559,11 @@ public class TestCases extends TestDb {
 
         Connection c0 = getConnection("cases");
         c0.createStatement().executeUpdate(
-                "create table test (ID  int PRIMARY KEY)");
+        "create table test (ID  int PRIMARY KEY)");
         c0.createStatement().executeUpdate("insert into test values(1)");
         c0.createStatement().executeUpdate("drop table test");
         c0.createStatement().executeUpdate(
-                "create table test (ID  int PRIMARY KEY)");
+        "create table test (ID  int PRIMARY KEY)");
         c0.close();
 
         c0 = getConnection("cases");
@@ -1580,18 +1580,18 @@ public class TestCases extends TestDb {
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
         stat.execute("create table master" +
-                "(id number primary key, name varchar2(30));");
+        "(id number primary key, name varchar2(30));");
         stat.execute("create table detail" +
-                "(id number references master(id), location varchar2(30));");
+        "(id number references master(id), location varchar2(30));");
 
         stat.execute("Insert into master values(1,'a'), (2,'b'), (3,'c');");
         stat.execute("Insert into detail values(1,'a'), (2,'b'), (3,'c');");
 
         ResultSet rs = stat.executeQuery(
-                "select master.id, master.name " +
-                "from master " +
-                "where master.id in (select detail.id from detail) " +
-                "order by master.id");
+        "select master.id, master.name " +
+        "from master " +
+        "where master.id in (select detail.id from detail) " +
+        "order by master.id");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
         assertTrue(rs.next());
@@ -1603,7 +1603,7 @@ public class TestCases extends TestDb {
     }
 
     private void testDeleteAndDropTableWithLobs(boolean useDrop)
-            throws SQLException {
+    throws SQLException {
         deleteDb("cases");
         Connection conn = getConnection("cases");
         Statement stat = conn.createStatement();
@@ -1611,7 +1611,7 @@ public class TestCases extends TestDb {
         stat.execute("set MAX_LENGTH_INPLACE_LOB 1");
 
         PreparedStatement prepared = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         byte[] blobContent = "BLOB_CONTENT".getBytes();
         prepared.setInt(1, 1);
         prepared.setBytes(2, blobContent);
@@ -1626,7 +1626,7 @@ public class TestCases extends TestDb {
         conn.close();
 
         List<String> list = FileUtils.newDirectoryStream(getBaseDir() +
-                "/cases.lobs.db");
+        "/cases.lobs.db");
         assertEquals("Lob file was not deleted: " + list, 0, list.size());
     }
 

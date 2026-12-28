@@ -46,15 +46,15 @@ public abstract class FilePath {
         map.put("nio", p);
         defaultProvider = p;
         for (String c : new String[] {
-                "org.h2.store.fs.mem.FilePathMem",
-                "org.h2.store.fs.mem.FilePathMemLZF",
-                "org.h2.store.fs.niomem.FilePathNioMem",
-                "org.h2.store.fs.niomem.FilePathNioMemLZF",
-                "org.h2.store.fs.split.FilePathSplit",
-                "org.h2.store.fs.niomapped.FilePathNioMapped",
-                "org.h2.store.fs.async.FilePathAsync",
-                "org.h2.store.fs.zip.FilePathZip",
-                "org.h2.store.fs.retry.FilePathRetryOnInterrupt"
+        "org.h2.store.fs.mem.FilePathMem",
+        "org.h2.store.fs.mem.FilePathMemLZF",
+        "org.h2.store.fs.niomem.FilePathNioMem",
+        "org.h2.store.fs.niomem.FilePathNioMemLZF",
+        "org.h2.store.fs.split.FilePathSplit",
+        "org.h2.store.fs.niomapped.FilePathNioMapped",
+        "org.h2.store.fs.async.FilePathAsync",
+        "org.h2.store.fs.zip.FilePathZip",
+        "org.h2.store.fs.retry.FilePathRetryOnInterrupt"
         }) {
             try {
                 p = (FilePath) Class.forName(c).getDeclaredConstructor().newInstance();
@@ -236,7 +236,7 @@ public abstract class FilePath {
      * @throws IOException on I/O exception
      */
     public static OutputStream newFileChannelOutputStream(FileChannel channel, boolean append)
-            throws IOException {
+    throws IOException {
         if (append) {
             channel.position(channel.size());
         } else {
@@ -301,7 +301,7 @@ public abstract class FilePath {
      * @return the file name part
      */
     private static synchronized String getNextTempFileNamePart(
-            boolean newRandom) {
+    boolean newRandom) {
         if (newRandom || tempRandom == null) {
             tempRandom = MathUtils.randomInt(Integer.MAX_VALUE) + ".";
         }

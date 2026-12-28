@@ -52,7 +52,7 @@ public class TableFilter implements ColumnResolver {
      * Comparator that uses order in FROM clause as a sort key.
      */
     public static final Comparator<TableFilter> ORDER_IN_FROM_COMPARATOR =
-            Comparator.comparing(TableFilter::getOrderInFrom);
+    Comparator.comparing(TableFilter::getOrderInFrom);
 
     /**
      * A visitor that sets joinOuterIndirect to true.
@@ -151,7 +151,7 @@ public class TableFilter implements ColumnResolver {
      * @param indexHints the index hints to be used by the query planner
      */
     public TableFilter(SessionLocal session, Table table, String alias,
-            boolean rightsChecked, Select select, int orderInFrom, IndexHints indexHints) {
+    boolean rightsChecked, Select select, int orderInFrom, IndexHints indexHints) {
         this.session = session;
         this.table = table;
         this.alias = alias;
@@ -211,7 +211,7 @@ public class TableFilter implements ColumnResolver {
      * @return the best plan item
      */
     public PlanItem getBestPlanItem(SessionLocal s, TableFilter[] filters, int filter,
-            AllColumnsForPlan allColumnsSet) {
+    AllColumnsForPlan allColumnsSet) {
         PlanItem item1 = null;
         SortOrder sortOrder = null;
         if (select != null) {
@@ -220,9 +220,9 @@ public class TableFilter implements ColumnResolver {
         if (indexConditions.isEmpty()) {
             item1 = new PlanItem();
             item1.setIndex(table.getScanIndex(s, null, filters, filter,
-                    sortOrder, allColumnsSet));
+            sortOrder, allColumnsSet));
             item1.cost = item1.getIndex().getCost(s, null, filters, filter,
-                    sortOrder, allColumnsSet);
+            sortOrder, allColumnsSet);
         }
         int len = table.getColumns().length;
         int[] masks = new int[len];
@@ -241,8 +241,7 @@ public class TableFilter implements ColumnResolver {
                             masks[id] |= condition.getMask(indexConditions);
                         }
                     }
-                }
-                else {
+                } else {
                     int id = condition.getColumn().getColumnId();
                     if (id >= 0) {
                         masks[id] |= condition.getMask(indexConditions);
@@ -343,7 +342,7 @@ public class TableFilter implements ColumnResolver {
                     indexConditions.remove(i);
                     i--;
                 } else if (condition.isCompoundColumns()) {
-                    if ( index.getIndexType().isScan() ) {
+                    if (index.getIndexType().isScan()) {
                         // This is only a pseudo index.
                         indexConditions.remove(i);
                         i--;
@@ -373,7 +372,7 @@ public class TableFilter implements ColumnResolver {
                             // The first column of the index always matches.
                             continue;
                         }
-                        if (columnIndex < 0 || condition.getCompareType() == Comparison.IN_LIST ) {
+                        if (columnIndex < 0 || condition.getCompareType() == Comparison.IN_LIST) {
                             // The index does not contain the column, or this is an IN() condition which can be used
                             // only if the first index column is the searched one.
                             // See: IndexCursor#canUseIndexFor(column)
@@ -614,14 +613,14 @@ public class TableFilter implements ColumnResolver {
                 joinCondition = condition;
             } else {
                 joinCondition = new ConditionAndOr(ConditionAndOr.AND,
-                        joinCondition, condition);
+                joinCondition, condition);
             }
         } else {
             if (filterCondition == null) {
                 filterCondition = condition;
             } else {
                 filterCondition = new ConditionAndOr(ConditionAndOr.AND,
-                        filterCondition, condition);
+                filterCondition, condition);
             }
         }
     }
@@ -811,7 +810,7 @@ public class TableFilter implements ColumnResolver {
                         planBuilder.append("\n    AND ");
                     }
                     planBuilder.append(indexConditions.get(i).getSQL(
-                            HasSQL.TRACE_SQL_FLAGS | HasSQL.ADD_PLAN_INFORMATION));
+                    HasSQL.TRACE_SQL_FLAGS | HasSQL.ADD_PLAN_INFORMATION));
                 }
             }
             if (planBuilder.indexOf("\n", 3) >= 0) {
@@ -833,7 +832,7 @@ public class TableFilter implements ColumnResolver {
             if (filterCondition != null) {
                 builder.append('\n');
                 String condition = filterCondition.getSQL(HasSQL.TRACE_SQL_FLAGS | HasSQL.ADD_PLAN_INFORMATION,
-                        Expression.WITHOUT_PARENTHESES);
+                Expression.WITHOUT_PARENTHESES);
                 condition = "/* WHERE " + condition + "\n*/";
                 StringUtils.indent(builder, condition, 4, false);
             }
@@ -1048,8 +1047,8 @@ public class TableFilter implements ColumnResolver {
             return null;
         }
         Column[] sys = { //
-                new Column("oid", TypeInfo.TYPE_INTEGER, table, 0), //
-                new Column("ctid", TypeInfo.TYPE_VARCHAR, table, 0) //
+        new Column("oid", TypeInfo.TYPE_INTEGER, table, 0), //
+        new Column("ctid", TypeInfo.TYPE_VARCHAR, table, 0) //
         };
         return sys;
     }
@@ -1087,16 +1086,16 @@ public class TableFilter implements ColumnResolver {
     private Value getDelegatedValue(Column column) {
         long key = currentSearchRow.getKey();
         switch (column.getType().getValueType()) {
-        case Value.TINYINT:
-            return ValueTinyint.get((byte) key);
-        case Value.SMALLINT:
-            return ValueSmallint.get((short) key);
-        case Value.INTEGER:
-            return ValueInteger.get((int) key);
-        case Value.BIGINT:
-            return ValueBigint.get(key);
-        default:
-            throw DbException.getInternalError();
+            case Value.TINYINT:
+                return ValueTinyint.get((byte) key);
+            case Value.SMALLINT:
+                return ValueSmallint.get((short) key);
+            case Value.INTEGER:
+                return ValueInteger.get((int) key);
+            case Value.BIGINT:
+                return ValueBigint.get(key);
+            default:
+                throw DbException.getInternalError();
         }
     }
 
@@ -1215,10 +1214,10 @@ public class TableFilter implements ColumnResolver {
         for (IndexCondition cond : indexConditions) {
             int compareType = cond.getCompareType();
             switch (compareType) {
-            case Comparison.IN_LIST:
-            case Comparison.IN_ARRAY:
-            case Comparison.IN_QUERY:
-                return true;
+                case Comparison.IN_LIST:
+                case Comparison.IN_ARRAY:
+                case Comparison.IN_QUERY:
+                    return true;
             }
         }
         return false;
@@ -1265,7 +1264,7 @@ public class TableFilter implements ColumnResolver {
      */
     public boolean isNoFromClauseFilter() {
         return table instanceof DualTable && join == null && nestedJoin == null
-                && joinCondition == null && filterCondition == null;
+        && joinCondition == null && filterCondition == null;
     }
 
     /**

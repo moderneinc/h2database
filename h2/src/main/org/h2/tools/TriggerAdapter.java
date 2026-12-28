@@ -62,8 +62,8 @@ public abstract class TriggerAdapter implements Trigger {
      */
     @Override
     public void init(Connection conn, String schemaName,
-            String triggerName, String tableName,
-            boolean before, int type) throws SQLException {
+    String triggerName, String tableName,
+    boolean before, int type) throws SQLException {
         this.schemaName = schemaName;
         this.triggerName = triggerName;
         this.tableName = tableName;
@@ -92,6 +92,6 @@ public abstract class TriggerAdapter implements Trigger {
      * @throws SQLException if the operation must be undone
      */
     public abstract void fire(Connection conn, ResultSet oldRow,
-            ResultSet newRow) throws SQLException;
+    ResultSet newRow) throws SQLException;
 
 }

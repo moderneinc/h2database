@@ -113,10 +113,10 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      * @param scale the scale
      */
     public void addColumn(String name, int sqlType, String sqlTypeName,
-            int precision, int scale) {
+    int precision, int scale) {
         if (rows != null && !rows.isEmpty()) {
             throw new IllegalStateException(
-                    "Cannot add a column after adding rows");
+            "Cannot add a column after adding rows");
         }
         if (name == null) {
             name = "C" + (columns.size() + 1);
@@ -133,7 +133,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
     public void addRow(Object... row) {
         if (rows == null) {
             throw new IllegalStateException(
-                    "Cannot add a row when using RowSource");
+            "Cannot add a row when using RowSource");
         }
         rows.add(row);
     }
@@ -391,7 +391,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
     @Deprecated
     @Override
     public BigDecimal getBigDecimal(int columnIndex, int scale)
-            throws SQLException {
+    throws SQLException {
         throw getUnsupportedException();
     }
 
@@ -401,7 +401,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
     @Deprecated
     @Override
     public BigDecimal getBigDecimal(String columnLabel, int scale)
-            throws SQLException {
+    throws SQLException {
         throw getUnsupportedException();
     }
 
@@ -903,7 +903,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public Object getObject(int columnIndex, Map<String, Class<?>> map)
-            throws SQLException {
+    throws SQLException {
         throw getUnsupportedException();
     }
 
@@ -912,7 +912,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public Object getObject(String columnLabel, Map<String, Class<?>> map)
-            throws SQLException {
+    throws SQLException {
         throw getUnsupportedException();
     }
 
@@ -1003,9 +1003,9 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
             return null;
         }
         switch (columns.get(columnIndex - 1).type) {
-        case Types.CLOB:
-            Clob c = (Clob) o;
-            return c.getSubString(1, MathUtils.convertLongToInt(c.length()));
+            case Types.CLOB:
+                Clob c = (Clob) o;
+                return c.getSubString(1, MathUtils.convertLongToInt(c.length()));
         }
         return o.toString();
     }
@@ -1086,7 +1086,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public Timestamp getTimestamp(int columnIndex, Calendar cal)
-            throws SQLException {
+    throws SQLException {
         throw getUnsupportedException();
     }
 
@@ -1095,7 +1095,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public Timestamp getTimestamp(String columnLabel, Calendar cal)
-            throws SQLException {
+    throws SQLException {
         throw getUnsupportedException();
     }
 
@@ -1156,7 +1156,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateAsciiStream(int columnIndex, InputStream x)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1165,7 +1165,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateAsciiStream(String columnLabel, InputStream x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1174,7 +1174,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateAsciiStream(int columnIndex, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1183,7 +1183,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateAsciiStream(String columnLabel, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1192,7 +1192,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateAsciiStream(int columnIndex, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1201,7 +1201,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateAsciiStream(String columnLabel, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1210,7 +1210,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBigDecimal(int columnIndex, BigDecimal x)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1219,7 +1219,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBigDecimal(String columnLabel, BigDecimal x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1228,7 +1228,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBinaryStream(int columnIndex, InputStream x)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1237,7 +1237,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBinaryStream(String columnLabel, InputStream x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1246,7 +1246,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBinaryStream(int columnIndex, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1255,7 +1255,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBinaryStream(String columnLabel, InputStream x, int length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1264,7 +1264,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBinaryStream(int columnIndex, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1273,7 +1273,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBinaryStream(String columnLabel, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1306,7 +1306,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBlob(String columnLabel, InputStream x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1315,7 +1315,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBlob(int columnIndex, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1324,7 +1324,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBlob(String columnLabel, InputStream x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1341,7 +1341,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateBoolean(String columnLabel, boolean x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1382,7 +1382,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateCharacterStream(int columnIndex, Reader x)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1391,7 +1391,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateCharacterStream(String columnLabel, Reader x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1400,7 +1400,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateCharacterStream(int columnIndex, Reader x, int length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1409,7 +1409,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateCharacterStream(String columnLabel, Reader x, int length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1418,7 +1418,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateCharacterStream(int columnIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1427,7 +1427,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateCharacterStream(String columnLabel, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1468,7 +1468,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateClob(int columnIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1477,7 +1477,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateClob(String columnLabel, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1566,7 +1566,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateNCharacterStream(int columnIndex, Reader x)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1575,7 +1575,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateNCharacterStream(String columnLabel, Reader x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1584,7 +1584,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateNCharacterStream(int columnIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1593,7 +1593,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateNCharacterStream(String columnLabel, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1634,7 +1634,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateNClob(int columnIndex, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1643,7 +1643,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateNClob(String columnLabel, Reader x, long length)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1700,7 +1700,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateObject(int columnIndex, Object x, int scale)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1709,7 +1709,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateObject(String columnLabel, Object x, int scale)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -1814,7 +1814,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateTimestamp(int columnIndex, Timestamp x)
-            throws SQLException {
+    throws SQLException {
         update(columnIndex, x);
     }
 
@@ -1823,7 +1823,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
      */
     @Override
     public void updateTimestamp(String columnLabel, Timestamp x)
-            throws SQLException {
+    throws SQLException {
         update(columnLabel, x);
     }
 
@@ -2274,7 +2274,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
     private void checkColumnIndex(int columnIndex) throws SQLException {
         if (columnIndex < 1 || columnIndex > columns.size()) {
             throw DbException.getInvalidValueException(
-                    "columnIndex", columnIndex).getSQLException();
+            "columnIndex", columnIndex).getSQLException();
         }
     }
 
@@ -2285,7 +2285,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
         checkColumnIndex(columnIndex);
         columnIndex--;
         Object o = columnIndex < currentRow.length ?
-                currentRow[columnIndex] : null;
+        currentRow[columnIndex] : null;
         wasNull = o == null;
         return o;
     }
@@ -2407,7 +2407,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
          */
         @Override
         public Object getArray(long index, int count, Map<String, Class<?>> map)
-                throws SQLException {
+        throws SQLException {
             throw getUnsupportedException();
         }
 
@@ -2444,7 +2444,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
          */
         @Override
         public ResultSet getResultSet(Map<String, Class<?>> map)
-                throws SQLException {
+        throws SQLException {
             throw getUnsupportedException();
         }
 
@@ -2453,7 +2453,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
          */
         @Override
         public ResultSet getResultSet(long index, int count)
-                throws SQLException {
+        throws SQLException {
             throw getUnsupportedException();
         }
 
@@ -2462,7 +2462,7 @@ public class SimpleResultSet implements ResultSet, ResultSetMetaData {
          */
         @Override
         public ResultSet getResultSet(long index, int count,
-                Map<String, Class<?>> map) throws SQLException {
+        Map<String, Class<?>> map) throws SQLException {
             throw getUnsupportedException();
         }
 

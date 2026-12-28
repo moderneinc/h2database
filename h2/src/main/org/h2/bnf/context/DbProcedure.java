@@ -28,7 +28,7 @@ public class DbProcedure {
         this.schema = schema;
         name = rs.getString("PROCEDURE_NAME");
         returnsResult = rs.getShort("PROCEDURE_TYPE") ==
-                DatabaseMetaData.procedureReturnsResult;
+        DatabaseMetaData.procedureReturnsResult;
         quotedName = schema.getContents().quoteIdentifier(name);
     }
 
@@ -89,7 +89,7 @@ public class DbProcedure {
         for (int i = 0; i < parameters.length; i++) {
             DbColumn column = list.get(i);
             if (column.getPosition() > 0
-                    && column.getPosition() <= parameters.length) {
+            && column.getPosition() <= parameters.length) {
                 parameters[column.getPosition() - 1] = column;
             }
         }

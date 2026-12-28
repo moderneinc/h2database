@@ -64,15 +64,15 @@ public class TestCrashAPI extends TestDb implements Runnable {
     private static final boolean RECOVER_ALL = false;
 
     private static final Class<?>[] INTERFACES = { Connection.class,
-            PreparedStatement.class, Statement.class, ResultSet.class,
-            ResultSetMetaData.class, Savepoint.class, ParameterMetaData.class,
-            Clob.class, Blob.class, Array.class, CallableStatement.class };
+    PreparedStatement.class, Statement.class, ResultSet.class,
+    ResultSetMetaData.class, Savepoint.class, ParameterMetaData.class,
+    Clob.class, Blob.class, Array.class, CallableStatement.class };
 
     private static final String DIR = "synth";
 
     private final ArrayList<Object> objects = new ArrayList<>();
-    private final HashMap<Class <?>, ArrayList<Method>> classMethods =
-            new HashMap<>();
+    private final HashMap<Class<?>, ArrayList<Method>> classMethods =
+    new HashMap<>();
     private RandomGen random = new RandomGen();
     private ArrayList<String> statements;
     private int openCount;
@@ -135,7 +135,7 @@ public class TestCrashAPI extends TestDb implements Runnable {
                 // ignore
             }
             ArrayList<String> dbFiles = FileLister.getDatabaseFiles("data", null, false);
-            for (String name: dbFiles) {
+            for (String name : dbFiles) {
                 if (!name.endsWith(".h2.db")) {
                     continue;
                 }
@@ -380,17 +380,17 @@ public class TestCrashAPI extends TestDb implements Runnable {
         t.printStackTrace(new PrintWriter(writer));
         String s = writer.toString();
         TestBase.logError("new TestCrashAPI().init(test).testCase(" +
-                seed + "); // Bug " + s.hashCode() + " id=" + id +
-                " callCount=" + callCount + " openCount=" + openCount +
-                " " + t.getMessage(), t);
+        seed + "); // Bug " + s.hashCode() + " id=" + id +
+        " callCount=" + callCount + " openCount=" + openCount +
+        " " + t.getMessage(), t);
         throw new RuntimeException(t);
     }
 
     private Object callRandom(int seed, int id, int objectId, Object o, Method m) {
         // TODO m.isDefault() can be used on Java 8
         boolean isDefault =
-                (m.getModifiers() & (Modifier.ABSTRACT | Modifier.PUBLIC | Modifier.STATIC)) == Modifier.PUBLIC
-                && m.getDeclaringClass().isInterface();
+        (m.getModifiers() & (Modifier.ABSTRACT | Modifier.PUBLIC | Modifier.STATIC)) == Modifier.PUBLIC
+        && m.getDeclaringClass().isInterface();
         boolean allowNPE = isDefault || o instanceof Blob && "setBytes".equals(m.getName());
         Class<?>[] paramClasses = m.getParameterTypes();
         Object[] params = new Object[paramClasses.length];
@@ -523,7 +523,7 @@ public class TestCrashAPI extends TestDb implements Runnable {
     }
 
     private Class<?> getJdbcInterface(Object o) {
-        for (Class <?> in : o.getClass().getInterfaces()) {
+        for (Class<?> in : o.getClass().getInterfaces()) {
             if (classMethods.get(in) != null) {
                 return in;
             }

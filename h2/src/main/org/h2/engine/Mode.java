@@ -512,8 +512,8 @@ public class Mode {
         // https://www.ibm.com/support/knowledgecenter/SSEPEK_11.0.0/
         //     com.ibm.db2z11.doc.java/src/tpc/imjcc_r0052001.dita
         mode.supportedClientInfoPropertiesRegEx =
-                Pattern.compile("ApplicationName|ClientAccountingInformation|" +
-                        "ClientUser|ClientCorrelationToken");
+        Pattern.compile("ApplicationName|ClientAccountingInformation|" +
+        "ClientUser|ClientCorrelationToken");
         mode.allowDB2TimestampFormat = true;
         mode.forBitData = true;
         mode.takeInsertedIdentity = true;
@@ -625,7 +625,7 @@ public class Mode {
         // MySQL allows to use any key for client info entries. See
         // https://github.com/mysql/mysql-connector-j/blob/5.1.47/src/com/mysql/jdbc/JDBC4CommentClientInfoProvider.java
         mode.supportedClientInfoPropertiesRegEx =
-                Pattern.compile(".*");
+        Pattern.compile(".*");
         mode.zeroExLiteralsAreBinaryStrings = true;
         mode.allowUnrelatedOrderByExpressionsInDistinctQueries = true;
         mode.alterTableExtensionsMySQL = true;
@@ -658,7 +658,7 @@ public class Mode {
         // Oracle accepts keys of the form <namespace>.*. See
         // https://docs.oracle.com/database/121/JJDBC/jdbcvers.htm#JJDBC29006
         mode.supportedClientInfoPropertiesRegEx =
-                Pattern.compile(".*\\..*");
+        Pattern.compile(".*\\..*");
         mode.alterTableModifyColumn = true;
         mode.alterTableModifyColumnPreserveNullability = true;
         mode.decimalSequences = true;
@@ -684,7 +684,7 @@ public class Mode {
         // https://github.com/hhru/postgres-jdbc/blob/master/postgresql-jdbc-9.2-1002.src/
         //     org/postgresql/jdbc4/AbstractJdbc4Connection.java
         mode.supportedClientInfoPropertiesRegEx =
-                Pattern.compile("ApplicationName");
+        Pattern.compile("ApplicationName");
         mode.charPadding = CharPadding.IN_RESULT_SETS;
         mode.nextValueReturnsDifferentValues = true;
         mode.takeGeneratedSequenceValue = true;

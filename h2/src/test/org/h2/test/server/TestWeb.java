@@ -133,12 +133,12 @@ public class TestWeb extends TestDb {
 
     private void testAlreadyRunning() throws Exception {
         Server server = Server.createWebServer(
-                "-webPort", "8182", "-properties", "null");
+        "-webPort", "8182", "-properties", "null");
         server.start();
         try {
             assertContains(server.getStatus(), "server running");
             Server server2 = Server.createWebServer(
-                    "-webPort", "8182", "-properties", "null");
+            "-webPort", "8182", "-properties", "null");
             assertEquals("Not started", server2.getStatus());
             try {
                 server2.start();
@@ -146,7 +146,7 @@ public class TestWeb extends TestDb {
             } catch (Exception e) {
                 assertContains(e.toString(), "port may be in use");
                 assertContains(server2.getStatus(),
-                        "could not be started");
+                "could not be started");
             } finally {
                 server2.stop();
             }
@@ -162,12 +162,12 @@ public class TestWeb extends TestDb {
         deleteDb(getTestName());
         Connection conn = getConnection(getTestName());
         conn.createStatement().execute(
-                "create table test(id int) as select 1");
+        "create table test(id int) as select 1");
         conn.close();
         String hash = WebServer.encodeAdminPassword("1234567890AB");
         try {
             Server.main("-web", "-webPort", "8182",
-                    "-properties", "null", "-tcp", "-tcpPort", "9101", "-webAdminPassword", hash);
+            "-properties", "null", "-tcp", "-tcpPort", "9101", "-webAdminPassword", hash);
             fail("Expected exception");
         } catch (JdbcSQLFeatureNotSupportedException e) {
             // Expected
@@ -176,13 +176,13 @@ public class TestWeb extends TestDb {
         server.setOut(new PrintStream(new ByteArrayOutputStream()));
         try {
             server.runTool("-web", "-webPort", "8182",
-                    "-properties", "null", "-tcp", "-tcpPort", "9101", "-webAdminPassword", "123");
+            "-properties", "null", "-tcp", "-tcpPort", "9101", "-webAdminPassword", "123");
             fail("Expected exception");
         } catch (JdbcSQLNonTransientException e) {
             // Expected
         }
         server.runTool("-web", "-webPort", "8182",
-                "-properties", "null", "-tcp", "-tcpPort", "9101", "-webAdminPassword", hash);
+        "-properties", "null", "-tcp", "-tcpPort", "9101", "-webAdminPassword", hash);
         try {
             String url = "http://localhost:8182";
             WebClient client;
@@ -194,29 +194,29 @@ public class TestWeb extends TestDb {
             result = client.get(url, "tools.jsp");
             FileUtils.delete(getBaseDir() + "/backup.zip");
             result = client.get(url, "tools.do?tool=Backup&args=-dir," +
-                    getBaseDir() + ",-db," + getTestName() + ",-file," +
-                    getBaseDir() + "/backup.zip");
+            getBaseDir() + ",-db," + getTestName() + ",-file," +
+            getBaseDir() + "/backup.zip");
             deleteDb(getTestName());
             assertTrue(FileUtils.exists(getBaseDir() + "/backup.zip"));
             result = client.get(url,
-                    "tools.do?tool=DeleteDbFiles&args=-dir," +
-                    getBaseDir() + ",-db," + getTestName());
+            "tools.do?tool=DeleteDbFiles&args=-dir," +
+            getBaseDir() + ",-db," + getTestName());
             String fn = getBaseDir() + "/" + getTestName() + Constants.SUFFIX_MV_FILE;
             assertFalse(FileUtils.exists(fn));
             result = client.get(url, "tools.do?tool=Restore&args=-dir," +
-                    getBaseDir() + ",-db," + getTestName() +",-file," + getBaseDir() +
-                    "/backup.zip");
+            getBaseDir() + ",-db," + getTestName() + ",-file," + getBaseDir() +
+            "/backup.zip");
             assertTrue(FileUtils.exists(fn));
             FileUtils.delete(getBaseDir() + "/web.h2.sql");
             FileUtils.delete(getBaseDir() + "/backup.zip");
             result = client.get(url, "tools.do?tool=Recover&args=-dir," +
-                    getBaseDir() + ",-db," + getTestName());
+            getBaseDir() + ",-db," + getTestName());
             assertTrue(FileUtils.exists(getBaseDir() + "/" + getTestName() + ".h2.sql"));
             FileUtils.delete(getBaseDir() + "/web.h2.sql");
             result = client.get(url, "tools.do?tool=RunScript&args=-script," +
-                    getBaseDir() + "/" + getTestName() + ".h2.sql,-url," +
-                    getURL(getTestName(), true) +
-                    ",-user," + getUser() + ",-password," + getPassword());
+            getBaseDir() + "/" + getTestName() + ".h2.sql,-url," +
+            getURL(getTestName(), true) +
+            ",-user," + getUser() + ",-password," + getPassword());
             FileUtils.delete(getBaseDir() + "/" + getTestName() + ".h2.sql");
             assertTrue(FileUtils.exists(fn));
             deleteDb(getTestName());
@@ -229,7 +229,7 @@ public class TestWeb extends TestDb {
         Server server = new Server();
         server.setOut(new PrintStream(new ByteArrayOutputStream()));
         server.runTool("-web", "-webPort", "8182", "-properties",
-                "null", "-tcp", "-tcpPort", "9101");
+        "null", "-tcp", "-tcpPort", "9101");
         try {
             String url = "http://localhost:8182";
             WebClient client;
@@ -267,12 +267,12 @@ public class TestWeb extends TestDb {
 
     private void testIfExists() throws Exception {
         Connection conn = getConnection("jdbc:h2:mem:" + getTestName(),
-                getUser(), getPassword());
+        getUser(), getPassword());
         Server server = new Server();
         server.setOut(new PrintStream(new ByteArrayOutputStream()));
         // -ifExists is the default
         server.runTool("-web", "-webPort", "8182",
-                "-properties", "null", "-tcp", "-tcpPort", "9101");
+        "-properties", "null", "-tcp", "-tcpPort", "9101");
         try {
             String url = "http://localhost:8182";
             WebClient client;
@@ -282,14 +282,14 @@ public class TestWeb extends TestDb {
             client.readSessionId(result);
             result = client.get(url, "login.jsp");
             result = client.get(url, "test.do?driver=org.h2.Driver" +
-                    "&url=jdbc:h2:mem:" + getTestName() +
-                    "&user=" + getUser() + "&password=" +
-                    getPassword() + "&name=_test_");
+            "&url=jdbc:h2:mem:" + getTestName() +
+            "&user=" + getUser() + "&password=" +
+            getPassword() + "&name=_test_");
             assertTrue(result.indexOf("Exception") < 0);
             result = client.get(url, "test.do?driver=org.h2.Driver" +
-                    "&url=jdbc:h2:mem:" + getTestName() + "Wrong" +
-                    "&user=" + getUser() + "&password=" +
-                    getPassword() + "&name=_test_");
+            "&url=jdbc:h2:mem:" + getTestName() + "Wrong" +
+            "&user=" + getUser() + "&password=" +
+            getPassword() + "&name=_test_");
             assertContains(result, "Exception");
         } finally {
             server.shutdown();
@@ -302,7 +302,7 @@ public class TestWeb extends TestDb {
         Server server = new Server();
         server.setOut(new PrintStream(new ByteArrayOutputStream()));
         server.runTool("-ifNotExists", "-web", "-webPort", "8182",
-                "-properties", "null", "-tcp", "-tcpPort", "9101");
+        "-properties", "null", "-tcp", "-tcpPort", "9101");
         try {
             String url = "http://localhost:8182";
             WebClient client;
@@ -319,24 +319,24 @@ public class TestWeb extends TestDb {
             result = client.get(url, "login.jsp");
             assertTrue(result.indexOf("Einstellung") < 0);
             result = client.get(url, "test.do?driver=abc" +
-                    "&url=jdbc:abc:mem: " + getTestName() +
-                    "&user=sa&password=sa&name=_test_");
+            "&url=jdbc:abc:mem: " + getTestName() +
+            "&user=sa&password=sa&name=_test_");
             assertContains(result, "Exception");
             result = client.get(url, "test.do?driver=org.h2.Driver" +
-                    "&url=jdbc:h2:mem:" + getTestName() +
-                    "&user=sa&password=sa&name=_test_");
+            "&url=jdbc:h2:mem:" + getTestName() +
+            "&user=sa&password=sa&name=_test_");
             assertTrue(result.indexOf("Exception") < 0);
             result = client.get(url, "login.do?driver=org.h2.Driver" +
-                    "&url=jdbc:h2:mem:" + getTestName() +
-                    "&user=sa&password=sa&name=_test_");
+            "&url=jdbc:h2:mem:" + getTestName() +
+            "&user=sa&password=sa&name=_test_");
             result = client.get(url, "header.jsp");
             result = client.get(url, "query.do?sql=" +
-                    "create table test(id int primary key, name varchar);" +
-                    "insert into test values(1, 'Hello')");
+            "create table test(id int primary key, name varchar);" +
+            "insert into test values(1, 'Hello')");
             result = client.get(url, "query.do?sql=create sequence test_sequence");
             result = client.get(url, "query.do?sql=create schema test_schema");
             result = client.get(url, "query.do?sql=" +
-                    "create view test_view as select * from test");
+            "create view test_view as select * from test");
             result = client.get(url, "tables.do");
             result = client.get(url, "query.jsp");
             result = client.get(url, "query.do?sql=select * from test");
@@ -346,21 +346,21 @@ public class TestWeb extends TestDb {
             assertContains(result, "typeName");
             result = client.get(url, "query.do?sql=delete from test");
             result = client.get(url, "query.do?sql=@LOOP 1000 " +
-                    "insert into test values(?, 'Hello ' || ?/*RND*/)");
+            "insert into test values(?, 'Hello ' || ?/*RND*/)");
             assertContains(result, "1000 * (Prepared)");
             result = client.get(url, "query.do?sql=select * from test");
             result = client.get(url, "query.do?sql=@list select * from test");
             assertContains(result, "Row #");
             result = client.get(url, "query.do?sql=@parameter_meta " +
-                    "select * from test where id = ?");
+            "select * from test where id = ?");
             assertContains(result, "INTEGER");
             result = client.get(url, "query.do?sql=@edit select * from test");
             assertContains(result, "editResult.do");
             result = client.get(url, "query.do?sql=" +
-                    StringUtils.urlEncode("select space(100001) a, 1 b"));
+            StringUtils.urlEncode("select space(100001) a, 1 b"));
             assertContains(result, "...");
             result = client.get(url, "query.do?sql=" +
-                    StringUtils.urlEncode("call '<&>'"));
+            StringUtils.urlEncode("call '<&>'"));
             assertContains(result, "&lt;&amp;&gt;");
             result = client.get(url, "query.do?sql=@HISTORY");
             result = client.get(url, "getHistory.do?id=4");
@@ -369,18 +369,18 @@ public class TestWeb extends TestDb {
             // op 1 (row -1: insert, otherwise update): ok,
             // 2: delete  3: cancel,
             result = client.get(url, "editResult.do?sql=@edit " +
-                    "select * from test&op=1&row=-1&r-1c1=1&r-1c2=Hello");
+            "select * from test&op=1&row=-1&r-1c1=1&r-1c2=Hello");
             assertContains(result, "1");
             assertContains(result, "Hello");
             result = client.get(url, "editResult.do?sql=@edit " +
-                    "select * from test&op=1&row=1&r1c1=1&r1c2=Hallo");
+            "select * from test&op=1&row=1&r1c1=1&r1c2=Hallo");
             assertContains(result, "1");
             assertContains(result, "Hallo");
             result = client.get(url, "query.do?sql=select * from test");
             assertContains(result, "1");
             assertContains(result, "Hallo");
             result = client.get(url, "editResult.do?sql=@edit " +
-                    "select * from test&op=2&row=1");
+            "select * from test&op=2&row=1");
             result = client.get(url, "query.do?sql=select * from test");
             assertContains(result, "no rows");
 
@@ -400,13 +400,13 @@ public class TestWeb extends TestDb {
             result = client.get(url, "autoCompleteList.do?query=call time '1");
             assertContains(StringUtils.urlDecode(result), "12:00:00");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "call timestamp '2001-01-01 12:00:00.");
+            "call timestamp '2001-01-01 12:00:00.");
             assertContains(result, "nanoseconds");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "call timestamp '2001-01-01 12:00:00.00");
+            "call timestamp '2001-01-01 12:00:00.00");
             assertContains(result, "nanoseconds");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "call $$ hello world");
+            "call $$ hello world");
             assertContains(StringUtils.urlDecode(result), "$$");
             result = client.get(url, "autoCompleteList.do?query=alter index ");
             assertContains(StringUtils.urlDecode(result), "character");
@@ -430,19 +430,19 @@ public class TestWeb extends TestDb {
             result = client.get(url, "tables.do");
             assertContains(result, "TEST");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "select * from ");
+            "select * from ");
             assertContains(result, "test");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "select * from test t where t.");
+            "select * from test t where t.");
             assertContains(result, "id");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "select id x from test te where t");
+            "select id x from test te where t");
             assertContains(result, "te");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "select * from test where name = '");
+            "select * from test where name = '");
             assertContains(StringUtils.urlDecode(result), "'");
             result = client.get(url, "autoCompleteList.do?query=" +
-                    "select * from information_schema.columns where columns.");
+            "select * from information_schema.columns where columns.");
             assertContains(result, "column_name");
 
             result = client.get(url, "query.do?sql=delete from test");
@@ -455,28 +455,28 @@ public class TestWeb extends TestDb {
             result = client.get(url, "query.do?sql=@cancel");
             assertContains(result, "There is currently no running statement");
             result = client.get(url,
-                    "query.do?sql=@generated insert into test(id) values(next value for test_sequence)");
+            "query.do?sql=@generated insert into test(id) values(next value for test_sequence)");
             assertContains(result, "<tr><th>ID</th></tr><tr><td>1</td></tr>");
             result = client.get(url,
-                    "query.do?sql=@generated(1) insert into test(id) values(next value for test_sequence)");
+            "query.do?sql=@generated(1) insert into test(id) values(next value for test_sequence)");
             assertContains(result, "<tr><th>ID</th></tr><tr><td>2</td></tr>");
             result = client.get(url,
-                    "query.do?sql=@generated(1, 1) insert into test(id) values(next value for test_sequence)");
+            "query.do?sql=@generated(1, 1) insert into test(id) values(next value for test_sequence)");
             assertContains(result, "<tr><th>ID</th><th>ID</th></tr><tr><td>3</td><td>3</td></tr>");
             result = client.get(url,
-                    "query.do?sql=@generated(id) insert into test(id) values(next value for test_sequence)");
+            "query.do?sql=@generated(id) insert into test(id) values(next value for test_sequence)");
             assertContains(result, "<tr><th>ID</th></tr><tr><td>4</td></tr>");
             result = client.get(url,
-                    "query.do?sql=@generated(id, id) insert into test(id) values(next value for test_sequence)");
+            "query.do?sql=@generated(id, id) insert into test(id) values(next value for test_sequence)");
             assertContains(result, "<tr><th>ID</th><th>ID</th></tr><tr><td>5</td><td>5</td></tr>");
             result = client.get(url,
-                    "query.do?sql=@generated() insert into test(id) values(next value for test_sequence)");
+            "query.do?sql=@generated() insert into test(id) values(next value for test_sequence)");
             assertContains(result, "<table class=\"resultSet\" cellspacing=\"0\" cellpadding=\"0\"><tr></tr></table>");
             result = client.get(url, "query.do?sql=@maxrows 2000");
             assertContains(result, "Max rowcount is set");
             result = client.get(url, "query.do?sql=@password_hash user password");
             assertContains(result,
-                    "501cf5c163c184c26e62e76d25d441979f8f25dfd7a683484995b4a43a112fdf");
+            "501cf5c163c184c26e62e76d25d441979f8f25dfd7a683484995b4a43a112fdf");
             result = client.get(url, "query.do?sql=@sleep 1");
             assertContains(result, "Ok");
             result = client.get(url, "query.do?sql=@catalogs");
@@ -524,7 +524,7 @@ public class TestWeb extends TestDb {
             result = client.get(url, "query.do?sql=@udts null null null 1,2,3");
             assertContains(result, "CLASS_NAME");
             result = client.get(url, "query.do?sql=@LOOP 10 " +
-                    "@STATEMENT insert into test values(?, 'Hello')");
+            "@STATEMENT insert into test values(?, 'Hello')");
             result = client.get(url, "query.do?sql=select * from test");
             assertContains(result, "8");
             result = client.get(url, "query.do?sql=@EDIT select * from test");
@@ -552,8 +552,8 @@ public class TestWeb extends TestDb {
 
             result = client.get(url, "logout.do");
             result = client.get(url, "login.do?driver=org.h2.Driver&" +
-                    "url=jdbc:h2:mem:" + getTestName() +
-                    "&user=sa&password=sa&name=_test_");
+            "url=jdbc:h2:mem:" + getTestName() +
+            "&user=sa&password=sa&name=_test_");
 
             result = client.get(url, "logout.do");
             result = client.get(url, "settingRemove.do?name=_test_");
@@ -578,19 +578,19 @@ public class TestWeb extends TestDb {
             client.get(url, "login.jsp");
 
             result = client.get(url, "login.do?driver=org.h2.Driver" +
-                    "&url=jdbc:h2:mem:" + getTestName() +
-                    "&user=sa&password=sa&name=_test_");
+            "&url=jdbc:h2:mem:" + getTestName() +
+            "&user=sa&password=sa&name=_test_");
             result = client.get(url, "header.jsp");
 
             result = client.get(url, "query.do?sql=" +
-                    "create schema test_schema;" +
-                    "create schema \"quoted schema\";" +
-                    "create table test_schema.test_table(id int primary key, name varchar);" +
-                    "insert into test_schema.test_table values(1, 'Hello');" +
-                    "create table \"quoted schema\".\"quoted tablename\"(id int primary key, name varchar);");
+            "create schema test_schema;" +
+            "create schema \"quoted schema\";" +
+            "create table test_schema.test_table(id int primary key, name varchar);" +
+            "insert into test_schema.test_table values(1, 'Hello');" +
+            "create table \"quoted schema\".\"quoted tablename\"(id int primary key, name varchar);");
             result = client.get(url, "query.do?sql=create sequence test_schema.test_sequence");
             result = client.get(url, "query.do?sql=" +
-                    "create view test_schema.test_view as select * from test");
+            "create view test_schema.test_view as select * from test");
             result = client.get(url, "tables.do");
 
             result = client.get(url, "query.jsp");
@@ -621,7 +621,7 @@ public class TestWeb extends TestDb {
 
             // this shall fail, because there is no "test_schema"
             result = client.get(url, "autoCompleteList.do?query=select * from \"test_schema\".test");
-            assertNotContaining(StringUtils.urlDecode(result),"test_table");
+            assertNotContaining(StringUtils.urlDecode(result), "test_table");
 
             // this shall not return any suggestion since there is no "test_schema"
             result = client.get(url, "autoCompleteList.do?query=select * from \"test_schema\".");
@@ -633,23 +633,23 @@ public class TestWeb extends TestDb {
 
             // explicitly quoted schemas
             result = client.get(url, "autoCompleteList.do?query=select * from \"quoted");
-            assertContains(StringUtils.urlDecode(result),"quoted schema");
+            assertContains(StringUtils.urlDecode(result), "quoted schema");
 
             // explicitly quoted schemas, very lax
             result = client.get(url, "autoCompleteList.do?query=select * from quoted");
-            assertContains(StringUtils.urlDecode(result),"quoted schema");
+            assertContains(StringUtils.urlDecode(result), "quoted schema");
 
             // explicitly quoted tablenames
             result = client.get(url, "autoCompleteList.do?query=select * from \"quoted schema\".\"quoted");
-            assertContains(StringUtils.urlDecode(result),"quoted tablename");
+            assertContains(StringUtils.urlDecode(result), "quoted tablename");
 
             // explicitly quoted tablename, but lax
             result = client.get(url, "autoCompleteList.do?query=select * from \"quoted schema\".QUOTED");
-            assertContains(StringUtils.urlDecode(result),"quoted tablename");
+            assertContains(StringUtils.urlDecode(result), "quoted tablename");
 
             // this one must fail
             result = client.get(url, "autoCompleteList.do?query=select * from \"quoted schema\".QUOTED1");
-            assertNotContaining(StringUtils.urlDecode(result),"quoted tablename");
+            assertNotContaining(StringUtils.urlDecode(result), "quoted tablename");
 
             result = client.get(url, "logout.do");
 
@@ -662,7 +662,7 @@ public class TestWeb extends TestDb {
         String old = System.getProperty(SysProperties.H2_BROWSER);
         try {
             System.setProperty(SysProperties.H2_BROWSER,
-                    "call:" + TestWeb.class.getName() + ".openBrowser");
+            "call:" + TestWeb.class.getName() + ".openBrowser");
             Server.openBrowser("testUrl");
             assertEquals("testUrl", lastUrl);
             String oldUrl = lastUrl;
@@ -863,7 +863,7 @@ public class TestWeb extends TestDb {
 
         @Override
         public void setCharacterEncoding(String encoding)
-                throws UnsupportedEncodingException {
+        throws UnsupportedEncodingException {
             // ignore
         }
 
@@ -1030,8 +1030,8 @@ public class TestWeb extends TestDb {
 
         @Override
         public AsyncContext startAsync(
-                ServletRequest servletRequest,
-                ServletResponse servletResponse) {
+        ServletRequest servletRequest,
+        ServletResponse servletResponse) {
             return null;
         }
 
@@ -1067,7 +1067,7 @@ public class TestWeb extends TestDb {
 
         @Override
         public <T extends HttpUpgradeHandler> T upgrade(Class<T> handlerClass)
-                throws IOException, ServletException {
+        throws IOException, ServletException {
             return null;
         }
 

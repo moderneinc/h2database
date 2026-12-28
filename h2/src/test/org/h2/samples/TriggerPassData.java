@@ -33,16 +33,16 @@ public class TriggerPassData implements Trigger {
     public static void main(String... args) throws Exception {
         Class.forName("org.h2.Driver");
         Connection conn = DriverManager.getConnection(
-                "jdbc:h2:mem:test", "sa", "");
+        "jdbc:h2:mem:test", "sa", "");
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID INT)");
         stat.execute("CREATE ALIAS TRIGGER_SET FOR '" +
-                TriggerPassData.class.getName() +
-                ".setTriggerData'");
+        TriggerPassData.class.getName() +
+        ".setTriggerData'");
         stat.execute("CREATE TRIGGER T1 " +
-                "BEFORE INSERT ON TEST " +
-                "FOR EACH ROW CALL \"" +
-                TriggerPassData.class.getName() + "\"");
+        "BEFORE INSERT ON TEST " +
+        "FOR EACH ROW CALL \"" +
+        TriggerPassData.class.getName() + "\"");
         stat.execute("CALL TRIGGER_SET('T1', 'Hello')");
         stat.execute("INSERT INTO TEST VALUES(1)");
         stat.execute("CALL TRIGGER_SET('T1', 'World')");
@@ -53,8 +53,8 @@ public class TriggerPassData implements Trigger {
 
     @Override
     public void init(Connection conn, String schemaName,
-            String triggerName, String tableName, boolean before,
-            int type) throws SQLException {
+    String triggerName, String tableName, boolean before,
+    int type) throws SQLException {
         TRIGGERS.put(getPrefix(conn) + triggerName, this);
     }
 
@@ -72,14 +72,14 @@ public class TriggerPassData implements Trigger {
      * @throws SQLException on failure
      */
     public static void setTriggerData(Connection conn, String trigger,
-            String data) throws SQLException {
+    String data) throws SQLException {
         TRIGGERS.get(getPrefix(conn) + trigger).triggerData = data;
     }
 
     private static String getPrefix(Connection conn) throws SQLException {
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(
-                "call coalesce(database_path() || '_', '') || database() || '_'");
+        "call coalesce(database_path() || '_', '') || database() || '_'");
         rs.next();
         return rs.getString(1);
     }

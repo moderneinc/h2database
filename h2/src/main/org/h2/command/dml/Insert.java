@@ -184,11 +184,11 @@ public final class Insert extends CommandWithValues implements ResultTarget {
                         continue;
                     }
                     DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                            deltaChangeCollectionMode, newRow);
+                    deltaChangeCollectionMode, newRow);
                     table.fireAfterRow(session, null, newRow, false);
                 } else {
                     DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                            deltaChangeCollectionMode, newRow);
+                    deltaChangeCollectionMode, newRow);
                 }
             }
         } else {
@@ -233,11 +233,11 @@ public final class Insert extends CommandWithValues implements ResultTarget {
         if (!table.fireBeforeRow(session, null, newRow)) {
             table.addRow(session, newRow);
             DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                    deltaChangeCollectionMode, newRow);
+            deltaChangeCollectionMode, newRow);
             table.fireAfterRow(session, null, newRow, false);
         } else {
             DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                    deltaChangeCollectionMode, newRow);
+            deltaChangeCollectionMode, newRow);
         }
     }
 
@@ -350,7 +350,7 @@ public final class Insert extends CommandWithValues implements ResultTarget {
 
         int columnCount = columns.length;
         Expression[] row = (currentRow == null) ? valuesExpressionList.get((int) getCurrentRowNumber() - 1)
-                : new Expression[columnCount];
+        : new Expression[columnCount];
         onDuplicateKeyRow = new Value[table.getColumns().length];
         for (int i = 0; i < columnCount; i++) {
             Value value;
@@ -378,7 +378,7 @@ public final class Insert extends CommandWithValues implements ResultTarget {
         Index foundIndex = (Index) de.getSource();
         if (foundIndex == null) {
             throw DbException.getUnsupportedException(
-                    "Unable to apply ON DUPLICATE KEY UPDATE, no index found!");
+            "Unable to apply ON DUPLICATE KEY UPDATE, no index found!");
         }
         prepareUpdateCondition(foundIndex, row).getUnenclosedSQL(builder, HasSQL.DEFAULT_SQL_FLAGS);
         String sql = builder.toString();
@@ -404,7 +404,7 @@ public final class Insert extends CommandWithValues implements ResultTarget {
         if (foundIndex instanceof MVPrimaryIndex) {
             MVPrimaryIndex foundMV = (MVPrimaryIndex) foundIndex;
             indexedColumns = new Column[] { foundMV.getIndexColumns()[foundMV
-                    .getMainIndexColumn()].column };
+            .getMainIndexColumn()].column };
         } else {
             indexedColumns = foundIndex.getColumns();
         }
@@ -412,14 +412,14 @@ public final class Insert extends CommandWithValues implements ResultTarget {
         Expression condition = null;
         for (Column column : indexedColumns) {
             ExpressionColumn expr = new ExpressionColumn(getDatabase(),
-                    table.getSchema().getName(), table.getName(), column.getName());
+            table.getSchema().getName(), table.getName(), column.getName());
             for (int i = 0; i < columns.length; i++) {
                 if (expr.getColumnName(session, i).equals(columns[i].getName())) {
                     if (condition == null) {
                         condition = new Comparison(Comparison.EQUAL, expr, row[i], false);
                     } else {
                         condition = new ConditionAndOr(ConditionAndOr.AND, condition,
-                                new Comparison(Comparison.EQUAL, expr, row[i], false));
+                        new Comparison(Comparison.EQUAL, expr, row[i], false));
                     }
                     break;
                 }

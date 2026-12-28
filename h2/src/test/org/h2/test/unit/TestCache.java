@@ -75,14 +75,14 @@ public class TestCache extends TestDb implements CacheWriter {
         //  -XX:+HeapDumpOnOutOfMemoryError
 
         stat.execute(
-                "insert into test select x, random_uuid() || space(1) " +
-                "from system_range(1, 10000)");
+        "insert into test select x, random_uuid() || space(1) " +
+        "from system_range(1, 10000)");
 
         // stat.execute("create index idx_test_n on test(data)");
         // stat.execute("select data from test where data >= ''");
 
         rs = stat.executeQuery(
-                "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'info.CACHE_SIZE'");
+        "SELECT SETTING_VALUE FROM INFORMATION_SCHEMA.SETTINGS WHERE SETTING_NAME = 'info.CACHE_SIZE'");
         rs.next();
         int calculated = rs.getInt(1);
         rs = null;
@@ -93,9 +93,9 @@ public class TestCache extends TestDb implements CacheWriter {
         conn = null;
         long afterClose = getRealMemory();
         trace("Used memory: " + (afterInsert - afterClose) +
-                " calculated cache size: " + calculated);
+        " calculated cache size: " + calculated);
         trace("Before: " + before + " after: " + afterInsert +
-                " after closing: " + afterClose);
+        " after closing: " + afterClose);
     }
 
     private static long getRealMemory() {
@@ -165,15 +165,15 @@ public class TestCache extends TestDb implements CacheWriter {
         }
         deleteDb("cache");
         Connection conn = getConnection(
-                "cache;CACHE_TYPE=" + (lru ? "LRU" : "SOFT_LRU"));
+        "cache;CACHE_TYPE=" + (lru ? "LRU" : "SOFT_LRU"));
         Statement stat = conn.createStatement();
         stat.execute("SET CACHE_SIZE 1024");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         stat.execute("CREATE TABLE MAIN(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
         PreparedStatement prep2 = conn.prepareStatement(
-                "INSERT INTO MAIN VALUES(?, ?)");
+        "INSERT INTO MAIN VALUES(?, ?)");
         int max = 10000;
         for (int i = 0; i < max; i++) {
             prep.setInt(1, i);

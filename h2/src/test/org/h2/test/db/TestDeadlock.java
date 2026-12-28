@@ -64,7 +64,7 @@ public class TestDeadlock extends TestDb {
         final Statement stat = conn.createStatement();
         Statement stat2 = conn2.createStatement();
         stat.execute("create alias if not exists ft_init for " +
-                "\"org.h2.fulltext.FullText.init\"");
+        "\"org.h2.fulltext.FullText.init\"");
         stat.execute("call ft_init()");
         stat.execute("create table test(id int primary key, name varchar)");
         stat.execute("call ft_create_index('PUBLIC', 'TEST', null)");
@@ -100,9 +100,9 @@ public class TestDeadlock extends TestDb {
         final Statement stat = conn.createStatement();
         stat2 = conn2.createStatement();
         stat.execute("create table test(id int primary key, name varchar) as " +
-                "select x, 'Hello' from system_range(1,20)");
+        "select x, 'Hello' from system_range(1,20)");
         stat2.execute("create table test_clob(id int primary key, data clob) as " +
-                "select 1, space(10000)");
+        "select 1, space(10000)");
         ResultSet rs2 = stat2.executeQuery("select * from test_clob");
         rs2.next();
         Task t = new Task() {
@@ -238,7 +238,7 @@ public class TestDeadlock extends TestDb {
         conn.setAutoCommit(false);
         stmt.execute("CREATE SEQUENCE IF NOT EXISTS SEQ1 START WITH 1000000");
         stmt.execute("CREATE FORCE VIEW V1 AS WITH RECURSIVE TEMP(X) AS " +
-                "(SELECT x FROM DUAL) SELECT * FROM TEMP");
+        "(SELECT x FROM DUAL) SELECT * FROM TEMP");
         stmt.executeQuery("SELECT NEXT VALUE FOR SEQ1");
         conn.close();
     }

@@ -60,7 +60,7 @@ public class TestMultiThreadedKernel extends TestDb {
                     try {
                         for (int j = 0; j < 100 && !stop; j++) {
                             conn = DriverManager.getConnection(
-                                    url, user, password);
+                            url, user, password);
                             work(conn);
                         }
                     } catch (Exception e) {
@@ -69,12 +69,13 @@ public class TestMultiThreadedKernel extends TestDb {
                         JdbcUtils.closeSilently(conn);
                     }
                 }
+
                 private void work(Connection conn) throws SQLException {
                     Statement stat = conn.createStatement();
                     stat.execute(
-                            "create local temporary table temp(id identity)");
+                    "create local temporary table temp(id identity)");
                     stat.execute(
-                            "insert into temp values(1)");
+                    "insert into temp values(1)");
                     conn.close();
                 }
             });
@@ -104,20 +105,20 @@ public class TestMultiThreadedKernel extends TestDb {
         String url = getURL("multiThreadedKernel;CACHE_SIZE=16", true);
         for (int i = 0; i < size; i++) {
             final Connection conn = DriverManager.getConnection(
-                    url, getUser(), getPassword());
+            url, getUser(), getPassword());
             connections[i] = conn;
             if (i == 0) {
                 Statement stat = conn.createStatement();
                 stat.execute("drop table test if exists");
                 stat.execute("create table test(id int primary key, name varchar) "
-                        + "as select x, x || space(10) from system_range(1, " + count + ")");
+                + "as select x, x || space(10) from system_range(1, " + count + ")");
             }
             final Random random = new Random(i);
             Task t = new Task() {
                 @Override
                 public void call() throws Exception {
                     PreparedStatement prep = conn.prepareStatement(
-                            "select * from test where id = ?");
+                    "select * from test where id = ?");
                     while (!stop) {
                         prep.setInt(1, random.nextInt(count));
                         prep.execute();
@@ -144,20 +145,20 @@ public class TestMultiThreadedKernel extends TestDb {
         String url = getURL("multiThreadedKernel;CACHE_SIZE=1", true);
         for (int i = 0; i < size; i++) {
             final Connection conn = DriverManager.getConnection(
-                    url, getUser(), getPassword());
+            url, getUser(), getPassword());
             connections[i] = conn;
             if (i == 0) {
                 Statement stat = conn.createStatement();
                 stat.execute("drop table test if exists");
                 stat.execute("create table test(id int primary key, name varchar) "
-                        + "as select x, space(3000) from system_range(1, " + count + ")");
+                + "as select x, space(3000) from system_range(1, " + count + ")");
             }
             final Random random = new Random(i);
             Task t = new Task() {
                 @Override
                 public void call() throws SQLException {
                     PreparedStatement prep = conn.prepareStatement(
-                            "select * from test where id = ?");
+                    "select * from test where id = ?");
                     while (!stop) {
                         prep.setInt(1, random.nextInt(count));
                         prep.execute();

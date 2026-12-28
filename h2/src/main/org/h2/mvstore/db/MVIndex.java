@@ -18,10 +18,10 @@ import org.h2.value.VersionedValue;
 /**
  * An index that stores the data in an MVStore.
  */
-public abstract class MVIndex<K,V> extends Index {
+public abstract class MVIndex<K, V> extends Index {
 
     protected MVIndex(Table newTable, int id, String name, IndexColumn[] newIndexColumns, int uniqueColumnCount,
-            IndexType newIndexType) {
+    IndexType newIndexType) {
         super(newTable, id, name, newIndexColumns, uniqueColumnCount, newIndexType);
     }
 
@@ -42,7 +42,7 @@ public abstract class MVIndex<K,V> extends Index {
      */
     public abstract void addBufferedRows(List<String> bufferNames);
 
-    public abstract MVMap<K,VersionedValue<V>> getMVMap();
+    public abstract MVMap<K, VersionedValue<V>> getMVMap();
 
     @Override
     public long getDiskSpaceUsed(boolean approximate) {

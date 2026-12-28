@@ -55,7 +55,7 @@ public class TestSpinLock extends TestBase {
                 int z = d.x + d.y;
                 if (z != 0) {
                     String error = i + " result: " + z + " now: " + d.x + " "
-                            + d.y;
+                    + d.y;
                     System.out.println(error);
                     throw new Exception(error);
                 }

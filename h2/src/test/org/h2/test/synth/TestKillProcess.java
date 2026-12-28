@@ -40,22 +40,22 @@ public class TestKillProcess {
 
             Random random = new Random();
             Connection conn1 = DriverManager.getConnection(
-                    url, user, password);
+            url, user, password);
 
             PreparedStatement prep1a = conn1.prepareStatement(
-                    "INSERT INTO LOG(ACCOUNTID, AMOUNT) VALUES(?, ?)");
+            "INSERT INTO LOG(ACCOUNTID, AMOUNT) VALUES(?, ?)");
             PreparedStatement prep1b = conn1.prepareStatement(
-                    "UPDATE ACCOUNT SET SUM=SUM+? WHERE ID=?");
+            "UPDATE ACCOUNT SET SUM=SUM+? WHERE ID=?");
             conn1.setAutoCommit(false);
             long time = System.nanoTime();
             String d = null;
-            for (int i = 0;; i++) {
+            for (int i = 0; ; i++) {
                 long t = System.nanoTime();
                 if (t > time + TimeUnit.SECONDS.toNanos(1)) {
                     ArrayList<String> list = FileLister.getDatabaseFiles(
-                            baseDir, "kill", true);
+                    baseDir, "kill", true);
                     System.out.println("inserting... i:" + i + " d:" + d +
-                            " files:" + list.size());
+                    " files:" + list.size());
                     time = t;
                 }
                 if (i > 10000) {
@@ -77,11 +77,11 @@ public class TestKillProcess {
                     d = "D" + random.nextInt(1000);
                     account = random.nextInt(accounts);
                     conn1.createStatement().execute(
-                            "UPDATE TEST_A SET DATA='" + d +
-                            "' WHERE ID=" + account);
+                    "UPDATE TEST_A SET DATA='" + d +
+                    "' WHERE ID=" + account);
                     conn1.createStatement().execute(
-                            "UPDATE TEST_B SET DATA='" + d +
-                            "' WHERE ID=" + account);
+                    "UPDATE TEST_B SET DATA='" + d +
+                    "' WHERE ID=" + account);
                 }
             }
         } catch (Throwable e) {

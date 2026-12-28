@@ -65,26 +65,26 @@ public final class FieldReference extends Operation1 {
         TypeInfo type = arg.getType();
         int valueType = type.getValueType();
         c: switch (valueType) {
-        case Value.JSON: {
-            this.type = TypeInfo.TYPE_JSON;
-            this.ordinal = -1;
-            break;
-        }
-        case Value.ROW: {
-            int ordinal = 0;
-            for (Entry<String, TypeInfo> entry : ((ExtTypeInfoRow) type.getExtTypeInfo()).getFields()) {
-                if (fieldName.equals(entry.getKey())) {
-                    type = entry.getValue();
-                    this.type = type;
-                    this.ordinal = ordinal;
-                    break c;
-                }
-                ordinal++;
+            case Value.JSON: {
+                this.type = TypeInfo.TYPE_JSON;
+                this.ordinal = -1;
+                break;
             }
-            throw DbException.get(ErrorCode.COLUMN_NOT_FOUND_1, fieldName);
-        }
-        default:
-            throw Store.getInvalidExpressionTypeException("JSON | ROW", arg);
+            case Value.ROW: {
+                int ordinal = 0;
+                for (Entry<String, TypeInfo> entry : ((ExtTypeInfoRow) type.getExtTypeInfo()).getFields()) {
+                    if (fieldName.equals(entry.getKey())) {
+                        type = entry.getValue();
+                        this.type = type;
+                        this.ordinal = ordinal;
+                        break c;
+                    }
+                    ordinal++;
+                }
+                throw DbException.get(ErrorCode.COLUMN_NOT_FOUND_1, fieldName);
+            }
+            default:
+                throw Store.getInvalidExpressionTypeException("JSON | ROW", arg);
         }
         if (arg.isConstant()) {
             return TypedValueExpression.get(getValue(session), type);

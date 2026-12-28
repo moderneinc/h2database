@@ -34,7 +34,7 @@ public class SQLInjection {
      */
     public static void main(String... args) throws Exception {
         new SQLInjection().run("org.h2.Driver",
-                "jdbc:h2:./test", "sa", "sa");
+        "jdbc:h2:./test", "sa", "sa");
 //        new SQLInjection().run("org.postgresql.Driver",
 //                "jdbc:postgresql:jpox2", "sa", "sa");
 //        new SQLInjection().run("com.mysql.cj.jdbc.Driver",
@@ -55,7 +55,7 @@ public class SQLInjection {
      * @param password the password
      */
     void run(String driver, String url, String user, String password)
-            throws Exception {
+    throws Exception {
         Class.forName(driver);
         conn = DriverManager.getConnection(url, user, password);
         stat = conn.createStatement();
@@ -65,7 +65,7 @@ public class SQLInjection {
             // ignore
         }
         stat.execute("CREATE TABLE USERS(ID INT PRIMARY KEY, " +
-                "NAME VARCHAR(255), PASSWORD VARCHAR(255))");
+        "NAME VARCHAR(255), PASSWORD VARCHAR(255))");
         stat.execute("INSERT INTO USERS VALUES(1, 'admin', 'super')");
         stat.execute("INSERT INTO USERS VALUES(2, 'guest', '123456')");
         stat.execute("INSERT INTO USERS VALUES(3, 'test', 'abc')");
@@ -95,7 +95,7 @@ public class SQLInjection {
         }
 
         stat.execute("CREATE TABLE ITEMS(ID INT PRIMARY KEY, " +
-                "NAME VARCHAR(255), ACTIVE INT)");
+        "NAME VARCHAR(255), ACTIVE INT)");
         stat.execute("INSERT INTO ITEMS VALUES(0, 'XBox', 0)");
         stat.execute("INSERT INTO ITEMS VALUES(1, 'XBox 360', 1)");
         stat.execute("INSERT INTO ITEMS VALUES(2, 'PlayStation 1', 0)");
@@ -131,7 +131,7 @@ public class SQLInjection {
         String name = input("Name?");
         String password = input("Password?");
         ResultSet rs = stat.executeQuery("SELECT * FROM USERS WHERE " +
-                "NAME='" + name + "' AND PASSWORD='" + password + "'");
+        "NAME='" + name + "' AND PASSWORD='" + password + "'");
         if (rs.next()) {
             System.out.println("Welcome!");
         } else {
@@ -150,9 +150,9 @@ public class SQLInjection {
      * @throws Exception on failure
      */
     public static ResultSet getUser(Connection conn, String userName,
-            String password) throws Exception {
+    String password) throws Exception {
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT * FROM USERS WHERE NAME=? AND PASSWORD=?");
+        "SELECT * FROM USERS WHERE NAME=? AND PASSWORD=?");
         prep.setString(1, userName);
         prep.setString(2, password);
         return prep.executeQuery();
@@ -169,9 +169,9 @@ public class SQLInjection {
      * @throws Exception on failure
      */
     public static String changePassword(Connection conn, String userName,
-            String password) throws Exception {
+    String password) throws Exception {
         PreparedStatement prep = conn.prepareStatement(
-                "UPDATE USERS SET PASSWORD=? WHERE NAME=?");
+        "UPDATE USERS SET PASSWORD=? WHERE NAME=?");
         prep.setString(1, password);
         prep.setString(2, userName);
         prep.executeUpdate();
@@ -189,7 +189,7 @@ public class SQLInjection {
         String name = input("Name?");
         String password = input("Password?");
         ResultSet rs = stat.executeQuery(
-                "CALL GET_USER('" + name + "', '" + password + "')");
+        "CALL GET_USER('" + name + "', '" + password + "')");
         if (rs.next()) {
             System.out.println("Welcome!");
         } else {
@@ -205,8 +205,8 @@ public class SQLInjection {
         String name = input("Name?");
         String password = input("Password?");
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT * FROM USERS WHERE " +
-                "NAME=? AND PASSWORD=?");
+        "SELECT * FROM USERS WHERE " +
+        "NAME=? AND PASSWORD=?");
         prep.setString(1, name);
         prep.setString(2, password);
         ResultSet rs = prep.executeQuery();
@@ -228,8 +228,8 @@ public class SQLInjection {
         stat.execute("CREATE TABLE SESSION_USER(ID INT, USER INT)");
         stat.execute("DROP VIEW IF EXISTS MY_USER");
         stat.execute("CREATE VIEW MY_USER AS " +
-                "SELECT U.* FROM SESSION_USER S, USERS U " +
-                "WHERE S.ID=SESSION_ID() AND S.USER=U.ID");
+        "SELECT U.* FROM SESSION_USER S, USERS U " +
+        "WHERE S.ID=SESSION_ID() AND S.USER=U.ID");
         stat.execute("INSERT INTO SESSION_USER VALUES(SESSION_ID(), 1)");
         ResultSet rs = stat.executeQuery("SELECT ID, NAME FROM MY_USER");
         while (rs.next()) {
@@ -246,8 +246,8 @@ public class SQLInjection {
         String password = input("Password?");
         try {
             PreparedStatement prep = conn.prepareStatement(
-                    "SELECT * FROM USERS WHERE " +
-                    "ID=" + id + " AND PASSWORD=?");
+            "SELECT * FROM USERS WHERE " +
+            "ID=" + id + " AND PASSWORD=?");
             prep.setString(1, password);
             ResultSet rs = prep.executeQuery();
             if (rs.next()) {
@@ -271,8 +271,8 @@ public class SQLInjection {
         String password = input("Password?");
         try {
             PreparedStatement prep = conn.prepareStatement(
-                    "SELECT * FROM USERS WHERE " +
-                    "ID=? AND PASSWORD=?");
+            "SELECT * FROM USERS WHERE " +
+            "ID=? AND PASSWORD=?");
             prep.setInt(1, Integer.parseInt(id));
             prep.setString(2, password);
             ResultSet rs = prep.executeQuery();
@@ -297,7 +297,7 @@ public class SQLInjection {
     void listActiveItems() throws Exception {
         System.out.println("Half Secure Systems Inc. - list active items");
         ResultSet rs = stat.executeQuery(
-                "SELECT NAME FROM ITEMS WHERE ACTIVE=1");
+        "SELECT NAME FROM ITEMS WHERE ACTIVE=1");
         while (rs.next()) {
             System.out.println("Name: " + rs.getString(1));
         }
@@ -311,7 +311,7 @@ public class SQLInjection {
     void listActiveItemsUsingConstants() throws Exception {
         System.out.println("Secure Systems Inc. - list active items");
         ResultSet rs = stat.executeQuery(
-                "SELECT NAME FROM ITEMS WHERE ACTIVE=TYPE_ACTIVE");
+        "SELECT NAME FROM ITEMS WHERE ACTIVE=TYPE_ACTIVE");
         while (rs.next()) {
             System.out.println("Name: " + rs.getString(1));
         }
@@ -327,7 +327,7 @@ public class SQLInjection {
         String order = input("order (id, name)?");
         try {
             ResultSet rs = stat.executeQuery(
-                    "SELECT ID, NAME FROM ITEMS ORDER BY " + order);
+            "SELECT ID, NAME FROM ITEMS ORDER BY " + order);
             while (rs.next()) {
                 System.out.println(rs.getString(1) + ": " + rs.getString(2));
             }
@@ -349,7 +349,7 @@ public class SQLInjection {
         }
         try {
             ResultSet rs = stat.executeQuery(
-                    "SELECT ID, NAME FROM ITEMS ORDER BY " + order);
+            "SELECT ID, NAME FROM ITEMS ORDER BY " + order);
             while (rs.next()) {
                 System.out.println(rs.getString(1) + ": " + rs.getString(2));
             }
@@ -366,7 +366,7 @@ public class SQLInjection {
         System.out.println("Secure Systems Inc. - list items");
         String order = input("order (1, 2, -1, -2)?");
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT ID, NAME FROM ITEMS ORDER BY ?");
+        "SELECT ID, NAME FROM ITEMS ORDER BY ?");
         try {
             prep.setInt(1, Integer.parseInt(order));
             ResultSet rs = prep.executeQuery();
@@ -389,23 +389,23 @@ public class SQLInjection {
         System.out.println("Very Secure Systems Inc. - login");
         stat.execute("DROP TABLE IF EXISTS USERS2");
         stat.execute("CREATE TABLE USERS2(ID INT PRIMARY KEY, " +
-            "NAME VARCHAR, SALT BINARY, HASH BINARY)");
+        "NAME VARCHAR, SALT BINARY, HASH BINARY)");
         stat.execute("INSERT INTO USERS2 VALUES" +
-                "(1, 'admin', SECURE_RAND(16), NULL)");
+        "(1, 'admin', SECURE_RAND(16), NULL)");
         stat.execute("DROP CONSTANT IF EXISTS HASH_ITERATIONS");
         stat.execute("DROP CONSTANT IF EXISTS HASH_ALGORITHM");
         stat.execute("CREATE CONSTANT HASH_ITERATIONS VALUE 100");
         stat.execute("CREATE CONSTANT HASH_ALGORITHM VALUE 'SHA256'");
         stat.execute("UPDATE USERS2 SET " +
-                "HASH=HASH(HASH_ALGORITHM, " +
-                "STRINGTOUTF8('abc' || SALT), HASH_ITERATIONS) " +
-                "WHERE ID=1");
+        "HASH=HASH(HASH_ALGORITHM, " +
+        "STRINGTOUTF8('abc' || SALT), HASH_ITERATIONS) " +
+        "WHERE ID=1");
         String user = input("user?");
         String password = input("password?");
         stat.execute("SET ALLOW_LITERALS NONE");
         PreparedStatement prep = conn.prepareStatement(
-                "SELECT * FROM USERS2 WHERE NAME=? AND " +
-                "HASH=HASH(HASH_ALGORITHM, STRINGTOUTF8(? || SALT), HASH_ITERATIONS)");
+        "SELECT * FROM USERS2 WHERE NAME=? AND " +
+        "HASH=HASH(HASH_ALGORITHM, STRINGTOUTF8(? || SALT), HASH_ITERATIONS)");
         prep.setString(1, user);
         prep.setString(2, password);
         ResultSet rs = prep.executeQuery();

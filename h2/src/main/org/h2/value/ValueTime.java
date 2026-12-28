@@ -70,7 +70,7 @@ public final class ValueTime extends Value {
     public static ValueTime fromNanos(long nanos) {
         if (nanos < 0L || nanos >= DateTimeUtils.NANOS_PER_DAY) {
             throw DbException.get(ErrorCode.INVALID_DATETIME_CONSTANT_2, "TIME",
-                    DateTimeUtils.appendTime(new StringBuilder(), nanos).toString());
+            DateTimeUtils.appendTime(new StringBuilder(), nanos).toString());
         }
         if (nanos % NANOS_PER_HOUR == 0L) {
             return STATIC_CACHE[(int) (nanos / NANOS_PER_HOUR)];
@@ -92,7 +92,7 @@ public final class ValueTime extends Value {
             return (ValueTime) DateTimeUtils.parseTime(s, provider, false);
         } catch (Exception e) {
             throw DbException.get(ErrorCode.INVALID_DATETIME_CONSTANT_2,
-                    e, "TIME", s);
+            e, "TIME", s);
         }
     }
 

@@ -93,8 +93,8 @@ public class CreateTrigger extends SchemaCommand {
                 return 0;
             }
             throw DbException.get(
-                    ErrorCode.TRIGGER_ALREADY_EXISTS_1,
-                    triggerName);
+            ErrorCode.TRIGGER_ALREADY_EXISTS_1,
+            triggerName);
         }
         if ((typeMask & Trigger.SELECT) != 0) {
             if (rowBased) {

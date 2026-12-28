@@ -13,8 +13,8 @@ import java.util.List;
  */
 public class H2AuthConfig {
 
-    private boolean allowUserRegistration=true;
-    private boolean createMissingRoles=true;
+    private boolean allowUserRegistration = true;
+    private boolean createMissingRoles = true;
     private List<RealmConfig> realms;
     private List<UserToRolesMapperConfig> userToRolesMappers;
 

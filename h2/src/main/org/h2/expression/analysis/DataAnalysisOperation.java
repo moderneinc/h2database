@@ -200,21 +200,21 @@ public abstract class DataAnalysisOperation extends Expression {
 
     private void checkOrderBy(WindowFrameUnits units, int orderBySize) {
         switch (units) {
-        case RANGE:
-            if (orderBySize != 1) {
-                String sql = getTraceSQL();
-                throw DbException.getSyntaxError(sql, sql.length() - 1,
-                        "exactly one sort key is required for RANGE units");
-            }
-            break;
-        case GROUPS:
-            if (orderBySize < 1) {
-                String sql = getTraceSQL();
-                throw DbException.getSyntaxError(sql, sql.length() - 1,
-                        "a sort key is required for GROUPS units");
-            }
-            break;
-        default:
+            case RANGE:
+                if (orderBySize != 1) {
+                    String sql = getTraceSQL();
+                    throw DbException.getSyntaxError(sql, sql.length() - 1,
+                    "exactly one sort key is required for RANGE units");
+                }
+                break;
+            case GROUPS:
+                if (orderBySize < 1) {
+                    String sql = getTraceSQL();
+                    throw DbException.getSyntaxError(sql, sql.length() - 1,
+                    "a sort key is required for GROUPS units");
+                }
+                break;
+            default:
         }
     }
 
@@ -373,14 +373,14 @@ public abstract class DataAnalysisOperation extends Expression {
             return true;
         }
         switch (visitor.getType()) {
-        case ExpressionVisitor.QUERY_COMPARABLE:
-        case ExpressionVisitor.OPTIMIZABLE_AGGREGATE:
-        case ExpressionVisitor.DETERMINISTIC:
-        case ExpressionVisitor.INDEPENDENT:
-        case ExpressionVisitor.DECREMENT_QUERY_LEVEL:
-            return false;
-        default:
-            return true;
+            case ExpressionVisitor.QUERY_COMPARABLE:
+            case ExpressionVisitor.OPTIMIZABLE_AGGREGATE:
+            case ExpressionVisitor.DETERMINISTIC:
+            case ExpressionVisitor.INDEPENDENT:
+            case ExpressionVisitor.DECREMENT_QUERY_LEVEL:
+                return false;
+            default:
+                return true;
         }
     }
 
@@ -391,7 +391,7 @@ public abstract class DataAnalysisOperation extends Expression {
             throw DbException.get(ErrorCode.INVALID_USE_OF_AGGREGATE_FUNCTION_1, getTraceSQL());
         }
         return over == null ? getAggregatedValue(session, getGroupData(groupData, true))
-                : getWindowResult(session, groupData);
+        : getWindowResult(session, groupData);
     }
 
     /**
@@ -458,7 +458,7 @@ public abstract class DataAnalysisOperation extends Expression {
      *            list of order by expressions
      */
     protected void updateOrderedAggregate(SessionLocal session, SelectGroups groupData, int groupRowId,
-            ArrayList<QueryOrderBy> orderBy) {
+    ArrayList<QueryOrderBy> orderBy) {
         int ne = getNumExpressions();
         int size = orderBy != null ? orderBy.size() : 0;
         int frameSize = getNumFrameExpressions();
@@ -487,7 +487,7 @@ public abstract class DataAnalysisOperation extends Expression {
     }
 
     private Value getOrderedResult(SessionLocal session, SelectGroups groupData, PartitionData partition, //
-            Object data) {
+    Object data) {
         HashMap<Integer, Value> result = partition.getOrderedResult();
         if (result == null) {
             result = new HashMap<>();
@@ -520,7 +520,7 @@ public abstract class DataAnalysisOperation extends Expression {
      *            the index of row id value
      */
     protected abstract void getOrderedResultLoop(SessionLocal session, HashMap<Integer, Value> result,
-            ArrayList<Value[]> ordered, int rowIdColumn);
+    ArrayList<Value[]> ordered, int rowIdColumn);
 
     /**
      * Used to create SQL for the OVER and FILTER clauses.

@@ -58,12 +58,12 @@ public class TestTempTables extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create local temporary table test(id identity)");
         PreparedStatement prep = conn
-                .prepareStatement("insert into test default values");
+        .prepareStatement("insert into test default values");
         for (int i = 0; i < 10000; i++) {
             prep.execute();
         }
         stat.execute("create local temporary table " +
-                "test2(id identity) as select x from system_range(1, 10)");
+        "test2(id identity) as select x from system_range(1, 10)");
         conn.close();
     }
 
@@ -95,9 +95,9 @@ public class TestTempTables extends TestDb {
         Connection conn = getConnection("tempTables;MAX_MEMORY_ROWS=10");
         ResultSet rs1, rs2;
         Statement stat1 = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         Statement stat2 = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         rs1 = stat1.executeQuery("select * from system_range(1, 20)");
         rs2 = stat2.executeQuery("select * from system_range(1, 20)");
         for (int i = 0; i < 20; i++) {
@@ -116,9 +116,9 @@ public class TestTempTables extends TestDb {
         rs1.close();
 
         rs1 = stat1.executeQuery(
-                "select * from system_range(1, 20) order by x desc");
+        "select * from system_range(1, 20) order by x desc");
         rs2 = stat2.executeQuery(
-                "select * from system_range(1, 20) order by x desc");
+        "select * from system_range(1, 20) order by x desc");
         for (int i = 0; i < 20; i++) {
             rs1.next();
             rs2.next();
@@ -140,11 +140,11 @@ public class TestTempTables extends TestDb {
     private void testTempTableResultSet() throws SQLException {
         deleteDb("tempTables");
         Connection conn = getConnection(
-                "tempTables;MAX_MEMORY_ROWS=10");
+        "tempTables;MAX_MEMORY_ROWS=10");
         Statement stat1 = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         Statement stat2 = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         ResultSet rs1, rs2;
         rs1 = stat1.executeQuery("select distinct * from system_range(1, 20)");
         // this will re-use the same temp table
@@ -195,7 +195,7 @@ public class TestTempTables extends TestDb {
         stat.execute("commit");
         stat.execute("insert into test values(2)");
         stat.execute("create local temporary table temp(" +
-                "id int primary key, name varchar, constraint x unique(name)) transactional");
+        "id int primary key, name varchar, constraint x unique(name)) transactional");
         stat.execute("insert into temp values(3, 'test')");
         stat.execute("rollback");
         rs = stat.executeQuery("select * from test");
@@ -215,12 +215,12 @@ public class TestTempTables extends TestDb {
         stat.execute("create index idx1 on test(id)");
         stat.execute("insert into test select x from system_range(1, 10)");
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, stat).
-                execute("alter table test add column x int");
+        execute("alter table test add column x int");
         stat.execute("drop table test");
     }
 
     private static void testConstraints(Connection conn1, Connection conn2)
-            throws SQLException {
+    throws SQLException {
         Statement s1 = conn1.createStatement(), s2 = conn2.createStatement();
         s1.execute("create local temporary table test(id int unique)");
         s2.execute("create local temporary table test(id int unique)");
@@ -231,15 +231,15 @@ public class TestTempTables extends TestDb {
     }
 
     private static void testIndexes(Connection conn1, Connection conn2)
-            throws SQLException {
+    throws SQLException {
         conn1.createStatement().executeUpdate(
-                "create local temporary table test(id int)");
+        "create local temporary table test(id int)");
         conn1.createStatement().executeUpdate(
-                "create index idx_id on test(id)");
+        "create index idx_id on test(id)");
         conn2.createStatement().executeUpdate(
-                "create local temporary table test(id int)");
+        "create local temporary table test(id int)");
         conn2.createStatement().executeUpdate(
-                "create index idx_id on test(id)");
+        "create index idx_id on test(id)");
         conn2.createStatement().executeUpdate("drop index idx_id");
         conn2.createStatement().executeUpdate("drop table test");
         conn2.createStatement().executeUpdate("create table test(id int)");
@@ -273,7 +273,7 @@ public class TestTempTables extends TestDb {
         ResultSet rs;
         c1.setAutoCommit(false);
         s1.execute("create local temporary table test_temp(id int) " +
-                "on commit delete rows");
+        "on commit delete rows");
         s1.execute("insert into test_temp values(1)");
         rs = s1.executeQuery("select * from test_temp");
         assertResultRowCount(1, rs);
@@ -289,7 +289,7 @@ public class TestTempTables extends TestDb {
         c1.commit();
         // test_temp should have been dropped automatically
         assertThrows(ErrorCode.TABLE_OR_VIEW_NOT_FOUND_DATABASE_EMPTY_1, s1).
-                executeQuery("select * from test_temp");
+        executeQuery("select * from test_temp");
     }
 
     /**
@@ -319,14 +319,14 @@ public class TestTempTables extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE ONE(S1 VARCHAR(255), S2 VARCHAR(255))");
         PreparedStatement prep = conn
-                .prepareStatement("insert into one values(?,?)");
+        .prepareStatement("insert into one values(?,?)");
         for (int row = 0; row < 10000; row++) {
             prep.setString(1, "abc");
             prep.setString(2, "def" + row);
             prep.execute();
         }
         stat.execute(
-                "CREATE TABLE TWO AS SELECT DISTINCT * FROM ONE ORDER BY S1");
+        "CREATE TABLE TWO AS SELECT DISTINCT * FROM ONE ORDER BY S1");
         conn.close();
     }
 }

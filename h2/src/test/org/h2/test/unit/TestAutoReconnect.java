@@ -70,15 +70,15 @@ public class TestAutoReconnect extends TestDb {
             tcp = Server.createTcpServer().start();
             conn = getConnection("jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";AUTO_SERVER=TRUE");
             assertThrows(ErrorCode.DATABASE_ALREADY_OPEN_1,
-                    () -> getConnection("jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";OPEN_NEW=TRUE"));
+            () -> getConnection("jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";OPEN_NEW=TRUE"));
             assertThrows(ErrorCode.DATABASE_ALREADY_OPEN_1,
-                    () -> getConnection("jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";OPEN_NEW=TRUE"));
+            () -> getConnection("jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";OPEN_NEW=TRUE"));
             conn.close();
 
             conn = getConnection("jdbc:h2:tcp://localhost:" + tcp.getPort() + '/' + getBaseDir() + '/' //
-                    + getTestName());
+            + getTestName());
             assertThrows(ErrorCode.DATABASE_ALREADY_OPEN_1, () -> getConnection(
-                    "jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";AUTO_SERVER=TRUE;OPEN_NEW=TRUE"));
+            "jdbc:h2:" + getBaseDir() + '/' + getTestName() + ";AUTO_SERVER=TRUE;OPEN_NEW=TRUE"));
             conn.close();
         } finally {
             if (tcp != null) tcp.stop();
@@ -89,14 +89,14 @@ public class TestAutoReconnect extends TestDb {
         deleteDb(getTestName());
         if (autoServer) {
             url = "jdbc:h2:" + getBaseDir() + "/" + getTestName() + ";" +
-                "FILE_LOCK=SOCKET;" +
-                "AUTO_SERVER=TRUE;OPEN_NEW=TRUE";
+            "FILE_LOCK=SOCKET;" +
+            "AUTO_SERVER=TRUE;OPEN_NEW=TRUE";
             restart();
         } else {
             server = Server.createTcpServer("-ifNotExists").start();
             int port = server.getPort();
             url = "jdbc:h2:tcp://localhost:" + port + "/" + getBaseDir() + "/" + getTestName() + ";" +
-                "FILE_LOCK=SOCKET;AUTO_RECONNECT=TRUE";
+            "FILE_LOCK=SOCKET;AUTO_RECONNECT=TRUE";
         }
 
         // test the database event listener
@@ -113,7 +113,7 @@ public class TestAutoReconnect extends TestDb {
         stat.execute("create table test(id identity, name varchar)");
         restart();
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test(name) values(?)");
+        "insert into test(name) values(?)");
         restart();
         prep.setString(1, "Hello");
         restart();
@@ -148,7 +148,7 @@ public class TestAutoReconnect extends TestDb {
         restart();
         rs = stat.executeQuery("select * from system_range(1, 20)");
         restart();
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             try {
                 boolean more = rs.next();
                 if (!more) {
@@ -174,7 +174,7 @@ public class TestAutoReconnect extends TestDb {
         conn.setAutoCommit(false);
         restart();
         assertThrows(ErrorCode.CONNECTION_BROKEN_1, conn.createStatement()).
-                execute("select * from test");
+        execute("select * from test");
 
         conn.close();
         if (autoServer) {

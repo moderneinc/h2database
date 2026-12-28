@@ -27,7 +27,7 @@ import org.h2.util.json.JSONValueTarget;
 public class TestJsonUtils extends TestBase {
 
     private static final Charset[] CHARSETS = { StandardCharsets.UTF_8, StandardCharsets.UTF_16BE,
-            StandardCharsets.UTF_16LE, Charset.forName("UTF-32BE"), Charset.forName("UTF-32LE") };
+    StandardCharsets.UTF_16LE, Charset.forName("UTF-32BE"), Charset.forName("UTF-32LE") };
 
     private static final Callable<JSONTarget<?>> STRING_TARGET = () -> new JSONStringTarget();
 
@@ -36,10 +36,10 @@ public class TestJsonUtils extends TestBase {
     private static final Callable<JSONTarget<?>> VALUE_TARGET = () -> new JSONValueTarget();
 
     private static final Callable<JSONTarget<?>> JSON_VALIDATION_TARGET_WITHOUT_UNIQUE_KEYS = //
-            () -> new JSONValidationTargetWithoutUniqueKeys();
+    () -> new JSONValidationTargetWithoutUniqueKeys();
 
     private static final Callable<JSONTarget<?>> JSON_VALIDATION_TARGET_WITH_UNIQUE_KEYS = //
-            () -> new JSONValidationTargetWithUniqueKeys();
+    () -> new JSONValidationTargetWithUniqueKeys();
 
     /**
      * Run just this test.
@@ -148,7 +148,7 @@ public class TestJsonUtils extends TestBase {
         testSourcesAndTargets("{\"a\" : 1, \"b\":[], \"c\":{}}", "{\"a\":1,\"b\":[],\"c\":{}}");
         testSourcesAndTargets("{\"a\" : 1, \"b\":[1,null, true,false,{}]}", "{\"a\":1,\"b\":[1,null,true,false,{}]}");
         testSourcesAndTargets("{\"1\" : [[[[[[[[[[11.1e-100]]]], null]]], {\n\r}]]]}",
-                "{\"1\":[[[[[[[[[[1.11E-99]]]],null]]],{}]]]}");
+        "{\"1\":[[[[[[[[[[1.11E-99]]]],null]]],{}]]]}");
         testSourcesAndTargets("{\"b\":false,\"a\":1,\"a\":null}", "{\"b\":false,\"a\":1,\"a\":null}", true);
         testSourcesAndTargets("[[{\"b\":false,\"a\":1,\"a\":null}]]", "[[{\"b\":false,\"a\":1,\"a\":null}]]", true);
         testSourcesAndTargets("\"\uD800\uDFFF\"", "\"\uD800\uDFFF\"");
@@ -227,18 +227,18 @@ public class TestJsonUtils extends TestBase {
     private void testSourcesAndTargets(String src, String expected, boolean hasNonUniqueKeys) throws Exception {
         JSONItemType itemType;
         switch (expected.charAt(0)) {
-        case '[':
-            itemType = JSONItemType.ARRAY;
-            break;
-        case '{':
-            itemType = JSONItemType.OBJECT;
-            break;
-        default:
-            itemType = JSONItemType.SCALAR;
+            case '[':
+                itemType = JSONItemType.ARRAY;
+                break;
+            case '{':
+                itemType = JSONItemType.OBJECT;
+                break;
+            default:
+                itemType = JSONItemType.SCALAR;
         }
         assertEquals(expected, JSONStringSource.parse(src, new JSONStringTarget()));
         assertEquals(expected.getBytes(StandardCharsets.UTF_8), //
-                JSONStringSource.parse(src, new JSONByteArrayTarget()));
+        JSONStringSource.parse(src, new JSONByteArrayTarget()));
         assertEquals(expected, JSONStringSource.parse(src, new JSONValueTarget()).toString());
         assertEquals(itemType, JSONStringSource.parse(src, new JSONValidationTargetWithoutUniqueKeys()));
         if (hasNonUniqueKeys) {
@@ -260,7 +260,7 @@ public class TestJsonUtils extends TestBase {
     }
 
     private void testSourcesAndTargetsError(String src, Callable<JSONTarget<?>> constructor, boolean testBytes)
-            throws Exception {
+    throws Exception {
         check: {
             JSONTarget<?> target = constructor.call();
             try {
@@ -308,7 +308,7 @@ public class TestJsonUtils extends TestBase {
 
     private void testUtfError(byte[] bytes) {
         assertThrows(IllegalArgumentException.class,
-                () -> JSONBytesSource.parse(bytes, new JSONValidationTargetWithoutUniqueKeys()));
+        () -> JSONBytesSource.parse(bytes, new JSONValidationTargetWithoutUniqueKeys()));
     }
 
     private void testLongNesting() {
@@ -328,8 +328,8 @@ public class TestJsonUtils extends TestBase {
 
     private void testEncodeString() {
         testEncodeString("abc \"\u0001\u007f\u0080\u1000\uabcd\n'\t",
-                "\"abc \\\"\\u0001\u007f\u0080\u1000\uabcd\\n'\\t\"",
-                "\"abc \\\"\\u0001\u007f\\u0080\\u1000\\uabcd\\n\\u0027\\t\"");
+        "\"abc \\\"\\u0001\u007f\u0080\u1000\uabcd\\n'\\t\"",
+        "\"abc \\\"\\u0001\u007f\\u0080\\u1000\\uabcd\\n\\u0027\\t\"");
     }
 
     private void testEncodeString(String source, String expected, String expectedPrintable) {

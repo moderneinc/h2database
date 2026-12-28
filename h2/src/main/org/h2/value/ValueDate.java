@@ -51,7 +51,7 @@ public final class ValueDate extends Value {
             return fromDateValue(DateTimeUtils.parseDateValue(s, 0, s.length()));
         } catch (Exception e) {
             throw DbException.get(ErrorCode.INVALID_DATETIME_CONSTANT_2,
-                    e, "DATE", s);
+            e, "DATE", s);
         }
     }
 

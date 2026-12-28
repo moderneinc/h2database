@@ -45,7 +45,7 @@ public final class Engine {
     }
 
     private static SessionLocal openSession(ConnectionInfo ci, boolean ifExists, boolean forbidCreation,
-            String cipher) {
+    String cipher) {
         String name = ci.getName();
         Database database;
         ci.removeProperty("NO_UPGRADE", false);
@@ -121,7 +121,7 @@ public final class Engine {
         }
         if (user == null) {
             if (database.validateFilePasswordHash(cipher, ci.getFilePasswordHash())) {
-                if (ci.getProperty("AUTHREALM")== null) {
+                if (ci.getProperty("AUTHREALM") == null) {
                     user = database.findUser(ci.getUserName());
                     if (user != null) {
                         if (!user.validateUserPasswordHash(ci.getUserPasswordHash())) {
@@ -130,16 +130,16 @@ public final class Engine {
                     }
                 } else {
                     Authenticator authenticator = database.getAuthenticator();
-                    if (authenticator==null) {
+                    if (authenticator == null) {
                         throw DbException.get(ErrorCode.AUTHENTICATOR_NOT_AVAILABLE, name);
                     } else {
                         try {
-                            AuthenticationInfo authenticationInfo=new AuthenticationInfo(ci);
+                            AuthenticationInfo authenticationInfo = new AuthenticationInfo(ci);
                             user = database.getAuthenticator().authenticate(authenticationInfo, database);
                         } catch (AuthenticationException authenticationError) {
                             database.getTrace(Trace.DATABASE).error(authenticationError,
-                                "an error occurred during authentication; user: \"" +
-                                ci.getUserName() + "\"");
+                            "an error occurred during authentication; user: \"" +
+                            ci.getUserName() + "\"");
                         }
                     }
                 }
@@ -153,7 +153,7 @@ public final class Engine {
         if (user == null) {
             DbException er = DbException.get(ErrorCode.WRONG_USER_OR_PASSWORD);
             database.getTrace(Trace.DATABASE).error(er, "wrong user or password; user: \"" +
-                    ci.getUserName() + "\"");
+            ci.getUserName() + "\"");
             database.removeSession(null);
             throw er;
         }
@@ -171,7 +171,7 @@ public final class Engine {
         if (ci.getProperty("JMX", false)) {
             try {
                 Utils.callStaticMethod(
-                        "org.h2.jmx.DatabaseInfo.registerMBean", ci, database);
+                "org.h2.jmx.DatabaseInfo.registerMBean", ci, database);
             } catch (Exception e) {
                 database.removeSession(session);
                 throw DbException.get(ErrorCode.FEATURE_NOT_SUPPORTED_1, e, "JMX");
@@ -213,12 +213,12 @@ public final class Engine {
         boolean ifExists = ci.removeProperty("IFEXISTS", false);
         boolean forbidCreation = ci.removeProperty("FORBID_CREATION", false);
         boolean ignoreUnknownSetting = ci.removeProperty(
-                "IGNORE_UNKNOWN_SETTINGS", false);
+        "IGNORE_UNKNOWN_SETTINGS", false);
         String cipher = ci.removeProperty("CIPHER", null);
         String init = ci.removeProperty("INIT", null);
         SessionLocal session;
         long start = System.nanoTime();
-        for (;;) {
+        for (; ; ) {
             session = openSession(ci, ifExists, forbidCreation, cipher);
             if (session != null) {
                 break;
@@ -227,7 +227,7 @@ public final class Engine {
             // wait a bit to avoid a busy loop (the method is synchronized)
             if (System.nanoTime() - start > DateTimeUtils.NANOS_PER_MINUTE) {
                 throw DbException.get(ErrorCode.DATABASE_ALREADY_OPEN_1,
-                        "Waited for database closing longer than 1 minute");
+                "Waited for database closing longer than 1 minute");
             }
             try {
                 Thread.sleep(1);
@@ -260,7 +260,7 @@ public final class Engine {
                 } catch (DbException e) {
                     if (e.getErrorCode() == ErrorCode.ADMIN_RIGHTS_REQUIRED) {
                         session.getTrace().error(e, "admin rights required; user: \"" +
-                                ci.getUserName() + "\"");
+                        ci.getUserName() + "\"");
                     } else {
                         session.getTrace().error(e, "");
                     }
@@ -306,11 +306,11 @@ public final class Engine {
                 if (!Objects.equals(clusterSession, clusterDb)) {
                     if (clusterDb.equals(Constants.CLUSTERING_DISABLED)) {
                         throw DbException.get(
-                                ErrorCode.CLUSTER_ERROR_DATABASE_RUNS_ALONE);
+                        ErrorCode.CLUSTER_ERROR_DATABASE_RUNS_ALONE);
                     }
                     throw DbException.get(
-                            ErrorCode.CLUSTER_ERROR_DATABASE_RUNS_CLUSTERED_1,
-                            clusterDb);
+                    ErrorCode.CLUSTER_ERROR_DATABASE_RUNS_CLUSTERED_1,
+                    clusterDb);
                 }
             }
         }

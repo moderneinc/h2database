@@ -61,42 +61,42 @@ public class TestMVTableEngine extends TestDb {
 
     @Override
     public void test() throws Exception {
-/*
-        testLobCopy();
-        testLobReuse();
-        testShutdownDuringLobCreation();
-        testLobCreationThenShutdown();
-        testManyTransactions();
-        testAppendOnly();
-        testNoRetentionTime();
-        testOldAndNew();
-        testTemporaryTables();
-        testUniqueIndex();
-        testSecondaryIndex();
-        testGarbageCollectionForLOB();
-        testSpatial();
-        testCount();
-        testMinMaxWithNull();
-        testTimeout();
-        testExplainAnalyze();
-        if (!config.memory) {
-            testTransactionLogEmptyAfterCommit();
-        }
-        testShrinkDatabaseFile();
-        testTwoPhaseCommit();
-        testRecover();
-        testSeparateKey();
-        testRollback();
-        testRollbackAfterCrash();
-        testReferentialIntegrity();
-        testWriteDelay();
-        testAutoCommit();
-        testReopen();
-        testBlob();
-        testEncryption();
-        testReadOnly();
-        testReuseDiskSpace();
-*/
+        /*
+                testLobCopy();
+                testLobReuse();
+                testShutdownDuringLobCreation();
+                testLobCreationThenShutdown();
+                testManyTransactions();
+                testAppendOnly();
+                testNoRetentionTime();
+                testOldAndNew();
+                testTemporaryTables();
+                testUniqueIndex();
+                testSecondaryIndex();
+                testGarbageCollectionForLOB();
+                testSpatial();
+                testCount();
+                testMinMaxWithNull();
+                testTimeout();
+                testExplainAnalyze();
+                if (!config.memory) {
+                    testTransactionLogEmptyAfterCommit();
+                }
+                testShrinkDatabaseFile();
+                testTwoPhaseCommit();
+                testRecover();
+                testSeparateKey();
+                testRollback();
+                testRollbackAfterCrash();
+                testReferentialIntegrity();
+                testWriteDelay();
+                testAutoCommit();
+                testReopen();
+                testBlob();
+                testEncryption();
+                testReadOnly();
+                testReuseDiskSpace();
+        */
         testDataTypes();
 //        testSimple();
 //        if (!config.travis) {
@@ -137,7 +137,7 @@ public class TestMVTableEngine extends TestDb {
                     stat.execute("insert into test(lob) select space(1025) from system_range(1, 10)");
                     stat.execute("delete from test where random() > 0.5");
                     ResultSet rs = conn2.createStatement().executeQuery(
-                            "select lob from test");
+                    "select lob from test");
                     while (rs.next()) {
                         InputStream is = rs.getBinaryStream(1);
                         while (is.read(buffer) != -1) {
@@ -158,7 +158,7 @@ public class TestMVTableEngine extends TestDb {
             Statement stat = conn.createStatement();
             stat.execute("create table test(data clob) as select space(10000)");
             final PreparedStatement prep = conn
-                    .prepareStatement("set @lob = ?");
+            .prepareStatement("set @lob = ?");
             final AtomicBoolean end = new AtomicBoolean();
             Task t = new Task() {
 
@@ -203,8 +203,8 @@ public class TestMVTableEngine extends TestDb {
         try (Connection conn = getConnection(getTestName())) {
             Statement stat = conn.createStatement();
             ResultSet rs = stat.executeQuery("select * " +
-                    "from information_schema.settings " +
-                    "where setting_name = 'info.PAGE_COUNT'");
+            "from information_schema.settings " +
+            "where setting_name = 'info.PAGE_COUNT'");
             rs.next();
             int pages = rs.getInt(2);
             // only one lob should remain (but it is small and compressed)
@@ -221,12 +221,12 @@ public class TestMVTableEngine extends TestDb {
             Statement stat = conn.createStatement();
             stat.execute("create table test(id identity, data clob)");
             PreparedStatement prep = conn
-                    .prepareStatement("insert into test values(?, ?)");
+            .prepareStatement("insert into test values(?, ?)");
             for (int i = 0; i < 9; i++) {
                 prep.setInt(1, i);
                 int size = i * i * i * i * 1024;
                 prep.setCharacterStream(2, new StringReader(new String(
-                        new char[size])));
+                new char[size])));
                 prep.execute();
             }
             stat.execute("shutdown immediately");
@@ -240,8 +240,8 @@ public class TestMVTableEngine extends TestDb {
         try (Connection conn = getConnection(getTestName())) {
             Statement stat = conn.createStatement();
             ResultSet rs = stat.executeQuery("select * " +
-                    "from information_schema.settings " +
-                    "where setting_name = 'info.PAGE_COUNT'");
+            "from information_schema.settings " +
+            "where setting_name = 'info.PAGE_COUNT'");
             rs.next();
             int pages = rs.getInt(2);
             // no lobs should remain
@@ -276,7 +276,7 @@ public class TestMVTableEngine extends TestDb {
             stat.execute("set retention_time 0");
             for (int i = 0; i < 10; i++) {
                 stat.execute("create table dummy" + i +
-                        " as select x, space(100) from system_range(1, 1000)");
+                " as select x, space(100) from system_range(1, 1000)");
                 stat.execute("checkpoint");
             }
             stat.execute("create table test as select x from system_range(1, 1000)");
@@ -317,18 +317,18 @@ public class TestMVTableEngine extends TestDb {
             try (Connection conn2 = getConnection(getTestName())) {
                 Statement stat2 = conn2.createStatement();
                 stat.execute("create alias sleep as " +
-                        "$$void sleep(int ms) throws Exception { Thread.sleep(ms); }$$");
+                "$$void sleep(int ms) throws Exception { Thread.sleep(ms); }$$");
                 stat.execute("create table test(id identity, name varchar) " +
-                        "as select x, 'Init' from system_range(0, 1999)");
+                "as select x, 'Init' from system_range(0, 1999)");
                 for (int i = 0; i < 10; i++) {
                     stat.execute("insert into test values(null, 'Hello')");
                     // create and delete a large table: this will force compaction
                     stat.execute("create table temp(id identity, name varchar) as " +
-                            "select x, space(1000000) from system_range(0, 10)");
+                    "select x, space(1000000) from system_range(0, 10)");
                     stat.execute("drop table temp");
                 }
                 ResultSet rs = stat2
-                        .executeQuery("select *, sleep(1) from test order by id");
+                .executeQuery("select *, sleep(1) from test order by id");
                 for (int i = 0; i < 2000 + 10; i++) {
                     assertTrue(rs.next());
                     assertEquals(i, rs.getInt(1));
@@ -416,12 +416,12 @@ public class TestMVTableEngine extends TestDb {
             stat.execute("create table test(id int)");
             int size = 8 * 1024;
             stat.execute("insert into test select mod(x * 111, " + size + ") " +
-                    "from system_range(1, " + size + ")");
+            "from system_range(1, " + size + ")");
             stat.execute("create index on test(id)");
             ResultSet rs = stat.executeQuery(
-                    "select count(*) from test inner join " +
-                            "system_range(1, " + size + ") where " +
-                            "id = mod(x * 111, " + size + ")");
+            "select count(*) from test inner join " +
+            "system_range(1, " + size + ") where " +
+            "id = mod(x * 111, " + size + ")");
             rs.next();
             assertEquals(size, rs.getInt(1));
         }
@@ -438,19 +438,19 @@ public class TestMVTableEngine extends TestDb {
             Statement stat = conn.createStatement();
             stat.execute("create table test(id int, data blob)");
             stat.execute("insert into test select x, repeat('0', 10000) " +
-                    "from system_range(1, 10)");
+            "from system_range(1, 10)");
             stat.execute("drop table test");
             stat.execute("create table test2(id int, data blob)");
             PreparedStatement prep = conn.prepareStatement(
-                    "insert into test2 values(?, ?)");
+            "insert into test2 values(?, ?)");
             prep.setInt(1, 1);
             assertThrows(ErrorCode.IO_EXCEPTION_1, prep).
-                    setBinaryStream(1, createFailingStream(new IOException()));
+            setBinaryStream(1, createFailingStream(new IOException()));
             prep.setInt(1, 2);
             assertThrows(ErrorCode.IO_EXCEPTION_1, prep).
-                    setBinaryStream(1, createFailingStream(new IllegalStateException()));
+            setBinaryStream(1, createFailingStream(new IllegalStateException()));
         }
-        try (MVStore s = MVStore.open(getBaseDir()+ "/" + getTestName() + ".mv.db")) {
+        try (MVStore s = MVStore.open(getBaseDir() + "/" + getTestName() + ".mv.db")) {
             assertTrue(s.hasMap("lobData"));
             MVMap<Long, byte[]> lobData = s.openMap("lobData");
             assertEquals(0, lobData.sizeAsLong());
@@ -472,12 +472,12 @@ public class TestMVTableEngine extends TestDb {
             stat = conn.createStatement();
             stat.execute("call rand(1)");
             stat.execute("create table coordinates as select rand()*50 x, " +
-                    "rand()*50 y from system_range(1, 5000)");
+            "rand()*50 y from system_range(1, 5000)");
             stat.execute("create table test(id identity, data geometry)");
             stat.execute("create spatial index on test(data)");
             stat.execute("insert into test(data) select 'polygon(('||" +
-                    "(1+x)||' '||(1+y)||', '||(2+x)||' '||(2+y)||', " +
-                    "'||(3+x)||' '||(1+y)||', '||(1+x)||' '||(1+y)||'))' from coordinates;");
+            "(1+x)||' '||(1+y)||', '||(2+x)||' '||(2+y)||', " +
+            "'||(3+x)||' '||(1+y)||', '||(1+x)||' '||(1+y)||'))' from coordinates;");
         }
     }
 
@@ -584,7 +584,7 @@ public class TestMVTableEngine extends TestDb {
                 conn2.setAutoCommit(false);
                 stat.execute("insert into test values(1, 'Hello')");
                 assertThrows(ErrorCode.LOCK_TIMEOUT_1, stat2).
-                        execute("insert into test values(1, 'Hello')");
+                execute("insert into test values(1, 'Hello')");
             }
         }
     }
@@ -600,7 +600,7 @@ public class TestMVTableEngine extends TestDb {
         try (Connection conn = getConnection(url)) {
             stat = conn.createStatement();
             stat.execute("create table test(id identity, name varchar) as " +
-                    "select x, space(1000) from system_range(1, 1000)");
+            "select x, space(1000) from system_range(1, 1000)");
         }
         try (Connection conn = getConnection(url)) {
             stat = conn.createStatement();
@@ -626,7 +626,7 @@ public class TestMVTableEngine extends TestDb {
             stat.execute("set write_delay 0");
             conn.setAutoCommit(false);
             PreparedStatement prep = conn.prepareStatement(
-                    "insert into test(name) values(space(10000))");
+            "insert into test(name) values(space(10000))");
             for (int j = 0; j < 100; j++) {
                 for (int i = 0; i < 100; i++) {
                     prep.execute();
@@ -634,7 +634,8 @@ public class TestMVTableEngine extends TestDb {
                 conn.commit();
             }
             stat.execute("shutdown immediately");
-        } catch (Exception ignore) {/**/}
+        } catch (Exception ignore) {/**/
+        }
 
         String file = getBaseDir() + "/" + getTestName() + Constants.SUFFIX_MV_FILE;
         assertTrue(new File(file).exists());
@@ -671,18 +672,18 @@ public class TestMVTableEngine extends TestDb {
                 retentionTime = 0;
             }
             ResultSet rs = stat.executeQuery(
-                    "select setting_value from information_schema.settings " +
-                    "where setting_name='RETENTION_TIME'");
+            "select setting_value from information_schema.settings " +
+            "where setting_name='RETENTION_TIME'");
             assertTrue(rs.next());
             assertEquals(retentionTime, rs.getInt(1));
             stat.execute("create table test(id int primary key, data varchar)");
             stat.execute("insert into test select x, space(100) " +
-                    "from system_range(1, 1000)");
+            "from system_range(1, 1000)");
             // this table is kept
             if (i < 10) {
                 stat.execute("create table test" + i +
-                        "(id int primary key, data varchar) " +
-                        "as select x, space(10) from system_range(1, 100)");
+                "(id int primary key, data varchar) " +
+                "as select x, space(10) from system_range(1, 100)");
             }
             // force writing the chunk
             stat.execute("checkpoint");
@@ -696,7 +697,7 @@ public class TestMVTableEngine extends TestDb {
                 // ignore
             }
             String fileName = getBaseDir() + "/" + getTestName()
-                    + Constants.SUFFIX_MV_FILE;
+            + Constants.SUFFIX_MV_FILE;
             long size = FileUtils.size(fileName);
             if (i < 10) {
                 maxSize = (int) Math.max(size * 1.2, maxSize);
@@ -705,13 +706,13 @@ public class TestMVTableEngine extends TestDb {
             }
         }
         long sizeOld = FileUtils.size(getBaseDir() + "/" + getTestName()
-                + Constants.SUFFIX_MV_FILE);
+        + Constants.SUFFIX_MV_FILE);
         conn = getConnection(dbName);
         stat = conn.createStatement();
         stat.execute("shutdown compact");
         conn.close();
         long sizeNew = FileUtils.size(getBaseDir() + "/" + getTestName()
-                + Constants.SUFFIX_MV_FILE);
+        + Constants.SUFFIX_MV_FILE);
         assertTrue("new: " + sizeNew + " old: " + sizeOld, sizeNew < sizeOld);
     }
 
@@ -766,7 +767,7 @@ public class TestMVTableEngine extends TestDb {
         deleteDb(getTestName());
         conn = getConnection(url);
         stat = conn.createStatement();
-        stat.execute("runscript from '" + getBaseDir() + "/" + getTestName()+ ".h2.sql'");
+        stat.execute("runscript from '" + getBaseDir() + "/" + getTestName() + ".h2.sql'");
         ResultSet rs;
         rs = stat.executeQuery("select * from test");
         assertTrue(rs.next());
@@ -844,7 +845,7 @@ public class TestMVTableEngine extends TestDb {
         conn = getConnection(url);
         stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("select row_count_estimate " +
-                "from information_schema.tables where table_name='TEST'");
+        "from information_schema.tables where table_name='TEST'");
         rs.next();
         assertEquals(1, rs.getLong(1));
         stat.execute("drop table test");
@@ -869,13 +870,13 @@ public class TestMVTableEngine extends TestDb {
         stat.execute("create table test(id int primary key, name varchar)");
         stat.execute("create index idx_name on test(name, id)");
         stat.execute("insert into test select x, x || space(200 * x) " +
-                "from system_range(1, 10)");
+        "from system_range(1, 10)");
         conn.setAutoCommit(false);
         stat.execute("delete from test where id > 5");
         stat.execute("backup to '" + getBaseDir() + "/" + getTestName() + ".zip'");
         conn.rollback();
-        Restore.execute(getBaseDir() + "/" +getTestName() + ".zip",
-                getBaseDir(), getTestName() + "2");
+        Restore.execute(getBaseDir() + "/" + getTestName() + ".zip",
+        getBaseDir(), getTestName() + "2");
         Connection conn2;
         conn2 = getConnection(url2);
         conn.close();
@@ -891,7 +892,7 @@ public class TestMVTableEngine extends TestDb {
 
         stat = conn.createStatement();
         stat.execute("create table test(id int, parent int " +
-                "references test(id) on delete cascade)");
+        "references test(id) on delete cascade)");
         stat.execute("insert into test values(0, 0)");
         stat.execute("delete from test");
         stat.execute("drop table test");
@@ -906,9 +907,9 @@ public class TestMVTableEngine extends TestDb {
         stat.execute("drop table parent, child");
 
         stat.execute("create table test(id identity, parent bigint, " +
-                "foreign key(parent) references(id))");
+        "foreign key(parent) references(id))");
         stat.execute("insert into test values(0, 0), (1, NULL), " +
-                "(2, 1), (3, 3), (4, 3)");
+        "(2, 1), (3, 3), (4, 3)");
         stat.execute("drop table test");
 
         stat.execute("create table parent(id int)");
@@ -916,7 +917,7 @@ public class TestMVTableEngine extends TestDb {
         stat.execute("insert into parent values(1)");
         stat.execute("insert into child values(2)");
         assertThrows(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1, stat).execute(
-                "alter table child add constraint cp foreign key(pid) references parent(id)");
+        "alter table child add constraint cp foreign key(pid) references parent(id)");
         stat.execute("update child set pid=1");
         stat.execute("drop table child, parent");
 
@@ -925,13 +926,13 @@ public class TestMVTableEngine extends TestDb {
         stat.execute("insert into parent values(1)");
         stat.execute("insert into child values(2)");
         assertThrows(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1, stat).execute(
-                "alter table child add constraint cp foreign key(pid) references parent(id)");
+        "alter table child add constraint cp foreign key(pid) references parent(id)");
         stat.execute("drop table child, parent");
 
         stat.execute("create table test(id identity, parent bigint, " +
-                "foreign key(parent) references(id))");
+        "foreign key(parent) references(id))");
         stat.execute("insert into test values(0, 0), (1, NULL), " +
-                "(2, 1), (3, 3), (4, 3)");
+        "(2, 1), (3, 3), (4, 3)");
         stat.execute("drop table test");
 
         stat.execute("create table parent(id int, x int)");
@@ -1030,8 +1031,8 @@ public class TestMVTableEngine extends TestDb {
         stat = conn.createStatement();
         stat.execute("create table test(id int, name blob)");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test values(1, ?)");
-        prep.setBinaryStream(1,  new ByteArrayInputStream(new byte[129]));
+        "insert into test values(1, ?)");
+        prep.setBinaryStream(1, new ByteArrayInputStream(new byte[129]));
         prep.execute();
         conn.close();
         conn = getConnection(dbName);
@@ -1083,10 +1084,10 @@ public class TestMVTableEngine extends TestDb {
         stat.execute("create table test(id int)");
         conn.close();
         FileUtils.setReadOnly(getBaseDir() + "/" + getTestName() +
-                Constants.SUFFIX_MV_FILE);
+        Constants.SUFFIX_MV_FILE);
         conn = getConnection(dbName);
         Database db = (Database) ((JdbcConnection) conn).getSession()
-                .getDataHandler();
+        .getDataHandler();
         assertTrue(db.getStore().getMvStore().getFileStore().isReadOnly());
         conn.close();
     }
@@ -1103,11 +1104,11 @@ public class TestMVTableEngine extends TestDb {
             stat = conn.createStatement();
             stat.execute("create table test(id int primary key, data varchar)");
             stat.execute("insert into test select x, space(1000) " +
-                    "from system_range(1, 1000)");
+            "from system_range(1, 1000)");
             stat.execute("drop table test");
             conn.close();
             long size = FileUtils.size(getBaseDir() + "/" + getTestName()
-                    + Constants.SUFFIX_MV_FILE);
+            + Constants.SUFFIX_MV_FILE);
 //            trace("Pass #" + i + ": size=" + size);
             if (i < 10) {
                 maxSize = (int) (Math.max(size * 1.1, maxSize));
@@ -1124,36 +1125,36 @@ public class TestMVTableEngine extends TestDb {
         Statement stat = conn.createStatement();
 
         stat.execute("create table test(id int primary key, " +
-                "vc varchar," +
-                "ch char(10)," +
-                "bo boolean," +
-                "by tinyint," +
-                "sm smallint," +
-                "bi bigint," +
-                "de decimal(5, 2)," +
-                "re real,"+
-                "do double," +
-                "ti time," +
-                "da date," +
-                "ts timestamp," +
-                "bin varbinary," +
-                "uu uuid," +
-                "bl blob," +
-                "cl clob)");
+        "vc varchar," +
+        "ch char(10)," +
+        "bo boolean," +
+        "by tinyint," +
+        "sm smallint," +
+        "bi bigint," +
+        "de decimal(5, 2)," +
+        "re real," +
+        "do double," +
+        "ti time," +
+        "da date," +
+        "ts timestamp," +
+        "bin varbinary," +
+        "uu uuid," +
+        "bl blob," +
+        "cl clob)");
         stat.execute("insert into test values(1000, '', '', null, 0, 0, 0, "
-                + "9, 2, 3, '10:00:00', '2001-01-01', "
-                + "'2010-10-10 10:10:10', x'00', '01234567-89AB-CDEF-0123-456789ABCDEF', x'b1', 'clob')");
+        + "9, 2, 3, '10:00:00', '2001-01-01', "
+        + "'2010-10-10 10:10:10', x'00', '01234567-89AB-CDEF-0123-456789ABCDEF', x'b1', 'clob')");
         stat.execute("insert into test values(1, 'vc', 'ch', true, 8, 16, 64, "
-                + "123.00, 64.0, 32.0, '10:00:00', '2001-01-01', "
-                + "'2010-10-10 10:10:10', x'00', '01234567-89AB-CDEF-0123-456789ABCDEF', x'b1', 'clob')");
+        + "123.00, 64.0, 32.0, '10:00:00', '2001-01-01', "
+        + "'2010-10-10 10:10:10', x'00', '01234567-89AB-CDEF-0123-456789ABCDEF', x'b1', 'clob')");
         stat.execute("insert into test values(-1, "
-                + "'quite a long string \u1234 \u00ff', 'ch', false, -8, -16, -64, "
-                + "0, 0, 0, '10:00:00', '2001-01-01', "
-                + "'2010-10-10 10:10:10', SECURE_RAND(100), RANDOM_UUID(), x'b1', 'clob')");
+        + "'quite a long string \u1234 \u00ff', 'ch', false, -8, -16, -64, "
+        + "0, 0, 0, '10:00:00', '2001-01-01', "
+        + "'2010-10-10 10:10:10', SECURE_RAND(100), RANDOM_UUID(), x'b1', 'clob')");
         stat.execute("insert into test values(-1000, space(1000), 'ch', "
-                + "false, -8, -16, -64, "
-                + "1, 1, 1, '10:00:00', '2001-01-01', "
-                + "'2010-10-10 10:10:10', SECURE_RAND(100), RANDOM_UUID(), x'b1', 'clob')");
+        + "false, -8, -16, -64, "
+        + "1, 1, 1, '10:00:00', '2001-01-01', "
+        + "'2010-10-10 10:10:10', SECURE_RAND(100), RANDOM_UUID(), x'b1', 'clob')");
         if (!config.memory) {
             conn.close();
             conn = getConnection(dbName);
@@ -1200,7 +1201,7 @@ public class TestMVTableEngine extends TestDb {
         rs.next();
         assertEquals(-1, rs.getInt(1));
         assertEquals("quite a long string \u1234 \u00ff",
-                rs.getString(2));
+        rs.getString(2));
         assertEquals("ch        ", rs.getString(3));
         assertFalse(rs.getBoolean(4));
         assertEquals(-8, rs.getByte(5));
@@ -1238,13 +1239,13 @@ public class TestMVTableEngine extends TestDb {
         stat.execute("drop table test");
 
         stat.execute("create table test(id int, obj object, " +
-                "rs row(a int), arr1 int array, arr2 numeric(1000) array, ig varchar_ignorecase)");
+        "rs row(a int), arr1 int array, arr2 numeric(1000) array, ig varchar_ignorecase)");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test values(?, ?, ?, ?, ?, ?)");
+        "insert into test values(?, ?, ?, ?, ?, ?)");
         prep.setInt(1, 1);
         prep.setObject(2, new java.lang.AssertionError());
         prep.setObject(3, stat.executeQuery("select 1 from dual"));
-        prep.setObject(4, new Object[]{1, 2});
+        prep.setObject(4, new Object[] { 1, 2 });
         prep.setObject(5, new Object[0]);
         prep.setObject(6, "test");
         prep.execute();
@@ -1252,9 +1253,9 @@ public class TestMVTableEngine extends TestDb {
         prep.setObject(2, new java.lang.AssertionError());
         prep.setObject(3, stat.executeQuery("select 1 from dual"));
         prep.setObject(4, new Object[0]);
-        prep.setObject(5, new Object[]{
-                new BigDecimal(new String(
-                new char[1000]).replace((char) 0, '1'))});
+        prep.setObject(5, new Object[] {
+        new BigDecimal(new String(
+        new char[1000]).replace((char) 0, '1')) });
         prep.setObject(6, "test");
         prep.execute();
         if (!config.memory) {
@@ -1307,7 +1308,7 @@ public class TestMVTableEngine extends TestDb {
 
         stat.execute("create unique index idx_name on test(name)");
         rs = stat.executeQuery("select * from test " +
-                "where name = 'Hello' order by name");
+        "where name = 'Hello' order by name");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
         assertEquals("Hello", rs.getString(2));
@@ -1316,7 +1317,7 @@ public class TestMVTableEngine extends TestDb {
         assertThrows(ErrorCode.DUPLICATE_KEY_1, stat).execute("insert into test(id, name) values(10, 'Hello')");
 
         rs = stat.executeQuery("select min(id), max(id), " +
-                "min(name), max(name) from test");
+        "min(name), max(name) from test");
         rs.next();
         assertEquals(1, rs.getInt(1));
         assertEquals(2, rs.getInt(2));
@@ -1381,7 +1382,7 @@ public class TestMVTableEngine extends TestDb {
             direct += testReverseDeletePerformance(false);
         }
         assertTrue("direct: " + direct + ", reverse: " + reverse,
-                3 * Math.abs(reverse - direct) < 2 * (reverse + direct));
+        3 * Math.abs(reverse - direct) < 2 * (reverse + direct));
     }
 
     private long testReverseDeletePerformance(boolean reverse) throws Exception {
@@ -1390,7 +1391,7 @@ public class TestMVTableEngine extends TestDb {
         try (Connection conn = getConnection(dbName)) {
             Statement stat = conn.createStatement();
             stat.execute("CREATE TABLE test(id INT PRIMARY KEY, name VARCHAR) AS " +
-                    "SELECT x, x || space(1024) || x FROM system_range(1, 1000)");
+            "SELECT x, x || space(1024) || x FROM system_range(1, 1000)");
             conn.setAutoCommit(false);
             PreparedStatement prep = conn.prepareStatement("DELETE FROM test WHERE id = ?");
             long start = System.nanoTime();

@@ -150,7 +150,7 @@ public abstract class Constraint extends SchemaObject implements Comparable<Cons
      *
      * @return the SQL statement
      */
-    public abstract String  getCreateSQLWithoutIndexes();
+    public abstract String getCreateSQLWithoutIndexes();
 
     /**
      * Check if this constraint needs to be checked before updating the data.

@@ -86,7 +86,7 @@ public class TestPgServer extends TestDb {
     private Server createPgServer(String... args) throws SQLException {
         Server server = Server.createPgServer(args);
         int failures = 0;
-        for (;;) {
+        for (; ; ) {
             try {
                 server.start();
                 return server;
@@ -108,7 +108,7 @@ public class TestPgServer extends TestDb {
     private void testPgAdapter() throws SQLException {
         deleteDb("pgserver");
         Server server = Server.createPgServer(
-                "-ifNotExists", "-baseDir", getBaseDir(), "-pgPort", "5535", "-pgDaemon");
+        "-ifNotExists", "-baseDir", getBaseDir(), "-pgPort", "5535", "-pgDaemon");
         assertEquals(5535, server.getPort());
         assertEquals("Not started", server.getStatus());
         server.start();
@@ -129,12 +129,12 @@ public class TestPgServer extends TestDb {
         }
 
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             Connection conn = DriverManager.getConnection(
-                    "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
+            "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
             Statement stat = conn.createStatement();
             stat.execute("create alias sleep for 'java.lang.Thread.sleep(long)'");
 
@@ -155,7 +155,7 @@ public class TestPgServer extends TestDb {
                 throw new IllegalStateException();
             } catch (ExecutionException e) {
                 assertStartsWith(e.getCause().getMessage(),
-                        "ERROR: canceling statement due to user request");
+                "ERROR: canceling statement due to user request");
             } finally {
                 conn.close();
             }
@@ -168,10 +168,10 @@ public class TestPgServer extends TestDb {
 
     private void testPgClient() throws SQLException {
         Connection conn = DriverManager.getConnection(
-                "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
+        "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
         Statement stat = conn.createStatement();
         assertThrows(SQLException.class, stat).
-                execute("select ***");
+        execute("select ***");
         stat.execute("create user test password 'test'");
         stat.execute("create table test(id int primary key, name varchar)");
         stat.execute("create index idx_test_name on test(name, id)");
@@ -190,7 +190,7 @@ public class TestPgServer extends TestDb {
         conn.close();
 
         conn = DriverManager.getConnection(
-                "jdbc:postgresql://localhost:5535/pgserver", "test", "test");
+        "jdbc:postgresql://localhost:5535/pgserver", "test", "test");
         stat = conn.createStatement();
         ResultSet rs;
 
@@ -226,8 +226,8 @@ public class TestPgServer extends TestDb {
         assertEquals("Hello", rs.getString(2));
         assertFalse(rs.next());
         prep = conn.prepareStatement(
-                "select * from test " +
-                "where id = ? and name = ?");
+        "select * from test " +
+        "where id = ? and name = ?");
         prep.setInt(1, 1);
         prep.setString(2, "Hello");
         rs = prep.executeQuery();
@@ -257,7 +257,7 @@ public class TestPgServer extends TestDb {
         // assertEquals("TEST", rs.getString("TABLE_NAME"));
         assertFalse(rs.next());
         rs = stat.executeQuery(
-                "select version(), pg_postmaster_start_time(), current_schema()");
+        "select version(), pg_postmaster_start_time(), current_schema()");
         rs.next();
         String s = rs.getString(1);
         assertContains(s, "H2");
@@ -332,18 +332,18 @@ public class TestPgServer extends TestDb {
         rs.next();
         assertNull(rs.getString(1));
 
-        rs = stat.executeQuery("select pg_get_indexdef("+indexId+", 0, false)");
+        rs = stat.executeQuery("select pg_get_indexdef(" + indexId + ", 0, false)");
         rs.next();
         assertEquals("CREATE INDEX \"public\".\"idx_test_name\" ON \"public\".\"test\""
-                + "(\"name\" NULLS LAST, \"id\" NULLS LAST)",
-                rs.getString(1));
-        rs = stat.executeQuery("select pg_get_indexdef("+indexId+", null, false)");
+        + "(\"name\" NULLS LAST, \"id\" NULLS LAST)",
+        rs.getString(1));
+        rs = stat.executeQuery("select pg_get_indexdef(" + indexId + ", null, false)");
         rs.next();
         assertNull(rs.getString(1));
-        rs = stat.executeQuery("select pg_get_indexdef("+indexId+", 1, false)");
+        rs = stat.executeQuery("select pg_get_indexdef(" + indexId + ", 1, false)");
         rs.next();
         assertEquals("name", rs.getString(1));
-        rs = stat.executeQuery("select pg_get_indexdef("+indexId+", 2, false)");
+        rs = stat.executeQuery("select pg_get_indexdef(" + indexId + ", 2, false)");
         rs.next();
         assertEquals("id", rs.getString(1));
 
@@ -380,7 +380,7 @@ public class TestPgServer extends TestDb {
 
     private void testPgClientSimple() throws SQLException {
         Connection conn = DriverManager.getConnection(
-                "jdbc:postgresql://localhost:5535/pgserver?preferQueryMode=simple", "sa", "sa");
+        "jdbc:postgresql://localhost:5535/pgserver?preferQueryMode=simple", "sa", "sa");
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery("select 1");
         assertTrue(rs.next());
@@ -398,18 +398,18 @@ public class TestPgServer extends TestDb {
             return;
         }
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
         try {
             Connection conn = DriverManager.getConnection(
-                    "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
+            "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
             Statement stat = conn.createStatement();
 
             // confirm that we've got the in memory implementation
             // by creating a table and checking flags
             stat.execute("create table test(id int primary key, name varchar)");
             ResultSet rs = stat.executeQuery(
-                    "select storage_type from information_schema.tables " +
-                    "where table_name = 'test'");
+            "select storage_type from information_schema.tables " +
+            "where table_name = 'test'");
             assertTrue(rs.next());
             assertEquals("MEMORY", rs.getString(1));
 
@@ -432,8 +432,8 @@ public class TestPgServer extends TestDb {
     @SuppressWarnings("unchecked")
     private static Set<Integer> getSupportedBinaryOids() throws ReflectiveOperationException {
         Field supportedBinaryOidsField = Class
-                .forName("org.postgresql.jdbc.PgConnection")
-                .getDeclaredField("SUPPORTED_BINARY_OIDS");
+        .forName("org.postgresql.jdbc.PgConnection")
+        .getDeclaredField("SUPPORTED_BINARY_OIDS");
         supportedBinaryOidsField.setAccessible(true);
         return (Set<Integer>) supportedBinaryOidsField.get(null);
     }
@@ -453,7 +453,7 @@ public class TestPgServer extends TestDb {
         }
 
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
         try {
             Properties props = new Properties();
             props.setProperty("user", "sa");
@@ -465,18 +465,18 @@ public class TestPgServer extends TestDb {
             }
 
             Connection conn = DriverManager.getConnection(
-                    "jdbc:postgresql://localhost:5535/pgserver", props);
+            "jdbc:postgresql://localhost:5535/pgserver", props);
             Statement stat = conn.createStatement();
 
             stat.execute(
-                    "create table test(x1 varchar, x2 int, " +
-                    "x3 smallint, x4 bigint, x5 double precision, x6 float, " +
-                    "x7 real, x8 boolean, x9 char(3), x10 bytea, " +
-                    "x11 date, x12 time, x13 timestamp, x14 numeric(25, 5)," +
-                    "x15 time with time zone, x16 timestamp with time zone)");
+            "create table test(x1 varchar, x2 int, " +
+            "x3 smallint, x4 bigint, x5 double precision, x6 float, " +
+            "x7 real, x8 boolean, x9 char(3), x10 bytea, " +
+            "x11 date, x12 time, x13 timestamp, x14 numeric(25, 5)," +
+            "x15 time with time zone, x16 timestamp with time zone)");
 
             PreparedStatement ps = conn.prepareStatement(
-                    "insert into test values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+            "insert into test values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
             ps.setString(1, "test");
             ps.setInt(2, 12345678);
             ps.setShort(3, (short) 12345);
@@ -511,7 +511,7 @@ public class TestPgServer extends TestDb {
             assertEquals(true, rs.getBoolean(8));
             assertEquals((byte) 0xfe, rs.getByte(9));
             assertEquals(new byte[] { 'a', (byte) 0xfe, '\127', 0, 127, '\\' },
-                    rs.getBytes(10));
+            rs.getBytes(10));
             assertEquals(Date.valueOf("2015-01-31"), rs.getDate(11));
             assertEquals(Time.valueOf("20:11:15"), rs.getTime(12));
             assertEquals(Timestamp.valueOf("2001-10-30 14:16:10.111"), rs.getTimestamp(13));
@@ -535,7 +535,7 @@ public class TestPgServer extends TestDb {
             return;
         }
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
         supportedBinaryOids.add(1700);
         try {
             Properties props = new Properties();
@@ -545,7 +545,7 @@ public class TestPgServer extends TestDb {
             props.setProperty("prepareThreshold", "-1");
 
             Connection conn = DriverManager.getConnection(
-                    "jdbc:postgresql://localhost:5535/pgserver", props);
+            "jdbc:postgresql://localhost:5535/pgserver", props);
             Statement stat = conn.createStatement();
 
             try (ResultSet rs = stat.executeQuery("SELECT 1E-16383, 1E+1, 1E+89, 1E-16384")) {
@@ -592,7 +592,7 @@ public class TestPgServer extends TestDb {
         DateTimeUtils.resetCalendar();
         try {
             Server server = createPgServer(
-                    "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+            "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
             try {
                 Properties props = new Properties();
                 props.setProperty("user", "sa");
@@ -601,29 +601,29 @@ public class TestPgServer extends TestDb {
                 props.setProperty("prepareThreshold", "-1");
 
                 Connection conn = DriverManager.getConnection(
-                        "jdbc:postgresql://localhost:5535/pgserver", props);
+                "jdbc:postgresql://localhost:5535/pgserver", props);
                 Statement stat = conn.createStatement();
 
                 stat.execute(
-                        "create table test(x1 date, x2 time, x3 timestamp)");
+                "create table test(x1 date, x2 time, x3 timestamp)");
 
                 Date[] dates = { null, Date.valueOf("2017-02-20"),
-                        Date.valueOf("1970-01-01"), Date.valueOf("1969-12-31"),
-                        Date.valueOf("1940-01-10"), Date.valueOf("1950-11-10"),
-                        Date.valueOf("1500-01-01")};
+                Date.valueOf("1970-01-01"), Date.valueOf("1969-12-31"),
+                Date.valueOf("1940-01-10"), Date.valueOf("1950-11-10"),
+                Date.valueOf("1500-01-01") };
                 Time[] times = { null, Time.valueOf("14:15:16"),
-                        Time.valueOf("00:00:00"), Time.valueOf("23:59:59"),
-                        Time.valueOf("00:10:59"), Time.valueOf("08:30:42"),
-                        Time.valueOf("10:00:00")};
+                Time.valueOf("00:00:00"), Time.valueOf("23:59:59"),
+                Time.valueOf("00:10:59"), Time.valueOf("08:30:42"),
+                Time.valueOf("10:00:00") };
                 Timestamp[] timestamps = { null, Timestamp.valueOf("2017-02-20 14:15:16.763"),
-                        Timestamp.valueOf("1970-01-01 00:00:00"), Timestamp.valueOf("1969-12-31 23:59:59"),
-                        Timestamp.valueOf("1940-01-10 00:10:59"), Timestamp.valueOf("1950-11-10 08:30:42.12"),
-                        Timestamp.valueOf("1500-01-01 10:00:10")};
+                Timestamp.valueOf("1970-01-01 00:00:00"), Timestamp.valueOf("1969-12-31 23:59:59"),
+                Timestamp.valueOf("1940-01-10 00:10:59"), Timestamp.valueOf("1950-11-10 08:30:42.12"),
+                Timestamp.valueOf("1500-01-01 10:00:10") };
                 int count = dates.length;
 
                 PreparedStatement ps = conn.prepareStatement(
-                        "insert into test values (?,?,?)");
-                    for (int i = 0; i < count; i++) {
+                "insert into test values (?,?,?)");
+                for (int i = 0; i < count; i++) {
                     ps.setDate(1, dates[i]);
                     ps.setTime(2, times[i]);
                     ps.setTimestamp(3, timestamps[i]);
@@ -655,7 +655,7 @@ public class TestPgServer extends TestDb {
         }
 
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
         try {
             Properties props = new Properties();
 
@@ -665,7 +665,7 @@ public class TestPgServer extends TestDb {
             props.setProperty("prepareThreshold", "1");
 
             Connection conn = DriverManager.getConnection(
-                    "jdbc:postgresql://localhost:5535/pgserver", props);
+            "jdbc:postgresql://localhost:5535/pgserver", props);
 
             Statement stmt = conn.createStatement();
             stmt.executeUpdate("create table t1 (id integer, v timestamp)");
@@ -702,19 +702,19 @@ public class TestPgServer extends TestDb {
         }
 
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
         try (
-                Connection conn = DriverManager.getConnection(
-                        "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
-                Statement stat = conn.createStatement();
+        Connection conn = DriverManager.getConnection(
+        "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
+        Statement stat = conn.createStatement();
         ) {
             stat.execute(
-                    "create table test(id serial primary key, x1 integer)");
+            "create table test(id serial primary key, x1 integer)");
 
             // pgAdmin
             stat.execute("SET client_min_messages=notice");
             try (ResultSet rs = stat.executeQuery("SELECT set_config('bytea_output','escape',false) " +
-                    "FROM pg_settings WHERE name = 'bytea_output'")) {
+                 "FROM pg_settings WHERE name = 'bytea_output'")) {
                 assertFalse(rs.next());
             }
             stat.execute("SET client_encoding='UNICODE'");
@@ -723,43 +723,43 @@ public class TestPgServer extends TestDb {
                 assertNotNull(rs.getString("version"));
             }
             try (ResultSet rs = stat.executeQuery("SELECT " +
-                    "db.oid as did, db.datname, db.datallowconn, " +
-                    "pg_encoding_to_char(db.encoding) AS serverencoding, " +
-                    "has_database_privilege(db.oid, 'CREATE') as cancreate, datlastsysoid " +
-                    "FROM pg_database db WHERE db.datname = current_database()")) {
+                 "db.oid as did, db.datname, db.datallowconn, " +
+                 "pg_encoding_to_char(db.encoding) AS serverencoding, " +
+                 "has_database_privilege(db.oid, 'CREATE') as cancreate, datlastsysoid " +
+                 "FROM pg_database db WHERE db.datname = current_database()")) {
                 assertTrue(rs.next());
                 assertEquals("pgserver", rs.getString("datname"));
                 assertFalse(rs.next());
             }
             try (ResultSet rs = stat.executeQuery("SELECT " +
-                    "oid as id, rolname as name, rolsuper as is_superuser, " +
-                    "CASE WHEN rolsuper THEN true ELSE rolcreaterole END as can_create_role, " +
-                    "CASE WHEN rolsuper THEN true ELSE rolcreatedb END as can_create_db " +
-                    "FROM pg_catalog.pg_roles WHERE rolname = current_user")) {
+                 "oid as id, rolname as name, rolsuper as is_superuser, " +
+                 "CASE WHEN rolsuper THEN true ELSE rolcreaterole END as can_create_role, " +
+                 "CASE WHEN rolsuper THEN true ELSE rolcreatedb END as can_create_db " +
+                 "FROM pg_catalog.pg_roles WHERE rolname = current_user")) {
                 assertTrue(rs.next());
                 assertEquals("sa", rs.getString("name"));
                 assertFalse(rs.next());
             }
             try (ResultSet rs = stat.executeQuery("SELECT " +
-                    "db.oid as did, db.datname as name, ta.spcname as spcname, db.datallowconn, " +
-                    "has_database_privilege(db.oid, 'CREATE') as cancreate, datdba as owner " +
-                    "FROM pg_database db LEFT OUTER JOIN pg_tablespace ta ON db.dattablespace = ta.oid " +
-                    "WHERE db.oid > 100000::OID")) {
+                 "db.oid as did, db.datname as name, ta.spcname as spcname, db.datallowconn, " +
+                 "has_database_privilege(db.oid, 'CREATE') as cancreate, datdba as owner " +
+                 "FROM pg_database db LEFT OUTER JOIN pg_tablespace ta ON db.dattablespace = ta.oid " +
+                 "WHERE db.oid > 100000::OID")) {
                 assertTrue(rs.next());
                 assertEquals("pgserver", rs.getString("name"));
                 assertFalse(rs.next());
             }
             try (ResultSet rs = stat.executeQuery("SELECT nsp.oid, nsp.nspname as name, " +
-                    "has_schema_privilege(nsp.oid, 'CREATE') as can_create, " +
-                    "has_schema_privilege(nsp.oid, 'USAGE') as has_usage " +
-                    "FROM pg_namespace nsp WHERE nspname NOT LIKE 'pg\\_%' AND NOT (" +
-                    "(nsp.nspname = 'pg_catalog' AND EXISTS (SELECT 1 FROM pg_class " +
-                    "WHERE relname = 'pg_class' AND relnamespace = nsp.oid LIMIT 1)) OR " +
-                    "(nsp.nspname = 'pgagent' AND EXISTS (SELECT 1 FROM pg_class " +
-                    "WHERE relname = 'pga_job' AND relnamespace = nsp.oid LIMIT 1)) OR " +
-                    "(nsp.nspname = 'information_schema' AND EXISTS (SELECT 1 FROM pg_class " +
-                    "WHERE relname = 'tables' AND relnamespace = nsp.oid LIMIT 1))" +
-                    ") ORDER BY nspname")) {
+                 "has_schema_privilege(nsp.oid, 'CREATE') as can_create, " +
+                 "has_schema_privilege(nsp.oid, 'USAGE') as has_usage " +
+                 "FROM pg_namespace nsp WHERE nspname NOT LIKE 'pg\\_%' AND NOT (" +
+                 "(nsp.nspname = 'pg_catalog' AND EXISTS (SELECT 1 FROM pg_class " +
+                 "WHERE relname = 'pg_class' AND relnamespace = nsp.oid LIMIT 1)) OR " +
+                 "(nsp.nspname = 'pgagent' AND EXISTS (SELECT 1 FROM pg_class " +
+                 "WHERE relname = 'pga_job' AND relnamespace = nsp.oid LIMIT 1)) OR " +
+                 "(nsp.nspname = 'information_schema' AND EXISTS (SELECT 1 FROM pg_class " +
+                 "WHERE relname = 'tables' AND relnamespace = nsp.oid LIMIT 1))" +
+                 ") ORDER BY nspname")) {
                 assertTrue(rs.next());
                 assertEquals("public", rs.getString("name"));
                 assertFalse(rs.next());
@@ -779,34 +779,34 @@ public class TestPgServer extends TestDb {
             }
             stat.execute("SET search_path TO 'public', '$user'");
             try (ResultSet rs = stat.executeQuery("SELECT *, NULL AS data_length, " +
-                    "pg_relation_size(QUOTE_IDENT(t.TABLE_SCHEMA) || '.' || QUOTE_IDENT(t.TABLE_NAME))::bigint " +
-                    "AS index_length, " +
-                    "c.reltuples, obj_description(c.oid) AS comment " +
-                    "FROM \"information_schema\".\"tables\" AS t " +
-                    "LEFT JOIN \"pg_namespace\" n ON t.table_schema = n.nspname " +
-                    "LEFT JOIN \"pg_class\" c ON n.oid = c.relnamespace AND c.relname=t.table_name " +
-                    "WHERE t.\"table_schema\"='public'")) {
+                 "pg_relation_size(QUOTE_IDENT(t.TABLE_SCHEMA) || '.' || QUOTE_IDENT(t.TABLE_NAME))::bigint " +
+                 "AS index_length, " +
+                 "c.reltuples, obj_description(c.oid) AS comment " +
+                 "FROM \"information_schema\".\"tables\" AS t " +
+                 "LEFT JOIN \"pg_namespace\" n ON t.table_schema = n.nspname " +
+                 "LEFT JOIN \"pg_class\" c ON n.oid = c.relnamespace AND c.relname=t.table_name " +
+                 "WHERE t.\"table_schema\"='public'")) {
                 assertTrue(rs.next());
                 assertEquals("test", rs.getString("table_name"));
                 assertTrue(rs.getLong("index_length") >= 0L); // test pg_relation_size()
                 assertNull(rs.getString("comment")); // test obj_description()
             }
             try (ResultSet rs = stat.executeQuery("SELECT \"p\".\"proname\", \"p\".\"proargtypes\" " +
-                    "FROM \"pg_catalog\".\"pg_namespace\" AS \"n\" " +
-                    "JOIN \"pg_catalog\".\"pg_proc\" AS \"p\" ON \"p\".\"pronamespace\" = \"n\".\"oid\" " +
-                    "WHERE \"n\".\"nspname\"='public'")) {
+                 "FROM \"pg_catalog\".\"pg_namespace\" AS \"n\" " +
+                 "JOIN \"pg_catalog\".\"pg_proc\" AS \"p\" ON \"p\".\"pronamespace\" = \"n\".\"oid\" " +
+                 "WHERE \"n\".\"nspname\"='public'")) {
                 assertFalse(rs.next()); // "pg_proc" always empty
             }
             try (ResultSet rs = stat.executeQuery("SELECT DISTINCT a.attname AS column_name, " +
-                    "a.attnum, a.atttypid, FORMAT_TYPE(a.atttypid, a.atttypmod) AS data_type, " +
-                    "CASE a.attnotnull WHEN false THEN 'YES' ELSE 'NO' END AS IS_NULLABLE, " +
-                    "com.description AS column_comment, pg_get_expr(def.adbin, def.adrelid) AS column_default, " +
-                    "NULL AS character_maximum_length FROM pg_attribute AS a " +
-                    "JOIN pg_class AS pgc ON pgc.oid = a.attrelid " +
-                    "LEFT JOIN pg_description AS com ON (pgc.oid = com.objoid AND a.attnum = com.objsubid) " +
-                    "LEFT JOIN pg_attrdef AS def ON (a.attrelid = def.adrelid AND a.attnum = def.adnum) " +
-                    "WHERE a.attnum > 0 AND pgc.oid = a.attrelid AND pg_table_is_visible(pgc.oid) " +
-                    "AND NOT a.attisdropped AND pgc.relname = 'test' ORDER BY a.attnum")) {
+                 "a.attnum, a.atttypid, FORMAT_TYPE(a.atttypid, a.atttypmod) AS data_type, " +
+                 "CASE a.attnotnull WHEN false THEN 'YES' ELSE 'NO' END AS IS_NULLABLE, " +
+                 "com.description AS column_comment, pg_get_expr(def.adbin, def.adrelid) AS column_default, " +
+                 "NULL AS character_maximum_length FROM pg_attribute AS a " +
+                 "JOIN pg_class AS pgc ON pgc.oid = a.attrelid " +
+                 "LEFT JOIN pg_description AS com ON (pgc.oid = com.objoid AND a.attnum = com.objsubid) " +
+                 "LEFT JOIN pg_attrdef AS def ON (a.attrelid = def.adrelid AND a.attnum = def.adnum) " +
+                 "WHERE a.attnum > 0 AND pgc.oid = a.attrelid AND pg_table_is_visible(pgc.oid) " +
+                 "AND NOT a.attisdropped AND pgc.relname = 'test' ORDER BY a.attnum")) {
                 assertTrue(rs.next());
                 assertEquals("id", rs.getString("column_name"));
                 assertTrue(rs.next());
@@ -821,7 +821,7 @@ public class TestPgServer extends TestDb {
 
             // DBeaver
             try (ResultSet rs = stat.executeQuery("SELECT t.oid,t.*,c.relkind FROM pg_catalog.pg_type t " +
-                    "LEFT OUTER JOIN pg_class c ON c.oid=t.typrelid WHERE typnamespace=-1000")) {
+                 "LEFT OUTER JOIN pg_class c ON c.oid=t.typrelid WHERE typnamespace=-1000")) {
                 // just no exception
             }
             stat.execute("SET search_path TO 'ab', 'c\"d', 'e''f'");
@@ -840,27 +840,27 @@ public class TestPgServer extends TestDb {
                 oid = rs.getInt("oid");
             }
             try (ResultSet rs = stat.executeQuery("SELECT i.*,i.indkey as keys," +
-                    "c.relname,c.relnamespace,c.relam,c.reltablespace," +
-                    "tc.relname as tabrelname,dsc.description," +
-                    "pg_catalog.pg_get_expr(i.indpred, i.indrelid) as pred_expr," +
-                    "pg_catalog.pg_get_expr(i.indexprs, i.indrelid, true) as expr," +
-                    "pg_catalog.pg_relation_size(i.indexrelid) as index_rel_size," +
-                    "pg_catalog.pg_stat_get_numscans(i.indexrelid) as index_num_scans " +
-                    "FROM pg_catalog.pg_index i " +
-                    "INNER JOIN pg_catalog.pg_class c ON c.oid=i.indexrelid " +
-                    "INNER JOIN pg_catalog.pg_class tc ON tc.oid=i.indrelid " +
-                    "LEFT OUTER JOIN pg_catalog.pg_description dsc ON i.indexrelid=dsc.objoid " +
-                    "WHERE i.indrelid=" + oid + " ORDER BY c.relname")) {
+                 "c.relname,c.relnamespace,c.relam,c.reltablespace," +
+                 "tc.relname as tabrelname,dsc.description," +
+                 "pg_catalog.pg_get_expr(i.indpred, i.indrelid) as pred_expr," +
+                 "pg_catalog.pg_get_expr(i.indexprs, i.indrelid, true) as expr," +
+                 "pg_catalog.pg_relation_size(i.indexrelid) as index_rel_size," +
+                 "pg_catalog.pg_stat_get_numscans(i.indexrelid) as index_num_scans " +
+                 "FROM pg_catalog.pg_index i " +
+                 "INNER JOIN pg_catalog.pg_class c ON c.oid=i.indexrelid " +
+                 "INNER JOIN pg_catalog.pg_class tc ON tc.oid=i.indrelid " +
+                 "LEFT OUTER JOIN pg_catalog.pg_description dsc ON i.indexrelid=dsc.objoid " +
+                 "WHERE i.indrelid=" + oid + " ORDER BY c.relname")) {
                 // pg_index is empty
                 assertFalse(rs.next());
             }
             try (ResultSet rs = stat.executeQuery("SELECT c.oid,c.*," +
-                    "t.relname as tabrelname,rt.relnamespace as refnamespace,d.description " +
-                    "FROM pg_catalog.pg_constraint c " +
-                    "INNER JOIN pg_catalog.pg_class t ON t.oid=c.conrelid " +
-                    "LEFT OUTER JOIN pg_catalog.pg_class rt ON rt.oid=c.confrelid " +
-                    "LEFT OUTER JOIN pg_catalog.pg_description d ON d.objoid=c.oid " +
-                    "AND d.objsubid=0 AND d.classoid='pg_constraint'::regclass WHERE c.conrelid=" + oid)) {
+                 "t.relname as tabrelname,rt.relnamespace as refnamespace,d.description " +
+                 "FROM pg_catalog.pg_constraint c " +
+                 "INNER JOIN pg_catalog.pg_class t ON t.oid=c.conrelid " +
+                 "LEFT OUTER JOIN pg_catalog.pg_class rt ON rt.oid=c.confrelid " +
+                 "LEFT OUTER JOIN pg_catalog.pg_description d ON d.objoid=c.oid " +
+                 "AND d.objsubid=0 AND d.classoid='pg_constraint'::regclass WHERE c.conrelid=" + oid)) {
                 assertTrue(rs.next());
                 assertEquals("test", rs.getString("tabrelname"));
                 assertEquals("p", rs.getString("contype"));
@@ -877,16 +877,16 @@ public class TestPgServer extends TestDb {
         }
 
         Server server = createPgServer(
-                "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
+        "-ifNotExists", "-pgPort", "5535", "-pgDaemon", "-key", "pgserver", "mem:pgserver");
         try (
-                Connection conn = DriverManager.getConnection(
-                        "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
-                Statement stat = conn.createStatement();
+        Connection conn = DriverManager.getConnection(
+        "jdbc:postgresql://localhost:5535/pgserver", "sa", "sa");
+        Statement stat = conn.createStatement();
         ) {
             stat.execute("CREATE TABLE test (id int primary key, x1 varchar array)");
             stat.execute("INSERT INTO test (id, x1) VALUES (1, ARRAY['abc', 'd\\\"e', '{,}'])");
             try (ResultSet rs = stat.executeQuery(
-                    "SELECT x1 FROM test WHERE id = 1")) {
+                 "SELECT x1 FROM test WHERE id = 1")) {
                 assertTrue(rs.next());
                 Object[] arr = (Object[]) rs.getArray(1).getArray();
                 assertEquals("abc", arr[0]);
@@ -894,14 +894,14 @@ public class TestPgServer extends TestDb {
                 assertEquals("{,}", arr[2]);
             }
             try (ResultSet rs = stat.executeQuery(
-                    "SELECT data_type FROM information_schema.columns WHERE table_schema = 'pg_catalog' " +
-                    "AND table_name = 'pg_database' AND column_name = 'datacl'")) {
+                 "SELECT data_type FROM information_schema.columns WHERE table_schema = 'pg_catalog' " +
+                 "AND table_name = 'pg_database' AND column_name = 'datacl'")) {
                 assertTrue(rs.next());
                 assertEquals("array", rs.getString(1));
             }
             try (ResultSet rs = stat.executeQuery(
-                    "SELECT data_type FROM information_schema.columns WHERE table_schema = 'pg_catalog' " +
-                    "AND table_name = 'pg_tablespace' AND column_name = 'spcacl'")) {
+                 "SELECT data_type FROM information_schema.columns WHERE table_schema = 'pg_catalog' " +
+                 "AND table_name = 'pg_tablespace' AND column_name = 'spcacl'")) {
                 assertTrue(rs.next());
                 assertEquals("array", rs.getString(1));
             }

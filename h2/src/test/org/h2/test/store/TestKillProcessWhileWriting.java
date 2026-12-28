@@ -82,10 +82,10 @@ public class TestKillProcessWhileWriting extends TestBase {
         MVMap<Integer, byte[]> m;
 
         s = new MVStore.Builder().
-                fileName(fileName).
-                pageSplitSize(50).
-                autoCommitDisabled().
-                open();
+        fileName(fileName).
+        pageSplitSize(50).
+        autoCommitDisabled().
+        open();
         m = s.openMap("data");
         Random r = new Random(seed);
         int op = 0;
@@ -95,34 +95,34 @@ public class TestKillProcessWhileWriting extends TestBase {
                 byte[] v = new byte[r.nextInt(100) * 100];
                 int type = r.nextInt(10);
                 switch (type) {
-                case 0:
-                case 1:
-                case 2:
-                case 3:
-                    m.put(k, v);
-                    break;
-                case 4:
-                case 5:
-                    m.remove(k);
-                    break;
-                case 6:
-                    s.commit();
-                    break;
-                case 7:
-                    s.compact(80, 1024);
-                    break;
-                case 8:
-                    m.clear();
-                    break;
-                case 9:
-                    s.close();
-                    s = new MVStore.Builder().
-                            fileName(fileName).
-                            pageSplitSize(50).
-                            autoCommitDisabled().
-                            open();
-                    m = s.openMap("data");
-                    break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                        m.put(k, v);
+                        break;
+                    case 4:
+                    case 5:
+                        m.remove(k);
+                        break;
+                    case 6:
+                        s.commit();
+                        break;
+                    case 7:
+                        s.compact(80, 1024);
+                        break;
+                    case 8:
+                        m.clear();
+                        break;
+                    case 9:
+                        s.close();
+                        s = new MVStore.Builder().
+                        fileName(fileName).
+                        pageSplitSize(50).
+                        autoCommitDisabled().
+                        open();
+                        m = s.openMap("data");
+                        break;
                 }
             }
             s.close();
@@ -140,7 +140,7 @@ public class TestKillProcessWhileWriting extends TestBase {
 
         FileUtils.delete(fileName);
         s = new MVStore.Builder().
-                fileName(fileName).open();
+        fileName(fileName).open();
         m = s.openMap("data");
         for (int i = 0; i < 100; i++) {
             byte[] x = m.get(i);

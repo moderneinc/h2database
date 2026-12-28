@@ -34,7 +34,7 @@ public class Trigger2 implements Trigger {
             executeAndReadFinalTable(prep, newRow);
         } else if (oldRow != null && newRow != null) {
             PreparedStatement prep = conn.prepareStatement(
-                    "SELECT * FROM FINAL TABLE (UPDATE TEST SET (ID, A, B) = (?, ?, ?) WHERE ID = ?)");
+            "SELECT * FROM FINAL TABLE (UPDATE TEST SET (ID, A, B) = (?, ?, ?) WHERE ID = ?)");
             prep.setLong(1, (long) newRow[0]);
             prep.setInt(2, (int) newRow[1]);
             prep.setInt(3, (int) newRow[2]);

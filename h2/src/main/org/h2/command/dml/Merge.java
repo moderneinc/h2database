@@ -142,7 +142,7 @@ public final class Merge extends CommandWithValues {
      *         and 2 if row was updated by a REPLACE statement
      */
     private int merge(Row row, Expression[] expressions, ResultTarget deltaChangeCollector,
-            ResultOption deltaChangeCollectionMode) {
+    ResultOption deltaChangeCollectionMode) {
         long count;
         if (update == null) {
             // if there is no valid primary key,
@@ -156,7 +156,7 @@ public final class Merge extends CommandWithValues {
                 if (col.isGeneratedAlways()) {
                     if (expressions == null || expressions[i] != ValueExpression.DEFAULT) {
                         throw DbException.get(ErrorCode.GENERATED_COLUMN_CANNOT_BE_ASSIGNED_1,
-                                col.getSQLWithTable(new StringBuilder(), HasSQL.TRACE_SQL_FLAGS).toString());
+                        col.getSQLWithTable(new StringBuilder(), HasSQL.TRACE_SQL_FLAGS).toString());
                     }
                 } else {
                     Value v = row.getValue(col.getColumnId());
@@ -202,11 +202,11 @@ public final class Merge extends CommandWithValues {
                     table.lock(session, Table.WRITE_LOCK);
                     table.addRow(session, row);
                     DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                            deltaChangeCollectionMode, row);
+                    deltaChangeCollectionMode, row);
                     table.fireAfterRow(session, null, row, false);
                 } else {
                     DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                            deltaChangeCollectionMode, row);
+                    deltaChangeCollectionMode, row);
                 }
                 return 1;
             } catch (DbException e) {
@@ -219,7 +219,7 @@ public final class Merge extends CommandWithValues {
                         if (index instanceof MVPrimaryIndex) {
                             MVPrimaryIndex foundMV = (MVPrimaryIndex) index;
                             indexColumns = new Column[] {
-                                    foundMV.getIndexColumns()[foundMV.getMainIndexColumn()].column };
+                            foundMV.getIndexColumns()[foundMV.getMainIndexColumn()].column };
                         } else {
                             indexColumns = index.getColumns();
                         }
@@ -340,7 +340,7 @@ public final class Merge extends CommandWithValues {
         }
         if (!hasColumn) {
             throw DbException.getSyntaxError(sqlStatement, sqlStatement.length(),
-                    "Valid MERGE INTO statement with at least one updatable column");
+            "Valid MERGE INTO statement with at least one updatable column");
         }
         Column.writeColumns(builder.append(" WHERE "), keys, " AND ", "=?", HasSQL.DEFAULT_SQL_FLAGS);
         update = (Update) session.prepare(builder.toString());

@@ -13,12 +13,12 @@ package org.h2.mvstore;
  *
  * @author <a href='mailto:andrei.tokar@gmail.com'>Andrei Tokar</a>
  */
-public final class RootReference<K,V> {
+public final class RootReference<K, V> {
 
     /**
      * The root page.
      */
-    public final Page<K,V> root;
+    public final Page<K, V> root;
     /**
      * The version used for writing.
      */
@@ -36,7 +36,7 @@ public final class RootReference<K,V> {
      * That is the last root of the previous version, which had any data changes.
      * Versions without any data changes are dropped from the chain, as it built.
      */
-    volatile RootReference<K,V> previous;
+    volatile RootReference<K, V> previous;
     /**
      * Counter for successful root updates.
      */
@@ -52,7 +52,7 @@ public final class RootReference<K,V> {
 
 
     // This one is used to set root initially and for r/o snapshots
-    RootReference(Page<K,V> root, long version) {
+    RootReference(Page<K, V> root, long version) {
         this.root = root;
         this.version = version;
         this.previous = null;
@@ -63,7 +63,7 @@ public final class RootReference<K,V> {
         this.appendCounter = 0;
     }
 
-    private RootReference(RootReference<K,V> r, Page<K,V> root, long updateAttemptCounter) {
+    private RootReference(RootReference<K, V> r, Page<K, V> root, long updateAttemptCounter) {
         this.root = root;
         this.version = r.version;
         this.previous = r.previous;
@@ -75,37 +75,37 @@ public final class RootReference<K,V> {
     }
 
     // This one is used for locking
-    private RootReference(RootReference<K,V> r, int attempt) {
+    private RootReference(RootReference<K, V> r, int attempt) {
         this.root = r.root;
         this.version = r.version;
         this.previous = r.previous;
         this.updateCounter = r.updateCounter + 1;
         this.updateAttemptCounter = r.updateAttemptCounter + attempt;
         assert r.holdCount == 0 || r.ownerId == Thread.currentThread().getId() //
-                : Thread.currentThread().getId() + " " + r;
-        this.holdCount = (byte)(r.holdCount + 1);
+        : Thread.currentThread().getId() + " " + r;
+        this.holdCount = (byte) (r.holdCount + 1);
         this.ownerId = Thread.currentThread().getId();
         this.appendCounter = r.appendCounter;
     }
 
     // This one is used for unlocking
-    private RootReference(RootReference<K,V> r, Page<K,V> root, boolean keepLocked, int appendCounter) {
+    private RootReference(RootReference<K, V> r, Page<K, V> root, boolean keepLocked, int appendCounter) {
         this.root = root;
         this.version = r.version;
         this.previous = r.previous;
         this.updateCounter = r.updateCounter;
         this.updateAttemptCounter = r.updateAttemptCounter;
         assert r.holdCount > 0 && r.ownerId == Thread.currentThread().getId() //
-                : Thread.currentThread().getId() + " " + r;
-        this.holdCount = (byte)(r.holdCount - (keepLocked ? 0 : 1));
+        : Thread.currentThread().getId() + " " + r;
+        this.holdCount = (byte) (r.holdCount - (keepLocked ? 0 : 1));
         this.ownerId = this.holdCount == 0 ? 0 : Thread.currentThread().getId();
         this.appendCounter = (byte) appendCounter;
     }
 
     // This one is used for version change
-    private RootReference(RootReference<K,V> r, long version, int attempt) {
-        RootReference<K,V> previous = r;
-        RootReference<K,V> tmp;
+    private RootReference(RootReference<K, V> r, long version, int attempt) {
+        RootReference<K, V> previous = r;
+        RootReference<K, V> tmp;
         while ((tmp = previous.previous) != null && tmp.root == r.root) {
             previous = tmp;
         }
@@ -114,7 +114,7 @@ public final class RootReference<K,V> {
         this.previous = previous;
         this.updateCounter = r.updateCounter + 1;
         this.updateAttemptCounter = r.updateAttemptCounter + attempt;
-        this.holdCount = r.holdCount == 0 ? 0 : (byte)(r.holdCount - 1);
+        this.holdCount = r.holdCount == 0 ? 0 : (byte) (r.holdCount - 1);
         this.ownerId = this.holdCount == 0 ? 0 : r.ownerId;
         assert r.appendCounter == 0;
         this.appendCounter = 0;
@@ -127,7 +127,7 @@ public final class RootReference<K,V> {
      * @param attemptCounter the number of attempts so far
      * @return the new, unlocked, root reference, or null if not successful
      */
-    RootReference<K,V> updateRootPage(Page<K,V> newRootPage, long attemptCounter) {
+    RootReference<K, V> updateRootPage(Page<K, V> newRootPage, long attemptCounter) {
         return isFree() ? tryUpdate(new RootReference<>(this, newRootPage, attemptCounter)) : null;
     }
 
@@ -137,7 +137,7 @@ public final class RootReference<K,V> {
      * @param attemptCounter the number of attempts so far
      * @return the new, locked, root reference, or null if not successful
      */
-    RootReference<K,V> tryLock(int attemptCounter) {
+    RootReference<K, V> tryLock(int attemptCounter) {
         return canUpdate() ? tryUpdate(new RootReference<>(this, attemptCounter)) : null;
     }
 
@@ -148,7 +148,7 @@ public final class RootReference<K,V> {
      * @param attempt the number of attempts so far
      * @return the new, unlocked and updated, root reference, or null if not successful
      */
-    RootReference<K,V> tryUnlockAndUpdateVersion(long version, int attempt) {
+    RootReference<K, V> tryUnlockAndUpdateVersion(long version, int attempt) {
         return canUpdate() ? tryUpdate(new RootReference<>(this, version, attempt)) : null;
     }
 
@@ -160,7 +160,7 @@ public final class RootReference<K,V> {
      * @param appendCounter number of items in append buffer
      * @return the new root reference, or null if not successful
      */
-    RootReference<K,V> updatePageAndLockedStatus(Page<K,V> page, boolean keepLocked, int appendCounter) {
+    RootReference<K, V> updatePageAndLockedStatus(Page<K, V> page, boolean keepLocked, int appendCounter) {
         return canUpdate() ? tryUpdate(new RootReference<>(this, page, keepLocked, appendCounter)) : null;
     }
 
@@ -175,11 +175,11 @@ public final class RootReference<K,V> {
         // we really need last root of the previous version.
         // Root labeled with version "X" is the LAST known root for that version
         // and therefore the FIRST known root for the version "X+1"
-        for(RootReference<K,V> rootRef = this; rootRef != null; rootRef = rootRef.previous) {
+        for (RootReference<K, V> rootRef = this; rootRef != null; rootRef = rootRef.previous) {
             if (rootRef.version < oldestVersionToKeep) {
-                RootReference<K,V> previous;
+                RootReference<K, V> previous;
                 assert (previous = rootRef.previous) == null || previous.getAppendCounter() == 0 //
-                        : oldestVersionToKeep + " " + rootRef.previous;
+                : oldestVersionToKeep + " " + rootRef.previous;
                 rootRef.previous = null;
             }
         }
@@ -202,16 +202,16 @@ public final class RootReference<K,V> {
         return holdCount != 0 && ownerId == Thread.currentThread().getId();
     }
 
-    private RootReference<K,V> tryUpdate(RootReference<K,V> updatedRootReference) {
+    private RootReference<K, V> tryUpdate(RootReference<K, V> updatedRootReference) {
         assert canUpdate();
         return root.map.compareAndSetRoot(this, updatedRootReference) ? updatedRootReference : null;
     }
 
     long getVersion() {
-        RootReference<K,V> prev = previous;
+        RootReference<K, V> prev = previous;
         return prev == null || prev.root != root ||
-                prev.appendCounter != appendCounter ?
-                    version : prev.getVersion();
+        prev.appendCounter != appendCounter ?
+        version : prev.getVersion();
     }
 
     /**
@@ -223,7 +223,7 @@ public final class RootReference<K,V> {
      */
     boolean hasChangesSince(long version, boolean persistent) {
         return persistent && (root.isSaved() ? getAppendCounter() > 0 : getTotalCount() > 0)
-                || getVersion() > version;
+        || getVersion() > version;
     }
 
     int getAppendCounter() {
@@ -246,11 +246,11 @@ public final class RootReference<K,V> {
     @Override
     public String toString() {
         return "RootReference(" + System.identityHashCode(root) +
-                ", v=" + version +
-                ", owner=" + ownerId + (ownerId == Thread.currentThread().getId() ? "(current)" : "") +
-                ", holdCnt=" + holdCount +
-                ", keys=" + root.getTotalCount() +
-                ", append=" + getAppendCounter() +
-                ")";
+        ", v=" + version +
+        ", owner=" + ownerId + (ownerId == Thread.currentThread().getId() ? "(current)" : "") +
+        ", holdCnt=" + holdCount +
+        ", keys=" + root.getTotalCount() +
+        ", append=" + getAppendCounter() +
+        ")";
     }
 }

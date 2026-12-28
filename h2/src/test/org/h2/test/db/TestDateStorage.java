@@ -86,30 +86,30 @@ public class TestDateStorage extends TestDb {
             rs = stat.executeQuery("select * from ts order by x");
             rs.next();
             assertEquals("2010-03-14 02:15:00",
-                    rs.getString(1));
+            rs.getString(1));
             assertEquals("2010-03-13 18:15:00.0",
-                    rs.getTimestamp(1, utcCalendar).toString());
+            rs.getTimestamp(1, utcCalendar).toString());
             assertEquals("2010-03-14 03:15:00.0",
-                    rs.getTimestamp(1).toString());
+            rs.getTimestamp(1).toString());
             assertEquals("2010-03-14 02:15:00",
-                    rs.getString("x"));
+            rs.getString("x"));
             assertEquals("2010-03-13 18:15:00.0",
-                    rs.getTimestamp("x", utcCalendar).toString());
+            rs.getTimestamp("x", utcCalendar).toString());
             assertEquals("2010-03-14 03:15:00.0",
-                    rs.getTimestamp("x").toString());
+            rs.getTimestamp("x").toString());
             rs.next();
             assertEquals("2010-03-14 03:15:00",
-                    rs.getString(1));
+            rs.getString(1));
             assertEquals("2010-03-13 19:15:00.0",
-                    rs.getTimestamp(1, utcCalendar).toString());
+            rs.getTimestamp(1, utcCalendar).toString());
             assertEquals("2010-03-14 03:15:00.0",
-                    rs.getTimestamp(1).toString());
+            rs.getTimestamp(1).toString());
             assertEquals("2010-03-14 03:15:00",
-                    rs.getString("x"));
+            rs.getString("x"));
             assertEquals("2010-03-13 19:15:00.0",
-                    rs.getTimestamp("x", utcCalendar).toString());
+            rs.getTimestamp("x", utcCalendar).toString());
             assertEquals("2010-03-14 03:15:00.0",
-                    rs.getTimestamp("x").toString());
+            rs.getTimestamp("x").toString());
             rs = stat.executeQuery("select * from t order by x");
             rs.next();
             assertEquals("02:15:00", rs.getString(1));

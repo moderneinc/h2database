@@ -152,7 +152,7 @@ final class AggregateDataCollecting extends AggregateData implements Iterable<Va
             this.shared = shared;
         } else if (!this.shared.equals(shared)) {
             throw DbException.get(ErrorCode.INVALID_VALUE_2, "Inverse distribution function argument",
-                    this.shared.getTraceSQL() + "<>" + shared.getTraceSQL());
+            this.shared.getTraceSQL() + "<>" + shared.getTraceSQL());
         }
     }
 

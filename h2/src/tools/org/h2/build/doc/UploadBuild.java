@@ -110,7 +110,7 @@ public class UploadBuild {
             buildSql = new String(ftp.retrieve("/httpdocs/automated/history.sql"));
         } else {
             buildSql = "create table item(id identity, title varchar, " +
-                    "issued timestamp, desc varchar);\n";
+            "issued timestamp, desc varchar);\n";
         }
         String ts = new Timestamp(System.currentTimeMillis()).toString();
         String now = ts.substring(0, 16);
@@ -119,21 +119,21 @@ public class UploadBuild {
             int end = testOutput.indexOf("<br />", idx);
             if (end >= 0) {
                 String result = testOutput.substring(idx +
-                        "Statements per second: ".length(), end);
+                "Statements per second: ".length(), end);
                 now += " " + result + " op/s";
             }
         }
         String sql = "insert into item(title, issued, desc) values('Build " +
-            now +
-            (error ? " FAILED" : "") +
-            (coverageFailed ? " COVERAGE" : "") +
-            "', '" + ts +
-            "', '<a href=\"https://h2database.com/" +
-            "html/testOutput.html\">Output</a>" +
-            " - <a href=\"https://h2database.com/" +
-            "coverage/overview.html\">Coverage</a>" +
-            " - <a href=\"https://h2database.com/" +
-            "automated/h2-latest.jar\">Jar</a>');\n";
+        now +
+        (error ? " FAILED" : "") +
+        (coverageFailed ? " COVERAGE" : "") +
+        "', '" + ts +
+        "', '<a href=\"https://h2database.com/" +
+        "html/testOutput.html\">Output</a>" +
+        " - <a href=\"https://h2database.com/" +
+        "coverage/overview.html\">Coverage</a>" +
+        " - <a href=\"https://h2database.com/" +
+        "automated/h2-latest.jar\">Jar</a>');\n";
         buildSql += sql;
         Connection conn;
         try {
@@ -145,7 +145,7 @@ public class UploadBuild {
         }
         conn.createStatement().execute(buildSql);
         String newsfeed = new String(Files.readAllBytes(Paths.get("src/tools/org/h2/build/doc/buildNewsfeed.sql")),
-                StandardCharsets.UTF_8);
+        StandardCharsets.UTF_8);
         ScriptReader r = new ScriptReader(new StringReader(newsfeed));
         Statement stat = conn.createStatement();
         ResultSet rs = null;
@@ -162,26 +162,26 @@ public class UploadBuild {
         String content = rs.getString("content");
         conn.close();
         ftp.store("/httpdocs/automated/history.sql",
-                new ByteArrayInputStream(buildSql.getBytes()));
+        new ByteArrayInputStream(buildSql.getBytes()));
         ftp.store("/httpdocs/automated/news.xml",
-                new ByteArrayInputStream(content.getBytes()));
+        new ByteArrayInputStream(content.getBytes()));
         ftp.store("/httpdocs/html/testOutput.html",
-                new ByteArrayInputStream(testOutput.getBytes()));
+        new ByteArrayInputStream(testOutput.getBytes()));
         String jarFileName = "bin/h2-" + Constants.VERSION + ".jar";
         if (FileUtils.exists(jarFileName)) {
             ftp.store("/httpdocs/automated/h2-latest.jar",
-                    Files.newInputStream(Paths.get(jarFileName)));
+            Files.newInputStream(Paths.get(jarFileName)));
         }
         if (coverage) {
             ftp.store("/httpdocs/coverage/overview.html",
-                    Files.newInputStream(Paths.get("coverage/overview.html")));
+            Files.newInputStream(Paths.get("coverage/overview.html")));
             ftp.store("/httpdocs/coverage/coverage.zip",
-                    Files.newInputStream(Paths.get("coverage.zip")));
+            Files.newInputStream(Paths.get("coverage.zip")));
             FileUtils.delete("coverage.zip");
         }
         String mavenRepoDir = System.getProperty("user.home") + "/.m2/repository/";
         boolean mavenSnapshot = Files.exists(Paths.get(mavenRepoDir +
-                "com/h2database/h2/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.jar"));
+        "com/h2database/h2/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.jar"));
         if (mavenSnapshot) {
             if (!ftp.exists("/httpdocs", "m2-repo")) {
                 ftp.makeDirectory("/httpdocs/m2-repo");
@@ -205,21 +205,21 @@ public class UploadBuild {
                 ftp.makeDirectory("/httpdocs/m2-repo/com/h2database/h2-mvstore/1.0-SNAPSHOT");
             }
             ftp.store("/httpdocs/m2-repo/com/h2database/h2" +
-                    "/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.pom",
-                    Files.newInputStream(Paths.get(mavenRepoDir +
-                            "com/h2database/h2/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.pom")));
+            "/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.pom",
+            Files.newInputStream(Paths.get(mavenRepoDir +
+            "com/h2database/h2/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.pom")));
             ftp.store("/httpdocs/m2-repo/com/h2database/h2" +
-                            "/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.jar",
-                    Files.newInputStream(Paths.get(mavenRepoDir +
-                            "com/h2database/h2/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.jar")));
+            "/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.jar",
+            Files.newInputStream(Paths.get(mavenRepoDir +
+            "com/h2database/h2/1.0-SNAPSHOT/h2-1.0-SNAPSHOT.jar")));
             ftp.store("/httpdocs/m2-repo/com/h2database/h2-mvstore" +
-                            "/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.pom",
-                    Files.newInputStream(Paths.get(mavenRepoDir +
-                            "com/h2database/h2-mvstore/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.pom")));
+            "/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.pom",
+            Files.newInputStream(Paths.get(mavenRepoDir +
+            "com/h2database/h2-mvstore/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.pom")));
             ftp.store("/httpdocs/m2-repo/com/h2database/h2-mvstore" +
-                            "/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.jar",
-                    Files.newInputStream(Paths.get(mavenRepoDir +
-                            "com/h2database/h2-mvstore/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.jar")));
+            "/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.jar",
+            Files.newInputStream(Paths.get(mavenRepoDir +
+            "com/h2database/h2-mvstore/1.0-SNAPSHOT/h2-mvstore-1.0-SNAPSHOT.jar")));
         }
         ftp.close();
     }

@@ -142,7 +142,7 @@ public class CompareMode implements Comparator<Value> {
         }
         if (ignoreCase) {
             if (Character.toUpperCase(ca) == Character.toUpperCase(cb)
-                    || Character.toLowerCase(ca) == Character.toLowerCase(cb)) {
+            || Character.toLowerCase(ca) == Character.toLowerCase(cb)) {
                 return true;
             }
         }
@@ -174,7 +174,7 @@ public class CompareMode implements Comparator<Value> {
     public static String getName(Locale l) {
         Locale english = Locale.ENGLISH;
         String name = l.getDisplayLanguage(english) + ' ' +
-                l.getDisplayCountry(english) + ' ' + l.getVariant();
+        l.getDisplayCountry(english) + ' ' + l.getVariant();
         name = StringUtils.toUpperEnglish(name.trim().replace(' ', '_'));
         return name;
     }
@@ -189,7 +189,7 @@ public class CompareMode implements Comparator<Value> {
      */
     static boolean compareLocaleNames(Locale locale, String name) {
         return name.equalsIgnoreCase(locale.toString()) || name.equalsIgnoreCase(locale.toLanguageTag()) ||
-                name.equalsIgnoreCase(getName(locale));
+        name.equalsIgnoreCase(getName(locale));
     }
 
     /**

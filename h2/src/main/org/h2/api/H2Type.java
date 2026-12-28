@@ -134,7 +134,7 @@ public final class H2Type implements SQLType {
      * The TIMESTAMP WITH TIME ZONE data type.
      */
     public static final H2Type TIMESTAMP_WITH_TIME_ZONE = new H2Type(TypeInfo.TYPE_TIMESTAMP_TZ,
-            "TIMESTAMP WITH TIME ZONE");
+    "TIMESTAMP WITH TIME ZONE");
 
     // Intervals
 
@@ -147,7 +147,7 @@ public final class H2Type implements SQLType {
      * The INTERVAL MONTH data type.
      */
     public static final H2Type INTERVAL_MONTH = new H2Type(TypeInfo.getTypeInfo(Value.INTERVAL_MONTH),
-            "INTERVAL_MONTH");
+    "INTERVAL_MONTH");
 
     /**
      * The INTERVAL DAY data type.
@@ -163,55 +163,55 @@ public final class H2Type implements SQLType {
      * The INTERVAL MINUTE data type.
      */
     public static final H2Type INTERVAL_MINUTE = new H2Type(TypeInfo.getTypeInfo(Value.INTERVAL_MINUTE),
-            "INTERVAL_MINUTE");
+    "INTERVAL_MINUTE");
 
     /**
      * The INTERVAL SECOND data type.
      */
     public static final H2Type INTERVAL_SECOND = new H2Type(TypeInfo.getTypeInfo(Value.INTERVAL_SECOND),
-            "INTERVAL_SECOND");
+    "INTERVAL_SECOND");
 
     /**
      * The INTERVAL YEAR TO MONTH data type.
      */
     public static final H2Type INTERVAL_YEAR_TO_MONTH = new H2Type(TypeInfo.TYPE_INTERVAL_YEAR_TO_MONTH,
-            "INTERVAL_YEAR_TO_MONTH");
+    "INTERVAL_YEAR_TO_MONTH");
 
     /**
      * The INTERVAL DAY TO HOUR data type.
      */
     public static final H2Type INTERVAL_DAY_TO_HOUR = new H2Type(TypeInfo.getTypeInfo(Value.INTERVAL_DAY_TO_HOUR),
-            "INTERVAL_DAY_TO_HOUR");
+    "INTERVAL_DAY_TO_HOUR");
 
     /**
      * The INTERVAL DAY TO MINUTE data type.
      */
     public static final H2Type INTERVAL_DAY_TO_MINUTE = new H2Type(TypeInfo.getTypeInfo(Value.INTERVAL_DAY_TO_MINUTE),
-            "INTERVAL_DAY_TO_MINUTE");
+    "INTERVAL_DAY_TO_MINUTE");
 
     /**
      * The INTERVAL DAY TO SECOND data type.
      */
     public static final H2Type INTERVAL_DAY_TO_SECOND = new H2Type(TypeInfo.TYPE_INTERVAL_DAY_TO_SECOND,
-            "INTERVAL_DAY_TO_SECOND");
+    "INTERVAL_DAY_TO_SECOND");
 
     /**
      * The INTERVAL HOUR TO MINUTE data type.
      */
     public static final H2Type INTERVAL_HOUR_TO_MINUTE = new H2Type( //
-            TypeInfo.getTypeInfo(Value.INTERVAL_HOUR_TO_MINUTE), "INTERVAL_HOUR_TO_MINUTE");
+    TypeInfo.getTypeInfo(Value.INTERVAL_HOUR_TO_MINUTE), "INTERVAL_HOUR_TO_MINUTE");
 
     /**
      * The INTERVAL HOUR TO SECOND data type.
      */
     public static final H2Type INTERVAL_HOUR_TO_SECOND = new H2Type(TypeInfo.TYPE_INTERVAL_HOUR_TO_SECOND,
-            "INTERVAL_HOUR_TO_SECOND");
+    "INTERVAL_HOUR_TO_SECOND");
 
     /**
      * The INTERVAL MINUTE TO SECOND data type.
      */
     public static final H2Type INTERVAL_MINUTE_TO_SECOND = new H2Type(
-            TypeInfo.getTypeInfo(Value.INTERVAL_MINUTE_TO_SECOND), "INTERVAL_MINUTE_TO_SECOND");
+    TypeInfo.getTypeInfo(Value.INTERVAL_MINUTE_TO_SECOND), "INTERVAL_MINUTE_TO_SECOND");
 
     // Other JDBC
 
@@ -257,7 +257,7 @@ public final class H2Type implements SQLType {
      */
     public static H2Type array(H2Type componentType) {
         return new H2Type(TypeInfo.getTypeInfo(Value.ARRAY, -1L, -1, componentType.typeInfo),
-                "array(" + componentType.field + ')');
+        "array(" + componentType.field + ')');
     }
 
     /**
@@ -280,7 +280,7 @@ public final class H2Type implements SQLType {
             builder.append(t.field);
         }
         return new H2Type(TypeInfo.getTypeInfo(Value.ROW, -1L, -1, new ExtTypeInfoRow(row)),
-                builder.append(')').toString());
+        builder.append(')').toString());
     }
 
     private TypeInfo typeInfo;

@@ -46,7 +46,7 @@ class RangeCursor implements Cursor {
         } else {
             current += step;
         }
-        currentRow = Row.get(new Value[]{ValueBigint.get(current)}, 1);
+        currentRow = Row.get(new Value[] { ValueBigint.get(current) }, 1);
         return step > 0 ? current <= end : current >= end;
     }
 

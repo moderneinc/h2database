@@ -54,7 +54,7 @@ public class ShowProgress implements DatabaseEventListener {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, 'Test' || SPACE(100))");
+        "INSERT INTO TEST VALUES(?, 'Test' || SPACE(100))");
         long time;
         time = System.nanoTime();
         int len = 1000;
@@ -82,8 +82,8 @@ public class ShowProgress implements DatabaseEventListener {
         System.out.println("Open connection...");
         time = System.nanoTime();
         conn = DriverManager.getConnection(
-                "jdbc:h2:./test;DATABASE_EVENT_LISTENER='" +
-                getClass().getName() + "'", "sa", "");
+        "jdbc:h2:./test;DATABASE_EVENT_LISTENER='" +
+        getClass().getName() + "'", "sa", "");
         time = System.nanoTime() - time;
         System.out.println("Done after " + TimeUnit.NANOSECONDS.toMillis(time) + " ms");
         prep.close();
@@ -122,17 +122,17 @@ public class ShowProgress implements DatabaseEventListener {
         lastNs = time;
         String stateName = "?";
         switch (state) {
-        case STATE_SCAN_FILE:
-            stateName = "Scan " + name;
-            break;
-        case STATE_CREATE_INDEX:
-            stateName = "Create Index " + name;
-            break;
-        case STATE_RECOVER:
-            stateName = "Recover";
-            break;
-        default:
-            return;
+            case STATE_SCAN_FILE:
+                stateName = "Scan " + name;
+                break;
+            case STATE_CREATE_INDEX:
+                stateName = "Create Index " + name;
+                break;
+            case STATE_RECOVER:
+                stateName = "Recover";
+                break;
+            default:
+                return;
         }
         try {
             Thread.sleep(1);
@@ -140,9 +140,9 @@ public class ShowProgress implements DatabaseEventListener {
             // ignore
         }
         System.out.println("State: " + stateName + " " +
-                (100 * current / max) + "% (" +
-                current + " of " + max + ") "
-                + TimeUnit.NANOSECONDS.toMillis(time - startNs) + " ms");
+        (100 * current / max) + "% (" +
+        current + " of " + max + ") "
+        + TimeUnit.NANOSECONDS.toMillis(time - startNs) + " ms");
     }
 
     /**

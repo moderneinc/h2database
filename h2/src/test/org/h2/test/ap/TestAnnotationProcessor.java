@@ -25,7 +25,7 @@ public class TestAnnotationProcessor extends AbstractProcessor {
      * The message key.
      */
     public static final String MESSAGES_KEY =
-            TestAnnotationProcessor.class.getName() + "-messages";
+    TestAnnotationProcessor.class.getName() + "-messages";
 
     @Override
     public Set<String> getSupportedAnnotationTypes() {
@@ -50,8 +50,8 @@ public class TestAnnotationProcessor extends AbstractProcessor {
                 outputMessages.add(new OutputMessage(Diagnostic.Kind.valueOf(split[0]), split[1]));
             } else {
                 throw new IllegalStateException(
-                        "Unable to parse messages definition for: '" +
-                                messagesStr + "'");
+                "Unable to parse messages definition for: '" +
+                messagesStr + "'");
             }
         }
 

@@ -117,31 +117,31 @@ public class DataType {
         dataType.defaultPrecision = dataType.maxPrecision = dataType.minPrecision = ValueNull.PRECISION;
         add(Value.NULL, Types.NULL, dataType, "NULL");
         add(Value.CHAR, Types.CHAR, createString(true, true),
-                "CHARACTER", "CHAR", "NCHAR", "NATIONAL CHARACTER", "NATIONAL CHAR");
+        "CHARACTER", "CHAR", "NCHAR", "NATIONAL CHARACTER", "NATIONAL CHAR");
         add(Value.VARCHAR, Types.VARCHAR, createString(true, false),
-                "CHARACTER VARYING", "VARCHAR", "CHAR VARYING",
-                "NCHAR VARYING", "NATIONAL CHARACTER VARYING", "NATIONAL CHAR VARYING",
-                "VARCHAR2", "NVARCHAR", "NVARCHAR2",
-                "VARCHAR_CASESENSITIVE", "TID",
-                "LONGVARCHAR", "LONGNVARCHAR",
-                "TINYTEXT", "TEXT", "MEDIUMTEXT", "LONGTEXT", "NTEXT");
+        "CHARACTER VARYING", "VARCHAR", "CHAR VARYING",
+        "NCHAR VARYING", "NATIONAL CHARACTER VARYING", "NATIONAL CHAR VARYING",
+        "VARCHAR2", "NVARCHAR", "NVARCHAR2",
+        "VARCHAR_CASESENSITIVE", "TID",
+        "LONGVARCHAR", "LONGNVARCHAR",
+        "TINYTEXT", "TEXT", "MEDIUMTEXT", "LONGTEXT", "NTEXT");
         add(Value.CLOB, Types.CLOB, createLob(true),
-                "CHARACTER LARGE OBJECT", "CLOB", "CHAR LARGE OBJECT",
-                "NCLOB", "NCHAR LARGE OBJECT", "NATIONAL CHARACTER LARGE OBJECT");
+        "CHARACTER LARGE OBJECT", "CLOB", "CHAR LARGE OBJECT",
+        "NCLOB", "NCHAR LARGE OBJECT", "NATIONAL CHARACTER LARGE OBJECT");
         add(Value.VARCHAR_IGNORECASE, Types.VARCHAR, createString(false, false), "VARCHAR_IGNORECASE");
         add(Value.BINARY, Types.BINARY, createBinary(true), "BINARY");
         add(Value.VARBINARY, Types.VARBINARY, createBinary(false),
-                "BINARY VARYING", "VARBINARY", "RAW", "BYTEA", "LONG RAW", "LONGVARBINARY");
+        "BINARY VARYING", "VARBINARY", "RAW", "BYTEA", "LONG RAW", "LONGVARBINARY");
         add(Value.BLOB, Types.BLOB, createLob(false),
-                "BINARY LARGE OBJECT", "BLOB", "TINYBLOB", "MEDIUMBLOB", "LONGBLOB", "IMAGE");
+        "BINARY LARGE OBJECT", "BLOB", "TINYBLOB", "MEDIUMBLOB", "LONGBLOB", "IMAGE");
         add(Value.BOOLEAN, Types.BOOLEAN, createNumeric(ValueBoolean.PRECISION, 0), "BOOLEAN", "BIT", "BOOL");
         add(Value.TINYINT, Types.TINYINT, createNumeric(ValueTinyint.PRECISION, 0), "TINYINT");
         add(Value.SMALLINT, Types.SMALLINT, createNumeric(ValueSmallint.PRECISION, 0), "SMALLINT", "INT2");
         add(Value.INTEGER, Types.INTEGER, createNumeric(ValueInteger.PRECISION, 0),
-                "INTEGER", "INT", "MEDIUMINT", "INT4", "SIGNED"
+        "INTEGER", "INT", "MEDIUMINT", "INT4", "SIGNED"
         );
         add(Value.BIGINT, Types.BIGINT, createNumeric(ValueBigint.PRECISION, 0),
-                "BIGINT", "INT8", "LONG");
+        "BIGINT", "INT8", "LONG");
         dataType = new DataType();
         dataType.minPrecision = 1;
         dataType.defaultPrecision = dataType.maxPrecision = Constants.MAX_NUMERIC_PRECISION;
@@ -154,7 +154,7 @@ public class DataType {
         add(Value.NUMERIC, Types.NUMERIC, dataType, "NUMERIC", "DECIMAL", "DEC");
         add(Value.REAL, Types.REAL, createNumeric(ValueReal.PRECISION, 0), "REAL", "FLOAT4");
         add(Value.DOUBLE, Types.DOUBLE, createNumeric(ValueDouble.PRECISION, 0),
-                "DOUBLE PRECISION", "DOUBLE", "FLOAT8");
+        "DOUBLE PRECISION", "DOUBLE", "FLOAT8");
         add(Value.DOUBLE, Types.FLOAT, createNumeric(ValueDouble.PRECISION, 0), "FLOAT");
         dataType = new DataType();
         dataType.minPrecision = 1;
@@ -164,21 +164,21 @@ public class DataType {
         add(Value.DECFLOAT, Types.NUMERIC, dataType, "DECFLOAT");
         add(Value.DATE, Types.DATE, createDate(ValueDate.PRECISION, ValueDate.PRECISION, "DATE", false, 0, 0), "DATE");
         add(Value.TIME, Types.TIME,
-                createDate(ValueTime.MAXIMUM_PRECISION, ValueTime.DEFAULT_PRECISION,
-                        "TIME", true, ValueTime.DEFAULT_SCALE, ValueTime.MAXIMUM_SCALE),
-                "TIME", "TIME WITHOUT TIME ZONE");
+        createDate(ValueTime.MAXIMUM_PRECISION, ValueTime.DEFAULT_PRECISION,
+        "TIME", true, ValueTime.DEFAULT_SCALE, ValueTime.MAXIMUM_SCALE),
+        "TIME", "TIME WITHOUT TIME ZONE");
         add(Value.TIME_TZ, Types.TIME_WITH_TIMEZONE,
-                createDate(ValueTimeTimeZone.MAXIMUM_PRECISION, ValueTimeTimeZone.DEFAULT_PRECISION,
-                        "TIME WITH TIME ZONE", true, ValueTime.DEFAULT_SCALE, ValueTime.MAXIMUM_SCALE),
-                "TIME WITH TIME ZONE");
+        createDate(ValueTimeTimeZone.MAXIMUM_PRECISION, ValueTimeTimeZone.DEFAULT_PRECISION,
+        "TIME WITH TIME ZONE", true, ValueTime.DEFAULT_SCALE, ValueTime.MAXIMUM_SCALE),
+        "TIME WITH TIME ZONE");
         add(Value.TIMESTAMP, Types.TIMESTAMP,
-                createDate(ValueTimestamp.MAXIMUM_PRECISION, ValueTimestamp.DEFAULT_PRECISION,
-                        "TIMESTAMP", true, ValueTimestamp.DEFAULT_SCALE, ValueTimestamp.MAXIMUM_SCALE),
-                "TIMESTAMP", "TIMESTAMP WITHOUT TIME ZONE", "DATETIME", "DATETIME2", "SMALLDATETIME");
+        createDate(ValueTimestamp.MAXIMUM_PRECISION, ValueTimestamp.DEFAULT_PRECISION,
+        "TIMESTAMP", true, ValueTimestamp.DEFAULT_SCALE, ValueTimestamp.MAXIMUM_SCALE),
+        "TIMESTAMP", "TIMESTAMP WITHOUT TIME ZONE", "DATETIME", "DATETIME2", "SMALLDATETIME");
         add(Value.TIMESTAMP_TZ, Types.TIMESTAMP_WITH_TIMEZONE,
-                createDate(ValueTimestampTimeZone.MAXIMUM_PRECISION, ValueTimestampTimeZone.DEFAULT_PRECISION,
-                        "TIMESTAMP WITH TIME ZONE", true, ValueTimestamp.DEFAULT_SCALE, ValueTimestamp.MAXIMUM_SCALE),
-                "TIMESTAMP WITH TIME ZONE");
+        createDate(ValueTimestampTimeZone.MAXIMUM_PRECISION, ValueTimestampTimeZone.DEFAULT_PRECISION,
+        "TIMESTAMP WITH TIME ZONE", true, ValueTimestamp.DEFAULT_SCALE, ValueTimestamp.MAXIMUM_SCALE),
+        "TIMESTAMP WITH TIME ZONE");
         for (int i = Value.INTERVAL_YEAR; i <= Value.INTERVAL_MINUTE_TO_SECOND; i++) {
             addInterval(i);
         }
@@ -265,7 +265,7 @@ public class DataType {
      * @return data type
      */
     public static DataType createDate(int maxPrecision, int precision, String prefix,
-            boolean supportsScale, int scale, int maxScale) {
+    boolean supportsScale, int scale, int maxScale) {
         DataType dataType = new DataType();
         dataType.prefix = prefix + " '";
         dataType.suffix = "'";
@@ -343,14 +343,14 @@ public class DataType {
     public static int convertTypeToSQLType(TypeInfo type) {
         int valueType = type.getValueType();
         switch (valueType) {
-        case Value.NUMERIC:
-            return type.getExtTypeInfo() != null ? Types.DECIMAL : Types.NUMERIC;
-        case Value.REAL:
-        case Value.DOUBLE:
-            if (type.getDeclaredPrecision() >= 0) {
-                return Types.FLOAT;
-            }
-            break;
+            case Value.NUMERIC:
+                return type.getExtTypeInfo() != null ? Types.DECIMAL : Types.NUMERIC;
+            case Value.REAL:
+            case Value.DOUBLE:
+                if (type.getDeclaredPrecision() >= 0) {
+                    return Types.FLOAT;
+                }
+                break;
         }
         return getDataType(valueType).sqlType;
     }
@@ -390,10 +390,10 @@ public class DataType {
      * @throws SQLException on failure
      */
     public static int getValueTypeFromResultSet(ResultSetMetaData meta,
-            int columnIndex) throws SQLException {
+    int columnIndex) throws SQLException {
         return convertSQLTypeToValueType(
-                meta.getColumnType(columnIndex),
-                meta.getColumnTypeName(columnIndex));
+        meta.getColumnType(columnIndex),
+        meta.getColumnTypeName(columnIndex));
     }
 
     /**
@@ -410,16 +410,16 @@ public class DataType {
      */
     public static boolean isBinaryColumn(ResultSetMetaData meta, int column) throws SQLException {
         switch (meta.getColumnType(column)) {
-        case Types.BINARY:
-            if (meta.getColumnTypeName(column).equals("UUID")) {
-                break;
-            }
+            case Types.BINARY:
+                if (meta.getColumnTypeName(column).equals("UUID")) {
+                    break;
+                }
             //$FALL-THROUGH$
-        case Types.LONGVARBINARY:
-        case Types.VARBINARY:
-        case Types.JAVA_OBJECT:
-        case Types.BLOB:
-            return true;
+            case Types.LONGVARBINARY:
+            case Types.VARBINARY:
+            case Types.JAVA_OBJECT:
+            case Types.BLOB:
+                return true;
         }
         return false;
     }
@@ -437,7 +437,7 @@ public class DataType {
             return convertSQLTypeToValueType(sqlType.getVendorTypeNumber());
         } else {
             throw DbException.get(ErrorCode.UNKNOWN_DATA_TYPE_1, sqlType == null ? "<null>"
-                    : unknownSqlTypeToString(new StringBuilder(), sqlType).toString());
+            : unknownSqlTypeToString(new StringBuilder(), sqlType).toString());
         }
     }
 
@@ -449,64 +449,64 @@ public class DataType {
      */
     public static int convertSQLTypeToValueType(int sqlType) {
         switch (sqlType) {
-        case Types.CHAR:
-        case Types.NCHAR:
-            return Value.CHAR;
-        case Types.VARCHAR:
-        case Types.LONGVARCHAR:
-        case Types.NVARCHAR:
-        case Types.LONGNVARCHAR:
-            return Value.VARCHAR;
-        case Types.NUMERIC:
-        case Types.DECIMAL:
-            return Value.NUMERIC;
-        case Types.BIT:
-        case Types.BOOLEAN:
-            return Value.BOOLEAN;
-        case Types.INTEGER:
-            return Value.INTEGER;
-        case Types.SMALLINT:
-            return Value.SMALLINT;
-        case Types.TINYINT:
-            return Value.TINYINT;
-        case Types.BIGINT:
-            return Value.BIGINT;
-        case Types.REAL:
-            return Value.REAL;
-        case Types.DOUBLE:
-        case Types.FLOAT:
-            return Value.DOUBLE;
-        case Types.BINARY:
-            return Value.BINARY;
-        case Types.VARBINARY:
-        case Types.LONGVARBINARY:
-            return Value.VARBINARY;
-        case Types.OTHER:
-            return Value.UNKNOWN;
-        case Types.JAVA_OBJECT:
-            return Value.JAVA_OBJECT;
-        case Types.DATE:
-            return Value.DATE;
-        case Types.TIME:
-            return Value.TIME;
-        case Types.TIMESTAMP:
-            return Value.TIMESTAMP;
-        case Types.TIME_WITH_TIMEZONE:
-            return Value.TIME_TZ;
-        case Types.TIMESTAMP_WITH_TIMEZONE:
-            return Value.TIMESTAMP_TZ;
-        case Types.BLOB:
-            return Value.BLOB;
-        case Types.CLOB:
-        case Types.NCLOB:
-            return Value.CLOB;
-        case Types.NULL:
-            return Value.NULL;
-        case Types.ARRAY:
-            return Value.ARRAY;
-        default:
-            throw DbException.get(
-                    ErrorCode.UNKNOWN_DATA_TYPE_1, Integer.toString(sqlType));
+            case Types.CHAR:
+            case Types.NCHAR:
+                return Value.CHAR;
+            case Types.VARCHAR:
+            case Types.LONGVARCHAR:
+            case Types.NVARCHAR:
+            case Types.LONGNVARCHAR:
+                return Value.VARCHAR;
+            case Types.NUMERIC:
+            case Types.DECIMAL:
+                return Value.NUMERIC;
+            case Types.BIT:
+            case Types.BOOLEAN:
+                return Value.BOOLEAN;
+            case Types.INTEGER:
+                return Value.INTEGER;
+            case Types.SMALLINT:
+                return Value.SMALLINT;
+            case Types.TINYINT:
+                return Value.TINYINT;
+            case Types.BIGINT:
+                return Value.BIGINT;
+            case Types.REAL:
+                return Value.REAL;
+            case Types.DOUBLE:
+            case Types.FLOAT:
+                return Value.DOUBLE;
+            case Types.BINARY:
+                return Value.BINARY;
+            case Types.VARBINARY:
+            case Types.LONGVARBINARY:
+                return Value.VARBINARY;
+            case Types.OTHER:
+                return Value.UNKNOWN;
+            case Types.JAVA_OBJECT:
+                return Value.JAVA_OBJECT;
+            case Types.DATE:
+                return Value.DATE;
+            case Types.TIME:
+                return Value.TIME;
+            case Types.TIMESTAMP:
+                return Value.TIMESTAMP;
+            case Types.TIME_WITH_TIMEZONE:
+                return Value.TIME_TZ;
+            case Types.TIMESTAMP_WITH_TIMEZONE:
+                return Value.TIMESTAMP_TZ;
+            case Types.BLOB:
+                return Value.BLOB;
+            case Types.CLOB:
+            case Types.NCLOB:
+                return Value.CLOB;
+            case Types.NULL:
+                return Value.NULL;
+            case Types.ARRAY:
+                return Value.ARRAY;
+            default:
+                throw DbException.get(
+                ErrorCode.UNKNOWN_DATA_TYPE_1, Integer.toString(sqlType));
         }
     }
 
@@ -531,8 +531,8 @@ public class DataType {
 
     private static StringBuilder unknownSqlTypeToString(StringBuilder builder, SQLType sqlType) {
         return builder.append(StringUtils.quoteJavaString(sqlType.getVendor())).append('/')
-                .append(StringUtils.quoteJavaString(sqlType.getName())).append(" [")
-                .append(sqlType.getVendorTypeNumber()).append(']');
+        .append(StringUtils.quoteJavaString(sqlType.getName())).append(" [")
+        .append(sqlType.getVendorTypeNumber()).append(']');
     }
 
     /**
@@ -557,25 +557,25 @@ public class DataType {
      * @return whether an index is allowed
      */
     public static boolean isIndexable(TypeInfo type) {
-        switch(type.getValueType()) {
-        case Value.UNKNOWN:
-        case Value.NULL:
-        case Value.BLOB:
-        case Value.CLOB:
-            return false;
-        case Value.ARRAY:
-            return isIndexable((TypeInfo) type.getExtTypeInfo());
-        case Value.ROW: {
-            ExtTypeInfoRow ext = (ExtTypeInfoRow) type.getExtTypeInfo();
-            for (Map.Entry<String, TypeInfo> entry : ext.getFields()) {
-                if (!isIndexable(entry.getValue())) {
-                    return false;
+        switch (type.getValueType()) {
+            case Value.UNKNOWN:
+            case Value.NULL:
+            case Value.BLOB:
+            case Value.CLOB:
+                return false;
+            case Value.ARRAY:
+                return isIndexable((TypeInfo) type.getExtTypeInfo());
+            case Value.ROW: {
+                ExtTypeInfoRow ext = (ExtTypeInfoRow) type.getExtTypeInfo();
+                for (Map.Entry<String, TypeInfo> entry : ext.getFields()) {
+                    if (!isIndexable(entry.getValue())) {
+                        return false;
+                    }
                 }
             }
-        }
-        //$FALL-THROUGH$
-        default:
-            return true;
+            //$FALL-THROUGH$
+            default:
+                return true;
         }
     }
 
@@ -593,37 +593,37 @@ public class DataType {
         int t1 = type1.getValueType();
         int t2 = type2.getValueType();
         switch (t1) {
-        case Value.UNKNOWN:
-        case Value.NULL:
-        case Value.BLOB:
-        case Value.CLOB:
-        case Value.ROW:
-            return false;
-        case Value.DATE:
-        case Value.TIMESTAMP:
-            // DATE is equal to TIMESTAMP at midnight
-            return t2 == Value.DATE || t2 == Value.TIMESTAMP;
-        case Value.TIME:
-        case Value.TIME_TZ:
-        case Value.TIMESTAMP_TZ:
-            // Conversions depend on current timestamp and time zone
-            return t1 == t2;
-        case Value.ARRAY:
-            if (t2 == Value.ARRAY) {
-                return areStableComparable((TypeInfo) type1.getExtTypeInfo(), (TypeInfo) type2.getExtTypeInfo());
-            }
-            return false;
-        default:
-            switch (t2) {
             case Value.UNKNOWN:
             case Value.NULL:
             case Value.BLOB:
             case Value.CLOB:
             case Value.ROW:
                 return false;
+            case Value.DATE:
+            case Value.TIMESTAMP:
+                // DATE is equal to TIMESTAMP at midnight
+                return t2 == Value.DATE || t2 == Value.TIMESTAMP;
+            case Value.TIME:
+            case Value.TIME_TZ:
+            case Value.TIMESTAMP_TZ:
+                // Conversions depend on current timestamp and time zone
+                return t1 == t2;
+            case Value.ARRAY:
+                if (t2 == Value.ARRAY) {
+                    return areStableComparable((TypeInfo) type1.getExtTypeInfo(), (TypeInfo) type2.getExtTypeInfo());
+                }
+                return false;
             default:
-                return true;
-            }
+                switch (t2) {
+                    case Value.UNKNOWN:
+                    case Value.NULL:
+                    case Value.BLOB:
+                    case Value.CLOB:
+                    case Value.ROW:
+                        return false;
+                    default:
+                        return true;
+                }
         }
     }
 
@@ -719,16 +719,16 @@ public class DataType {
      */
     public static boolean isBinaryStringOrSpecialBinaryType(int type) {
         switch (type) {
-        case Value.VARBINARY:
-        case Value.BINARY:
-        case Value.BLOB:
-        case Value.JAVA_OBJECT:
-        case Value.UUID:
-        case Value.GEOMETRY:
-        case Value.JSON:
-            return true;
-        default:
-            return false;
+            case Value.VARBINARY:
+            case Value.BINARY:
+            case Value.BLOB:
+            case Value.JAVA_OBJECT:
+            case Value.UUID:
+            case Value.GEOMETRY:
+            case Value.JSON:
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -740,41 +740,41 @@ public class DataType {
      */
     public static boolean hasTotalOrdering(int type) {
         switch (type) {
-        case Value.BOOLEAN:
-        case Value.TINYINT:
-        case Value.SMALLINT:
-        case Value.INTEGER:
-        case Value.BIGINT:
-        // Negative zeroes and NaNs are normalized
-        case Value.DOUBLE:
-        case Value.REAL:
-        case Value.TIME:
-        case Value.DATE:
-        case Value.TIMESTAMP:
-        case Value.VARBINARY:
-        // Serialized data is compared
-        case Value.JAVA_OBJECT:
-        case Value.UUID:
-        // EWKB is used
-        case Value.GEOMETRY:
-        case Value.ENUM:
-        case Value.INTERVAL_YEAR:
-        case Value.INTERVAL_MONTH:
-        case Value.INTERVAL_DAY:
-        case Value.INTERVAL_HOUR:
-        case Value.INTERVAL_MINUTE:
-        case Value.INTERVAL_SECOND:
-        case Value.INTERVAL_YEAR_TO_MONTH:
-        case Value.INTERVAL_DAY_TO_HOUR:
-        case Value.INTERVAL_DAY_TO_MINUTE:
-        case Value.INTERVAL_DAY_TO_SECOND:
-        case Value.INTERVAL_HOUR_TO_MINUTE:
-        case Value.INTERVAL_HOUR_TO_SECOND:
-        case Value.INTERVAL_MINUTE_TO_SECOND:
-        case Value.BINARY:
-            return true;
-        default:
-            return false;
+            case Value.BOOLEAN:
+            case Value.TINYINT:
+            case Value.SMALLINT:
+            case Value.INTEGER:
+            case Value.BIGINT:
+            // Negative zeroes and NaNs are normalized
+            case Value.DOUBLE:
+            case Value.REAL:
+            case Value.TIME:
+            case Value.DATE:
+            case Value.TIMESTAMP:
+            case Value.VARBINARY:
+            // Serialized data is compared
+            case Value.JAVA_OBJECT:
+            case Value.UUID:
+            // EWKB is used
+            case Value.GEOMETRY:
+            case Value.ENUM:
+            case Value.INTERVAL_YEAR:
+            case Value.INTERVAL_MONTH:
+            case Value.INTERVAL_DAY:
+            case Value.INTERVAL_HOUR:
+            case Value.INTERVAL_MINUTE:
+            case Value.INTERVAL_SECOND:
+            case Value.INTERVAL_YEAR_TO_MONTH:
+            case Value.INTERVAL_DAY_TO_HOUR:
+            case Value.INTERVAL_DAY_TO_MINUTE:
+            case Value.INTERVAL_DAY_TO_SECOND:
+            case Value.INTERVAL_HOUR_TO_MINUTE:
+            case Value.INTERVAL_HOUR_TO_SECOND:
+            case Value.INTERVAL_MINUTE_TO_SECOND:
+            case Value.BINARY:
+                return true;
+            default:
+                return false;
         }
     }
 

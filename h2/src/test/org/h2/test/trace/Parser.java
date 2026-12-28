@@ -95,59 +95,59 @@ class Parser {
         int start = pos;
         char ch = line.charAt(pos);
         switch (ch) {
-        case '\"':
-            tokenType = STRING;
-            pos++;
-            while (pos < line.length()) {
-                ch = line.charAt(pos);
-                if (ch == '\\') {
-                    pos += 2;
-                } else if (ch == '\"') {
-                    pos++;
-                    break;
-                } else {
-                    pos++;
-                }
-            }
-            break;
-        case '.':
-        case ',':
-        case '(':
-        case ')':
-        case ';':
-        case '{':
-        case '}':
-        case '[':
-        case ']':
-        case '=':
-            tokenType = SPECIAL;
-            pos++;
-            break;
-        default:
-            if (Character.isLetter(ch) || ch == '_') {
-                tokenType = NAME;
+            case '\"':
+                tokenType = STRING;
                 pos++;
-                while (true) {
+                while (pos < line.length()) {
                     ch = line.charAt(pos);
-                    if (Character.isLetterOrDigit(ch) || ch == '_') {
+                    if (ch == '\\') {
+                        pos += 2;
+                    } else if (ch == '\"') {
                         pos++;
-                    } else {
                         break;
+                    } else {
+                        pos++;
                     }
                 }
-            } else if (ch == '-' || Character.isDigit(ch)) {
-                tokenType = NUMBER;
+                break;
+            case '.':
+            case ',':
+            case '(':
+            case ')':
+            case ';':
+            case '{':
+            case '}':
+            case '[':
+            case ']':
+            case '=':
+                tokenType = SPECIAL;
                 pos++;
-                while (true) {
-                    ch = line.charAt(pos);
-                    if (Character.isDigit(ch)
-                            || ".+-eElLxabcdefABCDEF".indexOf(ch) >= 0) {
-                        pos++;
-                    } else {
-                        break;
+                break;
+            default:
+                if (Character.isLetter(ch) || ch == '_') {
+                    tokenType = NAME;
+                    pos++;
+                    while (true) {
+                        ch = line.charAt(pos);
+                        if (Character.isLetterOrDigit(ch) || ch == '_') {
+                            pos++;
+                        } else {
+                            break;
+                        }
+                    }
+                } else if (ch == '-' || Character.isDigit(ch)) {
+                    tokenType = NUMBER;
+                    pos++;
+                    while (true) {
+                        ch = line.charAt(pos);
+                        if (Character.isDigit(ch)
+                        || ".+-eElLxabcdefABCDEF".indexOf(ch) >= 0) {
+                            pos++;
+                        } else {
+                            break;
+                        }
                     }
                 }
-            }
         }
         token = line.substring(start, pos);
     }
@@ -169,7 +169,7 @@ class Parser {
     private void read(String s) {
         if (!readIf(s)) {
             throw new RuntimeException("Expected: " + s + " got: " + token + " in "
-                    + line);
+            + line);
         }
     }
 
@@ -184,8 +184,8 @@ class Parser {
                 Float v = Float.parseFloat(number);
                 return new Arg(float.class, v);
             } else if (number.endsWith("d") ||
-                    number.indexOf('e') >= 0 ||
-                    number.indexOf('.') >= 0) {
+            number.indexOf('e') >= 0 ||
+            number.indexOf('.') >= 0) {
                 Double v = Double.parseDouble(number);
                 return new Arg(double.class, v);
             } else if (number.endsWith("l")) {
@@ -202,7 +202,7 @@ class Parser {
                 return new Arg(boolean.class, Boolean.FALSE);
             } else if (readIf("null")) {
                 throw new RuntimeException(
-                        "Null: class not specified. Example: (java.lang.String)null");
+                "Null: class not specified. Example: (java.lang.String)null");
             } else if (readIf("new")) {
                 if (readIf("String")) {
                     read("[");
@@ -243,7 +243,7 @@ class Parser {
             return new Arg(short.class, Short.parseShort(number));
         } else {
             throw new RuntimeException("Value expected, got: " + readToken() + " in "
-                    + line);
+            + line);
         }
     }
 

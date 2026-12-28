@@ -50,7 +50,7 @@ public class TestMvcc3 extends TestDb {
         stat.execute("insert into test values(1, 1, 1)");
         stat.execute("insert into test values(2, 2, 2)");
         assertThrows(ErrorCode.DUPLICATE_KEY_1, stat).
-                execute("update test set a = 1 where id = 2");
+        execute("update test set a = 1 where id = 2");
         ResultSet rs;
         rs = stat.executeQuery("select * from test where id = 2");
         assertTrue(rs.next());
@@ -71,7 +71,7 @@ public class TestMvcc3 extends TestDb {
         Statement s2 = c2.createStatement();
 
         s1.execute("create table test(id int primary key, name varchar) as " +
-                "select x, x from system_range(1, 2)");
+        "select x, x from system_range(1, 2)");
         s1.execute("create unique index on test(name)");
         s1.executeUpdate("update test set name = 100 where id = 1");
 
@@ -105,7 +105,7 @@ public class TestMvcc3 extends TestDb {
         Statement s2 = c2.createStatement();
 
         s1.execute("create table test(id int primary key, name varchar) " +
-                "as select 0, 'Hello'");
+        "as select 0, 'Hello'");
         c1.setAutoCommit(false);
         s1.executeUpdate("update test set name = 'World'");
         printRows("after update", s1, s2);
@@ -125,7 +125,7 @@ public class TestMvcc3 extends TestDb {
     }
 
     private void printRows(String s, Statement s1, Statement s2)
-            throws SQLException {
+    throws SQLException {
         trace(s);
         ResultSet rs;
         rs = s1.executeQuery("select * from test");
@@ -143,7 +143,7 @@ public class TestMvcc3 extends TestDb {
         Connection c1 = getConnection("mvcc3");
         Statement s1 = c1.createStatement();
         s1.execute("CREATE TABLE TEST AS SELECT X ID, 'Hello' NAME " +
-                "FROM SYSTEM_RANGE(1, 3)");
+        "FROM SYSTEM_RANGE(1, 3)");
         Connection c2 = getConnection("mvcc3");
         Statement s2 = c2.createStatement();
         ResultSet rs = s2.executeQuery("SELECT NAME FROM TEST WHERE ID=1");
@@ -159,7 +159,7 @@ public class TestMvcc3 extends TestDb {
         Statement stat = conn.createStatement();
         stat.executeUpdate("DROP TABLE IF EXISTS TEST");
         stat.executeUpdate("CREATE TABLE TEST (ID NUMBER(2) PRIMARY KEY, " +
-                "VAL VARCHAR(10))");
+        "VAL VARCHAR(10))");
         stat.executeUpdate("INSERT INTO TEST (ID, VAL) VALUES (1, 'Value')");
         stat.executeUpdate("INSERT INTO TEST (ID, VAL) VALUES (2, 'Value')");
         if (!config.memory) {
@@ -174,11 +174,11 @@ public class TestMvcc3 extends TestDb {
         conn2.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
 
         conn.createStatement().executeUpdate(
-                "UPDATE TEST SET VAL='Updated' WHERE ID = 1");
+        "UPDATE TEST SET VAL='Updated' WHERE ID = 1");
         conn.rollback();
 
         ResultSet rs = conn2.createStatement().executeQuery(
-                "SELECT * FROM TEST");
+        "SELECT * FROM TEST");
         assertTrue(rs.next());
         assertEquals("Value", rs.getString(2));
         assertTrue(rs.next());
@@ -186,10 +186,10 @@ public class TestMvcc3 extends TestDb {
         assertFalse(rs.next());
 
         conn.createStatement().executeUpdate(
-                "UPDATE TEST SET VAL='Updated' WHERE ID = 1");
+        "UPDATE TEST SET VAL='Updated' WHERE ID = 1");
         conn.commit();
         rs = conn2.createStatement().executeQuery(
-                "SELECT * FROM TEST ORDER BY ID");
+        "SELECT * FROM TEST ORDER BY ID");
         assertTrue(rs.next());
         assertEquals(1, rs.getInt(1));
         assertEquals("Updated", rs.getString(2));

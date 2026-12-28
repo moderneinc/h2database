@@ -78,9 +78,9 @@ public class TestRunscript extends TestDb implements Trigger {
         stat.execute("create alias int_decode for 'java.lang.Integer.decode'");
         stat.execute("create table test(x varchar, y int as int_decode(x))");
         stat.execute("script simple drop to '" +
-                getBaseDir() + "/backup.sql'");
+        getBaseDir() + "/backup.sql'");
         stat.execute("runscript from '" +
-                getBaseDir() + "/backup.sql'");
+        getBaseDir() + "/backup.sql'");
         conn.close();
     }
 
@@ -92,9 +92,9 @@ public class TestRunscript extends TestDb implements Trigger {
         stat.execute("create table b(x int)");
         stat.execute("create view a as select * from b");
         stat.execute("script simple drop to '" +
-                getBaseDir() + "/backup.sql'");
+        getBaseDir() + "/backup.sql'");
         stat.execute("runscript from '" +
-                getBaseDir() + "/backup.sql'");
+        getBaseDir() + "/backup.sql'");
         conn.close();
     }
 
@@ -110,7 +110,7 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The schema 'exclude_schema1' should not be present in the script",
-                    rs.getString(1).contains("exclude_schema1".toUpperCase()));
+            rs.getString(1).contains("exclude_schema1".toUpperCase()));
         }
         rs.close();
         stat.execute("create schema include_schema2");
@@ -139,11 +139,11 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The table 'a.test2' should not be present in the script",
-                    rs.getString(1).contains("a.test2".toUpperCase()));
+            rs.getString(1).contains("a.test2".toUpperCase()));
             assertFalse("The table 'b.test1' should not be present in the script",
-                    rs.getString(1).contains("b.test1".toUpperCase()));
+            rs.getString(1).contains("b.test1".toUpperCase()));
             assertFalse("The table 'b.test2' should not be present in the script",
-                    rs.getString(1).contains("b.test2".toUpperCase()));
+            rs.getString(1).contains("b.test2".toUpperCase()));
         }
         rs.close();
         stat.execute("set schema b");
@@ -151,11 +151,11 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The table 'a.test1' should not be present in the script",
-                    rs.getString(1).contains("a.test1".toUpperCase()));
+            rs.getString(1).contains("a.test1".toUpperCase()));
             assertFalse("The table 'a.test2' should not be present in the script",
-                    rs.getString(1).contains("a.test2".toUpperCase()));
+            rs.getString(1).contains("a.test2".toUpperCase()));
             assertFalse("The table 'b.test2' should not be present in the script",
-                    rs.getString(1).contains("b.test2".toUpperCase()));
+            rs.getString(1).contains("b.test2".toUpperCase()));
         }
         stat.execute("script nosettings table a.test1, test2");
         rs = stat.getResultSet();
@@ -180,8 +180,8 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The function alias 'int_decode' " +
-                    "should not be present in the script",
-                    rs.getString(1).contains("int_decode".toUpperCase()));
+            "should not be present in the script",
+            rs.getString(1).contains("int_decode".toUpperCase()));
         }
         rs.close();
         conn.close();
@@ -198,13 +198,13 @@ public class TestRunscript extends TestDb implements Trigger {
         stat.execute("create schema c");
         stat.execute("create constant a.default_email value 'no@thanks.org'");
         stat.execute("create table a.test1(x varchar, " +
-                "email varchar default a.default_email)");
+        "email varchar default a.default_email)");
         stat.execute("script schema b");
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The constant 'default_email' " +
-                    "should not be present in the script",
-                    rs.getString(1).contains("default_email".toUpperCase()));
+            "should not be present in the script",
+            rs.getString(1).contains("default_email".toUpperCase()));
         }
         rs.close();
         conn.close();
@@ -224,7 +224,7 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The sequence 'seq_id' should not be present in the script",
-                    rs.getString(1).contains("seq_id".toUpperCase()));
+            rs.getString(1).contains("seq_id".toUpperCase()));
         }
         rs.close();
         conn.close();
@@ -241,13 +241,13 @@ public class TestRunscript extends TestDb implements Trigger {
         stat.execute("create schema c");
         stat.execute("create table a.test1(x varchar, y int)");
         stat.execute("alter table a.test1 add constraint " +
-                "unique_constraint unique (x, y) ");
+        "unique_constraint unique (x, y) ");
         stat.execute("script schema b");
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The sequence 'unique_constraint' " +
-                    "should not be present in the script",
-                    rs.getString(1).contains("unique_constraint".toUpperCase()));
+            "should not be present in the script",
+            rs.getString(1).contains("unique_constraint".toUpperCase()));
         }
         rs.close();
         stat.execute("create table a.test2(x varchar, y int)");
@@ -255,8 +255,8 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The sequence 'unique_constraint' " +
-                    "should not be present in the script",
-                    rs.getString(1).contains("unique_constraint".toUpperCase()));
+            "should not be present in the script",
+            rs.getString(1).contains("unique_constraint".toUpperCase()));
         }
         rs.close();
         conn.close();
@@ -273,12 +273,12 @@ public class TestRunscript extends TestDb implements Trigger {
         stat.execute("create schema c");
         stat.execute("create table a.test1(x varchar, y int)");
         stat.execute("create trigger trigger_insert before insert on a.test1 " +
-                "for each row call \"org.h2.test.db.TestRunscript\"");
+        "for each row call \"org.h2.test.db.TestRunscript\"");
         stat.execute("script schema b");
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The trigger 'trigger_insert' should not be present in the script",
-                    rs.getString(1).contains("trigger_insert".toUpperCase()));
+            rs.getString(1).contains("trigger_insert".toUpperCase()));
         }
         rs.close();
         stat.execute("create table a.test2(x varchar, y int)");
@@ -286,7 +286,7 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The trigger 'trigger_insert' should not be present in the script",
-                    rs.getString(1).contains("trigger_insert".toUpperCase()));
+            rs.getString(1).contains("trigger_insert".toUpperCase()));
         }
         rs.close();
         conn.close();
@@ -311,7 +311,7 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The grant to 'USER_A1' should not be present in the script",
-                    rs.getString(1).contains("to USER_A1".toUpperCase()));
+            rs.getString(1).contains("to USER_A1".toUpperCase()));
         }
         rs.close();
         stat.execute("create user USER_A2 password 'test'");
@@ -321,9 +321,9 @@ public class TestRunscript extends TestDb implements Trigger {
         rs = stat.getResultSet();
         while (rs.next()) {
             assertFalse("The grant to 'USER_A1' should not be present in the script",
-                    rs.getString(1).contains("to USER_A1".toUpperCase()));
+            rs.getString(1).contains("to USER_A1".toUpperCase()));
             assertFalse("The grant to 'USER_B1' should not be present in the script",
-                    rs.getString(1).contains("to USER_B1".toUpperCase()));
+            rs.getString(1).contains("to USER_B1".toUpperCase()));
         }
         rs.close();
         conn.close();
@@ -349,9 +349,9 @@ public class TestRunscript extends TestDb implements Trigger {
         conn = getConnection("runscript");
         final Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key) as " +
-                "select x from system_range(1, 20000)");
-        stat.execute("script simple drop to '"+
-                getBaseDir()+"/backup.sql'");
+        "select x from system_range(1, 20000)");
+        stat.execute("script simple drop to '" +
+        getBaseDir() + "/backup.sql'");
         stat.execute("set throttle 1000");
         // need to wait a bit (throttle is only used every 50 ms)
         Thread.sleep(200);
@@ -360,7 +360,7 @@ public class TestRunscript extends TestDb implements Trigger {
         task = new Task() {
             @Override
             public void call() throws SQLException {
-                stat.execute("script simple drop to '"+dir+"/backup2.sql'");
+                stat.execute("script simple drop to '" + dir + "/backup2.sql'");
             }
         };
         task.execute();
@@ -377,7 +377,7 @@ public class TestRunscript extends TestDb implements Trigger {
         task = new Task() {
             @Override
             public void call() throws SQLException {
-                stat.execute("runscript from '"+dir+"/backup.sql'");
+                stat.execute("runscript from '" + dir + "/backup.sql'");
             }
         };
         task.execute();
@@ -399,17 +399,17 @@ public class TestRunscript extends TestDb implements Trigger {
         conn = getConnection("runscript");
         stat = conn.createStatement();
         stat.execute("create table \"t\u00f6\"(id int)");
-        stat.execute("script to '"+
-                getBaseDir()+"/backup.sql'");
+        stat.execute("script to '" +
+        getBaseDir() + "/backup.sql'");
         stat.execute("drop all objects");
-        stat.execute("runscript from '"+
-                getBaseDir()+"/backup.sql'");
+        stat.execute("runscript from '" +
+        getBaseDir() + "/backup.sql'");
         stat.execute("select * from \"t\u00f6\"");
-        stat.execute("script to '"+
-                getBaseDir()+"/backup.sql' charset 'UTF-8'");
+        stat.execute("script to '" +
+        getBaseDir() + "/backup.sql' charset 'UTF-8'");
         stat.execute("drop all objects");
-        stat.execute("runscript from '"+
-                getBaseDir()+"/backup.sql' charset 'UTF-8'");
+        stat.execute("runscript from '" +
+        getBaseDir() + "/backup.sql' charset 'UTF-8'");
         stat.execute("select * from \"t\u00f6\"");
         conn.close();
         FileUtils.delete(getBaseDir() + "/backup.sql");
@@ -432,7 +432,7 @@ public class TestRunscript extends TestDb implements Trigger {
         conn = getConnection("runscript");
         stat = conn.createStatement();
         stat.execute("create table test(id int not null, data clob) " +
-                "as select 1, space(4100)");
+        "as select 1, space(4100)");
         // the primary key for SYSTEM_LOB_STREAM used to be named like this
         stat.execute("alter table test add constraint primary_key_e primary key(id)");
         stat.execute("script to '" + getBaseDir() + "/backup.sql'");
@@ -455,22 +455,22 @@ public class TestRunscript extends TestDb implements Trigger {
         stat1.execute("create table test (id identity, name varchar(12))");
         stat1.execute("insert into test (name) values ('first'), ('second')");
         stat1.execute("create table test2(id int primary key) as " +
-                "select x from system_range(1, 5000)");
+        "select x from system_range(1, 5000)");
         stat1.execute("create sequence testSeq start with 100 increment by 10");
         stat1.execute("create alias myTest for '" + getClass().getName() + ".test'");
         stat1.execute("create trigger myTrigger before insert " +
-                "on test nowait call \"" + getClass().getName() + "\"");
+        "on test nowait call \"" + getClass().getName() + "\"");
         stat1.execute("create view testView as select * " +
-                "from test where 1=0 union all " +
-                "select * from test where 0=1");
+        "from test where 1=0 union all " +
+        "select * from test where 0=1");
         stat1.execute("create user testAdmin salt '00' hash '01' admin");
         stat1.execute("create schema testSchema authorization testAdmin");
         stat1.execute("create table testSchema.parent" +
-                "(id int primary key, name varchar)");
+        "(id int primary key, name varchar)");
         stat1.execute("create index idxname on testSchema.parent(name)");
         stat1.execute("create table testSchema.child(id int primary key, " +
-                "parentId int, name varchar, foreign key(parentId) " +
-                "references parent(id))");
+        "parentId int, name varchar, foreign key(parentId) " +
+        "references parent(id))");
         stat1.execute("create user testUser salt '02' hash '03'");
         stat1.execute("create role testRole");
         stat1.execute("grant all on testSchema.child to testUser");
@@ -478,7 +478,7 @@ public class TestRunscript extends TestDb implements Trigger {
         stat1.execute("grant testRole to testUser");
         stat1.execute("create table blob (v blob)");
         PreparedStatement prep = conn1.prepareStatement(
-                "insert into blob values (?)");
+        "insert into blob values (?)");
         prep.setBytes(1, new byte[65536]);
         prep.execute();
         String sql = "script to ?";
@@ -501,7 +501,7 @@ public class TestRunscript extends TestDb implements Trigger {
         }
         if (password) {
             assertThrows(ErrorCode.FILE_ENCRYPTION_ERROR_1, stat2).
-                    execute(sql);
+            execute(sql);
         }
         sql = "runscript from '" + getBaseDir() + "/backup.2.sql'";
         if (password) {
@@ -517,7 +517,7 @@ public class TestRunscript extends TestDb implements Trigger {
 
             if (config.cipher != null) {
                 ChangeFileEncryption.execute(getBaseDir(), "runscript",
-                        config.cipher, getFilePassword().toCharArray(), null, true);
+                config.cipher, getFilePassword().toCharArray(), null, true);
             }
             Recover.execute(getBaseDir(), "runscript");
 
@@ -531,7 +531,7 @@ public class TestRunscript extends TestDb implements Trigger {
 
             if (config.cipher != null) {
                 ChangeFileEncryption.execute(getBaseDir(),
-                        "runscript", config.cipher, null, getFilePassword().toCharArray(), true);
+                "runscript", config.cipher, null, getFilePassword().toCharArray(), true);
             }
 
             conn1 = getConnection("runscript");
@@ -558,12 +558,12 @@ public class TestRunscript extends TestDb implements Trigger {
         Connection conn;
         Statement stat;
         Files.write(Paths.get(getBaseDir() + "/backup.sql"),
-                Collections.singleton("CREATE TABLE TEST(V VARCHAR(2147483647))"), //
-                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+        Collections.singleton("CREATE TABLE TEST(V VARCHAR(2147483647))"), //
+        StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         conn = getConnection("runscript");
         stat = conn.createStatement();
         assertThrows(ErrorCode.INVALID_VALUE_PRECISION, stat)
-                .execute("RUNSCRIPT FROM '" + getBaseDir() + "/backup.sql'");
+        .execute("RUNSCRIPT FROM '" + getBaseDir() + "/backup.sql'");
         stat.execute("RUNSCRIPT FROM '" + getBaseDir() + "/backup.sql' QUIRKS_MODE");
         assertEquals(Constants.MAX_STRING_LENGTH, stat.executeQuery("TABLE TEST").getMetaData().getPrecision(1));
         conn.close();
@@ -599,7 +599,7 @@ public class TestRunscript extends TestDb implements Trigger {
 
     @Override
     public void init(Connection conn, String schemaName, String triggerName,
-            String tableName, boolean before, int type) {
+    String tableName, boolean before, int type) {
         if (!before) {
             throw new InternalError("before:" + before);
         }

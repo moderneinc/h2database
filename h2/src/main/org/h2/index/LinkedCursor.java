@@ -28,7 +28,7 @@ public class LinkedCursor implements Cursor {
     private Row current;
 
     LinkedCursor(TableLink tableLink, ResultSet rs, SessionLocal session,
-            String sql, PreparedStatement prep) {
+    String sql, PreparedStatement prep) {
         this.session = session;
         this.tableLink = tableLink;
         this.rs = rs;
@@ -62,7 +62,7 @@ public class LinkedCursor implements Cursor {
         current = tableLink.getTemplateRow();
         for (int i = 0; i < current.getColumnCount(); i++) {
             current.setValue(i, ValueToObjectConverter2.readValue(session, rs, i + 1,
-                    tableLink.getColumn(i).getType().getValueType()));
+            tableLink.getColumn(i).getType().getValueType()));
         }
         return true;
     }

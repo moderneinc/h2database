@@ -24,7 +24,7 @@ public class DbColumn {
     private final int position;
 
     private DbColumn(DbContents contents, ResultSet rs, boolean procedureColumn)
-            throws SQLException {
+    throws SQLException {
         name = rs.getString("COLUMN_NAME");
         quotedName = contents.quoteIdentifier(name);
         position = rs.getInt("ORDINAL_POSITION");
@@ -67,7 +67,7 @@ public class DbColumn {
      * @throws SQLException on failure
      */
     public static DbColumn getProcedureColumn(DbContents contents, ResultSet rs)
-            throws SQLException {
+    throws SQLException {
         return new DbColumn(contents, rs, true);
     }
 
@@ -80,7 +80,7 @@ public class DbColumn {
      * @throws SQLException on failure
      */
     public static DbColumn getColumn(DbContents contents, ResultSet rs)
-            throws SQLException {
+    throws SQLException {
         return new DbColumn(contents, rs, false);
     }
 

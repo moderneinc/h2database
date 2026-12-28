@@ -58,14 +58,14 @@ public final class InformationSchema extends MetaSchema {
             if (old) {
                 for (int type = 0; type < InformationSchemaTableLegacy.META_TABLE_TYPE_COUNT; type++) {
                     InformationSchemaTableLegacy table = new InformationSchemaTableLegacy(this,
-                            Constants.INFORMATION_SCHEMA_ID - type, type);
+                    Constants.INFORMATION_SCHEMA_ID - type, type);
                     map.put(table.getName(), table);
                 }
                 oldTables = map;
             } else {
                 for (int type = 0; type < InformationSchemaTable.META_TABLE_TYPE_COUNT; type++) {
                     InformationSchemaTable table = new InformationSchemaTable(this,
-                            Constants.INFORMATION_SCHEMA_ID - type, type);
+                    Constants.INFORMATION_SCHEMA_ID - type, type);
                     map.put(table.getName(), table);
                 }
                 newTables = map;

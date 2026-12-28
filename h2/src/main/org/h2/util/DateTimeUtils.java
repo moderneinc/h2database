@@ -90,7 +90,7 @@ public class DateTimeUtils {
      * {@link #appendNanos(StringBuilder, int)}.
      */
     static final int[] FRACTIONAL_SECONDS_TABLE = { 1_000_000_000, 100_000_000,
-            10_000_000, 1_000_000, 100_000, 10_000, 1_000, 100, 10, 1 };
+    10_000_000, 1_000_000, 100_000, 10_000, 1_000, 100, 10, 1 };
 
     private static volatile TimeZoneProvider LOCAL;
 
@@ -149,7 +149,7 @@ public class DateTimeUtils {
         int offset = timeZone.getTimeZoneOffsetUTC(second);
         second += offset;
         return ValueTimestampTimeZone.fromDateValueAndNanos(dateValueFromAbsoluteDay(second / SECONDS_PER_DAY),
-                second % SECONDS_PER_DAY * 1_000_000_000 + now.getNano(), offset);
+        second % SECONDS_PER_DAY * 1_000_000_000 + now.getNano(), offset);
     }
 
     /**
@@ -388,7 +388,7 @@ public class DateTimeUtils {
         } else if (tz != null) {
             long seconds = tz.getEpochSecondsFromLocal(dateValue, nanos);
             seconds += (provider != null ? provider.currentTimeZone() : DateTimeUtils.getTimeZone())
-                    .getTimeZoneOffsetUTC(seconds);
+            .getTimeZoneOffsetUTC(seconds);
             dateValue = dateValueFromLocalSeconds(seconds);
             nanos = nanos % 1_000_000_000 + nanosFromLocalSeconds(seconds);
         }
@@ -440,14 +440,14 @@ public class DateTimeUtils {
         long nanos = parseTimeNanos(s, 0, timeEnd);
         if (withTimeZone) {
             return ValueTimeTimeZone.fromNanos(nanos,
-                    tz != null ? tz.getTimeZoneOffsetUTC(0L)
-                            : (provider != null ? provider.currentTimestamp() : currentTimestamp(getTimeZone()))
-                                    .getTimeZoneOffsetSeconds());
+            tz != null ? tz.getTimeZoneOffsetUTC(0L)
+            : (provider != null ? provider.currentTimestamp() : currentTimestamp(getTimeZone()))
+            .getTimeZoneOffsetSeconds());
         }
         if (tz != null) {
             nanos = normalizeNanosOfDay(
-                    nanos + ((provider != null ? provider.currentTimestamp() : currentTimestamp(getTimeZone()))
-                            .getTimeZoneOffsetSeconds() - tz.getTimeZoneOffsetUTC(0L)) * NANOS_PER_SECOND);
+            nanos + ((provider != null ? provider.currentTimestamp() : currentTimestamp(getTimeZone()))
+            .getTimeZoneOffsetSeconds() - tz.getTimeZoneOffsetUTC(0L)) * NANOS_PER_SECOND);
         }
         return ValueTime.fromNanos(nanos);
     }
@@ -498,7 +498,7 @@ public class DateTimeUtils {
             dateValue = v.getDateValue();
             timeNanos = v.getTimeNanos();
         }
-        return new long[] {dateValue, timeNanos};
+        return new long[] { dateValue, timeNanos };
     }
 
     /**
@@ -516,18 +516,18 @@ public class DateTimeUtils {
      */
     public static Value dateTimeToValue(Value original, long dateValue, long timeNanos) {
         switch (original.getValueType()) {
-        case Value.DATE:
-            return ValueDate.fromDateValue(dateValue);
-        case Value.TIME:
-            return ValueTime.fromNanos(timeNanos);
-        case Value.TIME_TZ:
-            return ValueTimeTimeZone.fromNanos(timeNanos, ((ValueTimeTimeZone) original).getTimeZoneOffsetSeconds());
-        case Value.TIMESTAMP:
-        default:
-            return ValueTimestamp.fromDateValueAndNanos(dateValue, timeNanos);
-        case Value.TIMESTAMP_TZ:
-            return ValueTimestampTimeZone.fromDateValueAndNanos(dateValue, timeNanos,
-                    ((ValueTimestampTimeZone) original).getTimeZoneOffsetSeconds());
+            case Value.DATE:
+                return ValueDate.fromDateValue(dateValue);
+            case Value.TIME:
+                return ValueTime.fromNanos(timeNanos);
+            case Value.TIME_TZ:
+                return ValueTimeTimeZone.fromNanos(timeNanos, ((ValueTimeTimeZone) original).getTimeZoneOffsetSeconds());
+            case Value.TIMESTAMP:
+            default:
+                return ValueTimestamp.fromDateValueAndNanos(dateValue, timeNanos);
+            case Value.TIMESTAMP_TZ:
+                return ValueTimestampTimeZone.fromDateValueAndNanos(dateValue, timeNanos,
+                ((ValueTimestampTimeZone) original).getTimeZoneOffsetSeconds());
         }
     }
 
@@ -554,7 +554,7 @@ public class DateTimeUtils {
      */
     public static int getDayOfWeekFromAbsolute(long absoluteValue, int firstDayOfWeek) {
         return absoluteValue >= 0 ? (int) ((absoluteValue - firstDayOfWeek + 11) % 7) + 1
-                : (int) ((absoluteValue - firstDayOfWeek - 2) % 7) + 7;
+        : (int) ((absoluteValue - firstDayOfWeek - 2) % 7) + 7;
     }
 
     /**
@@ -1146,7 +1146,7 @@ public class DateTimeUtils {
      * @return timestamp with time zone with new offset
      */
     public static ValueTimestampTimeZone timestampTimeZoneAtOffset(long dateValue, long timeNanos, int oldOffset,
-            int newOffset) {
+    int newOffset) {
         timeNanos += (newOffset - oldOffset) * DateTimeUtils.NANOS_PER_SECOND;
         // Value can be 18+18 hours before or after the limit
         if (timeNanos < 0) {

@@ -36,7 +36,7 @@ public class AlterDomainDropConstraint extends AlterDomain {
     long update(Schema schema, Domain domain) {
         Constraint constraint = schema.findConstraint(session, constraintName);
         if (constraint == null || constraint.getConstraintType() != Type.DOMAIN
-                || ((ConstraintDomain) constraint).getDomain() != domain) {
+        || ((ConstraintDomain) constraint).getDomain() != domain) {
             if (!ifConstraintExists) {
                 throw DbException.get(ErrorCode.CONSTRAINT_NOT_FOUND_1, constraintName);
             }

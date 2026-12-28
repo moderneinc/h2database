@@ -137,7 +137,7 @@ public class TestMemoryUsage extends TestDb {
             long base = Utils.getMemoryUsed();
             for (int i = 0; i < 4; i++) {
                 stat.execute("INSERT INTO TEST(DATA) " +
-                        "SELECT SPACE(8000) FROM SYSTEM_RANGE(1, 800)");
+                "SELECT SPACE(8000) FROM SYSTEM_RANGE(1, 800)");
                 long used = Utils.getMemoryUsed();
                 if ((used - base) > 3 * 8192) {
                     fail("Used: " + (used - base) + " i: " + i);
@@ -175,7 +175,7 @@ public class TestMemoryUsage extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int, name varchar(255))");
         PreparedStatement prep = conn.prepareStatement(
-                "insert into test values(?, space(200))");
+        "insert into test values(?, space(200))");
         int len = getSize(10000, 100000);
         for (int i = 0; i < len; i++) {
             if (i % 1000 == 0) {
@@ -187,7 +187,7 @@ public class TestMemoryUsage extends TestDb {
         }
         long base = Utils.getMemoryUsed();
         stat.execute("create index idx_test_id on test(id)");
-        for (int i = 0;; i++) {
+        for (int i = 0; ; i++) {
             System.gc();
             long used = Utils.getMemoryUsed() - base;
             if (used <= getSize(7500, 12000)) {
@@ -213,11 +213,11 @@ public class TestMemoryUsage extends TestDb {
             conn2.close();
             if (i % 10000 == 0) {
                 printTimeMemory("connect",
-                        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
+                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
             }
         }
         printTimeMemory("connect",
-                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
+        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
         conn1.close();
     }
 
@@ -232,7 +232,7 @@ public class TestMemoryUsage extends TestDb {
         trace("drop=" + TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
         stat.execute("CREATE CACHED TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, 'Hello World')");
+        "INSERT INTO TEST VALUES(?, 'Hello World')");
         printTimeMemory("start", 0);
         time = System.nanoTime();
         for (int i = 0; i < len; i++) {
@@ -247,7 +247,7 @@ public class TestMemoryUsage extends TestDb {
         // update
         time = System.nanoTime();
         prep = conn.prepareStatement(
-                "UPDATE TEST SET NAME='Hallo Welt' || ID WHERE ID = ?");
+        "UPDATE TEST SET NAME='Hallo Welt' || ID WHERE ID = ?");
         for (int i = 0; i < len; i++) {
             prep.setInt(1, i);
             prep.execute();
@@ -270,7 +270,7 @@ public class TestMemoryUsage extends TestDb {
             }
         }
         printTimeMemory("select",
-                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
+        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
 
         // select randomized
         Random random = new Random(1);
@@ -286,7 +286,7 @@ public class TestMemoryUsage extends TestDb {
             }
         }
         printTimeMemory("select randomized",
-                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
+        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
 
         // delete
         time = System.nanoTime();
@@ -299,7 +299,7 @@ public class TestMemoryUsage extends TestDb {
             }
         }
         printTimeMemory("delete",
-                TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
+        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - time));
     }
 
 }

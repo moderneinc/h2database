@@ -80,7 +80,7 @@ public final class Update extends FilteredDataChangeStatement {
                     }
                 }
                 if (setClauseList.prepareUpdate(table, session, deltaChangeCollector, deltaChangeCollectionMode,
-                        rows, oldRow, onDuplicateKeyInsert != null)) {
+                rows, oldRow, onDuplicateKeyInsert != null)) {
                     count++;
                 }
             }
@@ -102,7 +102,7 @@ public final class Update extends FilteredDataChangeStatement {
         // the cached row is already updated - we need the old values
         table.updateRows(prepared, session, rows);
         if (table.fireRow()) {
-            for (rows.reset(); rows.next();) {
+            for (rows.reset(); rows.next(); ) {
                 Row o = rows.currentRowForTable();
                 rows.next();
                 Row n = rows.currentRowForTable();

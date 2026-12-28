@@ -29,7 +29,7 @@ public class ConstraintUnique extends Constraint {
     private NullsDistinct nullsDistinct;
 
     public ConstraintUnique(Schema schema, int id, String name, Table table, boolean primaryKey,
-            NullsDistinct nullsDistinct) {
+    NullsDistinct nullsDistinct) {
         super(schema, id, name, table);
         this.primaryKey = primaryKey;
         this.nullsDistinct = nullsDistinct;

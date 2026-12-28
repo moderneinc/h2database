@@ -34,12 +34,12 @@ import org.h2.tools.RunScript;
 public class Migrate {
 
     private static final String USER = "sa";
-    private static final String PASSWORD  = "sa";
+    private static final String PASSWORD = "sa";
     private static final File OLD_H2_FILE = new File("./h2-1.2.127.jar");
     private static final String DOWNLOAD_URL =
-            "https://repo1.maven.org/maven2/com/h2database/h2/1.2.127/h2-1.2.127.jar";
+    "https://repo1.maven.org/maven2/com/h2database/h2/1.2.127/h2-1.2.127.jar";
     private static final String CHECKSUM =
-            "056e784c7cf009483366ab9cd8d21d02fe47031a";
+    "056e784c7cf009483366ab9cd8d21d02fe47031a";
     private static final String TEMP_SCRIPT = "backup.sql";
     private final PrintStream sysOut = System.out;
     private boolean quiet;
@@ -52,7 +52,7 @@ public class Migrate {
      */
     public static void main(String... args) throws Exception {
         new Migrate().execute(new File(args.length == 1 ? args[0] : "."), true,
-                USER, PASSWORD, false);
+        USER, PASSWORD, false);
     }
 
     /**
@@ -67,7 +67,7 @@ public class Migrate {
      * @throws Exception if conversion fails
      */
     public void execute(File file, boolean recursive, String user,
-            String password, boolean runQuiet) throws Exception {
+    String password, boolean runQuiet) throws Exception {
         String pathToJavaExe = getJavaExecutablePath();
         this.quiet = runQuiet;
         if (file.isDirectory() && recursive) {
@@ -86,14 +86,14 @@ public class Migrate {
         String url = "jdbc:h2:" + file.getAbsolutePath();
         url = url.substring(0, url.length() - Constants.SUFFIX_OLD_DATABASE_FILE.length());
         exec(new String[] {
-                pathToJavaExe,
-                "-Xmx128m",
-                "-cp", OLD_H2_FILE.getAbsolutePath(),
-                "org.h2.tools.Script",
-                "-script", TEMP_SCRIPT,
-                "-url", url,
-                "-user", user,
-                "-password", password
+        pathToJavaExe,
+        "-Xmx128m",
+        "-cp", OLD_H2_FILE.getAbsolutePath(),
+        "org.h2.tools.Script",
+        "-script", TEMP_SCRIPT,
+        "-url", url,
+        "-user", user,
+        "-password", password
         });
         file.renameTo(new File(file.getAbsoluteFile() + ".backup"));
         RunScript.execute(url, user, password, TEMP_SCRIPT, StandardCharsets.UTF_8, true);
@@ -104,10 +104,10 @@ public class Migrate {
         String pathToJava;
         if (File.separator.equals("\\")) {
             pathToJava = System.getProperty("java.home") + File.separator
-                    + "bin" + File.separator + "java.exe";
+            + "bin" + File.separator + "java.exe";
         } else {
             pathToJava = System.getProperty("java.home") + File.separator
-                    + "bin" + File.separator + "java";
+            + "bin" + File.separator + "java";
         }
         if (!new File(pathToJava).exists()) {
             // Fallback to old behaviour
@@ -193,7 +193,7 @@ public class Migrate {
         for (byte c : value) {
             int x = c & 0xff;
             buff.append(Integer.toString(x >> 4, 16)).
-                append(Integer.toString(x & 0xf, 16));
+            append(Integer.toString(x & 0xf, 16));
         }
         return buff.toString();
     }

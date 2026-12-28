@@ -25,7 +25,7 @@ public class FilePathDebug extends FilePathWrapper {
     private static final FilePathDebug INSTANCE = new FilePathDebug();
 
     private static final IOException POWER_OFF = new IOException(
-            "Simulated power failure");
+    "Simulated power failure");
 
     private int powerOffCount;
     private boolean trace;
@@ -329,7 +329,7 @@ class FileDebug extends FileBase {
 
     @Override
     public synchronized FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         debug("tryLock");
         return channel.tryLock(position, size, shared);
     }

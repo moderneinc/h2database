@@ -49,15 +49,15 @@ public class BenchA implements Bench {
         db.dropTable("HISTORY");
 
         String[] create = {
-                "CREATE TABLE BRANCHES(BID INT NOT NULL PRIMARY KEY, " +
-                "BBALANCE DECIMAL(15,2), FILLER VARCHAR(88))",
-                "CREATE TABLE TELLERS(TID INT NOT NULL PRIMARY KEY, " +
-                "BID INT, TBALANCE DECIMAL(15,2), FILLER VARCHAR(84))",
-                "CREATE TABLE ACCOUNTS(AID INT NOT NULL PRIMARY KEY, " +
-                "BID INT, ABALANCE DECIMAL(15,2), FILLER VARCHAR(84))",
-                "CREATE TABLE HISTORY(TID INT, " +
-                "BID INT, AID INT, DELTA DECIMAL(15,2), HTIME DATETIME, " +
-                "FILLER VARCHAR(40))" };
+        "CREATE TABLE BRANCHES(BID INT NOT NULL PRIMARY KEY, " +
+        "BBALANCE DECIMAL(15,2), FILLER VARCHAR(88))",
+        "CREATE TABLE TELLERS(TID INT NOT NULL PRIMARY KEY, " +
+        "BID INT, TBALANCE DECIMAL(15,2), FILLER VARCHAR(84))",
+        "CREATE TABLE ACCOUNTS(AID INT NOT NULL PRIMARY KEY, " +
+        "BID INT, ABALANCE DECIMAL(15,2), FILLER VARCHAR(84))",
+        "CREATE TABLE HISTORY(TID INT, " +
+        "BID INT, AID INT, DELTA DECIMAL(15,2), HTIME DATETIME, " +
+        "FILLER VARCHAR(40))" };
 
         for (String sql : create) {
             db.update(sql);
@@ -67,37 +67,37 @@ public class BenchA implements Bench {
         db.setAutoCommit(false);
         int commitEvery = 1000;
         prep = db.prepare(
-                "INSERT INTO BRANCHES(BID, BBALANCE, FILLER) " +
-                "VALUES(?, 10000.00, '" + FILLER + "')");
+        "INSERT INTO BRANCHES(BID, BBALANCE, FILLER) " +
+        "VALUES(?, 10000.00, '" + FILLER + "')");
         for (int i = 0; i < branches * scale; i++) {
             prep.setInt(1, i);
             db.update(prep, "insertBranches");
-            if ((i+1) % commitEvery == 0) {
+            if ((i + 1) % commitEvery == 0) {
                 db.commit();
             }
         }
         db.commit();
         prep = db.prepare(
-                "INSERT INTO TELLERS(TID, BID, TBALANCE, FILLER) " +
-                "VALUES(?, ?, 10000.00, '" + FILLER + "')");
+        "INSERT INTO TELLERS(TID, BID, TBALANCE, FILLER) " +
+        "VALUES(?, ?, 10000.00, '" + FILLER + "')");
         for (int i = 0; i < tellers * scale; i++) {
             prep.setInt(1, i);
             prep.setInt(2, i / tellers);
             db.update(prep, "insertTellers");
-            if ((i+1) % commitEvery == 0) {
+            if ((i + 1) % commitEvery == 0) {
                 db.commit();
             }
         }
         db.commit();
         int len = accounts * scale;
         prep = db.prepare(
-                "INSERT INTO ACCOUNTS(AID, BID, ABALANCE, FILLER) " +
-                "VALUES(?, ?, 10000.00, '" + FILLER + "')");
+        "INSERT INTO ACCOUNTS(AID, BID, ABALANCE, FILLER) " +
+        "VALUES(?, ?, 10000.00, '" + FILLER + "')");
         for (int i = 0; i < len; i++) {
             prep.setInt(1, i);
             prep.setInt(2, i / accounts);
             db.update(prep, "insertAccounts");
-            if ((i+1) % commitEvery == 0) {
+            if ((i + 1) % commitEvery == 0) {
                 db.commit();
             }
         }
@@ -122,16 +122,16 @@ public class BenchA implements Bench {
         int teller = random.nextInt(tellers);
 
         PreparedStatement updateAccount = database.prepare(
-                "UPDATE ACCOUNTS SET ABALANCE=ABALANCE+? WHERE AID=?");
+        "UPDATE ACCOUNTS SET ABALANCE=ABALANCE+? WHERE AID=?");
         PreparedStatement selectBalance = database.prepare(
-                "SELECT ABALANCE FROM ACCOUNTS WHERE AID=?");
+        "SELECT ABALANCE FROM ACCOUNTS WHERE AID=?");
         PreparedStatement updateTeller = database.prepare(
-                "UPDATE TELLERS SET TBALANCE=TBALANCE+? WHERE TID=?");
+        "UPDATE TELLERS SET TBALANCE=TBALANCE+? WHERE TID=?");
         PreparedStatement updateBranch = database.prepare(
-                "UPDATE BRANCHES SET BBALANCE=BBALANCE+? WHERE BID=?");
+        "UPDATE BRANCHES SET BBALANCE=BBALANCE+? WHERE BID=?");
         PreparedStatement insertHistory = database.prepare(
-                "INSERT INTO HISTORY(AID, TID, BID, DELTA, HTIME, FILLER) " +
-                "VALUES(?, ?, ?, ?, ?, ?)");
+        "INSERT INTO HISTORY(AID, TID, BID, DELTA, HTIME, FILLER) " +
+        "VALUES(?, ?, ?, ?, ?, ?)");
         int accountsPerBranch = accounts / branches;
         database.setAutoCommit(false);
 

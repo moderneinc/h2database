@@ -103,7 +103,7 @@ public abstract class DatabaseMeta {
      *      String, String)
      */
     public abstract ResultInterface getProcedureColumns(String catalog, String schemaPattern,
-            String procedureNamePattern, String columnNamePattern);
+    String procedureNamePattern, String columnNamePattern);
 
     /**
      * INTERNAL
@@ -117,7 +117,7 @@ public abstract class DatabaseMeta {
      *      String[])
      */
     public abstract ResultInterface getTables(String catalog, String schemaPattern, String tableNamePattern,
-            String[] types);
+    String[] types);
 
     /**
      * INTERNAL
@@ -154,7 +154,7 @@ public abstract class DatabaseMeta {
      * @see java.sql.DatabaseMetaData#getColumns(String, String, String, String)
      */
     public abstract ResultInterface getColumns(String catalog, String schemaPattern, String tableNamePattern,
-            String columnNamePattern);
+    String columnNamePattern);
 
     /**
      * INTERNAL
@@ -168,7 +168,7 @@ public abstract class DatabaseMeta {
      *      String, String)
      */
     public abstract ResultInterface getColumnPrivileges(String catalog, String schema, String table,
-            String columnNamePattern);
+    String columnNamePattern);
 
     /**
      * INTERNAL
@@ -194,7 +194,7 @@ public abstract class DatabaseMeta {
      *      String, int, boolean)
      */
     public abstract ResultInterface getBestRowIdentifier(String catalogPattern, String schemaPattern, String tableName,
-            int scope, boolean nullable);
+    int scope, boolean nullable);
 
     /**
      * INTERNAL
@@ -254,7 +254,7 @@ public abstract class DatabaseMeta {
      *      String, String, String)
      */
     public abstract ResultInterface getCrossReference(String primaryCatalog, String primarySchema, String primaryTable,
-            String foreignCatalog, String foreignSchema, String foreignTable);
+    String foreignCatalog, String foreignSchema, String foreignTable);
 
     /**
      * INTERNAL
@@ -277,7 +277,7 @@ public abstract class DatabaseMeta {
      *      boolean, boolean)
      */
     public abstract ResultInterface getIndexInfo(String catalog, String schema, String table, boolean unique,
-            boolean approximate);
+    boolean approximate);
 
     /**
      * INTERNAL
@@ -325,7 +325,7 @@ public abstract class DatabaseMeta {
      *      String)
      */
     public abstract ResultInterface getAttributes(String catalog, String schemaPattern, String typeNamePattern,
-            String attributeNamePattern);
+    String attributeNamePattern);
 
     /**
      * INTERNAL
@@ -376,7 +376,7 @@ public abstract class DatabaseMeta {
      *      String)
      */
     public abstract ResultInterface getFunctionColumns(String catalog, String schemaPattern, //
-            String functionNamePattern, String columnNamePattern);
+    String functionNamePattern, String columnNamePattern);
 
     /**
      * INTERNAL
@@ -390,6 +390,6 @@ public abstract class DatabaseMeta {
      *      String)
      */
     public abstract ResultInterface getPseudoColumns(String catalog, String schemaPattern, String tableNamePattern,
-            String columnNamePattern);
+    String columnNamePattern);
 
 }

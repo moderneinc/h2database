@@ -67,8 +67,8 @@ public class TaskProcess {
             String line = reader.readLine();
             if (line == null) {
                 throw new RuntimeException(
-                        "No reply from process, command: " +
-                        StringUtils.arrayCombine(procDef, ' '));
+                "No reply from process, command: " +
+                StringUtils.arrayCombine(procDef, ' '));
             } else if (line.startsWith("running")) {
             } else if (line.startsWith("init error")) {
                 throw new RuntimeException(line);

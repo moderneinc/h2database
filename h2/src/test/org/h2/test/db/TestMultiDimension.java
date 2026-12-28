@@ -50,20 +50,20 @@ public class TestMultiDimension extends TestDb {
         assertEquals(0, m.normalize(2, 1, 1, 1));
         assertEquals(0, m.normalize(2, 0, 0, 0));
         assertEquals(3, m.interleave(1, 1));
-        assertEquals(3, m.interleave(new int[]{1, 1}));
+        assertEquals(3, m.interleave(new int[] { 1, 1 }));
         assertEquals(5, m.interleave(3, 0));
-        assertEquals(5, m.interleave(new int[]{3, 0}));
+        assertEquals(5, m.interleave(new int[] { 3, 0 }));
         assertEquals(10, m.interleave(0, 3));
         assertEquals(10, m.interleave(new int[] { 0, 3 }));
         long v = Integer.MAX_VALUE | ((long) Integer.MAX_VALUE << 31L);
         assertEquals(v, m.interleave(Integer.MAX_VALUE, Integer.MAX_VALUE));
         assertEquals(v, m.interleave(new int[] {
-                Integer.MAX_VALUE, Integer.MAX_VALUE }));
+        Integer.MAX_VALUE, Integer.MAX_VALUE }));
         Random random = new Random(1);
         for (int i = 0; i < 1000; i++) {
             int x = random.nextInt(Integer.MAX_VALUE), y =
-                    random.nextInt(Integer.MAX_VALUE);
-            v = m.interleave(new int[] {x, y});
+            random.nextInt(Integer.MAX_VALUE);
+            v = m.interleave(new int[] { x, y });
             long v2 = m.interleave(x, y);
             assertEquals(v, v2);
             int x1 = m.deinterleave(2, v, 0);
@@ -73,7 +73,7 @@ public class TestMultiDimension extends TestDb {
         }
         for (int i = 0; i < 1000; i++) {
             int x = random.nextInt(1000), y = random.nextInt(1000),
-                    z = random.nextInt(1000);
+            z = random.nextInt(1000);
             MultiDimension tool = MultiDimension.getInstance();
             long xyz = tool.interleave(new int[] { x, y, z });
             assertEquals(x, tool.deinterleave(3, xyz, 0));
@@ -88,7 +88,7 @@ public class TestMultiDimension extends TestDb {
         assertThrows(IllegalArgumentException.class, () -> m.interleave(-1, 5));
         assertThrows(IllegalArgumentException.class, () -> m.interleave(5, -1));
         assertThrows(IllegalArgumentException.class,
-                () -> m.interleave(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE));
+        () -> m.interleave(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE));
     }
 
     private void testPerformance2d() throws SQLException {
@@ -98,11 +98,11 @@ public class TestMultiDimension extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE ALIAS MAP FOR '" + getClass().getName() + ".interleave'");
         stat.execute("CREATE TABLE TEST(X INT NOT NULL, Y INT NOT NULL, " +
-                "XY BIGINT AS MAP(X, Y), DATA VARCHAR)");
+        "XY BIGINT AS MAP(X, Y), DATA VARCHAR)");
         stat.execute("CREATE INDEX IDX_X ON TEST(X, Y)");
         stat.execute("CREATE INDEX IDX_XY ON TEST(XY)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST(X, Y, DATA) VALUES(?, ?, ?)");
+        "INSERT INTO TEST(X, Y, DATA) VALUES(?, ?, ?)");
         // the MultiDimension tool is faster for 4225 (65^2) points
         // the more the bigger the difference
         int max = getSize(30, 65);
@@ -112,7 +112,7 @@ public class TestMultiDimension extends TestDb {
                 long t2 = System.nanoTime();
                 if (t2 - time > TimeUnit.SECONDS.toNanos(1)) {
                     int percent = (int) (100.0 * ((double) x * max + y) /
-                            ((double) max * max));
+                    ((double) max * max));
                     trace(percent + "%");
                     time = t2;
                 }
@@ -124,11 +124,11 @@ public class TestMultiDimension extends TestDb {
         }
         stat.execute("ANALYZE SAMPLE_SIZE 10000");
         PreparedStatement prepRegular = conn.prepareStatement(
-                "SELECT * FROM TEST WHERE X BETWEEN ? AND ? " +
-                "AND Y BETWEEN ? AND ? ORDER BY X, Y");
+        "SELECT * FROM TEST WHERE X BETWEEN ? AND ? " +
+        "AND Y BETWEEN ? AND ? ORDER BY X, Y");
         MultiDimension multi = MultiDimension.getInstance();
         String sql = multi.generatePreparedQuery("TEST", "XY",
-                new String[] { "X", "Y" });
+        new String[] { "X", "Y" });
         sql += " ORDER BY X, Y";
         PreparedStatement prepMulti = conn.prepareStatement(sql);
         long timeMulti = 0, timeRegular = 0;
@@ -141,7 +141,7 @@ public class TestMultiDimension extends TestDb {
             int maxX = minX + size, maxY = minY + size;
             time = System.nanoTime();
             ResultSet rs1 = multi.getResult(prepMulti,
-                    new int[] { minX, minY }, new int[] { maxX, maxY });
+            new int[] { minX, minY }, new int[] { maxX, maxY });
             timeMulti += System.nanoTime() - time;
             time = System.nanoTime();
             prepRegular.setInt(1, minX);
@@ -160,7 +160,7 @@ public class TestMultiDimension extends TestDb {
         conn.close();
         deleteDb("multiDimension");
         trace("2d: regular: " + TimeUnit.NANOSECONDS.toMillis(timeRegular) +
-                " MultiDimension: " + TimeUnit.NANOSECONDS.toMillis(timeMulti));
+        " MultiDimension: " + TimeUnit.NANOSECONDS.toMillis(timeMulti));
     }
 
     private void testPerformance3d() throws SQLException {
@@ -170,12 +170,12 @@ public class TestMultiDimension extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE ALIAS MAP FOR '" + getClass().getName() + ".interleave'");
         stat.execute("CREATE TABLE TEST(X INT NOT NULL, " +
-                "Y INT NOT NULL, Z INT NOT NULL, "
-                + "XYZ BIGINT AS MAP(X, Y, Z), DATA VARCHAR)");
+        "Y INT NOT NULL, Z INT NOT NULL, "
+        + "XYZ BIGINT AS MAP(X, Y, Z), DATA VARCHAR)");
         stat.execute("CREATE INDEX IDX_X ON TEST(X, Y, Z)");
         stat.execute("CREATE INDEX IDX_XYZ ON TEST(XYZ)");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST(X, Y, Z, DATA) VALUES(?, ?, ?, ?)");
+        "INSERT INTO TEST(X, Y, Z, DATA) VALUES(?, ?, ?, ?)");
         // the MultiDimension tool is faster for 8000 (20^3) points
         // the more the bigger the difference
         int max = getSize(10, 20);
@@ -186,7 +186,7 @@ public class TestMultiDimension extends TestDb {
                     long t2 = System.nanoTime();
                     if (t2 - time > TimeUnit.SECONDS.toNanos(1)) {
                         int percent = (int) (100.0 * ((double) x * max + y) /
-                                ((double) max * max));
+                        ((double) max * max));
                         trace(percent + "%");
                         time = t2;
                     }
@@ -200,11 +200,11 @@ public class TestMultiDimension extends TestDb {
         }
         stat.execute("ANALYZE SAMPLE_SIZE 10000");
         PreparedStatement prepRegular = conn.prepareStatement(
-                "SELECT * FROM TEST WHERE X BETWEEN ? AND ? " +
-                "AND Y BETWEEN ? AND ? AND Z BETWEEN ? AND ? ORDER BY X, Y, Z");
+        "SELECT * FROM TEST WHERE X BETWEEN ? AND ? " +
+        "AND Y BETWEEN ? AND ? AND Z BETWEEN ? AND ? ORDER BY X, Y, Z");
         MultiDimension multi = MultiDimension.getInstance();
         String sql = multi.generatePreparedQuery("TEST", "XYZ", new String[] {
-                "X", "Y", "Z" });
+        "X", "Y", "Z" });
         sql += " ORDER BY X, Y, Z";
         PreparedStatement prepMulti = conn.prepareStatement(sql);
         long timeMulti = 0, timeRegular = 0;
@@ -218,7 +218,7 @@ public class TestMultiDimension extends TestDb {
             int maxX = minX + size, maxY = minY + size, maxZ = minZ + size;
             time = System.nanoTime();
             ResultSet rs1 = multi.getResult(prepMulti, new int[] { minX, minY,
-                    minZ }, new int[] { maxX, maxY, maxZ });
+            minZ }, new int[] { maxX, maxY, maxZ });
             timeMulti += System.nanoTime() - time;
             time = System.nanoTime();
             prepRegular.setInt(1, minX);
@@ -239,7 +239,7 @@ public class TestMultiDimension extends TestDb {
         conn.close();
         deleteDb("multiDimension");
         trace("3d: regular: " + TimeUnit.NANOSECONDS.toMillis(timeRegular) +
-                " MultiDimension: " + TimeUnit.NANOSECONDS.toMillis(timeMulti));
+        " MultiDimension: " + TimeUnit.NANOSECONDS.toMillis(timeMulti));
     }
 
     /**

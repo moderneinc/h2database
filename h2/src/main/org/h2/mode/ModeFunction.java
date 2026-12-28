@@ -50,22 +50,22 @@ public abstract class ModeFunction extends FunctionN {
 
     private static ModeFunction getCompatibilityModeFunction(String name, ModeEnum modeEnum) {
         switch (modeEnum) {
-        case LEGACY:
-            return FunctionsLegacy.getFunction(name);
-        case DB2:
-        case Derby:
-            return FunctionsDB2Derby.getFunction(name);
-        case MSSQLServer:
-            return FunctionsMSSQLServer.getFunction(name);
-        case MariaDB:
-        case MySQL:
-            return FunctionsMySQL.getFunction(name);
-        case Oracle:
-            return FunctionsOracle.getFunction(name);
-        case PostgreSQL:
-            return FunctionsPostgreSQL.getFunction(name);
-        default:
-            return null;
+            case LEGACY:
+                return FunctionsLegacy.getFunction(name);
+            case DB2:
+            case Derby:
+                return FunctionsDB2Derby.getFunction(name);
+            case MSSQLServer:
+                return FunctionsMSSQLServer.getFunction(name);
+            case MariaDB:
+            case MySQL:
+                return FunctionsMySQL.getFunction(name);
+            case Oracle:
+                return FunctionsOracle.getFunction(name);
+            case PostgreSQL:
+                return FunctionsPostgreSQL.getFunction(name);
+            default:
+                return null;
         }
     }
 
@@ -81,28 +81,28 @@ public abstract class ModeFunction extends FunctionN {
     @SuppressWarnings("incomplete-switch")
     public static Expression getCompatibilityDateTimeValueFunction(Database database, String name, int scale) {
         switch (name) {
-        case "SYSDATE":
-            switch (database.getMode().getEnum()) {
-            case LEGACY:
-            case HSQLDB:
-            case Oracle:
-                return new CompatibilityDateTimeValueFunction(CompatibilityDateTimeValueFunction.SYSDATE, -1);
-            }
-            break;
-        case "SYSTIMESTAMP":
-            switch (database.getMode().getEnum()) {
-            case LEGACY:
-            case Oracle:
-                return new CompatibilityDateTimeValueFunction(CompatibilityDateTimeValueFunction.SYSTIMESTAMP, scale);
-            }
-            break;
-        case "TODAY":
-            switch (database.getMode().getEnum()) {
-            case LEGACY:
-            case HSQLDB:
-                return new CurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_DATE, scale);
-            }
-            break;
+            case "SYSDATE":
+                switch (database.getMode().getEnum()) {
+                    case LEGACY:
+                    case HSQLDB:
+                    case Oracle:
+                        return new CompatibilityDateTimeValueFunction(CompatibilityDateTimeValueFunction.SYSDATE, -1);
+                }
+                break;
+            case "SYSTIMESTAMP":
+                switch (database.getMode().getEnum()) {
+                    case LEGACY:
+                    case Oracle:
+                        return new CompatibilityDateTimeValueFunction(CompatibilityDateTimeValueFunction.SYSTIMESTAMP, scale);
+                }
+                break;
+            case "TODAY":
+                switch (database.getMode().getEnum()) {
+                    case LEGACY:
+                    case HSQLDB:
+                        return new CurrentDateTimeValueFunction(CurrentDateTimeValueFunction.CURRENT_DATE, scale);
+                }
+                break;
         }
         return null;
     }
@@ -128,7 +128,7 @@ public abstract class ModeFunction extends FunctionN {
      * @return value or null
      */
     static Value getNullOrValue(SessionLocal session, Expression[] args,
-            Value[] values, int i) {
+    Value[] values, int i) {
         if (i >= args.length) {
             return null;
         }
@@ -211,12 +211,12 @@ public abstract class ModeFunction extends FunctionN {
             return false;
         }
         switch (visitor.getType()) {
-        case ExpressionVisitor.DETERMINISTIC:
-        case ExpressionVisitor.QUERY_COMPARABLE:
-        case ExpressionVisitor.READONLY:
-            return info.deterministic;
-        default:
-            return true;
+            case ExpressionVisitor.DETERMINISTIC:
+            case ExpressionVisitor.QUERY_COMPARABLE:
+            case ExpressionVisitor.READONLY:
+                return info.deterministic;
+            default:
+                return true;
         }
     }
 

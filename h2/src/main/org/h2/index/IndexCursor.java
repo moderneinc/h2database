@@ -111,58 +111,58 @@ public class IndexCursor implements Cursor {
             }
             Column column = condition.getColumn();
             switch (condition.getCompareType()) {
-            case Comparison.IN_LIST:
-            case Comparison.IN_ARRAY:
-                if (start == null && end == null) {
-                    if (canUseIndexForIn(column)) {
-                        this.inColumn = column;
-                        inList = condition.getCurrentValueList(s);
-                        inListIndex = 0;
+                case Comparison.IN_LIST:
+                case Comparison.IN_ARRAY:
+                    if (start == null && end == null) {
+                        if (canUseIndexForIn(column)) {
+                            this.inColumn = column;
+                            inList = condition.getCurrentValueList(s);
+                            inListIndex = 0;
+                        }
                     }
-                }
-                break;
-            case Comparison.IN_QUERY:
-                if (start == null && end == null) {
-                    if (canUseIndexForIn(column)) {
-                        this.inColumn = column;
-                        inResult = condition.getCurrentResult();
+                    break;
+                case Comparison.IN_QUERY:
+                    if (start == null && end == null) {
+                        if (canUseIndexForIn(column)) {
+                            this.inColumn = column;
+                            inResult = condition.getCurrentResult();
+                        }
                     }
-                }
-                break;
-            default:
-                Value v = condition.getCurrentValue(s);
-                boolean isStart = condition.isStart();
-                boolean isEnd = condition.isEnd();
-                boolean isIntersects = condition.isSpatialIntersects();
-                int columnId = column.getColumnId();
-                if (columnId != SearchRow.ROWID_INDEX) {
-                    IndexColumn idxCol = indexColumns[columnId];
-                    if (idxCol != null && (idxCol.sortType & SortOrder.DESCENDING) != 0) {
-                        // if the index column is sorted the other way, we swap
-                        // end and start NULLS_FIRST / NULLS_LAST is not a
-                        // problem, as nulls never match anyway
-                        boolean temp = isStart;
-                        isStart = isEnd;
-                        isEnd = temp;
+                    break;
+                default:
+                    Value v = condition.getCurrentValue(s);
+                    boolean isStart = condition.isStart();
+                    boolean isEnd = condition.isEnd();
+                    boolean isIntersects = condition.isSpatialIntersects();
+                    int columnId = column.getColumnId();
+                    if (columnId != SearchRow.ROWID_INDEX) {
+                        IndexColumn idxCol = indexColumns[columnId];
+                        if (idxCol != null && (idxCol.sortType & SortOrder.DESCENDING) != 0) {
+                            // if the index column is sorted the other way, we swap
+                            // end and start NULLS_FIRST / NULLS_LAST is not a
+                            // problem, as nulls never match anyway
+                            boolean temp = isStart;
+                            isStart = isEnd;
+                            isEnd = temp;
+                        }
                     }
-                }
-                if (isStart) {
-                    start = getSearchRow(start, columnId, v, true);
-                }
-                if (isEnd) {
-                    end = getSearchRow(end, columnId, v, false);
-                }
-                if (isIntersects) {
-                    intersects = getSpatialSearchRow(intersects, columnId, v);
-                }
-                // An X=? condition will produce less rows than
-                // an X IN(..) condition, unless the X IN condition can use the index.
-                if ((isStart || isEnd) && !canUseIndexFor((Column) inColumn)) {
-                    inColumn = null;
-                    inList = null;
-                    inResult = null;
-                }
-                break;
+                    if (isStart) {
+                        start = getSearchRow(start, columnId, v, true);
+                    }
+                    if (isEnd) {
+                        end = getSearchRow(end, columnId, v, false);
+                    }
+                    if (isIntersects) {
+                        intersects = getSpatialSearchRow(intersects, columnId, v);
+                    }
+                    // An X=? condition will produce less rows than
+                    // an X IN(..) condition, unless the X IN condition can use the index.
+                    if ((isStart || isEnd) && !canUseIndexFor((Column) inColumn)) {
+                        inColumn = null;
+                        inList = null;
+                        inResult = null;
+                    }
+                    break;
             }
         }
         if (inColumn != null) {
@@ -387,8 +387,7 @@ public class IndexCursor implements Cursor {
             for (int i = columns.length; --i >= 0; ) {
                 start.setValue(columns[i].getColumnId(), values[i]);
             }
-        }
-        else {
+        } else {
             Column column = (Column) inColumn;
             v = column.convert(session, v);
             int id = column.getColumnId();

@@ -44,7 +44,7 @@ public class TestFile extends TestBase implements DataHandler {
         byte[] buffMem = null;
         byte[] buffFile = null;
         String prefix = nioMem ? (compress ? "nioMemLZF:" : "nioMemFS:")
-                : (compress ? "memLZF:" : "memFS:");
+        : (compress ? "memLZF:" : "memFS:");
         FileUtils.delete(prefix + "test");
         FileUtils.delete("~/testFile");
 
@@ -91,7 +91,7 @@ public class TestFile extends TestBase implements DataHandler {
                     int off = random.nextInt(buffFile.length - 16);
                     int l = random.nextInt((buffFile.length - off) / 16) * 16;
                     l = (int) Math
-                            .min(l, file.length() - file.getFilePointer());
+                    .min(l, file.length() - file.getFilePointer());
                     trace("read " + off + " " + l);
                     Exception a = null, b = null;
                     try {
@@ -182,7 +182,7 @@ public class TestFile extends TestBase implements DataHandler {
 
     @Override
     public int readLob(long lobId, byte[] hmac, long offset, byte[] buff,
-            int off, int length) {
+    int off, int length) {
         return -1;
     }
 

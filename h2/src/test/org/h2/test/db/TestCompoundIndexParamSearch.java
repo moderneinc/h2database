@@ -64,8 +64,8 @@ public class TestCompoundIndexParamSearch extends TestDb {
         stat.execute("CREATE INDEX idx_a ON test(a);");
         stat.execute("CREATE INDEX idx_b_c ON test(b, c);");
         stat.execute("INSERT INTO test (a, b, c, d) VALUES " + "(1, 1, '1', 1), " + "(1, 1, '2', 2), " //
-                + "(1, 3, '3', 3), " + "(2, 2, '1', 4), " + "(2, 3, '2', 1), " + "(2, 3, '3', 2), " //
-                + "(3, 2, '1', 3), " + "(3, 2, '2', 4), " + "(3, 3, '3', 1), " + "(4, 1, '1', 2);");
+        + "(1, 3, '3', 3), " + "(2, 2, '1', 4), " + "(2, 3, '2', 1), " + "(2, 3, '3', 2), " //
+        + "(3, 2, '1', 3), " + "(3, 2, '2', 4), " + "(3, 3, '3', 1), " + "(4, 1, '1', 2);");
         stat.close();
         return conn;
     }
@@ -171,7 +171,7 @@ public class TestCompoundIndexParamSearch extends TestDb {
         stat.close();
 
         PreparedStatement pStat = conn
-                .prepareStatement("EXPLAIN ANALYZE SELECT b, c FROM test WHERE (b, c) IN ((2, ?), (3, ?))");
+        .prepareStatement("EXPLAIN ANALYZE SELECT b, c FROM test WHERE (b, c) IN ((2, ?), (3, ?))");
         pStat.setString(1, "1");
         pStat.setString(2, "2");
         rs = pStat.executeQuery();
@@ -203,7 +203,7 @@ public class TestCompoundIndexParamSearch extends TestDb {
         stat.close();
 
         PreparedStatement pStat = conn
-                .prepareStatement("EXPLAIN ANALYZE SELECT b, c FROM test WHERE (c, b) IN (('1', ?), ('2', ?))");
+        .prepareStatement("EXPLAIN ANALYZE SELECT b, c FROM test WHERE (c, b) IN (('1', ?), ('2', ?))");
         pStat.setInt(1, 2);
         pStat.setInt(2, 3);
         rs = pStat.executeQuery();
@@ -230,13 +230,13 @@ public class TestCompoundIndexParamSearch extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST_NULL(A INT, B INT) AS (VALUES (1, 1), (1, 2), (2, 1), (2, NULL));");
         ResultSet rs = stat.executeQuery(
-                "EXPLAIN ANALYZE SELECT * FROM TEST_NULL " + "WHERE (A, B) IN ((1, 1), (2, 1), (2, 2), (2, NULL))");
+        "EXPLAIN ANALYZE SELECT * FROM TEST_NULL " + "WHERE (A, B) IN ((1, 1), (2, 1), (2, 2), (2, NULL))");
         rs.next();
         String expected = findScanCount(rs.getString(1));
         stat.close();
 
         PreparedStatement pStat = conn.prepareStatement(
-                "EXPLAIN ANALYZE SELECT * FROM TEST_NULL " + "WHERE (A, B) IN ((1, ?), (2, ?), (2, ?), (2, ?))");
+        "EXPLAIN ANALYZE SELECT * FROM TEST_NULL " + "WHERE (A, B) IN ((1, ?), (2, ?), (2, ?), (2, ?))");
         pStat.setInt(1, 1);
         pStat.setInt(2, 1);
         pStat.setInt(3, 2);
@@ -247,7 +247,7 @@ public class TestCompoundIndexParamSearch extends TestDb {
         pStat.close();
 
         pStat = conn.prepareStatement(
-                "EXPLAIN ANALYZE SELECT * FROM TEST_NULL " + "WHERE (A, B) IN ((?, ?), (?, ?), (?, ?), (?, ?))");
+        "EXPLAIN ANALYZE SELECT * FROM TEST_NULL " + "WHERE (A, B) IN ((?, ?), (?, ?), (?, ?), (?, ?))");
         pStat.setInt(1, 1);
         pStat.setInt(2, 1);
         pStat.setInt(3, 1);
@@ -273,7 +273,7 @@ public class TestCompoundIndexParamSearch extends TestDb {
         stat.close();
 
         PreparedStatement pStat = conn
-                .prepareStatement("EXPLAIN ANALYZE SELECT a, d FROM test WHERE (a, d) IN ((1, ?), (2, ?))");
+        .prepareStatement("EXPLAIN ANALYZE SELECT a, d FROM test WHERE (a, d) IN ((1, ?), (2, ?))");
         pStat.setInt(1, 3);
         pStat.setInt(2, 2);
         rs = pStat.executeQuery();

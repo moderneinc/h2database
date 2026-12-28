@@ -214,7 +214,7 @@ public class Constants {
      * Connection.createStatement() or prepareStatement(String sql).
      */
     public static final int DEFAULT_RESULT_SET_CONCURRENCY =
-            ResultSet.CONCUR_READ_ONLY;
+    ResultSet.CONCUR_READ_ONLY;
 
     /**
      * The default port of the TCP server.
@@ -453,8 +453,8 @@ public class Constants {
      * The database URL format in simplified Backus-Naur form.
      */
     public static final String URL_FORMAT = START_URL +
-            "{ {.|mem:}[name] | [file:]fileName | " +
-            "{tcp|ssl}:[//]server[:port][,server2[:port]]/name }[;key=value...]";
+    "{ {.|mem:}[name] | [file:]fileName | " +
+    "{tcp|ssl}:[//]server[:port][,server2[:port]]/name }[;key=value...]";
 
     /**
      * The package name of user defined classes.

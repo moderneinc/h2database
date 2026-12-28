@@ -35,45 +35,45 @@ public final class TruncateValueFunction extends FunctionN {
         boolean force = v3.getBoolean();
         if (precision <= 0) {
             throw DbException.get(ErrorCode.INVALID_VALUE_PRECISION, Long.toString(precision), "1",
-                    "" + Integer.MAX_VALUE);
+            "" + Integer.MAX_VALUE);
         }
         TypeInfo t = v1.getType();
         int valueType = t.getValueType();
         if (DataType.getDataType(valueType).supportsPrecision) {
             if (precision < t.getPrecision()) {
                 switch (valueType) {
-                case Value.NUMERIC: {
-                    BigDecimal bd = v1.getBigDecimal().round(new MathContext(MathUtils.convertLongToInt(precision)));
-                    if (bd.scale() < 0) {
-                        bd = bd.setScale(0);
+                    case Value.NUMERIC: {
+                        BigDecimal bd = v1.getBigDecimal().round(new MathContext(MathUtils.convertLongToInt(precision)));
+                        if (bd.scale() < 0) {
+                            bd = bd.setScale(0);
+                        }
+                        return ValueNumeric.get(bd);
                     }
-                    return ValueNumeric.get(bd);
-                }
-                case Value.DECFLOAT:
-                    return ValueDecfloat
-                            .get(v1.getBigDecimal().round(new MathContext(MathUtils.convertLongToInt(precision))));
-                default:
-                    return v1.castTo(TypeInfo.getTypeInfo(valueType, precision, t.getScale(), t.getExtTypeInfo()),
-                            session);
+                    case Value.DECFLOAT:
+                        return ValueDecfloat
+                        .get(v1.getBigDecimal().round(new MathContext(MathUtils.convertLongToInt(precision))));
+                    default:
+                        return v1.castTo(TypeInfo.getTypeInfo(valueType, precision, t.getScale(), t.getExtTypeInfo()),
+                        session);
                 }
             }
         } else if (force) {
             BigDecimal bd;
             switch (valueType) {
-            case Value.TINYINT:
-            case Value.SMALLINT:
-            case Value.INTEGER:
-                bd = BigDecimal.valueOf(v1.getInt());
-                break;
-            case Value.BIGINT:
-                bd = BigDecimal.valueOf(v1.getLong());
-                break;
-            case Value.REAL:
-            case Value.DOUBLE:
-                bd = v1.getBigDecimal();
-                break;
-            default:
-                return v1;
+                case Value.TINYINT:
+                case Value.SMALLINT:
+                case Value.INTEGER:
+                    bd = BigDecimal.valueOf(v1.getInt());
+                    break;
+                case Value.BIGINT:
+                    bd = BigDecimal.valueOf(v1.getLong());
+                    break;
+                case Value.REAL:
+                case Value.DOUBLE:
+                    bd = v1.getBigDecimal();
+                    break;
+                default:
+                    return v1;
             }
             bd = bd.round(new MathContext(MathUtils.convertLongToInt(precision)));
             if (valueType == Value.DECFLOAT) {

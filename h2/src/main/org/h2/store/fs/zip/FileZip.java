@@ -54,7 +54,7 @@ class FileZip extends FileBase {
     public int read(ByteBuffer dst) throws IOException {
         seek();
         int len = in.read(dst.array(), dst.arrayOffset() + dst.position(),
-                dst.remaining());
+        dst.remaining());
         if (len > 0) {
             dst.position(dst.position() + len);
             pos += len;
@@ -118,7 +118,7 @@ class FileZip extends FileBase {
 
     @Override
     public synchronized FileLock tryLock(long position, long size,
-            boolean shared) throws IOException {
+    boolean shared) throws IOException {
         if (shared) {
             return new FileLock(FakeFileChannel.INSTANCE, position, size, shared) {
 
@@ -130,7 +130,8 @@ class FileZip extends FileBase {
                 @Override
                 public void release() throws IOException {
                     // ignore
-                }};
+                }
+            };
         }
         return null;
     }

@@ -115,7 +115,7 @@ abstract class ScriptBase extends Prepared {
         byte[] key = null;
         if (cipher != null && password != null) {
             char[] pass = password.optimize(session).
-                    getValue(session).getString().toCharArray();
+            getValue(session).getString().toCharArray();
             key = SHA256.getKeyPasswordHash("script", pass);
         }
         String file = getFileName();

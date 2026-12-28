@@ -49,7 +49,7 @@ public final class RegularQueryExpressionIndex extends QueryExpressionIndex impl
      *            the masks
      */
     public RegularQueryExpressionIndex(QueryExpressionTable table, String querySQL,
-            ArrayList<Parameter> originalParameters, SessionLocal session, int[] masks) {
+    ArrayList<Parameter> originalParameters, SessionLocal session, int[] masks) {
         super(table, querySQL, originalParameters);
         indexMasks = masks;
         Query q = session.prepareQueryExpression(querySQL, table.getQueryScope());
@@ -62,7 +62,7 @@ public final class RegularQueryExpressionIndex extends QueryExpressionIndex impl
     }
 
     private Query addConditions(QueryExpressionTable table, String querySQL, ArrayList<Parameter> originalParameters,
-            SessionLocal session, int[] masks, Query q) {
+    SessionLocal session, int[] masks, Query q) {
         int firstIndexParam = table.getParameterOffset(originalParameters);
         // the column index of each parameter
         // (for example: paramColumnIndex {0, 0} mean
@@ -85,7 +85,7 @@ public final class RegularQueryExpressionIndex extends QueryExpressionIndex impl
         }
         int len = paramColumnIndex.size();
         ArrayList<Column> columnList = new ArrayList<>(len);
-        for (int i = 0; i < len;) {
+        for (int i = 0; i < len; ) {
             int idx = paramColumnIndex.get(i);
             columnList.add(table.getColumn(idx));
             int mask = masks[idx];
@@ -148,12 +148,12 @@ public final class RegularQueryExpressionIndex extends QueryExpressionIndex impl
     @Override
     public boolean isExpired() {
         return table.getTopQuery() == null
-                && System.nanoTime() - evaluatedAt > Constants.VIEW_COST_CACHE_MAX_AGE * 1_000_000L;
+        && System.nanoTime() - evaluatedAt > Constants.VIEW_COST_CACHE_MAX_AGE * 1_000_000L;
     }
 
     @Override
     public double getCost(SessionLocal session, int[] masks, TableFilter[] filters, int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    AllColumnsForPlan allColumnsSet) {
         return query.getCost();
     }
 
@@ -164,7 +164,7 @@ public final class RegularQueryExpressionIndex extends QueryExpressionIndex impl
 
     @Override
     public Cursor findByGeometry(SessionLocal session, SearchRow first, SearchRow last, boolean reverse,
-            SearchRow intersection) {
+    SearchRow intersection) {
         assert !reverse;
         return find(session, first, last, intersection);
     }

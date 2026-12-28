@@ -55,7 +55,7 @@ public final class ConditionInConstantSet extends Condition {
      *            comparable with left value
      */
     ConditionInConstantSet(SessionLocal session, Expression left, boolean not, boolean whenOperand,
-            ArrayList<Expression> valueList) {
+    ArrayList<Expression> valueList) {
         this.left = left;
         this.not = not;
         this.whenOperand = whenOperand;
@@ -210,7 +210,7 @@ public final class ConditionInConstantSet extends Condition {
     }
 
     private static void createIndexConditions(TableFilter filter, ExpressionColumn l, ArrayList<Expression> valueList,
-            TypeInfo type) {
+    TypeInfo type) {
         TypeInfo colType = l.getType();
         if (TypeInfo.haveSameOrdering(colType, TypeInfo.getHigherType(colType, type))) {
             filter.addIndexCondition(IndexCondition.getInList(l, valueList));

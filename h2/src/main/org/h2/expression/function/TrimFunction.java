@@ -43,7 +43,7 @@ public final class TrimFunction extends Function1_2 {
     @Override
     public Value getValue(SessionLocal session, Value v1, Value v2) {
         return ValueVarchar.get(StringUtils.trim(v1.getString(), (flags & LEADING) != 0, (flags & TRAILING) != 0,
-                v2 != null ? v2.getString() : " "), session);
+        v2 != null ? v2.getString() : " "), session);
     }
 
     @Override
@@ -70,14 +70,14 @@ public final class TrimFunction extends Function1_2 {
         } else {
             boolean needFrom = false;
             switch (flags) {
-            case LEADING:
-                builder.append("LEADING ");
-                needFrom = true;
-                break;
-            case TRAILING:
-                builder.append("TRAILING ");
-                needFrom = true;
-                break;
+                case LEADING:
+                    builder.append("LEADING ");
+                    needFrom = true;
+                    break;
+                case TRAILING:
+                    builder.append("TRAILING ");
+                    needFrom = true;
+                    break;
             }
             if (right != null) {
                 right.getUnenclosedSQL(builder, sqlFlags);
@@ -94,14 +94,14 @@ public final class TrimFunction extends Function1_2 {
     @Override
     public String getName() {
         switch (flags) {
-        case LEADING | MULTI_CHARACTER:
-            return "LTRIM";
-        case TRAILING | MULTI_CHARACTER:
-            return "RTRIM";
-        case LEADING | TRAILING | MULTI_CHARACTER:
-            return "BTRIM";
-        default:
-            return "TRIM";
+            case LEADING | MULTI_CHARACTER:
+                return "LTRIM";
+            case TRAILING | MULTI_CHARACTER:
+                return "RTRIM";
+            case LEADING | TRAILING | MULTI_CHARACTER:
+                return "BTRIM";
+            default:
+                return "TRIM";
         }
     }
 

@@ -21,46 +21,46 @@ import org.h2.test.TestDb;
 public class TestNativeSQL extends TestDb {
 
     private static final String[] PAIRS = {
-            "CREATE TABLE TEST(ID INT PRIMARY KEY)",
-            "CREATE TABLE TEST(ID INT PRIMARY KEY)",
+    "CREATE TABLE TEST(ID INT PRIMARY KEY)",
+    "CREATE TABLE TEST(ID INT PRIMARY KEY)",
 
-            "INSERT INTO TEST VALUES(1)",
-            "INSERT INTO TEST VALUES(1)",
+    "INSERT INTO TEST VALUES(1)",
+    "INSERT INTO TEST VALUES(1)",
 
-            "SELECT '{nothing}' FROM TEST",
-            "SELECT '{nothing}' FROM TEST",
+    "SELECT '{nothing}' FROM TEST",
+    "SELECT '{nothing}' FROM TEST",
 
-            "SELECT '{fn ABS(1)}' FROM TEST",
-            "SELECT '{fn ABS(1)}' FROM TEST",
+    "SELECT '{fn ABS(1)}' FROM TEST",
+    "SELECT '{fn ABS(1)}' FROM TEST",
 
-            "SELECT {d '2001-01-01'} FROM TEST",
-            "SELECT  d '2001-01-01'  FROM TEST",
+    "SELECT {d '2001-01-01'} FROM TEST",
+    "SELECT  d '2001-01-01'  FROM TEST",
 
-            "SELECT {t '20:00:00'} FROM TEST",
-            "SELECT  t '20:00:00'  FROM TEST",
+    "SELECT {t '20:00:00'} FROM TEST",
+    "SELECT  t '20:00:00'  FROM TEST",
 
-            "SELECT {ts '2001-01-01 20:00:00'} FROM TEST",
-            "SELECT  ts '2001-01-01 20:00:00'  FROM TEST",
+    "SELECT {ts '2001-01-01 20:00:00'} FROM TEST",
+    "SELECT  ts '2001-01-01 20:00:00'  FROM TEST",
 
-            "SELECT {fn CONCAT('{fn x}','{oj}')} FROM TEST",
-            "SELECT     CONCAT('{fn x}','{oj}')  FROM TEST",
+    "SELECT {fn CONCAT('{fn x}','{oj}')} FROM TEST",
+    "SELECT     CONCAT('{fn x}','{oj}')  FROM TEST",
 
-            "SELECT * FROM {oj TEST T1 LEFT OUTER JOIN TEST T2 ON T1.ID=T2.ID}",
-            "SELECT * FROM     TEST T1 LEFT OUTER JOIN TEST T2 ON T1.ID=T2.ID ",
+    "SELECT * FROM {oj TEST T1 LEFT OUTER JOIN TEST T2 ON T1.ID=T2.ID}",
+    "SELECT * FROM     TEST T1 LEFT OUTER JOIN TEST T2 ON T1.ID=T2.ID ",
 
-            "SELECT * FROM TEST WHERE '{' LIKE '{{' {escape '{'}",
-            "SELECT * FROM TEST WHERE '{' LIKE '{{'  escape '{' ",
+    "SELECT * FROM TEST WHERE '{' LIKE '{{' {escape '{'}",
+    "SELECT * FROM TEST WHERE '{' LIKE '{{'  escape '{' ",
 
-            "SELECT * FROM TEST WHERE '}' LIKE '}}' {escape '}'}",
-            "SELECT * FROM TEST WHERE '}' LIKE '}}'  escape '}' ",
+    "SELECT * FROM TEST WHERE '}' LIKE '}}' {escape '}'}",
+    "SELECT * FROM TEST WHERE '}' LIKE '}}'  escape '}' ",
 
-            "{call TEST('}')}", " call TEST('}') ",
+    "{call TEST('}')}", " call TEST('}') ",
 
-            "{?= call TEST('}')}", " ?= call TEST('}') ",
+    "{?= call TEST('}')}", " ?= call TEST('}') ",
 
-            "{? = call TEST('}')}", " ? = call TEST('}') ",
+    "{? = call TEST('}')}", " ? = call TEST('}') ",
 
-            "{{{{this is a bug}", null, };
+    "{{{{this is a bug}", null , };
 
     private Connection conn;
 
@@ -146,61 +146,61 @@ public class TestNativeSQL extends TestDb {
             for (int j = random.nextInt(10); j > 0; j--) {
                 String s;
                 switch (random.nextInt(7)) {
-                case 0:
-                    buff.append(" $$");
-                    s = "{}\'\"-/* a\n";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    buff.append("$$");
-                    break;
-                case 1:
-                    buff.append("'");
-                    s = "{}\"-/*$ a\n";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    buff.append("'");
-                    break;
-                case 2:
-                    buff.append("\"");
-                    s = "{}'-/*$ a\n";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    buff.append("\"");
-                    break;
-                case 3:
-                    buff.append("/*");
-                    s = "{}'\"-/$ a\n";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    buff.append("*/");
-                    break;
-                case 4:
-                    buff.append("--");
-                    s = "{}'\"-/$ a";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    buff.append("\n");
-                    break;
-                case 5:
-                    buff.append("//");
-                    s = "{}'\"-/$ a";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    buff.append("\n");
-                    break;
-                case 6:
-                    s = " a\n";
-                    for (int k = random.nextInt(5); k > 0; k--) {
-                        buff.append(s.charAt(random.nextInt(s.length())));
-                    }
-                    break;
-                default:
+                    case 0:
+                        buff.append(" $$");
+                        s = "{}\'\"-/* a\n";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        buff.append("$$");
+                        break;
+                    case 1:
+                        buff.append("'");
+                        s = "{}\"-/*$ a\n";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        buff.append("'");
+                        break;
+                    case 2:
+                        buff.append("\"");
+                        s = "{}'-/*$ a\n";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        buff.append("\"");
+                        break;
+                    case 3:
+                        buff.append("/*");
+                        s = "{}'\"-/$ a\n";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        buff.append("*/");
+                        break;
+                    case 4:
+                        buff.append("--");
+                        s = "{}'\"-/$ a";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        buff.append("\n");
+                        break;
+                    case 5:
+                        buff.append("//");
+                        s = "{}'\"-/$ a";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        buff.append("\n");
+                        break;
+                    case 6:
+                        s = " a\n";
+                        for (int k = random.nextInt(5); k > 0; k--) {
+                            buff.append(s.charAt(random.nextInt(s.length())));
+                        }
+                        break;
+                    default:
                 }
             }
             String sql = buff.toString();
@@ -243,7 +243,7 @@ public class TestNativeSQL extends TestDb {
         stat.execute("CALL {d '2001-01-01'}");
         stat.setEscapeProcessing(false);
         assertThrows(ErrorCode.SYNTAX_ERROR_2, stat).
-                execute("CALL {d '2001-01-01'} // this is a test");
+        execute("CALL {d '2001-01-01'} // this is a test");
         assertFalse(conn.isClosed());
     }
 

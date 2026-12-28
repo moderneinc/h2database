@@ -30,7 +30,7 @@ public class AlterTableDropConstraint extends AlterTable {
         super(session, schema);
         this.ifExists = ifExists;
         dropAction = getDatabase().getSettings().dropRestrict ?
-                ConstraintActionType.RESTRICT : ConstraintActionType.CASCADE;
+        ConstraintActionType.RESTRICT : ConstraintActionType.CASCADE;
     }
 
     public void setConstraintName(String string) {
@@ -46,7 +46,7 @@ public class AlterTableDropConstraint extends AlterTable {
         Constraint constraint = getSchema().findConstraint(session, constraintName);
         Type constraintType;
         if (constraint == null || (constraintType = constraint.getConstraintType()) == Type.DOMAIN
-                || constraint.getTable() != table) {
+        || constraint.getTable() != table) {
             if (!ifExists) {
                 throw DbException.get(ErrorCode.CONSTRAINT_NOT_FOUND_1, constraintName);
             }
@@ -60,7 +60,7 @@ public class AlterTableDropConstraint extends AlterTable {
                     if (c.getReferencedConstraint() == constraint) {
                         if (dropAction == ConstraintActionType.RESTRICT) {
                             throw DbException.get(ErrorCode.CONSTRAINT_IS_USED_BY_CONSTRAINT_2,
-                                    constraint.getTraceSQL(), c.getTraceSQL());
+                            constraint.getTraceSQL(), c.getTraceSQL());
                         }
                         Table t = c.getTable();
                         if (t != table && t != refTable) {

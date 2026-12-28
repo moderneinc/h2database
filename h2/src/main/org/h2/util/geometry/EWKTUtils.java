@@ -45,23 +45,23 @@ public final class EWKTUtils {
      * in this array.
      */
     static final String[] TYPES = { //
-            "POINT", //
-            "LINESTRING", //
-            "POLYGON", //
-            "MULTIPOINT", //
-            "MULTILINESTRING", //
-            "MULTIPOLYGON", //
-            "GEOMETRYCOLLECTION", //
+    "POINT", //
+    "LINESTRING", //
+    "POLYGON", //
+    "MULTIPOINT", //
+    "MULTILINESTRING", //
+    "MULTIPOLYGON", //
+    "GEOMETRYCOLLECTION" , //
     };
 
     /**
      * Names of dimension systems.
      */
     private static final String[] DIMENSION_SYSTEMS = { //
-            "XY", //
-            "Z", //
-            "M", //
-            "ZM", //
+    "XY", //
+    "Z", //
+    "M", //
+    "ZM" , //
     };
 
     /**
@@ -148,14 +148,14 @@ public final class EWKTUtils {
             }
             output.append(TYPES[type - 1]);
             switch (dimensionSystem) {
-            case DIMENSION_SYSTEM_XYZ:
-                output.append(" Z");
-                break;
-            case DIMENSION_SYSTEM_XYM:
-                output.append(" M");
-                break;
-            case DIMENSION_SYSTEM_XYZM:
-                output.append(" ZM");
+                case DIMENSION_SYSTEM_XYZ:
+                    output.append(" Z");
+                    break;
+                case DIMENSION_SYSTEM_XYM:
+                    output.append(" M");
+                    break;
+                case DIMENSION_SYSTEM_XYZM:
+                    output.append(" ZM");
             }
             output.append(' ');
         }
@@ -180,10 +180,10 @@ public final class EWKTUtils {
         @Override
         protected void endObject(int type) {
             switch (type) {
-            case MULTI_POINT:
-            case MULTI_LINE_STRING:
-            case MULTI_POLYGON:
-                inMulti = false;
+                case MULTI_POINT:
+                case MULTI_LINE_STRING:
+                case MULTI_POLYGON:
+                    inMulti = false;
             }
         }
 
@@ -284,33 +284,33 @@ public final class EWKTUtils {
             int result = 0;
             char ch = ewkt.charAt(offset);
             switch (ch) {
-            case 'P':
-            case 'p':
-                result = match("POINT", POINT);
-                if (result == 0) {
-                    result = match("POLYGON", POLYGON);
-                }
-                break;
-            case 'L':
-            case 'l':
-                result = match("LINESTRING", LINE_STRING);
-                break;
-            case 'M':
-            case 'm':
-                if (match("MULTI", 1) != 0) {
-                    result = match("POINT", MULTI_POINT);
+                case 'P':
+                case 'p':
+                    result = match("POINT", POINT);
                     if (result == 0) {
-                        result = match("POLYGON", MULTI_POLYGON);
+                        result = match("POLYGON", POLYGON);
+                    }
+                    break;
+                case 'L':
+                case 'l':
+                    result = match("LINESTRING", LINE_STRING);
+                    break;
+                case 'M':
+                case 'm':
+                    if (match("MULTI", 1) != 0) {
+                        result = match("POINT", MULTI_POINT);
                         if (result == 0) {
-                            result = match("LINESTRING", MULTI_LINE_STRING);
+                            result = match("POLYGON", MULTI_POLYGON);
+                            if (result == 0) {
+                                result = match("LINESTRING", MULTI_LINE_STRING);
+                            }
                         }
                     }
-                }
-                break;
-            case 'G':
-            case 'g':
-                result = match("GEOMETRYCOLLECTION", GEOMETRY_COLLECTION);
-                break;
+                    break;
+                case 'G':
+                case 'g':
+                    result = match("GEOMETRYCOLLECTION", GEOMETRY_COLLECTION);
+                    break;
             }
             if (result == 0) {
                 throw new IllegalArgumentException();
@@ -328,32 +328,32 @@ public final class EWKTUtils {
             int result;
             char ch = ewkt.charAt(offset);
             switch (ch) {
-            case 'M':
-            case 'm':
-                result = DIMENSION_SYSTEM_XYM;
-                offset++;
-                break;
-            case 'Z':
-            case 'z':
-                offset++;
-                if (offset >= len) {
-                    result = DIMENSION_SYSTEM_XYZ;
-                } else {
-                    ch = ewkt.charAt(offset);
-                    if (ch == 'M' || ch == 'm') {
-                        offset++;
-                        result = DIMENSION_SYSTEM_XYZM;
-                    } else {
+                case 'M':
+                case 'm':
+                    result = DIMENSION_SYSTEM_XYM;
+                    offset++;
+                    break;
+                case 'Z':
+                case 'z':
+                    offset++;
+                    if (offset >= len) {
                         result = DIMENSION_SYSTEM_XYZ;
+                    } else {
+                        ch = ewkt.charAt(offset);
+                        if (ch == 'M' || ch == 'm') {
+                            offset++;
+                            result = DIMENSION_SYSTEM_XYZM;
+                        } else {
+                            result = DIMENSION_SYSTEM_XYZ;
+                        }
                     }
-                }
-                break;
-            default:
-                result = DIMENSION_SYSTEM_XY;
-                if (o != offset) {
-                    // Token is already terminated by a whitespace
-                    return result;
-                }
+                    break;
+                default:
+                    result = DIMENSION_SYSTEM_XY;
+                    if (o != offset) {
+                        // Token is already terminated by a whitespace
+                        return result;
+                    }
             }
             checkStringEnd(len);
             return result;
@@ -431,12 +431,12 @@ public final class EWKTUtils {
                 return true;
             }
             switch (ch) {
-            case '+':
-            case '-':
-            case '.':
-                return true;
-            default:
-                return false;
+                case '+':
+                case '-':
+                case '.':
+                    return true;
+                default:
+                    return false;
             }
         }
 
@@ -445,14 +445,14 @@ public final class EWKTUtils {
                 return true;
             }
             switch (ch) {
-            case '+':
-            case '-':
-            case '.':
-            case 'E':
-            case 'e':
-                return true;
-            default:
-                return false;
+                case '+':
+                case '-':
+                case '.':
+                case 'E':
+                case 'e':
+                    return true;
+                default:
+                    return false;
             }
         }
 
@@ -462,14 +462,14 @@ public final class EWKTUtils {
                 throw new IllegalArgumentException();
             }
             switch (ewkt.charAt(offset)) {
-            case ',':
-                offset++;
-                return true;
-            case ')':
-                offset++;
-                return false;
-            default:
-                throw new IllegalArgumentException();
+                case ',':
+                    offset++;
+                    return true;
+                case ')':
+                    offset++;
+                    return false;
+                default:
+                    throw new IllegalArgumentException();
             }
         }
 
@@ -483,18 +483,18 @@ public final class EWKTUtils {
             int offset = this.offset, level = 0, len = ewkt.length();
             while (offset < len) {
                 switch (ewkt.charAt(offset++)) {
-                case ',':
-                    if (level == 0) {
-                        result++;
-                    }
-                    break;
-                case '(':
-                    level++;
-                    break;
-                case ')':
-                    if (--level < 0) {
-                        return result;
-                    }
+                    case ',':
+                        if (level == 0) {
+                            result++;
+                        }
+                        break;
+                    case '(':
+                        level++;
+                        break;
+                    case ')':
+                        if (--level < 0) {
+                            return result;
+                        }
                 }
             }
             throw new IllegalArgumentException();
@@ -508,7 +508,7 @@ public final class EWKTUtils {
         @Override
         public String toString() {
             return new StringBuilder(ewkt.length() + 3).append(ewkt, 0, offset).append("<*>")
-                    .append(ewkt, offset, ewkt.length()).toString();
+            .append(ewkt, offset, ewkt.length()).toString();
         }
 
     }
@@ -663,111 +663,111 @@ public final class EWKTUtils {
         }
         int type;
         switch (parentType) {
-        default: {
-            type = source.readType();
-            dimensionSystem = source.readDimensionSystem();
-            break;
-        }
-        case MULTI_POINT:
-            type = POINT;
-            break;
-        case MULTI_LINE_STRING:
-            type = LINE_STRING;
-            break;
-        case MULTI_POLYGON:
-            type = POLYGON;
-            break;
+            default: {
+                type = source.readType();
+                dimensionSystem = source.readDimensionSystem();
+                break;
+            }
+            case MULTI_POINT:
+                type = POINT;
+                break;
+            case MULTI_LINE_STRING:
+                type = LINE_STRING;
+                break;
+            case MULTI_POLYGON:
+                type = POLYGON;
+                break;
         }
         target.dimensionSystem(dimensionSystem);
         switch (type) {
-        case POINT: {
-            if (parentType != 0 && parentType != MULTI_POINT && parentType != GEOMETRY_COLLECTION) {
-                throw new IllegalArgumentException();
-            }
-            boolean empty = source.readEmpty();
-            target.startPoint();
-            if (empty) {
-                target.addCoordinate(Double.NaN, Double.NaN, Double.NaN, Double.NaN, 0, 1);
-            } else {
-                addCoordinate(source, target, dimensionSystem, 0, 1);
-                source.read(')');
-            }
-            break;
-        }
-        case LINE_STRING: {
-            if (parentType != 0 && parentType != MULTI_LINE_STRING && parentType != GEOMETRY_COLLECTION) {
-                throw new IllegalArgumentException();
-            }
-            boolean empty = source.readEmpty();
-            if (empty) {
-                target.startLineString(0);
-            } else {
-                ArrayList<double[]> coordinates = new ArrayList<>();
-                do {
-                    coordinates.add(readCoordinate(source, dimensionSystem));
-                } while (source.hasMoreCoordinates());
-                int numPoints = coordinates.size();
-                if (numPoints < 0 || numPoints == 1) {
+            case POINT: {
+                if (parentType != 0 && parentType != MULTI_POINT && parentType != GEOMETRY_COLLECTION) {
                     throw new IllegalArgumentException();
                 }
-                target.startLineString(numPoints);
-                for (int i = 0; i < numPoints; i++) {
-                    double[] c = coordinates.get(i);
-                    target.addCoordinate(c[X], c[Y], c[Z], c[M], i, numPoints);
+                boolean empty = source.readEmpty();
+                target.startPoint();
+                if (empty) {
+                    target.addCoordinate(Double.NaN, Double.NaN, Double.NaN, Double.NaN, 0, 1);
+                } else {
+                    addCoordinate(source, target, dimensionSystem, 0, 1);
+                    source.read(')');
                 }
+                break;
             }
-            break;
-        }
-        case POLYGON: {
-            if (parentType != 0 && parentType != MULTI_POLYGON && parentType != GEOMETRY_COLLECTION) {
-                throw new IllegalArgumentException();
-            }
-            boolean empty = source.readEmpty();
-            if (empty) {
-                target.startPolygon(0, 0);
-            } else {
-                ArrayList<double[]> outer = readRing(source, dimensionSystem);
-                ArrayList<ArrayList<double[]>> inner = new ArrayList<>();
-                while (source.hasMoreCoordinates()) {
-                    inner.add(readRing(source, dimensionSystem));
-                }
-                int numInner = inner.size();
-                int size = outer.size();
-                // Size may be 0 (EMPTY) or 4+
-                if (size >= 1 && size <= 3) {
+            case LINE_STRING: {
+                if (parentType != 0 && parentType != MULTI_LINE_STRING && parentType != GEOMETRY_COLLECTION) {
                     throw new IllegalArgumentException();
                 }
-                if (size == 0 && numInner > 0) {
-                    throw new IllegalArgumentException();
-                }
-                target.startPolygon(numInner, size);
-                if (size > 0) {
-                    addRing(outer, target);
-                    for (int i = 0; i < numInner; i++) {
-                        ArrayList<double[]> ring = inner.get(i);
-                        size = ring.size();
-                        // Size may be 0 (EMPTY) or 4+
-                        if (size >= 1 && size <= 3) {
-                            throw new IllegalArgumentException();
-                        }
-                        target.startPolygonInner(size);
-                        addRing(ring, target);
+                boolean empty = source.readEmpty();
+                if (empty) {
+                    target.startLineString(0);
+                } else {
+                    ArrayList<double[]> coordinates = new ArrayList<>();
+                    do {
+                        coordinates.add(readCoordinate(source, dimensionSystem));
+                    } while (source.hasMoreCoordinates());
+                    int numPoints = coordinates.size();
+                    if (numPoints < 0 || numPoints == 1) {
+                        throw new IllegalArgumentException();
                     }
-                    target.endNonEmptyPolygon();
+                    target.startLineString(numPoints);
+                    for (int i = 0; i < numPoints; i++) {
+                        double[] c = coordinates.get(i);
+                        target.addCoordinate(c[X], c[Y], c[Z], c[M], i, numPoints);
+                    }
                 }
+                break;
             }
-            break;
-        }
-        case MULTI_POINT:
-        case MULTI_LINE_STRING:
-        case MULTI_POLYGON:
-            parseCollection(source, target, type, parentType, dimensionSystem);
-            break;
-        case GEOMETRY_COLLECTION:
-            parseCollection(source, target, GEOMETRY_COLLECTION, parentType, 0);
-            break;
-        default:
-            throw new IllegalArgumentException();
+            case POLYGON: {
+                if (parentType != 0 && parentType != MULTI_POLYGON && parentType != GEOMETRY_COLLECTION) {
+                    throw new IllegalArgumentException();
+                }
+                boolean empty = source.readEmpty();
+                if (empty) {
+                    target.startPolygon(0, 0);
+                } else {
+                    ArrayList<double[]> outer = readRing(source, dimensionSystem);
+                    ArrayList<ArrayList<double[]>> inner = new ArrayList<>();
+                    while (source.hasMoreCoordinates()) {
+                        inner.add(readRing(source, dimensionSystem));
+                    }
+                    int numInner = inner.size();
+                    int size = outer.size();
+                    // Size may be 0 (EMPTY) or 4+
+                    if (size >= 1 && size <= 3) {
+                        throw new IllegalArgumentException();
+                    }
+                    if (size == 0 && numInner > 0) {
+                        throw new IllegalArgumentException();
+                    }
+                    target.startPolygon(numInner, size);
+                    if (size > 0) {
+                        addRing(outer, target);
+                        for (int i = 0; i < numInner; i++) {
+                            ArrayList<double[]> ring = inner.get(i);
+                            size = ring.size();
+                            // Size may be 0 (EMPTY) or 4+
+                            if (size >= 1 && size <= 3) {
+                                throw new IllegalArgumentException();
+                            }
+                            target.startPolygonInner(size);
+                            addRing(ring, target);
+                        }
+                        target.endNonEmptyPolygon();
+                    }
+                }
+                break;
+            }
+            case MULTI_POINT:
+            case MULTI_LINE_STRING:
+            case MULTI_POLYGON:
+                parseCollection(source, target, type, parentType, dimensionSystem);
+                break;
+            case GEOMETRY_COLLECTION:
+                parseCollection(source, target, GEOMETRY_COLLECTION, parentType, 0);
+                break;
+            default:
+                throw new IllegalArgumentException();
         }
         target.endObject(type);
         if (parentType == 0 && source.hasData()) {
@@ -776,7 +776,7 @@ public final class EWKTUtils {
     }
 
     private static void parseCollection(EWKTSource source, Target target, int type, int parentType,
-            int dimensionSystem) {
+    int dimensionSystem) {
         if (parentType != 0 && parentType != GEOMETRY_COLLECTION) {
             throw new IllegalArgumentException();
         }

@@ -166,9 +166,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         synchronized (RESULT_SETS) {
             try {
                 stat.execute("create alias simple_function_table for '" +
-                        TestFunctions.class.getName() + ".simpleFunctionTable'");
+                TestFunctions.class.getName() + ".simpleFunctionTable'");
                 stat.execute("select * from simple_function_table() " +
-                        "where a>0 and b in ('x', 'y')");
+                "where a>0 and b in ('x', 'y')");
                 for (SimpleResultSet rs : RESULT_SETS) {
                     assertTrue(rs.isClosed());
                 }
@@ -177,7 +177,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
             }
         }
         stat.execute("create alias function_table_with_parameter for '" +
-                TestFunctions.class.getName() + ".functionTableWithParameter'");
+        TestFunctions.class.getName() + ".functionTableWithParameter'");
         PreparedStatement prep = conn.prepareStatement("call function_table_with_parameter(?)");
         prep.setInt(1, 10);
         ResultSet rs = prep.executeQuery();
@@ -191,7 +191,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Connection conn = getConnection("functions");
         Statement stat = conn.createStatement();
         stat.execute("create alias varargs_function_table for '" + TestFunctions.class.getName()
-                + ".varArgsFunctionTable'");
+        + ".varArgsFunctionTable'");
         ResultSet rs = stat.executeQuery("select * from varargs_function_table(1,2,3,5,8,13)");
         for (int i : new int[] { 1, 2, 3, 5, 8, 13 }) {
             assertTrue(rs.next());
@@ -255,25 +255,25 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Statement stat = conn.createStatement();
 
         String createSQL = "CREATE TABLE testNvl2(id BIGINT, txt1 " +
-                "varchar, txt2 varchar, num number(9, 0));";
+        "varchar, txt2 varchar, num number(9, 0));";
         stat.execute(createSQL);
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(1, 'test1', 'test2', null)");
+        "values(1, 'test1', 'test2', null)");
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(2, null, 'test4', null)");
+        "values(2, null, 'test4', null)");
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(3, 'test5', null, null)");
+        "values(3, 'test5', null, null)");
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(4, null, null, null)");
+        "values(4, null, null, null)");
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(5, '2', null, 1)");
+        "values(5, '2', null, 1)");
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(6, '2', null, null)");
+        "values(6, '2', null, null)");
         stat.execute("insert into testNvl2(id, txt1, txt2, num) " +
-                "values(7, 'test2', null, null)");
+        "values(7, 'test2', null, null)");
 
         String query = "SELECT NVL2(txt1, txt1, txt2), txt1 " +
-                "FROM testNvl2 order by id asc";
+        "FROM testNvl2 order by id asc";
         ResultSet rs = stat.executeQuery(query);
         rs.next();
         String actual = rs.getString(1);
@@ -288,18 +288,18 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         actual = rs.getString(1);
         assertEquals(null, actual);
         assertEquals(rs.getMetaData().getColumnType(2),
-                rs.getMetaData().getColumnType(1));
+        rs.getMetaData().getColumnType(1));
         rs.close();
 
         rs = stat.executeQuery("SELECT NVL2(num, num, txt1), num " +
-                "FROM testNvl2 where id in(5, 6) order by id asc");
+        "FROM testNvl2 where id in(5, 6) order by id asc");
         rs.next();
         assertEquals(rs.getMetaData().getColumnType(2),
-                rs.getMetaData().getColumnType(1));
+        rs.getMetaData().getColumnType(1));
 
         assertThrows(ErrorCode.DATA_CONVERSION_ERROR_1, stat).
-                executeQuery("SELECT NVL2(num, num, txt1), num " +
-                        "FROM testNvl2 where id = 7 order by id asc");
+        executeQuery("SELECT NVL2(num, num, txt1), num " +
+        "FROM testNvl2 where id = 7 order by id asc");
 
         // nvl2 should return expr2's datatype, if expr2 is character data.
         rs = stat.executeQuery("SELECT NVL2(1, 'test', 123), 'test' FROM dual");
@@ -307,7 +307,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         actual = rs.getString(1);
         assertEquals("test", actual);
         assertEquals(rs.getMetaData().getColumnType(2),
-                rs.getMetaData().getColumnType(1));
+        rs.getMetaData().getColumnType(1));
 
         conn.close();
     }
@@ -318,7 +318,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         ResultSet rs;
         stat.execute("create alias TO_CHAR_2 for '" + getClass().getName() + ".toChar'");
         rs = stat.executeQuery(
-                "call TO_CHAR_2(TIMESTAMP '2001-02-03 04:05:06', 'format')");
+        "call TO_CHAR_2(TIMESTAMP '2001-02-03 04:05:06', 'format')");
         rs.next();
         assertEquals("2001-02-03 04:05:06", rs.getString(1));
         stat.execute("drop alias TO_CHAR_2");
@@ -381,14 +381,14 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         stat.execute("insert into testGreatest values (1)");
 
         String query = "SELECT GREATEST(id, " +
-                ((long) Integer.MAX_VALUE) + ") FROM testGreatest";
+        ((long) Integer.MAX_VALUE) + ") FROM testGreatest";
         ResultSet rs = stat.executeQuery(query);
         rs.next();
         Object o = rs.getObject(1);
         assertEquals(Long.class.getName(), o.getClass().getName());
 
         String query2 = "SELECT GREATEST(id, " +
-                ((long) Integer.MAX_VALUE + 1) + ") FROM testGreatest";
+        ((long) Integer.MAX_VALUE + 1) + ") FROM testGreatest";
         ResultSet rs2 = stat.executeQuery(query2);
         rs2.next();
         Object o2 = rs2.getObject(1);
@@ -402,9 +402,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Statement stat = conn.createStatement();
         ResultSet rs;
         stat.execute("create force alias sayHi as 'String test(String name) {\n" +
-                "return \"Hello \" + name;\n}'");
+        "return \"Hello \" + name;\n}'");
         rs = stat.executeQuery("SELECT ROUTINE_NAME " +
-                "FROM INFORMATION_SCHEMA.ROUTINES");
+        "FROM INFORMATION_SCHEMA.ROUTINES");
         rs.next();
         assertEquals("SAY" + "HI", rs.getString(1));
         rs = stat.executeQuery("call sayHi('Joe')");
@@ -475,8 +475,8 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertEquals(0, rs.getInt(1));
         stat.execute("drop alias getCount");
         rs = stat.executeQuery("SELECT * FROM " +
-                "INFORMATION_SCHEMA.ROUTINES " +
-                "WHERE UPPER(ROUTINE_NAME) = 'GET' || 'COUNT'");
+        "INFORMATION_SCHEMA.ROUTINES " +
+        "WHERE UPPER(ROUTINE_NAME) = 'GET' || 'COUNT'");
         assertFalse(rs.next());
         stat.execute("create alias reverse deterministic for '" + getClass().getName() + ".reverse'");
         rs = stat.executeQuery("select reverse(x) from system_range(700, 700)");
@@ -516,7 +516,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Statement stat = conn.createStatement();
         stat.execute("create alias no_op for '" + getClass().getName() + ".noOp'");
         PreparedStatement prep = conn.prepareStatement(
-                "select * from dual where no_op(1.6)=?");
+        "select * from dual where no_op(1.6)=?");
         prep.setBigDecimal(1, new BigDecimal("1.6"));
         ResultSet rs = prep.executeQuery();
         assertTrue(rs.next());
@@ -535,7 +535,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Statement stat = conn.createStatement();
         stat.execute("CREATE ALIAS mean FOR '" + getClass().getName() + ".mean'");
         ResultSet rs = stat.executeQuery(
-                "select mean(), mean(10), mean(10, 20), mean(10, 20, 30)");
+        "select mean(), mean(10), mean(10, 20), mean(10, 20, 30)");
         rs.next();
         assertEquals(1.0, rs.getDouble(1));
         assertEquals(10.0, rs.getDouble(2));
@@ -544,7 +544,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
         stat.execute("CREATE ALIAS mean2 FOR '" + getClass().getName() + ".mean2'");
         rs = stat.executeQuery(
-                "select mean2(), mean2(10), mean2(10, 20)");
+        "select mean2(), mean2(10), mean2(10, 20)");
         rs.next();
         assertEquals(Double.NaN, rs.getDouble(1));
         assertEquals(10.0, rs.getDouble(2));
@@ -560,13 +560,13 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertEquals("MEAN2", rs.getString("PROCEDURE_NAME"));
         assertEquals("P1", rs.getString("COLUMN_NAME"));
         assertEquals(DatabaseMetaData.procedureColumnIn,
-                rs.getInt("COLUMN_TYPE"));
+        rs.getInt("COLUMN_TYPE"));
         assertEquals("DOUBLE PRECISION ARRAY", rs.getString("TYPE_NAME"));
         assertEquals(Constants.MAX_ARRAY_CARDINALITY, rs.getInt("PRECISION"));
         assertEquals(Constants.MAX_ARRAY_CARDINALITY, rs.getInt("LENGTH"));
         assertEquals(0, rs.getInt("SCALE"));
         assertEquals(DatabaseMetaData.columnNullableUnknown,
-                rs.getInt("NULLABLE"));
+        rs.getInt("NULLABLE"));
         assertNull(rs.getString("REMARKS"));
         assertEquals(null, rs.getString("COLUMN_DEF"));
         assertEquals(0, rs.getInt("SQL_DATA_TYPE"));
@@ -579,8 +579,8 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
         stat.execute("CREATE ALIAS printMean FOR '" + getClass().getName() + ".printMean'");
         rs = stat.executeQuery(
-                "select printMean('A'), printMean('A', 10), " +
-                "printMean('BB', 10, 20), printMean ('CCC', 10, 20, 30)");
+        "select printMean('A'), printMean('A', 10), " +
+        "printMean('BB', 10, 20), printMean ('CCC', 10, 20, 30)");
         rs.next();
         assertEquals("A: 0", rs.getString(1));
         assertEquals("A: 10", rs.getString(2));
@@ -598,17 +598,17 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         prop.store(out, "");
         out.close();
         ResultSet rs = stat.executeQuery("SELECT LENGTH(FILE_READ('" +
-                fileName + "')) LEN");
+        fileName + "')) LEN");
         rs.next();
         assertEquals(FileUtils.size(fileName), rs.getInt(1));
         rs = stat.executeQuery("SELECT FILE_READ('" +
-                fileName + "') PROP");
+        fileName + "') PROP");
         rs.next();
         Properties p2 = new Properties();
         p2.load(rs.getBinaryStream(1));
         assertEquals(prop.size(), p2.size());
         rs = stat.executeQuery("SELECT FILE_READ('" +
-                fileName + "', NULL) PROP");
+        fileName + "', NULL) PROP");
         rs.next();
         String ps = rs.getString(1);
         InputStreamReader r = new InputStreamReader(FileUtils.newInputStream(fileName));
@@ -646,7 +646,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         // Copy data into clob table
         stat.execute("DROP TABLE TEST IF EXISTS");
         PreparedStatement pst = conn.prepareStatement(
-                "CREATE TABLE TEST(data clob) AS SELECT ? " + "data");
+        "CREATE TABLE TEST(data clob) AS SELECT ? " + "data");
         Properties prop = System.getProperties();
         ByteArrayOutputStream os = new ByteArrayOutputStream(prop.size());
         prop.store(os, "");
@@ -656,7 +656,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         String fileName = new File(getBaseDir(), "test.txt").getPath();
         FileUtils.delete(fileName);
         ResultSet rs = stat.executeQuery("SELECT FILE_WRITE(data, " +
-                StringUtils.quoteStringSQL(fileName) + ") len from test");
+        StringUtils.quoteStringSQL(fileName) + ") len from test");
         assertTrue(rs.next());
         assertEquals(os.size(), rs.getInt(1));
         InputStreamReader r = new InputStreamReader(FileUtils.newInputStream(fileName));
@@ -666,7 +666,6 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         conn.close();
         FileUtils.delete(fileName);
     }
-
 
 
     /**
@@ -725,11 +724,11 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         stat.execute("CREATE AGGREGATE SIMPLE_MEDIAN FOR '" + MedianStringType.class.getName() + '\'');
         stat.execute("CREATE AGGREGATE IF NOT EXISTS SIMPLE_MEDIAN FOR '" + MedianStringType.class.getName() + '\'');
         ResultSet rs = stat.executeQuery(
-                "SELECT SIMPLE_MEDIAN(X) FROM SYSTEM_RANGE(1, 9)");
+        "SELECT SIMPLE_MEDIAN(X) FROM SYSTEM_RANGE(1, 9)");
         rs.next();
         assertEquals("5", rs.getString(1));
         rs = stat.executeQuery(
-                "SELECT SIMPLE_MEDIAN(X) FILTER (WHERE X > 2) FROM SYSTEM_RANGE(1, 9)");
+        "SELECT SIMPLE_MEDIAN(X) FILTER (WHERE X > 2) FROM SYSTEM_RANGE(1, 9)");
         rs.next();
         assertEquals("6", rs.getString(1));
         rs = stat.executeQuery("SELECT SIMPLE_MEDIAN(X) OVER () FROM SYSTEM_RANGE(1, 9)");
@@ -859,7 +858,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertEquals("ADD_ROW", rs.getString("PROCEDURE_NAME"));
         assertEquals("P1", rs.getString("COLUMN_NAME"));
         assertEquals(DatabaseMetaData.procedureColumnIn,
-                rs.getInt("COLUMN_TYPE"));
+        rs.getInt("COLUMN_TYPE"));
         assertEquals("INTEGER", rs.getString("TYPE_NAME"));
         assertEquals(32, rs.getInt("PRECISION"));
         assertEquals(32, rs.getInt("LENGTH"));
@@ -882,7 +881,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
         stat.execute("CREATE ALIAS SELECT_F FOR '" + getClass().getName() + ".select'");
         rs = stat.executeQuery("SELECT * FROM SELECT_F('SELECT * " +
-                "FROM TEST ORDER BY ID')");
+        "FROM TEST ORDER BY ID')");
         assertEquals(2, rs.getMetaData().getColumnCount());
         rs.next();
         assertEquals(1, rs.getInt(1));
@@ -893,7 +892,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertFalse(rs.next());
 
         rs = stat.executeQuery("SELECT NAME FROM SELECT_F('SELECT * " +
-                "FROM TEST ORDER BY NAME') ORDER BY NAME DESC");
+        "FROM TEST ORDER BY NAME') ORDER BY NAME DESC");
         assertEquals(1, rs.getMetaData().getColumnCount());
         rs.next();
         assertEquals("World", rs.getString(1));
@@ -902,7 +901,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertFalse(rs.next());
 
         assertThrows(ErrorCode.SYNTAX_ERROR_2, stat).
-                executeQuery("SELECT * FROM SELECT_F('ERROR')");
+        executeQuery("SELECT * FROM SELECT_F('ERROR')");
         stat.execute("CREATE ALIAS SIMPLE FOR '" + getClass().getName() + ".simpleResultSet'");
         rs = stat.executeQuery("SELECT * FROM SIMPLE(2, 1, 1, 1, 1, 1, 1, 1)");
         assertEquals(2, rs.getMetaData().getColumnCount());
@@ -1017,8 +1016,8 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         rs.close();
 
         stat.execute("create alias sql as " +
-                "'ResultSet sql(Connection conn, String sql) " +
-                "throws SQLException { return conn.createStatement().executeQuery(sql); }'");
+        "'ResultSet sql(Connection conn, String sql) " +
+        "throws SQLException { return conn.createStatement().executeQuery(sql); }'");
         rs = stat.executeQuery("select * from sql('select cast(''Hello'' as clob)')");
         assertTrue(rs.next());
         assertEquals("Hello", rs.getString(1));
@@ -1068,9 +1067,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
                 String date1 = y + "-01-0" + d, date2 = y + "-01-0" + (d + 1);
                 LocalDate local1 = LocalDate.parse(date1), local2 = LocalDate.parse(date2);
                 rs = stat.executeQuery(
-                        "SELECT EXTRACT(DAY_OF_WEEK FROM C1), EXTRACT(WEEK FROM C1), EXTRACT(WEEK_YEAR FROM C1),"
-                                + " DATEDIFF(WEEK, C1, C2), DATE_TRUNC(WEEK, C1), DATE_TRUNC(WEEK_YEAR, C1) FROM"
-                                + " VALUES (DATE '" + date1 + "', DATE '" + date2 + "')");
+                "SELECT EXTRACT(DAY_OF_WEEK FROM C1), EXTRACT(WEEK FROM C1), EXTRACT(WEEK_YEAR FROM C1),"
+                + " DATEDIFF(WEEK, C1, C2), DATE_TRUNC(WEEK, C1), DATE_TRUNC(WEEK_YEAR, C1) FROM"
+                + " VALUES (DATE '" + date1 + "', DATE '" + date2 + "')");
                 rs.next();
                 assertEquals(local1.get(wf.dayOfWeek()), rs.getInt(1));
                 int w1 = local1.get(wf.weekOfWeekBasedYear());
@@ -1079,9 +1078,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
                 assertEquals(weekYear, rs.getInt(3));
                 assertEquals(w1 == local2.get(wf.weekOfWeekBasedYear()) ? 0 : 1, rs.getInt(4));
                 assertEquals(local1.minus(local1.get(wf.dayOfWeek()) - 1, ChronoUnit.DAYS),
-                        rs.getObject(5, LocalDate.class));
+                rs.getObject(5, LocalDate.class));
                 assertEquals(DateTimeFormatter.ofPattern("Y-w-e").parse(weekYear + "-1-1")
-                        .query(TemporalQueries.localDate()), rs.getObject(6, LocalDate.class));
+                .query(TemporalQueries.localDate()), rs.getObject(6, LocalDate.class));
             }
         }
         conn.close();
@@ -1093,7 +1092,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Statement stat = conn.createStatement();
         // with white space
         stat.execute("CREATE ALIAS PARSE_INT2 FOR " +
-                "\"java.lang.Integer.parseInt(java.lang.String, int)\"");
+        "\"java.lang.Integer.parseInt(java.lang.String, int)\"");
         ResultSet rs;
         rs = stat.executeQuery("CALL PARSE_INT2('473', 10)");
         rs.next();
@@ -1101,7 +1100,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         stat.execute("DROP ALIAS PARSE_INT2");
         // without white space
         stat.execute("CREATE ALIAS PARSE_INT2 FOR " +
-                "\"java.lang.Integer.parseInt(java.lang.String,int)\"");
+        "\"java.lang.Integer.parseInt(java.lang.String,int)\"");
         stat.execute("DROP ALIAS PARSE_INT2");
         conn.close();
     }
@@ -1114,23 +1113,23 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         stat.execute("CREATE SCHEMA TEST");
         stat.execute("SET SCHEMA TEST");
         stat.execute("CREATE ALIAS PARSE_INT2 FOR " +
-                "\"java.lang.Integer.parseInt(java.lang.String, int)\";");
+        "\"java.lang.Integer.parseInt(java.lang.String, int)\";");
         rs = stat.executeQuery("SELECT ROUTINE_NAME FROM " +
-                "INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA ='TEST'");
+        "INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA ='TEST'");
         rs.next();
         assertEquals("PARSE_INT2", rs.getString(1));
         stat.execute("DROP ALIAS PARSE_INT2");
 
         stat.execute("SET SCHEMA PUBLIC");
         stat.execute("CREATE ALIAS TEST.PARSE_INT2 FOR " +
-                "\"java.lang.Integer.parseInt(java.lang.String, int)\";");
+        "\"java.lang.Integer.parseInt(java.lang.String, int)\";");
         stat.execute("SET SCHEMA_SEARCH_PATH PUBLIC, TEST");
 
         rs = stat.executeQuery("CALL PARSE_INT2('-FF', 16)");
         rs.next();
         assertEquals(-255, rs.getInt(1));
         rs = stat.executeQuery("SELECT ROUTINE_NAME FROM " +
-                "INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA ='TEST'");
+        "INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_SCHEMA ='TEST'");
         rs.next();
         assertEquals("PARSE_INT2", rs.getString(1));
         rs = stat.executeQuery("CALL TEST.PARSE_INT2('-2147483648', 10)");
@@ -1159,11 +1158,11 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Connection conn = getConnection("functions");
         Statement stat = conn.createStatement();
         stat.execute("create alias array_test AS "
-                + "$$ Integer[] array_test(Integer[] in_array) "
-                + "{ return in_array; } $$;");
+        + "$$ Integer[] array_test(Integer[] in_array) "
+        + "{ return in_array; } $$;");
 
         PreparedStatement prep = conn.prepareStatement(
-                "select array_test(?) from dual");
+        "select array_test(?) from dual");
         prep.setObject(1, new Integer[] { 1, 2 });
         try (ResultSet rs = prep.executeQuery()) {
             rs.next();
@@ -1175,8 +1174,8 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         call.registerOutParameter(1, Types.ARRAY);
         call.execute();
         assertEquals(Object[].class.getName(), call.getArray(1).getArray()
-                .getClass().getName());
-        assertEquals(new Object[]{2, 1}, (Object[]) ((Array) call.getObject(1)).getArray());
+        .getClass().getName());
+        assertEquals(new Object[] { 2, 1 }, (Object[]) ((Array) call.getObject(1)).getArray());
 
         stat.execute("drop alias array_test");
 
@@ -1184,12 +1183,12 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         prep = conn.prepareStatement("SELECT F(ARRAY[ARRAY['1', '2'], ARRAY['3']])");
         try (ResultSet rs = prep.executeQuery()) {
             rs.next();
-            assertEquals(new Integer[][] {{1, 2}, {3}}, rs.getObject(1, Integer[][].class));
+            assertEquals(new Integer[][] { { 1, 2 }, { 3 } }, rs.getObject(1, Integer[][].class));
         }
         prep = conn.prepareStatement("SELECT F(ARRAY[ARRAY[1::BIGINT, 2::BIGINT], ARRAY[3::BIGINT]])");
         try (ResultSet rs = prep.executeQuery()) {
             rs.next();
-            assertEquals(new Short[][] {{1, 2}, {3}}, rs.getObject(1, Short[][].class));
+            assertEquals(new Short[][] { { 1, 2 }, { 3 } }, rs.getObject(1, Short[][].class));
         }
         stat.execute("DROP ALIAS F");
 
@@ -1219,9 +1218,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
     private void testToDateException(SessionLocal session) {
         assertThrows(ErrorCode.INVALID_TO_DATE_FORMAT,
-                () -> ToDateParser.toDate(session, "1979-ThisWillFail-12", "YYYY-MM-DD"));
+        () -> ToDateParser.toDate(session, "1979-ThisWillFail-12", "YYYY-MM-DD"));
         assertThrows(ErrorCode.INVALID_TO_DATE_FORMAT, //
-                () -> ToDateParser.toDate(session, "1-DEC-0000", "DD-MON-RRRR"));
+        () -> ToDateParser.toDate(session, "1-DEC-0000", "DD-MON-RRRR"));
     }
 
     private void testToDate(SessionLocal session) {
@@ -1301,7 +1300,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertEquals(date, ToDateParser.toDate(session, "08:12", "HH:MI"));
         assertEquals(date, ToDateParser.toDate(session, "08:12", "HH12:MI"));
 
-        date = ValueTimestamp.parse(defDate +  "08:12:34", null);
+        date = ValueTimestamp.parse(defDate + "08:12:34", null);
         assertEquals(date, ToDateParser.toDate(session, "08:12:34", "HH:MI:SS"));
 
         date = ValueTimestamp.parse(defDate + "12:00:00", null);
@@ -1341,33 +1340,33 @@ public class TestFunctions extends TestDb implements AggregateFunction {
             assertEquals(date, ToDateParser.toDate(session, "31-DEC-9999 23:59:59", "DD-MON-YYYY HH24:MI:SS"));
             assertEquals(date, ToDateParser.toDate(session, "31-DEC-9999 23:59:59", "DD-MON-RRRR HH24:MI:SS"));
             assertEquals(ValueTimestamp.parse("0001-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-0001", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-0001", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("9999-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-9999", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-9999", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("2000-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-000", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-000", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("1999-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-099", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-099", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("0100-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-100", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-100", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("2000-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-00", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-00", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("2049-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-49", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-49", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("1950-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-50", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-50", "DD-MON-RRRR"));
             assertEquals(ValueTimestamp.parse("1999-03-01", null),
-                    ToDateParser.toDate(session, "1-MAR-99", "DD-MON-RRRR"));
+            ToDateParser.toDate(session, "1-MAR-99", "DD-MON-RRRR"));
         }
 
         assertEquals(ValueTimestampTimeZone.parse("2000-05-10 10:11:12-08:15", null),
-                ToDateParser.toTimestampTz(session, "2000-05-10 10:11:12 -8:15", "YYYY-MM-DD HH24:MI:SS TZH:TZM"));
+        ToDateParser.toTimestampTz(session, "2000-05-10 10:11:12 -8:15", "YYYY-MM-DD HH24:MI:SS TZH:TZM"));
         assertEquals(ValueTimestampTimeZone.parse("2000-05-10 10:11:12-08:15", null),
-                ToDateParser.toTimestampTz(session, "2000-05-10 10:11:12 GMT-08:15", "YYYY-MM-DD HH24:MI:SS TZR"));
+        ToDateParser.toTimestampTz(session, "2000-05-10 10:11:12 GMT-08:15", "YYYY-MM-DD HH24:MI:SS TZR"));
         assertEquals(ValueTimestampTimeZone.parse("2000-02-10 10:11:12-08", null),
-                ToDateParser.toTimestampTz(session, "2000-02-10 10:11:12 US/Pacific", "YYYY-MM-DD HH24:MI:SS TZR"));
+        ToDateParser.toTimestampTz(session, "2000-02-10 10:11:12 US/Pacific", "YYYY-MM-DD HH24:MI:SS TZR"));
         assertEquals(ValueTimestampTimeZone.parse("2000-02-10 10:11:12-08", null),
-                ToDateParser.toTimestampTz(session, "2000-02-10 10:11:12 PST", "YYYY-MM-DD HH24:MI:SS TZD"));
+        ToDateParser.toTimestampTz(session, "2000-02-10 10:11:12 PST", "YYYY-MM-DD HH24:MI:SS TZD"));
     }
 
     private void testToCharFromDateTime() throws SQLException {
@@ -1387,47 +1386,47 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
         stat.executeUpdate("CREATE TABLE T (X TIMESTAMP(6))");
         stat.executeUpdate("INSERT INTO T VALUES " +
-                "(TIMESTAMP '"+timestamp1979.toString()+"')");
+        "(TIMESTAMP '" + timestamp1979.toString() + "')");
         stat.executeUpdate("CREATE TABLE U (X TIMESTAMP(6))");
         stat.executeUpdate("INSERT INTO U VALUES " +
-                "(TIMESTAMP '-100-01-15 14:04:02.120')");
+        "(TIMESTAMP '-100-01-15 14:04:02.120')");
 
         assertResult("1979-11-12 08:12:34.56", stat, "SELECT X FROM T");
         assertResult("-0100-01-15 14:04:02.12", stat, "SELECT X FROM U");
         String expected = String.format("%tb", timestamp1979).toUpperCase();
         expected = stripTrailingPeriod(expected);
         assertResult("12-" + expected + "-79 08.12.34.560000000 AM", stat,
-                "SELECT TO_CHAR(X) FROM T");
+        "SELECT TO_CHAR(X) FROM T");
         assertResult("- / , . ; : text - /", stat,
-                "SELECT TO_CHAR(X, '- / , . ; : \"text\" - /') FROM T");
+        "SELECT TO_CHAR(X, '- / , . ; : \"text\" - /') FROM T");
         assertResult("1979-11-12", stat,
-                "SELECT TO_CHAR(X, 'YYYY-MM-DD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY-MM-DD') FROM T");
         assertResult("1979/11/12", stat,
-                "SELECT TO_CHAR(X, 'YYYY/MM/DD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY/MM/DD') FROM T");
         assertResult("1979,11,12", stat,
-                "SELECT TO_CHAR(X, 'YYYY,MM,DD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY,MM,DD') FROM T");
         assertResult("1979.11.12", stat,
-                "SELECT TO_CHAR(X, 'YYYY.MM.DD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY.MM.DD') FROM T");
         assertResult("1979;11;12", stat,
-                "SELECT TO_CHAR(X, 'YYYY;MM;DD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY;MM;DD') FROM T");
         assertResult("1979:11:12", stat,
-                "SELECT TO_CHAR(X, 'YYYY:MM:DD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY:MM:DD') FROM T");
         assertResult("year 1979!", stat,
-                "SELECT TO_CHAR(X, '\"year \"YYYY\"!\"') FROM T");
+        "SELECT TO_CHAR(X, '\"year \"YYYY\"!\"') FROM T");
         assertResult("1979 AD", stat,
-                "SELECT TO_CHAR(X, 'YYYY AD') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY AD') FROM T");
         assertResult("1979 A.D.", stat,
-                "SELECT TO_CHAR(X, 'YYYY A.D.') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY A.D.') FROM T");
         assertResult("0100 B.C.", stat,
-                "SELECT TO_CHAR(X, 'YYYY A.D.') FROM U");
+        "SELECT TO_CHAR(X, 'YYYY A.D.') FROM U");
         assertResult("1979 AD", stat,
-                "SELECT TO_CHAR(X, 'YYYY BC') FROM T");
+        "SELECT TO_CHAR(X, 'YYYY BC') FROM T");
         assertResult("100 BC", stat,
-                "SELECT TO_CHAR(X, 'YYY BC') FROM U");
+        "SELECT TO_CHAR(X, 'YYY BC') FROM U");
         assertResult("00 BC", stat,
-                "SELECT TO_CHAR(X, 'YY BC') FROM U");
+        "SELECT TO_CHAR(X, 'YY BC') FROM U");
         assertResult("0 BC", stat,
-                "SELECT TO_CHAR(X, 'Y BC') FROM U");
+        "SELECT TO_CHAR(X, 'Y BC') FROM U");
         assertResult("1979 A.D.", stat, "SELECT TO_CHAR(X, 'YYYY B.C.') FROM T");
         assertResult("2013", stat, "SELECT TO_CHAR(DATE '2013-12-30', 'YYYY') FROM DUAL");
         assertResult("013", stat, "SELECT TO_CHAR(DATE '2013-12-30', 'YYY') FROM DUAL");
@@ -1463,15 +1462,15 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         String spaces = "         ";
         String first9 = (expected + spaces).substring(0, 9);
         assertResult(StringUtils.toUpperEnglish(first9),
-                stat, "SELECT TO_CHAR(X, 'DAY') FROM T");
+        stat, "SELECT TO_CHAR(X, 'DAY') FROM T");
         assertResult(first9,
-                stat, "SELECT TO_CHAR(X, 'Day') FROM T");
+        stat, "SELECT TO_CHAR(X, 'Day') FROM T");
         assertResult(first9.toLowerCase(),
-                stat, "SELECT TO_CHAR(X, 'day') FROM T");
+        stat, "SELECT TO_CHAR(X, 'day') FROM T");
         assertResult(first9.toLowerCase(),
-                stat, "SELECT TO_CHAR(X, 'dAY') FROM T");
+        stat, "SELECT TO_CHAR(X, 'dAY') FROM T");
         assertResult(expected,
-                stat, "SELECT TO_CHAR(X, 'fmDay') FROM T");
+        stat, "SELECT TO_CHAR(X, 'fmDay') FROM T");
         assertResult("12", stat, "SELECT TO_CHAR(X, 'DD') FROM T");
         assertResult("316", stat, "SELECT TO_CHAR(X, 'DDD') FROM T");
         assertResult("316", stat, "SELECT TO_CHAR(X, 'DdD') FROM T");
@@ -1479,7 +1478,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult("316", stat, "SELECT TO_CHAR(X, 'ddd') FROM T");
         expected = String.format("%1$tA, %1$tB %1$te, %1$tY", timestamp1979);
         assertResult(expected, stat,
-                "SELECT TO_CHAR(X, 'DL') FROM T");
+        "SELECT TO_CHAR(X, 'DL') FROM T");
         assertResult("11/12/1979", stat, "SELECT TO_CHAR(X, 'DS') FROM T");
         assertResult("11/12/1979", stat, "SELECT TO_CHAR(X, 'Ds') FROM T");
         assertResult("11/12/1979", stat, "SELECT TO_CHAR(X, 'dS') FROM T");
@@ -1490,29 +1489,29 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult(expected.toLowerCase(), stat, "SELECT TO_CHAR(X, 'dy') FROM T");
         assertResult(expected.toLowerCase(), stat, "SELECT TO_CHAR(X, 'dY') FROM T");
         assertResult("08:12:34.560000000", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF') FROM T");
         assertResult("08:12:34.5", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF1') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF1') FROM T");
         assertResult("08:12:34.56", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF2') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF2') FROM T");
         assertResult("08:12:34.560", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF3') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF3') FROM T");
         assertResult("08:12:34.5600", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF4') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF4') FROM T");
         assertResult("08:12:34.56000", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF5') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF5') FROM T");
         assertResult("08:12:34.560000", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF6') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF6') FROM T");
         assertResult("08:12:34.5600000", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF7') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF7') FROM T");
         assertResult("08:12:34.56000000", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF8') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF8') FROM T");
         assertResult("08:12:34.560000000", stat,
-                "SELECT TO_CHAR(X, 'HH:MI:SS.FF9') FROM T");
+        "SELECT TO_CHAR(X, 'HH:MI:SS.FF9') FROM T");
         assertResult("012345678", stat,
-                "SELECT TO_CHAR(TIME '0:00:00.012345678', 'FF') FROM T");
+        "SELECT TO_CHAR(TIME '0:00:00.012345678', 'FF') FROM T");
         assertResult("00", stat,
-                "SELECT TO_CHAR(TIME '0:00:00.000', 'FF2') FROM T");
+        "SELECT TO_CHAR(TIME '0:00:00.000', 'FF2') FROM T");
         assertResult("08:12", stat, "SELECT TO_CHAR(X, 'HH:MI') FROM T");
         assertResult("08:12", stat, "SELECT TO_CHAR(X, 'HH12:MI') FROM T");
         assertResult("08:12", stat, "SELECT TO_CHAR(X, 'HH24:MI') FROM T");
@@ -1533,21 +1532,21 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         expected = stripTrailingPeriod(expected);
         expected = expected.substring(0, 1).toUpperCase() + expected.substring(1);
         assertResult(expected.toUpperCase(), stat,
-                "SELECT TO_CHAR(X, 'MON') FROM T");
+        "SELECT TO_CHAR(X, 'MON') FROM T");
         assertResult(expected, stat,
-                "SELECT TO_CHAR(X, 'Mon') FROM T");
+        "SELECT TO_CHAR(X, 'Mon') FROM T");
         assertResult(expected.toLowerCase(), stat,
-                "SELECT TO_CHAR(X, 'mon') FROM T");
+        "SELECT TO_CHAR(X, 'mon') FROM T");
         expected = String.format("%1$tB", timestamp1979);
         expected = (expected + "        ").substring(0, 9);
         assertResult(expected.toUpperCase(), stat,
-                "SELECT TO_CHAR(X, 'MONTH') FROM T");
+        "SELECT TO_CHAR(X, 'MONTH') FROM T");
         assertResult(Capitalization.CAPITALIZE.apply(expected), stat,
-                "SELECT TO_CHAR(X, 'Month') FROM T");
+        "SELECT TO_CHAR(X, 'Month') FROM T");
         assertResult(expected.toLowerCase(), stat,
-                "SELECT TO_CHAR(X, 'month') FROM T");
+        "SELECT TO_CHAR(X, 'month') FROM T");
         assertResult(Capitalization.CAPITALIZE.apply(expected.trim()), stat,
-                "SELECT TO_CHAR(X, 'fmMonth') FROM T");
+        "SELECT TO_CHAR(X, 'fmMonth') FROM T");
         assertResult("4", stat, "SELECT TO_CHAR(X, 'Q') FROM T");
         assertResult("XI", stat, "SELECT TO_CHAR(X, 'RM') FROM T");
         assertResult("xi", stat, "SELECT TO_CHAR(X, 'rm') FROM T");
@@ -1564,9 +1563,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult(tzLongName, stat, "SELECT TO_CHAR(X, 'TZR') FROM T");
         assertResult(tzShortName, stat, "SELECT TO_CHAR(X, 'TZD') FROM T");
         assertResult("GMT+10:30", stat,
-                "SELECT TO_CHAR(TIMESTAMP WITH TIME ZONE '2010-01-01 0:00:00+10:30', 'TZR')");
+        "SELECT TO_CHAR(TIMESTAMP WITH TIME ZONE '2010-01-01 0:00:00+10:30', 'TZR')");
         assertResult("GMT+10:30", stat,
-                "SELECT TO_CHAR(TIMESTAMP WITH TIME ZONE '2010-01-01 0:00:00+10:30', 'TZD')");
+        "SELECT TO_CHAR(TIMESTAMP WITH TIME ZONE '2010-01-01 0:00:00+10:30', 'TZD')");
 
         assertResult("-10", stat, "SELECT TO_CHAR(TIMESTAMP WITH TIME ZONE '2010-01-01 0:00:00-10:00', 'TZH')");
         assertResult("+10", stat, "SELECT TO_CHAR(TIMESTAMP WITH TIME ZONE '2010-01-01 0:00:00+10:00', 'TZH')");
@@ -1589,7 +1588,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult("9", stat, "SELECT TO_CHAR(X, 'Y') FROM T");
         assertResult("7979", stat, "SELECT TO_CHAR(X, 'yyfxyy') FROM T");
         assertThrows(ErrorCode.INVALID_TO_CHAR_FORMAT, stat,
-                "SELECT TO_CHAR(X, 'A') FROM T");
+        "SELECT TO_CHAR(X, 'A') FROM T");
 
         assertResult("01-1 2000-01 1999-52", stat, "SELECT TO_CHAR(DATE '2000-01-01', 'MM-W YYYY-WW IYYY-IW')");
         assertResult("01-1 2000-01 1999-52", stat, "SELECT TO_CHAR(DATE '2000-01-02', 'MM-W YYYY-WW IYYY-IW')");
@@ -1630,166 +1629,166 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         String cs = currency.getSymbol();
 
         assertResult(".45", stat,
-                "SELECT TO_CHAR(0.45) FROM DUAL");
+        "SELECT TO_CHAR(0.45) FROM DUAL");
         assertResult("12923", stat,
-                "SELECT TO_CHAR(12923) FROM DUAL");
+        "SELECT TO_CHAR(12923) FROM DUAL");
         assertResult(" 12923.00", stat,
-                "SELECT TO_CHAR(12923, '99999.99', 'NLS_CURRENCY = BTC') FROM DUAL");
+        "SELECT TO_CHAR(12923, '99999.99', 'NLS_CURRENCY = BTC') FROM DUAL");
         assertResult("12923.", stat,
-                "SELECT TO_CHAR(12923, 'FM99999.99', 'NLS_CURRENCY = BTC') FROM DUAL");
+        "SELECT TO_CHAR(12923, 'FM99999.99', 'NLS_CURRENCY = BTC') FROM DUAL");
         assertResult("######", stat,
-                "SELECT TO_CHAR(12345, '9,999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9,999') FROM DUAL");
         assertResult("######", stat,
-                "SELECT TO_CHAR(1234567, '9,999') FROM DUAL");
+        "SELECT TO_CHAR(1234567, '9,999') FROM DUAL");
         assertResult(" 12,345", stat,
-                "SELECT TO_CHAR(12345, '99,999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '99,999') FROM DUAL");
         assertResult(" 123,45", stat,
-                "SELECT TO_CHAR(12345, '999,99') FROM DUAL");
+        "SELECT TO_CHAR(12345, '999,99') FROM DUAL");
         assertResult("######", stat,
-                "SELECT TO_CHAR(12345, '9.999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9.999') FROM DUAL");
         assertResult("#######", stat,
-                "SELECT TO_CHAR(12345, '99.999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '99.999') FROM DUAL");
         assertResult("########", stat,
-                "SELECT TO_CHAR(12345, '999.999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '999.999') FROM DUAL");
         assertResult("#########", stat,
-                "SELECT TO_CHAR(12345, '9999.999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9999.999') FROM DUAL");
         assertResult(" 12345.000", stat,
-                "SELECT TO_CHAR(12345, '99999.999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '99999.999') FROM DUAL");
         assertResult("###", stat,
-                "SELECT TO_CHAR(12345, '$9') FROM DUAL");
+        "SELECT TO_CHAR(12345, '$9') FROM DUAL");
         assertResult("#####", stat,
-                "SELECT TO_CHAR(12345, '$999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '$999') FROM DUAL");
         assertResult("######", stat,
-                "SELECT TO_CHAR(12345, '$9999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '$9999') FROM DUAL");
         String expected = String.format("%,d", 12345);
         if (locale == Locale.ENGLISH) {
             assertResult(String.format("%5s12345", cs), stat,
-                    "SELECT TO_CHAR(12345, '$99999999') FROM DUAL");
+            "SELECT TO_CHAR(12345, '$99999999') FROM DUAL");
             assertResult(String.format("%6s12,345.35", cs), stat,
-                    "SELECT TO_CHAR(12345.345, '$99,999,999.99') FROM DUAL");
+            "SELECT TO_CHAR(12345.345, '$99,999,999.99') FROM DUAL");
             assertResult(String.format("%5s%s", cs, expected), stat,
-                    "SELECT TO_CHAR(12345.345, '$99g999g999') FROM DUAL");
+            "SELECT TO_CHAR(12345.345, '$99g999g999') FROM DUAL");
             assertResult("          " + cs + "123.45", stat,
-                    "SELECT TO_CHAR(123.45, 'L999.99') FROM DUAL");
+            "SELECT TO_CHAR(123.45, 'L999.99') FROM DUAL");
             assertResult("         -" + cs + "123.45", stat,
-                    "SELECT TO_CHAR(-123.45, 'L999.99') FROM DUAL");
+            "SELECT TO_CHAR(-123.45, 'L999.99') FROM DUAL");
             assertResult(cs + "123.45", stat,
-                    "SELECT TO_CHAR(123.45, 'FML999.99') FROM DUAL");
+            "SELECT TO_CHAR(123.45, 'FML999.99') FROM DUAL");
             assertResult("          " + cs + "123.45", stat,
-                    "SELECT TO_CHAR(123.45, 'U999.99') FROM DUAL");
+            "SELECT TO_CHAR(123.45, 'U999.99') FROM DUAL");
             assertResult("          " + cs + "123.45", stat,
-                    "SELECT TO_CHAR(123.45, 'u999.99') FROM DUAL");
+            "SELECT TO_CHAR(123.45, 'u999.99') FROM DUAL");
 
         }
         assertResult("     12,345.35", stat,
-                "SELECT TO_CHAR(12345.345, '99,999,999.99') FROM DUAL");
+        "SELECT TO_CHAR(12345.345, '99,999,999.99') FROM DUAL");
         assertResult("12,345.35", stat,
-                "SELECT TO_CHAR(12345.345, 'FM99,999,999.99') FROM DUAL");
+        "SELECT TO_CHAR(12345.345, 'FM99,999,999.99') FROM DUAL");
         assertResult(" 00,012,345.35", stat,
-                "SELECT TO_CHAR(12345.345, '00,000,000.00') FROM DUAL");
+        "SELECT TO_CHAR(12345.345, '00,000,000.00') FROM DUAL");
         assertResult("00,012,345.35", stat,
-                "SELECT TO_CHAR(12345.345, 'FM00,000,000.00') FROM DUAL");
+        "SELECT TO_CHAR(12345.345, 'FM00,000,000.00') FROM DUAL");
         assertResult("###", stat,
-                "SELECT TO_CHAR(12345, '09') FROM DUAL");
+        "SELECT TO_CHAR(12345, '09') FROM DUAL");
         assertResult("#####", stat,
-                "SELECT TO_CHAR(12345, '0999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '0999') FROM DUAL");
         assertResult(" 00012345", stat,
-                "SELECT TO_CHAR(12345, '09999999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '09999999') FROM DUAL");
         assertResult(" 0000012345", stat,
-                "SELECT TO_CHAR(12345, '0009999999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '0009999999') FROM DUAL");
         assertResult("###", stat,
-                "SELECT TO_CHAR(12345, '90') FROM DUAL");
+        "SELECT TO_CHAR(12345, '90') FROM DUAL");
         assertResult("#####", stat,
-                "SELECT TO_CHAR(12345, '9990') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9990') FROM DUAL");
         assertResult("    12345", stat,
-                "SELECT TO_CHAR(12345, '99999990') FROM DUAL");
+        "SELECT TO_CHAR(12345, '99999990') FROM DUAL");
         assertResult("      12345", stat,
-                "SELECT TO_CHAR(12345, '9999999000') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9999999000') FROM DUAL");
         assertResult("      12345", stat,
-                "SELECT TO_CHAR(12345, '9999999990') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9999999990') FROM DUAL");
         assertResult("12345", stat,
-                "SELECT TO_CHAR(12345, 'FM9999999990') FROM DUAL");
+        "SELECT TO_CHAR(12345, 'FM9999999990') FROM DUAL");
         assertResult("   12345.2300", stat,
-                "SELECT TO_CHAR(12345.23, '9999999.9000') FROM DUAL");
+        "SELECT TO_CHAR(12345.23, '9999999.9000') FROM DUAL");
         assertResult("   12345", stat,
-                "SELECT TO_CHAR(12345, '9999999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9999999') FROM DUAL");
         assertResult("  12345", stat,
-                "SELECT TO_CHAR(12345, '999999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '999999') FROM DUAL");
         assertResult(" 12345", stat,
-                "SELECT TO_CHAR(12345, '99999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '99999') FROM DUAL");
         assertResult(" 12345", stat,
-                "SELECT TO_CHAR(12345, '00000') FROM DUAL");
+        "SELECT TO_CHAR(12345, '00000') FROM DUAL");
         assertResult("#####", stat,
-                "SELECT TO_CHAR(12345, '9999') FROM DUAL");
+        "SELECT TO_CHAR(12345, '9999') FROM DUAL");
         assertResult("#####", stat,
-                "SELECT TO_CHAR(12345, '0000') FROM DUAL");
+        "SELECT TO_CHAR(12345, '0000') FROM DUAL");
         assertResult("   -12345", stat,
-                "SELECT TO_CHAR(-12345, '99999999') FROM DUAL");
+        "SELECT TO_CHAR(-12345, '99999999') FROM DUAL");
         assertResult("  -12345", stat,
-                "SELECT TO_CHAR(-12345, '9999999') FROM DUAL");
+        "SELECT TO_CHAR(-12345, '9999999') FROM DUAL");
         assertResult(" -12345", stat,
-                "SELECT TO_CHAR(-12345, '999999') FROM DUAL");
+        "SELECT TO_CHAR(-12345, '999999') FROM DUAL");
         assertResult("-12345", stat,
-                "SELECT TO_CHAR(-12345, '99999') FROM DUAL");
+        "SELECT TO_CHAR(-12345, '99999') FROM DUAL");
         assertResult("#####", stat,
-                "SELECT TO_CHAR(-12345, '9999') FROM DUAL");
+        "SELECT TO_CHAR(-12345, '9999') FROM DUAL");
         assertResult("####", stat,
-                "SELECT TO_CHAR(-12345, '999') FROM DUAL");
+        "SELECT TO_CHAR(-12345, '999') FROM DUAL");
         assertResult("       0", stat,
-                "SELECT TO_CHAR(0, '9999999') FROM DUAL");
+        "SELECT TO_CHAR(0, '9999999') FROM DUAL");
         assertResult(" 00.30", stat,
-                "SELECT TO_CHAR(0.3, '00.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, '00.99') FROM DUAL");
         assertResult("00.3", stat,
-                "SELECT TO_CHAR(0.3, 'FM00.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'FM00.99') FROM DUAL");
         assertResult(" 00.30", stat,
-                "SELECT TO_CHAR(0.3, '00.00') FROM DUAL");
+        "SELECT TO_CHAR(0.3, '00.00') FROM DUAL");
         assertResult("   .30000", stat,
-                "SELECT TO_CHAR(0.3, '99.00000') FROM DUAL");
+        "SELECT TO_CHAR(0.3, '99.00000') FROM DUAL");
         assertResult(".30000", stat,
-                "SELECT TO_CHAR(0.3, 'FM99.00000') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'FM99.00000') FROM DUAL");
         assertResult(" 00.30", stat,
-                "SELECT TO_CHAR(0.3, 'B00.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'B00.99') FROM DUAL");
         assertResult("   .30", stat,
-                "SELECT TO_CHAR(0.3, 'B99.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'B99.99') FROM DUAL");
         assertResult("   .30", stat,
-                "SELECT TO_CHAR(0.3, '99.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, '99.99') FROM DUAL");
         assertResult(".3", stat,
-                "SELECT TO_CHAR(0.3, 'FMB99.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'FMB99.99') FROM DUAL");
         assertResult(" 00.30", stat,
-                "SELECT TO_CHAR(0.3, 'B09.99') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'B09.99') FROM DUAL");
         assertResult(" 00.30", stat,
-                "SELECT TO_CHAR(0.3, 'B00.00') FROM DUAL");
+        "SELECT TO_CHAR(0.3, 'B00.00') FROM DUAL");
         assertResult("     " + cc + "123.45", stat,
-                "SELECT TO_CHAR(123.45, 'C999.99') FROM DUAL");
+        "SELECT TO_CHAR(123.45, 'C999.99') FROM DUAL");
         assertResult("    -" + cc + "123.45", stat,
-                "SELECT TO_CHAR(-123.45, 'C999.99') FROM DUAL");
+        "SELECT TO_CHAR(-123.45, 'C999.99') FROM DUAL");
         assertResult("         " + cc + "123.45", stat,
-                "SELECT TO_CHAR(123.45, 'C999,999.99') FROM DUAL");
+        "SELECT TO_CHAR(123.45, 'C999,999.99') FROM DUAL");
         assertResult("         " + cc + "123", stat,
-                "SELECT TO_CHAR(123.45, 'C999g999') FROM DUAL");
+        "SELECT TO_CHAR(123.45, 'C999g999') FROM DUAL");
         assertResult(cc + "123.45", stat,
-                "SELECT TO_CHAR(123.45, 'FMC999,999.99') FROM DUAL");
+        "SELECT TO_CHAR(123.45, 'FMC999,999.99') FROM DUAL");
         expected = String.format("%.2f", 0.33f).substring(1);
         assertResult("   " + expected, stat,
-                "SELECT TO_CHAR(0.326, '99D99') FROM DUAL");
+        "SELECT TO_CHAR(0.326, '99D99') FROM DUAL");
         assertResult("  1.2E+02", stat,
-                "SELECT TO_CHAR(123.456, '9.9EEEE') FROM DUAL");
+        "SELECT TO_CHAR(123.456, '9.9EEEE') FROM DUAL");
         assertResult("  1.2E+14", stat,
-                "SELECT TO_CHAR(123456789012345, '9.9EEEE') FROM DUAL");
+        "SELECT TO_CHAR(123456789012345, '9.9EEEE') FROM DUAL");
         assertResult("  1E+02", stat, "SELECT TO_CHAR(123.456, '9EEEE') FROM DUAL");
         assertResult("  1E+02", stat, "SELECT TO_CHAR(123.456, '999EEEE') FROM DUAL");
         assertResult("  1E-03", stat, "SELECT TO_CHAR(.00123456, '999EEEE') FROM DUAL");
         assertResult("  1E+00", stat, "SELECT TO_CHAR(1, '999EEEE') FROM DUAL");
         assertResult(" -1E+00", stat, "SELECT TO_CHAR(-1, '999EEEE') FROM DUAL");
         assertResult("  1.23456000E+02", stat,
-                "SELECT TO_CHAR(123.456, '00.00000000EEEE') FROM DUAL");
+        "SELECT TO_CHAR(123.456, '00.00000000EEEE') FROM DUAL");
         assertResult("1.23456000E+02", stat,
-                "SELECT TO_CHAR(123.456, 'fm00.00000000EEEE') FROM DUAL");
+        "SELECT TO_CHAR(123.456, 'fm00.00000000EEEE') FROM DUAL");
         expected = String.format("%,d", 1234567);
         assertResult(" " + expected, stat,
-                "SELECT TO_CHAR(1234567, '9G999G999') FROM DUAL");
+        "SELECT TO_CHAR(1234567, '9G999G999') FROM DUAL");
         assertResult("-" + expected, stat,
-                "SELECT TO_CHAR(-1234567, '9G999G999') FROM DUAL");
+        "SELECT TO_CHAR(-1234567, '9G999G999') FROM DUAL");
         assertResult("123.45-", stat, "SELECT TO_CHAR(-123.45, '999.99MI') FROM DUAL");
         assertResult("123.45-", stat, "SELECT TO_CHAR(-123.45, '999.99mi') FROM DUAL");
         assertResult("123.45-", stat, "SELECT TO_CHAR(-123.45, '999.99mI') FROM DUAL");
@@ -1819,7 +1818,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult("42", stat, "SELECT TO_CHAR(42, 'TM') FROM DUAL");
         assertResult("-42", stat, "SELECT TO_CHAR(-42, 'TM') FROM DUAL");
         assertResult("4212341241234.23412342", stat,
-                "SELECT TO_CHAR(4212341241234.23412342, 'tm') FROM DUAL");
+        "SELECT TO_CHAR(4212341241234.23412342, 'tm') FROM DUAL");
         assertResult(".23412342", stat, "SELECT TO_CHAR(0.23412342, 'tm') FROM DUAL");
         assertResult(" 12300", stat, "SELECT TO_CHAR(123, '999V99') FROM DUAL");
         assertResult("######", stat, "SELECT TO_CHAR(1234, '999V99') FROM DUAL");
@@ -1827,7 +1826,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult("1234", stat, "SELECT TO_CHAR(123.4, 'FM9999V9') FROM DUAL");
         assertResult("123", stat, "SELECT TO_CHAR(123.4, 'FM9999V') FROM DUAL");
         assertResult("123400000", stat,
-                "SELECT TO_CHAR(123.4, 'FM9999V090909') FROM DUAL");
+        "SELECT TO_CHAR(123.4, 'FM9999V090909') FROM DUAL");
         assertResult("##", stat, "SELECT TO_CHAR(123, 'X') FROM DUAL");
         assertResult(" 7B", stat, "SELECT TO_CHAR(123, 'XX') FROM DUAL");
         assertResult(" 7b", stat, "SELECT TO_CHAR(123, 'Xx') FROM DUAL");
@@ -1844,15 +1843,15 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult("123", stat, "SELECT TO_CHAR(123, 'tM9') FROM DUAL");
         assertResult("1.23E+02", stat, "SELECT TO_CHAR(123, 'TME') FROM DUAL");
         assertResult("1.23456789012345E+14", stat,
-                "SELECT TO_CHAR(123456789012345, 'TME') FROM DUAL");
+        "SELECT TO_CHAR(123456789012345, 'TME') FROM DUAL");
         assertResult("4.5E-01", stat, "SELECT TO_CHAR(0.45, 'TME') FROM DUAL");
         assertResult("4.5E-01", stat, "SELECT TO_CHAR(0.45, 'tMe') FROM DUAL");
         assertThrows(ErrorCode.INVALID_TO_CHAR_FORMAT, stat,
-                "SELECT TO_CHAR(123.45, '999.99q') FROM DUAL");
+        "SELECT TO_CHAR(123.45, '999.99q') FROM DUAL");
         assertThrows(ErrorCode.INVALID_TO_CHAR_FORMAT, stat,
-                "SELECT TO_CHAR(123.45, 'fm999.99q') FROM DUAL");
+        "SELECT TO_CHAR(123.45, 'fm999.99q') FROM DUAL");
         assertThrows(ErrorCode.INVALID_TO_CHAR_FORMAT, stat,
-                "SELECT TO_CHAR(123.45, 'q999.99') FROM DUAL");
+        "SELECT TO_CHAR(123.45, 'q999.99') FROM DUAL");
 
         // ISSUE-115
         assertResult("0.123", stat, "select to_char(0.123, 'FM0.099') from dual;");
@@ -1870,7 +1869,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult(oneDecimal, stat, "select to_char(0, 'FM0D099') from dual;");
         assertResult(twoDecimals, stat, "select to_char(0., 'FM0D009') from dual;");
         assertResult("0" + decimalSeparator + "000000000",
-                stat, "select to_char(0.000000000, 'FM0D999999999') from dual;");
+        stat, "select to_char(0.000000000, 'FM0D999999999') from dual;");
         assertResult("0" + decimalSeparator, stat, "select to_char(0, 'FM0D9') from dual;");
         assertResult(oneDecimal, stat, "select to_char(0.0, 'FM0D099') from dual;");
         assertResult(twoDecimals, stat, "select to_char(0.00, 'FM0D009') from dual;");
@@ -1879,7 +1878,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertResult(oneDecimal, stat, "select to_char(0, 'FM0D0') from dual;");
 
         assertResult("10,000,000.", stat,
-                "SELECT TO_CHAR(CAST(10000000 AS DOUBLE PRECISION), 'FM999,999,999.99') FROM DUAL");
+        "SELECT TO_CHAR(CAST(10000000 AS DOUBLE PRECISION), 'FM999,999,999.99') FROM DUAL");
         conn.close();
     }
 
@@ -1914,7 +1913,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         assertThrows(ErrorCode.INVALID_VALUE_2, stat).execute("call signal('00145', 'success class is invalid')");
         assertThrows(ErrorCode.INVALID_VALUE_2, stat).execute("call signal('foo', 'SQLSTATE has 5 chars')");
         assertThrows(ErrorCode.INVALID_VALUE_2, stat)
-                .execute("call signal('Ab123', 'SQLSTATE has only digits or upper-case letters')");
+        .execute("call signal('Ab123', 'SQLSTATE has only digits or upper-case letters')");
         try {
             stat.execute("call signal('AB123', 'some custom error')");
             fail("Should have thrown");
@@ -1927,7 +1926,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
     }
 
     private void testThatCurrentTimestampIsSane() throws SQLException,
-            ParseException {
+    ParseException {
         deleteDb("functions");
 
         Date before = new Date();
@@ -1939,7 +1938,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
         final String formatted;
         final ResultSet rs = stat.executeQuery(
-                "select to_char(current_timestamp(9), 'YYYY MM DD HH24 MI SS FF3') from dual");
+        "select to_char(current_timestamp(9), 'YYYY MM DD HH24 MI SS FF3') from dual");
         rs.next();
         formatted = rs.getString(1);
         rs.close();
@@ -1955,7 +1954,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
 
 
     private void testThatCurrentTimestampStaysTheSameWithinATransaction()
-            throws SQLException, InterruptedException {
+    throws SQLException, InterruptedException {
         deleteDb("functions");
         Connection conn = getConnection("functions");
         conn.setAutoCommit(false);
@@ -1980,7 +1979,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
     }
 
     private void testThatCurrentTimestampUpdatesOutsideATransaction()
-            throws SQLException, InterruptedException {
+    throws SQLException, InterruptedException {
         if (config.lazy && config.networked) {
             return;
         }
@@ -2018,7 +2017,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
                 Statement stat = conn.createStatement();
                 stat.execute("SET TIME ZONE '2:00'");
                 ResultSet rs = stat.executeQuery(
-                        "SELECT SYSDATE, SYSTIMESTAMP, SYSTIMESTAMP(0), SYSTIMESTAMP(9) FROM DUAL");
+                "SELECT SYSDATE, SYSTIMESTAMP, SYSTIMESTAMP(0), SYSTIMESTAMP(9) FROM DUAL");
                 rs.next();
                 LocalDateTime ldt = rs.getObject(1, LocalDateTime.class);
                 OffsetDateTime odt = rs.getObject(2, OffsetDateTime.class);
@@ -2051,7 +2050,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
         Statement stat = conn.createStatement();
 
         assertThrows(ErrorCode.FUNCTION_ALIAS_ALREADY_EXISTS_1, stat).execute("create alias CURRENT_TIMESTAMP for '" +
-                getClass().getName() + ".currentTimestamp'");
+        getClass().getName() + ".currentTimestamp'");
 
         stat.execute("set BUILTIN_ALIAS_OVERRIDE true");
 
@@ -2068,11 +2067,11 @@ public class TestFunctions extends TestDb implements AggregateFunction {
             Statement stat = conn.createStatement();
             ResultSet rs;
             stat.execute("create alias " + functionName + " AS "
-                    + "$$ boolean " + functionName + "() "
-                    + "{ return true; } $$;");
+            + "$$ boolean " + functionName + "() "
+            + "{ return true; } $$;");
 
             PreparedStatement stmt = conn.prepareStatement(
-                    "select " + functionName + "() from dual");
+            "select " + functionName + "() from dual");
             rs = stmt.executeQuery();
             rs.next();
             assertEquals(Boolean.class.getName(), rs.getObject(1).getClass().getName());
@@ -2082,7 +2081,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
     }
 
     private void assertCallResult(String expected, Statement stat, String sql)
-            throws SQLException {
+    throws SQLException {
         ResultSet rs = stat.executeQuery("CALL " + sql);
         rs.next();
         String s = rs.getString(1);
@@ -2096,12 +2095,12 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      * @return the input stream
      */
     public static BufferedInputStream blob2stream(Blob value)
-            throws SQLException {
+    throws SQLException {
         if (value == null) {
             return null;
         }
         BufferedInputStream bufferedInStream = new BufferedInputStream(
-                value.getBinaryStream());
+        value.getBinaryStream());
         return bufferedInStream;
     }
 
@@ -2148,11 +2147,11 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      * @return the count
      */
     public static int addRow(Connection conn, int id, String name)
-            throws SQLException {
+    throws SQLException {
         conn.createStatement().execute(
-                "INSERT INTO TEST VALUES(" + id + ", '" + name + "')");
+        "INSERT INTO TEST VALUES(" + id + ", '" + name + "')");
         ResultSet rs = conn.createStatement().executeQuery(
-                "SELECT COUNT(*) FROM TEST");
+        "SELECT COUNT(*) FROM TEST");
         rs.next();
         int result = rs.getInt(1);
         rs.close();
@@ -2167,9 +2166,9 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      * @return the result set
      */
     public static ResultSet select(Connection conn, String sql)
-            throws SQLException {
+    throws SQLException {
         Statement stat = conn.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
+        ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         return stat.executeQuery(sql);
     }
 
@@ -2181,7 +2180,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      */
     public static ResultSet selectMaxId(Connection conn) throws SQLException {
         return conn.createStatement().executeQuery(
-                "SELECT MAX(ID) FROM TEST");
+        "SELECT MAX(ID) FROM TEST");
     }
 
     /**
@@ -2201,7 +2200,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      */
     public static ResultSet resultSetWithNull(Connection conn) throws SQLException {
         PreparedStatement statement = conn.prepareStatement(
-                "select null from system_range(1,1)");
+        "select null from system_range(1,1)");
         return statement.executeQuery();
     }
 
@@ -2219,19 +2218,19 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      * @return a result set
      */
     public static ResultSet simpleResultSet(Integer rowCount, int ip,
-            boolean bp, float fp, double dp, long lp, byte byParam, short sp) {
+    boolean bp, float fp, double dp, long lp, byte byParam, short sp) {
         SimpleResultSet rs = new SimpleResultSet();
         rs.addColumn("ID", Types.INTEGER, 10, 0);
         rs.addColumn("NAME", Types.VARCHAR, 255, 0);
         if (rowCount == null) {
             if (ip != 0 || bp || fp != 0.0 || dp != 0.0 ||
-                    sp != 0 || lp != 0 || byParam != 0) {
+            sp != 0 || lp != 0 || byParam != 0) {
                 throw new AssertionError("params not 0/false");
             }
         }
         if (rowCount != null) {
             if (ip != 1 || !bp || fp != 1.0 || dp != 1.0 ||
-                    sp != 1 || lp != 1 || byParam != 1) {
+            sp != 1 || lp != 1 || byParam != 1) {
                 throw new AssertionError("params not 1/true");
             }
             if (rowCount >= 1) {
@@ -2353,7 +2352,7 @@ public class TestFunctions extends TestDb implements AggregateFunction {
      */
     public static UUID xorUUID(UUID a, UUID b) {
         return new UUID(a.getMostSignificantBits() ^ b.getMostSignificantBits(),
-                a.getLeastSignificantBits() ^ b.getLeastSignificantBits());
+        a.getLeastSignificantBits() ^ b.getLeastSignificantBits());
     }
 
     /**

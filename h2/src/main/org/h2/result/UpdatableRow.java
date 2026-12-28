@@ -48,7 +48,7 @@ public class UpdatableRow {
      * @throws SQLException on failure
      */
     public UpdatableRow(JdbcConnection conn, ResultInterface result)
-            throws SQLException {
+    throws SQLException {
         this.conn = conn;
         this.result = result;
         columnCount = result.getVisibleColumnCount();
@@ -75,14 +75,14 @@ public class UpdatableRow {
         String type = "BASE TABLE";
         Session session = conn.getSession();
         if (session instanceof SessionRemote
-                && ((SessionRemote) session).getClientVersion() <= Constants.TCP_PROTOCOL_VERSION_19) {
+        && ((SessionRemote) session).getClientVersion() <= Constants.TCP_PROTOCOL_VERSION_19) {
             type = "TABLE";
         }
         final DatabaseMetaData meta = conn.getMetaData();
         ResultSet rs = meta.getTables(null,
-                StringUtils.escapeMetaDataPattern(schemaName),
-                StringUtils.escapeMetaDataPattern(tableName),
-                new String[] { type });
+        StringUtils.escapeMetaDataPattern(schemaName),
+        StringUtils.escapeMetaDataPattern(tableName),
+        new String[] { type });
         if (!rs.next()) {
             return;
         }
@@ -93,8 +93,8 @@ public class UpdatableRow {
         boolean toUpper = !table.equals(tableName) && table.equalsIgnoreCase(tableName);
         key = Utils.newSmallArrayList();
         rs = meta.getPrimaryKeys(null,
-                StringUtils.escapeMetaDataPattern(schemaName),
-                tableName);
+        StringUtils.escapeMetaDataPattern(schemaName),
+        tableName);
         while (rs.next()) {
             String c = rs.getString("COLUMN_NAME");
             key.add(toUpper ? StringUtils.toUpperEnglish(c) : c);
@@ -105,8 +105,8 @@ public class UpdatableRow {
         }
         key.clear();
         rs = meta.getIndexInfo(null,
-                StringUtils.escapeMetaDataPattern(schemaName),
-                tableName, true, true);
+        StringUtils.escapeMetaDataPattern(schemaName),
+        tableName, true, true);
         while (rs.next()) {
             int pos = rs.getShort("ORDINAL_POSITION");
             if (pos == 1) {

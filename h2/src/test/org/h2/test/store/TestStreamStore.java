@@ -93,8 +93,8 @@ public class TestStreamStore extends TestBase {
         String fileName = getBaseDir() + "/testSaveCount.h3";
         FileUtils.delete(fileName);
         MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         MVMap<Long, byte[]> map = s.openMap("data");
         StreamStore streamStore = new StreamStore(map);
         int blockSize = 256 * 1024;
@@ -123,8 +123,8 @@ public class TestStreamStore extends TestBase {
         String fileName = getBaseDir() + "/testReadCount.h3";
         FileUtils.delete(fileName);
         MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         FileStore<?> fileStore = s.getFileStore();
         fileStore.setCacheSize(1);
         StreamStore streamStore = getAutoCommitStreamStore(s);
@@ -138,8 +138,8 @@ public class TestStreamStore extends TestBase {
         s.close();
 
         s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         streamStore = getAutoCommitStreamStore(s);
         for (int i = 0; i < 100; i++) {
             streamStore.put(new RandomStream(size, -i));
@@ -157,24 +157,24 @@ public class TestStreamStore extends TestBase {
     private static StreamStore getAutoCommitStreamStore(final MVStore s) {
         MVMap<Long, byte[]> map = s.openMap("data");
         return new StreamStore(map, len -> {
-                if (s.getUnsavedMemory() > s.getAutoCommitMemory() / 2) {
-                    s.commit();
-                }
-            });
+            if (s.getUnsavedMemory() > s.getAutoCommitMemory() / 2) {
+                s.commit();
+            }
+        });
     }
 
     private void testLarge() throws IOException {
         String fileName = getBaseDir() + "/testVeryLarge.h3";
         FileUtils.delete(fileName);
         final MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         MVMap<Long, byte[]> map = s.openMap("data");
         final AtomicInteger count = new AtomicInteger();
         StreamStore streamStore = new StreamStore(map, len -> {
-                count.incrementAndGet();
-                s.commit();
-            });
+            count.incrementAndGet();
+            s.commit();
+        });
         streamStore.put(new RandomStream(1024 * 1024, 0));
         s.close();
         assertEquals(4, count.get());
@@ -225,10 +225,10 @@ public class TestStreamStore extends TestBase {
     private void testDetectIllegalId() {
         Map<Long, byte[]> map = new HashMap<>();
         StreamStore store = new StreamStore(map);
-        assertThrows(IllegalArgumentException.class, () -> store.length(new byte[]{3, 0, 0}));
-        assertThrows(IllegalArgumentException.class, () -> store.remove(new byte[]{3, 0, 0}));
-        map.put(0L, new byte[]{3, 0, 0});
-        InputStream in = store.get(new byte[]{2, 1, 0});
+        assertThrows(IllegalArgumentException.class, () -> store.length(new byte[] { 3, 0, 0 }));
+        assertThrows(IllegalArgumentException.class, () -> store.remove(new byte[] { 3, 0, 0 }));
+        map.put(0L, new byte[] { 3, 0, 0 });
+        InputStream in = store.get(new byte[] { 2, 1, 0 });
         assertThrows(IllegalArgumentException.class, () -> in.read());
     }
 
@@ -307,7 +307,7 @@ public class TestStreamStore extends TestBase {
         assertEquals(10, map.size());
         assertEquals(10, tests.get());
         for (int i = 0; i < 10; i++) {
-            assertTrue(map.containsKey((long)i));
+            assertTrue(map.containsKey((long) i));
         }
         assertEquals(20, tests.get());
         store = new StreamStore(map, 10, 20);
@@ -319,7 +319,7 @@ public class TestStreamStore extends TestBase {
         assertEquals(15, store.getNextKey());
         assertEquals(15, map.size());
         for (int i = 0; i < 15; i++) {
-            assertTrue(map.containsKey((long)i));
+            assertTrue(map.containsKey((long) i));
         }
     }
 

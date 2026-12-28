@@ -125,10 +125,10 @@ public final class MergeUsing extends DataChangeStatement {
                     long targetRowId = targetRow.getKey();
                     if (!targetRowidsRemembered.add(targetRowId)) {
                         throw DbException.get(ErrorCode.DUPLICATE_KEY_1,
-                                "Merge using ON column expression, " +
-                                "duplicate _ROWID_ target record already processed:_ROWID_="
-                                        + targetRowId + ":in:"
-                                        + targetTableFilter.getTable());
+                        "Merge using ON column expression, " +
+                        "duplicate _ROWID_ target record already processed:_ROWID_="
+                        + targetRowId + ":in:"
+                        + targetTableFilter.getTable());
                     }
                 }
             }
@@ -205,7 +205,7 @@ public final class MergeUsing extends DataChangeStatement {
         sourceTableFilter.prepare();
 
         boolean hasFinalNotMatched = false, hasFinalMatched = false;
-        for (Iterator<When> i = when.iterator(); i.hasNext();) {
+        for (Iterator<When> i = when.iterator(); i.hasNext(); ) {
             When w = i.next();
             if (!w.prepare(session)) {
                 i.remove();
@@ -323,7 +323,7 @@ public final class MergeUsing extends DataChangeStatement {
          *            collection mode
          */
         abstract void merge(SessionLocal session, ResultTarget deltaChangeCollector,
-                ResultOption deltaChangeCollectionMode);
+        ResultOption deltaChangeCollectionMode);
 
         /**
          * Prepares WHEN command.
@@ -433,7 +433,7 @@ public final class MergeUsing extends DataChangeStatement {
             Table table = targetTableFilter.getTable();
             try (LocalResult rows = LocalResult.forTable(session, table)) {
                 setClauseList.prepareUpdate(table, session, deltaChangeCollector, deltaChangeCollectionMode, rows,
-                        targetTableFilter.get(), false);
+                targetTableFilter.get(), false);
                 Update.doUpdate(MergeUsing.this, session, table, rows);
             }
         }
@@ -507,11 +507,11 @@ public final class MergeUsing extends DataChangeStatement {
             if (!table.fireBeforeRow(session, null, newRow)) {
                 table.addRow(session, newRow);
                 DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                        deltaChangeCollectionMode, newRow);
+                deltaChangeCollectionMode, newRow);
                 table.fireAfterRow(session, null, newRow, false);
             } else {
                 DataChangeDeltaTable.collectInsertedFinalRow(session, table, deltaChangeCollector,
-                        deltaChangeCollectionMode, newRow);
+                deltaChangeCollectionMode, newRow);
             }
         }
 
@@ -519,7 +519,7 @@ public final class MergeUsing extends DataChangeStatement {
         boolean prepare(SessionLocal session) {
             boolean result = super.prepare(session);
             TableFilter targetTableFilter = MergeUsing.this.targetTableFilter,
-                    sourceTableFilter = MergeUsing.this.sourceTableFilter;
+            sourceTableFilter = MergeUsing.this.sourceTableFilter;
             if (columns == null) {
                 columns = targetTableFilter.getTable().getVisibleColumns();
             }

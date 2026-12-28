@@ -90,7 +90,7 @@ public class TestDateTimeUtils extends TestBase {
                 year = 1 - year;
             }
             long expectedDateValue = dateValue(year, gc.get(Calendar.MONTH) + 1,
-                    gc.get(Calendar.DAY_OF_MONTH));
+            gc.get(Calendar.DAY_OF_MONTH));
             long dateValue = DateTimeUtils.dateValueFromAbsoluteDay(i);
             assertEquals(expectedDateValue, dateValue);
             assertEquals(i, DateTimeUtils.absoluteDayFromDateValue(dateValue));
@@ -99,8 +99,8 @@ public class TestDateTimeUtils extends TestBase {
             int isoDow = (dow + 5) % 7 + 1;
             assertEquals(isoDow, DateTimeUtils.getIsoDayOfWeek(dateValue));
             assertEquals(gc.get(Calendar.WEEK_OF_YEAR),
-                    DateTimeUtils.getWeekOfYear(dateValue, gc.getFirstDayOfWeek() - 1,
-                    gc.getMinimalDaysInFirstWeek()));
+            DateTimeUtils.getWeekOfYear(dateValue, gc.getFirstDayOfWeek() - 1,
+            gc.getMinimalDaysInFirstWeek()));
         }
     }
 
@@ -121,7 +121,7 @@ public class TestDateTimeUtils extends TestBase {
                     gc.setTimeInMillis(i * 86400000L);
                     assertEquals(gc.get(Calendar.DAY_OF_YEAR), DateTimeUtils.getDayOfYear(dateValue));
                     assertEquals(gc.get(Calendar.WEEK_OF_YEAR),
-                            DateTimeUtils.getWeekOfYear(dateValue, firstDay - 1, minimalDays));
+                    DateTimeUtils.getWeekOfYear(dateValue, firstDay - 1, minimalDays));
                     assertEquals(gc.getWeekYear(), DateTimeUtils.getWeekYear(dateValue, firstDay - 1, minimalDays));
                 }
             }
@@ -143,9 +143,9 @@ public class TestDateTimeUtils extends TestBase {
         TimeZone def = TimeZone.getDefault();
         GregorianCalendar gc = new GregorianCalendar();
         String[] ids = allTimeZones ? TimeZone.getAvailableIDs()
-                : new String[] { def.getID(), "+10",
-                        // Any time zone with DST in the future (JDK-8073446)
-                        "America/New_York" };
+        : new String[] { def.getID(), "+10",
+        // Any time zone with DST in the future (JDK-8073446)
+        "America/New_York" };
         try {
             for (String id : ids) {
                 if (allTimeZones) {
@@ -210,29 +210,29 @@ public class TestDateTimeUtils extends TestBase {
         for (int i = 8; i >= 0; i--) {
             assertEquals(101_000_000_000L, DateTimeUtils.convertScale(100_999_999_999L, i, Long.MAX_VALUE));
             assertEquals(101_000_000_000L,
-                    DateTimeUtils.convertScale(100_999_999_999L, i, DateTimeUtils.NANOS_PER_DAY));
+            DateTimeUtils.convertScale(100_999_999_999L, i, DateTimeUtils.NANOS_PER_DAY));
             assertEquals(86_400_000_000_000L, DateTimeUtils.convertScale(86_399_999_999_999L, i, Long.MAX_VALUE));
         }
         assertEquals(86_399_999_999_999L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 9, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 9, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_999_999_990L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 8, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 8, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_999_999_900L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 7, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 7, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_999_999_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 6, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 6, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_999_990_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 5, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 5, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_999_900_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 4, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 4, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_999_000_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 3, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 3, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_990_000_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 2, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 2, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_900_000_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 1, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 1, DateTimeUtils.NANOS_PER_DAY));
         assertEquals(86_399_000_000_000L,
-                DateTimeUtils.convertScale(86_399_999_999_999L, 0, DateTimeUtils.NANOS_PER_DAY));
+        DateTimeUtils.convertScale(86_399_999_999_999L, 0, DateTimeUtils.NANOS_PER_DAY));
     }
 
     private void testParseInterval() {
@@ -256,13 +256,13 @@ public class TestDateTimeUtils extends TestBase {
         testParseInterval(IntervalQualifier.DAY_TO_SECOND, 10, 0, "10 00:00:00");
         testParseInterval(IntervalQualifier.DAY_TO_SECOND, 10, 11 * 3_600_000_000_000L, "10 11", "10 11:00:00");
         testParseInterval(IntervalQualifier.DAY_TO_SECOND, 10, 11 * 3_600_000_000_000L + 12 * 60_000_000_000L,
-                "10 11:12", "10 11:12:00");
+        "10 11:12", "10 11:12:00");
         testParseInterval(IntervalQualifier.DAY_TO_SECOND,
-                10, 11 * 3_600_000_000_000L + 12 * 60_000_000_000L + 13_000_000_000L,
-                "10 11:12:13");
+        10, 11 * 3_600_000_000_000L + 12 * 60_000_000_000L + 13_000_000_000L,
+        "10 11:12:13");
         testParseInterval(IntervalQualifier.DAY_TO_SECOND,
-                10, 11 * 3_600_000_000_000L + 12 * 60_000_000_000L + 13_123_456_789L,
-                "10 11:12:13.123456789");
+        10, 11 * 3_600_000_000_000L + 12 * 60_000_000_000L + 13_123_456_789L,
+        "10 11:12:13.123456789");
 
         testParseInterval(IntervalQualifier.HOUR_TO_MINUTE, 10, 0, "10", "10:00");
         testParseInterval(IntervalQualifier.HOUR_TO_MINUTE, 10, 11, "10:11");
@@ -270,9 +270,9 @@ public class TestDateTimeUtils extends TestBase {
         testParseInterval(IntervalQualifier.HOUR_TO_SECOND, 10, 0, "10", "10:00:00");
         testParseInterval(IntervalQualifier.HOUR_TO_SECOND, 10, 11 * 60_000_000_000L, "10:11", "10:11:00");
         testParseInterval(IntervalQualifier.HOUR_TO_SECOND, 10, 11 * 60_000_000_000L + 12_000_000_000L,
-                "10:11:12");
+        "10:11:12");
         testParseInterval(IntervalQualifier.HOUR_TO_SECOND, 10, 11 * 60_000_000_000L + 12_123_456_789L,
-                "10:11:12.123456789");
+        "10:11:12.123456789");
 
         testParseInterval(IntervalQualifier.MINUTE_TO_SECOND, 10, 0, "10", "10:00");
         testParseInterval(IntervalQualifier.MINUTE_TO_SECOND, 10, 11_000_000_000L, "10:11", "10:11");
@@ -293,7 +293,7 @@ public class TestDateTimeUtils extends TestBase {
     }
 
     private void testParseIntervalImpl(IntervalQualifier qualifier, boolean negative, long leading, long remaining,
-            String s, String full) {
+    String s, String full) {
         ValueInterval expected = ValueInterval.from(qualifier, negative, leading, remaining);
         assertEquals(expected, IntervalUtils.parseInterval(qualifier, negative, s));
         StringBuilder b = new StringBuilder();

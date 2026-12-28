@@ -30,7 +30,7 @@ public class SecurePassword {
         Class.forName("org.h2.Driver");
         String url = "jdbc:h2:data/simple";
         String user = "sam";
-        char[] password = {'t', 'i', 'a', 'E', 'T', 'r', 'p'};
+        char[] password = { 't', 'i', 'a', 'E', 'T', 'r', 'p' };
 
         // This is the normal, but 'unsafe' way to connect:
         // the password may reside in the main memory for an undefined time,
@@ -50,12 +50,12 @@ public class SecurePassword {
         // PreparedStatements must be used to avoid SQL injection:
         Statement stat = conn.createStatement();
         stat.execute(
-                "drop table account if exists");
+        "drop table account if exists");
         stat.execute(
-                "create table account(" +
-                "name varchar primary key, " +
-                "salt binary default secure_rand(16), " +
-                "hash binary)");
+        "create table account(" +
+        "name varchar primary key, " +
+        "salt binary default secure_rand(16), " +
+        "hash binary)");
         PreparedStatement prep;
         prep = conn.prepareStatement("insert into account(name) values(?)");
         prep.setString(1, "Joe");
@@ -63,18 +63,18 @@ public class SecurePassword {
         prep.close();
 
         prep = conn.prepareStatement(
-                "update account set " +
-                "hash=hash('SHA256', stringtoutf8(salt||?), 10) " +
-                "where name=?");
+        "update account set " +
+        "hash=hash('SHA256', stringtoutf8(salt||?), 10) " +
+        "where name=?");
         prep.setString(1, "secret");
         prep.setString(2, "Joe");
         prep.execute();
         prep.close();
 
         prep = conn.prepareStatement(
-                "select * from account " +
-                "where name=? " +
-                "and hash=hash('SHA256', stringtoutf8(salt||?), 10)");
+        "select * from account " +
+        "where name=? " +
+        "and hash=hash('SHA256', stringtoutf8(salt||?), 10)");
         prep.setString(1, "Joe");
         prep.setString(2, "secret");
         ResultSet rs = prep.executeQuery();

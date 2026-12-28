@@ -29,13 +29,13 @@ import org.h2.value.Value;
 public final class RowDataType extends BasicDataType<SearchRow> implements StatefulDataType<Database> {
 
     private final ValueDataType valueDataType;
-    private final int[]         sortTypes;
-    private final int[]         indexes;
-    private final int           columnCount;
-    private final boolean       storeKeys;
+    private final int[] sortTypes;
+    private final int[] indexes;
+    private final int columnCount;
+    private final boolean storeKeys;
 
     public RowDataType(CastDataProvider provider, CompareMode compareMode, DataHandler handler, int[] sortTypes,
-            int[] indexes, int columnCount, boolean storeKeys) {
+    int[] indexes, int columnCount, boolean storeKeys) {
         this.valueDataType = new ValueDataType(provider, compareMode, handler, sortTypes);
         this.sortTypes = sortTypes;
         this.indexes = indexes;
@@ -106,12 +106,12 @@ public final class RowDataType extends BasicDataType<SearchRow> implements State
         long aKey = a.getKey();
         long bKey = b.getKey();
         return aKey == SearchRow.MATCH_ALL_ROW_KEY || bKey == SearchRow.MATCH_ALL_ROW_KEY ?
-                0 : Long.compare(aKey, bKey);
+        0 : Long.compare(aKey, bKey);
     }
 
     @Override
     public int binarySearch(SearchRow key, Object storage, int size, int initialGuess) {
-        return binarySearch(key, (SearchRow[])storage, size, initialGuess);
+        return binarySearch(key, (SearchRow[]) storage, size, initialGuess);
     }
 
     public int binarySearch(SearchRow key, SearchRow[] keys, int size, int initialGuess) {
@@ -190,9 +190,9 @@ public final class RowDataType extends BasicDataType<SearchRow> implements State
         }
         RowDataType other = (RowDataType) obj;
         return columnCount == other.columnCount
-            && Arrays.equals(indexes, other.indexes)
-            && Arrays.equals(sortTypes, other.sortTypes)
-            && valueDataType.equals(other.valueDataType);
+        && Arrays.equals(indexes, other.indexes)
+        && Arrays.equals(sortTypes, other.sortTypes)
+        && valueDataType.equals(other.valueDataType);
     }
 
     @Override
@@ -214,7 +214,7 @@ public final class RowDataType extends BasicDataType<SearchRow> implements State
     }
 
     private static void writeIntArray(WriteBuffer buff, int[] array) {
-        if(array == null) {
+        if (array == null) {
             buff.putVarInt(0);
         } else {
             buff.putVarInt(array.length + 1);
@@ -230,7 +230,6 @@ public final class RowDataType extends BasicDataType<SearchRow> implements State
     }
 
 
-
     private static final Factory FACTORY = new Factory();
 
     public static final class Factory implements StatefulDataType.Factory<Database> {
@@ -243,13 +242,13 @@ public final class RowDataType extends BasicDataType<SearchRow> implements State
             boolean storeKeys = buff.get() != 0;
             CompareMode compareMode = database == null ? CompareMode.getInstance(null, 0) : database.getCompareMode();
             RowFactory rowFactory = RowFactory.getDefaultRowFactory().createRowFactory(database, compareMode, database,
-                    sortTypes, indexes, null, columnCount, storeKeys);
+            sortTypes, indexes, null, columnCount, storeKeys);
             return rowFactory.getRowDataType();
         }
 
         private static int[] readIntArray(ByteBuffer buff) {
             int len = DataUtils.readVarInt(buff) - 1;
-            if(len < 0) {
+            if (len < 0) {
                 return null;
             }
             int[] res = new int[len];

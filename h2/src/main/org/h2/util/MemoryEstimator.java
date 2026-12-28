@@ -48,7 +48,8 @@ public final class MemoryEstimator {
     private static final int WINDOW_HALF_SIZE = WINDOW_SIZE >> 1;
     private static final int SUM_SHIFT = 32;
 
-    private MemoryEstimator() {}
+    private MemoryEstimator() {
+    }
 
     /**
      * Estimates memory size of the data based on previous values.
@@ -158,10 +159,10 @@ public final class MemoryEstimator {
     }
 
     private static long updateStatsData(AtomicLong stats, long statsData,
-                                        int counter, int skipSum, long initialized, long sum,
-                                        int itemsCount, int itemsMem) {
+    int counter, int skipSum, long initialized, long sum,
+    int itemsCount, int itemsMem) {
         return updateStatsData(stats, statsData,
-                                constructStatsData(sum, initialized, skipSum, counter), itemsCount, itemsMem);
+        constructStatsData(sum, initialized, skipSum, counter), itemsCount, itemsMem);
     }
 
     private static long constructStatsData(long sum, long initialized, int skipSum, int counter) {
@@ -169,7 +170,7 @@ public final class MemoryEstimator {
     }
 
     private static long updateStatsData(AtomicLong stats, long statsData, long updatedStatsData,
-                                        int itemsCount, int itemsMem) {
+    int itemsCount, int itemsMem) {
         while (!stats.compareAndSet(statsData, updatedStatsData)) {
             statsData = stats.get();
             long sum = statsData >>> SUM_SHIFT;
@@ -182,14 +183,14 @@ public final class MemoryEstimator {
     }
 
     private static int getCounter(long statsData) {
-        return (int)(statsData & COUNTER_MASK);
+        return (int) (statsData & COUNTER_MASK);
     }
 
     private static int getSkipSum(long statsData) {
-        return (int)((statsData >> SKIP_SUM_SHIFT) & SKIP_SUM_MASK);
+        return (int) ((statsData >> SKIP_SUM_SHIFT) & SKIP_SUM_MASK);
     }
 
     private static int getAverage(long updatedStatsData) {
-        return (int)(updatedStatsData >>> (SUM_SHIFT + WINDOW_SHIFT));
+        return (int) (updatedStatsData >>> (SUM_SHIFT + WINDOW_SHIFT));
     }
 }

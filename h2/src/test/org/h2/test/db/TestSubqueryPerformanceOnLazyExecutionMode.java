@@ -72,37 +72,37 @@ public class TestSubqueryPerformanceOnLazyExecutionMode extends TestDb {
 
     private void testSubqueryInJoin(Statement stmt) throws Exception {
         String sql =
-                "SELECT COUNT (one.x) FROM one " +
-                "JOIN (SELECT y AS val FROM one WHERE y < 50) AS subq ON subq.val=one.x";
+        "SELECT COUNT (one.x) FROM one " +
+        "JOIN (SELECT y AS val FROM one WHERE y < 50) AS subq ON subq.val=one.x";
 
         checkExecutionTime(stmt, sql);
     }
 
     private void testSubqueryInJoinFirst(Statement stmt) throws Exception {
         String sql =
-                "SELECT COUNT (one.x) FROM " +
-                "(SELECT y AS val FROM one WHERE y < 50) AS subq " +
-                "JOIN one ON subq.val=one.x";
+        "SELECT COUNT (one.x) FROM " +
+        "(SELECT y AS val FROM one WHERE y < 50) AS subq " +
+        "JOIN one ON subq.val=one.x";
 
         checkExecutionTime(stmt, sql);
     }
 
     private void testJoinTwoSubqueries(Statement stmt) throws Exception {
         String sql =
-                "SELECT COUNT (one_sub.x) FROM " +
-                "(SELECT y AS val FROM one WHERE y < 50) AS subq " +
-                "JOIN (SELECT x FROM one) AS one_sub ON subq.val=one_sub.x";
+        "SELECT COUNT (one_sub.x) FROM " +
+        "(SELECT y AS val FROM one WHERE y < 50) AS subq " +
+        "JOIN (SELECT x FROM one) AS one_sub ON subq.val=one_sub.x";
 
         checkExecutionTime(stmt, sql);
     }
 
     private void testSubqueryInNestedJoin(Statement stmt) throws Exception {
         String sql =
-                "SELECT COUNT (one.x) FROM one " +
-                "LEFT JOIN (SELECT 1 AS val_1) AS subq0 " +
-                "JOIN (SELECT y AS val FROM one WHERE y < 30) AS subq1 ON subq0.val_1 < subq1.val " +
-                    "ON one.x = subq1.val " +
-                "WHERE one.x < 30";
+        "SELECT COUNT (one.x) FROM one " +
+        "LEFT JOIN (SELECT 1 AS val_1) AS subq0 " +
+        "JOIN (SELECT y AS val FROM one WHERE y < 30) AS subq1 ON subq0.val_1 < subq1.val " +
+        "ON one.x = subq1.val " +
+        "WHERE one.x < 30";
 
         checkExecutionTime(stmt, sql, 3000);
     }
@@ -141,7 +141,7 @@ public class TestSubqueryPerformanceOnLazyExecutionMode extends TestDb {
 
         if (failCnt > successCnt) {
             fail("Lazy execution too slow. Avg lazy time: "
-                    + (totalLazy / FAIL_REPEATS) + ", avg not lazy time: " + (totalNotLazy / FAIL_REPEATS));
+            + (totalLazy / FAIL_REPEATS) + ", avg not lazy time: " + (totalNotLazy / FAIL_REPEATS));
         }
     }
 
@@ -151,8 +151,7 @@ public class TestSubqueryPerformanceOnLazyExecutionMode extends TestDb {
     private long executeAndCheckResult(Statement stmt, String sql, boolean lazy, int expected) throws SQLException {
         if (lazy) {
             stmt.execute("SET LAZY_QUERY_EXECUTION 1");
-        }
-        else {
+        } else {
             stmt.execute("SET LAZY_QUERY_EXECUTION 0");
         }
 

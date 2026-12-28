@@ -48,19 +48,19 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
      * This column is not nullable.
      */
     public static final int NOT_NULLABLE =
-            ResultSetMetaData.columnNoNulls;
+    ResultSetMetaData.columnNoNulls;
 
     /**
      * This column is nullable.
      */
     public static final int NULLABLE =
-            ResultSetMetaData.columnNullable;
+    ResultSetMetaData.columnNullable;
 
     /**
      * It is not know whether this column is nullable.
      */
     public static final int NULLABLE_UNKNOWN =
-            ResultSetMetaData.columnNullableUnknown;
+    ResultSetMetaData.columnNullableUnknown;
 
     private TypeInfo type;
     private Table table;
@@ -118,7 +118,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
      * @return the specified string builder
      */
     public static StringBuilder writeColumns(StringBuilder builder, Column[] columns, String separator,
-            String suffix, int sqlFlags) {
+    String suffix, int sqlFlags) {
         for (int i = 0, l = columns.length; i < l; i++) {
             if (i > 0) {
                 builder.append(separator);
@@ -149,7 +149,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
         }
         Column other = (Column) o;
         if (table == null || other.table == null ||
-                name == null || other.name == null) {
+        name == null || other.name == null) {
             return false;
         }
         if (table != other.table) {
@@ -286,7 +286,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
             defaultExpression = defaultExpression.optimize(session);
             if (defaultExpression.isConstant()) {
                 defaultExpression = ValueExpression.get(
-                        defaultExpression.getValue(session));
+                defaultExpression.getValue(session));
             }
         }
         this.defaultExpression = defaultExpression;
@@ -496,7 +496,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
         String sequenceName;
         do {
             sequenceName = "SYSTEM_SEQUENCE_"
-                    + StringUtils.toUpperEnglish(ValueUuid.getNewRandom().getString().replace('-', '_'));
+            + StringUtils.toUpperEnglish(ValueUuid.getNewRandom().getString().replace('-', '_'));
         } while (schema.findSequence(sequenceName) != null);
         identityOptions.setDataType(type);
         Sequence seq = new Sequence(session, schema, id, sequenceName, identityOptions, true);
@@ -608,7 +608,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
             return null;
         }
         return defaultExpression != null ? defaultExpression
-                : domain != null ? domain.getEffectiveDefaultExpression() : null;
+        : domain != null ? domain.getEffectiveDefaultExpression() : null;
     }
 
     @Override
@@ -626,7 +626,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
             return null;
         }
         return onUpdateExpression != null ? onUpdateExpression
-                : domain != null ? domain.getEffectiveOnUpdateExpression() : null;
+        : domain != null ? domain.getEffectiveOnUpdateExpression() : null;
     }
 
     /**
@@ -730,13 +730,13 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
     @Override
     public String getDefaultSQL() {
         return defaultExpression == null ? null
-                : defaultExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
+        : defaultExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
     }
 
     @Override
     public String getOnUpdateSQL() {
         return onUpdateExpression == null ? null
-                : onUpdateExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
+        : onUpdateExpression.getUnenclosedSQL(new StringBuilder(), DEFAULT_SQL_FLAGS).toString();
     }
 
     public void setComment(String comment) {
@@ -801,7 +801,7 @@ public final class Column implements HasSQL, Typed, ColumnTemplate {
         long precision = type.getPrecision();
         long newPrecision = newType.getPrecision();
         if (precision > newPrecision
-                || precision < newPrecision && (valueType == Value.CHAR || valueType == Value.BINARY)) {
+        || precision < newPrecision && (valueType == Value.CHAR || valueType == Value.BINARY)) {
             return false;
         }
         if (type.getScale() != newType.getScale()) {

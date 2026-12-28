@@ -37,7 +37,7 @@ public class TestLimit extends TestDb {
         Connection conn = getConnection("limit");
         stat = conn.createStatement();
         stat.execute("create table test(id int) as " +
-                "select x from system_range(1, 10)");
+        "select x from system_range(1, 10)");
         for (int maxRows = 0; maxRows < 12; maxRows++) {
             stat.setMaxRows(maxRows);
             for (int limit = -1; limit < 12; limit++) {
@@ -50,8 +50,8 @@ public class TestLimit extends TestDb {
                             expected = Math.max(0, Math.min(10 - offset, expected));
                         }
                         String s = "select " + (d == 1 ? "distinct " : "") + "* from test" +
-                                (offset >= 0 ? " offset " + offset + " rows" : "") +
-                                (limit >= 0 ? " fetch next " + limit + " rows only" : "");
+                        (offset >= 0 ? " offset " + offset + " rows" : "") +
+                        (limit >= 0 ? " fetch next " + limit + " rows only" : "");
                         assertRow(expected, s);
                         String union = "(" + s + ") union (" + s + ")";
                         assertRow(expected, union);

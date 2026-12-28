@@ -95,14 +95,14 @@ public class TestSpeed extends TestDb {
         stat.execute("DROP TABLE IF EXISTS TEST");
         stat.execute("CREATE CACHED TABLE TEST(ID INT PRIMARY KEY, NAME VARCHAR(255))");
         PreparedStatement prep = conn.prepareStatement(
-                "INSERT INTO TEST VALUES(?, ?)");
+        "INSERT INTO TEST VALUES(?, ?)");
 
         int max = getSize(1, 10000);
         for (int i = 0; i < max; i++) {
             prep.setInt(1, i);
             prep.setString(2,
-                    "abchelloasdfaldsjflajdflajdslfoajlskdfkjasdf" +
-                    "abcfasdfadsfadfsalksdjflasjflajsdlkfjaksdjflkskd" + i);
+            "abchelloasdfaldsjflajdflajdslfoajlskdfkjasdf" +
+            "abcfasdfadsfadfsalksdjflasjflajsdlkfjaksdjflkskd" + i);
             prep.execute();
         }
 
@@ -126,7 +126,7 @@ public class TestSpeed extends TestDb {
         time = System.nanoTime();
 
         prep = conn.prepareStatement("UPDATE TEST " +
-                "SET NAME='Another data row which is long' WHERE ID=?");
+        "SET NAME='Another data row which is long' WHERE ID=?");
         for (int i = 0; i < max; i++) {
             prep.setInt(1, i);
             prep.execute();

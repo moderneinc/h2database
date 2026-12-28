@@ -18,8 +18,8 @@ public class TestIssue_3040 extends TestDb {
     public static final String TABLE_TO_QUERY = "TO_QUERY";
 
     public static final String QUERY_STATEMENT = "WITH TMP_TO_QUERY"
-            + " as (SELECT avg(SIMPLE_VALUE) AVG_SIMPLE_VALUE FROM public." + TABLE_TO_QUERY
-            + ")  SELECT * FROM TMP_TO_QUERY";
+    + " as (SELECT avg(SIMPLE_VALUE) AVG_SIMPLE_VALUE FROM public." + TABLE_TO_QUERY
+    + ")  SELECT * FROM TMP_TO_QUERY";
 
     /**
      * Run just this test.

@@ -33,7 +33,7 @@ public class Profiler implements Runnable {
 
     private static Instrumentation instrumentation;
     private static final String LINE_SEPARATOR =
-            System.getProperty("line.separator", "\n");
+    System.getProperty("line.separator", "\n");
     private static final int MAX_ELEMENTS = 1000;
 
     public int interval = 2;
@@ -45,52 +45,52 @@ public class Profiler implements Runnable {
     private int pid;
 
     private final String[] ignoreLines = (
-            "java," +
-            "sun," +
-            "com.sun.," +
-            "com.google.common.," +
-            "com.mongodb.," +
-            "org.bson.,"
-            ).split(",");
+    "java," +
+    "sun," +
+    "com.sun.," +
+    "com.google.common.," +
+    "com.mongodb.," +
+    "org.bson.,"
+    ).split(",");
     private final String[] ignorePackages = (
-            "java," +
-            "sun," +
-            "com.sun.," +
-            "com.google.common.," +
-            "com.mongodb.," +
-            "org.bson"
-            ).split(",");
+    "java," +
+    "sun," +
+    "com.sun.," +
+    "com.google.common.," +
+    "com.mongodb.," +
+    "org.bson"
+    ).split(",");
     private final String[] ignoreThreads = (
-            "java.lang.Object.wait," +
-            "java.lang.Thread.dumpThreads," +
-            "java.lang.Thread.getThreads," +
-            "java.lang.Thread.sleep," +
-            "java.lang.UNIXProcess.waitForProcessExit," +
-            "java.net.PlainDatagramSocketImpl.receive0," +
-            "java.net.PlainSocketImpl.accept," +
-            "java.net.PlainSocketImpl.socketAccept," +
-            "java.net.SocketInputStream.socketRead," +
-            "java.net.SocketOutputStream.socketWrite," +
-            "org.eclipse.jetty.io.nio.SelectorManager$SelectSet.doSelect," +
-            "sun.awt.windows.WToolkit.eventLoop," +
-            "sun.misc.Unsafe.park," +
-            "sun.nio.ch.EPollArrayWrapper.epollWait," +
-            "sun.nio.ch.KQueueArrayWrapper.kevent0," +
-            "sun.nio.ch.ServerSocketChannelImpl.accept," +
-            "dalvik.system.VMStack.getThreadStackTrace," +
-            "dalvik.system.NativeStart.run"
-            ).split(",");
+    "java.lang.Object.wait," +
+    "java.lang.Thread.dumpThreads," +
+    "java.lang.Thread.getThreads," +
+    "java.lang.Thread.sleep," +
+    "java.lang.UNIXProcess.waitForProcessExit," +
+    "java.net.PlainDatagramSocketImpl.receive0," +
+    "java.net.PlainSocketImpl.accept," +
+    "java.net.PlainSocketImpl.socketAccept," +
+    "java.net.SocketInputStream.socketRead," +
+    "java.net.SocketOutputStream.socketWrite," +
+    "org.eclipse.jetty.io.nio.SelectorManager$SelectSet.doSelect," +
+    "sun.awt.windows.WToolkit.eventLoop," +
+    "sun.misc.Unsafe.park," +
+    "sun.nio.ch.EPollArrayWrapper.epollWait," +
+    "sun.nio.ch.KQueueArrayWrapper.kevent0," +
+    "sun.nio.ch.ServerSocketChannelImpl.accept," +
+    "dalvik.system.VMStack.getThreadStackTrace," +
+    "dalvik.system.NativeStart.run"
+    ).split(",");
 
     private volatile boolean stop;
     private final HashMap<String, Integer> counts =
-            new HashMap<>();
+    new HashMap<>();
 
     /**
      * The summary (usually one entry per package, unless sumClasses is enabled,
      * in which case it's one entry per class).
      */
     private final HashMap<String, Integer> summary =
-            new HashMap<>();
+    new HashMap<>();
     private int minCount = 1;
     private int total;
     private Thread thread;
@@ -132,7 +132,7 @@ public class Profiler implements Runnable {
         if (args.length == 0) {
             System.out.println("Show profiling data");
             System.out.println("Usage: java " + getClass().getName() +
-                    " <pid> | <stackTraceFileNames>");
+            " <pid> | <stackTraceFileNames>");
             System.out.println("Processes:");
             String processes = exec("jps", "-l");
             System.out.println(processes);
@@ -170,7 +170,7 @@ public class Profiler implements Runnable {
                 Path file = Paths.get(arg);
                 try (Reader reader = Files.newBufferedReader(file)) {
                     LineNumberReader r = new LineNumberReader(reader);
-                    for (String line; (line = r.readLine()) != null;) {
+                    for (String line; (line = r.readLine()) != null; ) {
                         if (line.startsWith("Full thread dump")) {
                             threadDumps++;
                         }
@@ -207,7 +207,7 @@ public class Profiler implements Runnable {
         try {
             String jstack = exec("jstack", Integer.toString(pid));
             LineNumberReader r = new LineNumberReader(
-                    new StringReader(jstack));
+            new StringReader(jstack));
             return readStackTrace(r);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -215,7 +215,7 @@ public class Profiler implements Runnable {
     }
 
     private static List<Object[]> readStackTrace(LineNumberReader r)
-            throws IOException {
+    throws IOException {
         ArrayList<Object[]> list = new ArrayList<>();
         while (true) {
             String line = r.readLine();
@@ -277,7 +277,7 @@ public class Profiler implements Runnable {
     }
 
     private static void copyInThread(final InputStream in,
-            final OutputStream out) {
+    final OutputStream out) {
         new Thread("Profiler stream copy") {
             @Override
             public void run() {
@@ -419,7 +419,7 @@ public class Profiler implements Runnable {
     }
 
     private static int increment(HashMap<String, Integer> map, String trace,
-            int minCount) {
+    int minCount) {
         Integer oldCount = map.get(trace);
         if (oldCount == null) {
             map.put(trace, 1);
@@ -428,7 +428,7 @@ public class Profiler implements Runnable {
         }
         while (map.size() > MAX_ELEMENTS) {
             for (Iterator<Map.Entry<String, Integer>> ei =
-                    map.entrySet().iterator(); ei.hasNext();) {
+            map.entrySet().iterator(); ei.hasNext(); ) {
                 Map.Entry<String, Integer> e = ei.next();
                 if (e.getValue() <= minCount) {
                     ei.remove();
@@ -475,8 +475,8 @@ public class Profiler implements Runnable {
     }
 
     private static void appendTop(StringBuilder buff,
-            HashMap<String, Integer> map, int count, int total, boolean table) {
-        for (int x = 0, min = 0;;) {
+    HashMap<String, Integer> map, int count, int total, boolean table) {
+        for (int x = 0, min = 0; ; ) {
             int highest = 0;
             Map.Entry<String, Integer> best = null;
             for (Map.Entry<String, Integer> el : map.entrySet()) {
@@ -500,15 +500,15 @@ public class Profiler implements Runnable {
             if (table) {
                 if (percent > 1) {
                     buff.append(percent).
-                        append("%: ").append(best.getKey()).
-                        append(LINE_SEPARATOR);
+                    append("%: ").append(best.getKey()).
+                    append(LINE_SEPARATOR);
                 }
             } else {
                 buff.append(c).append('/').append(total).append(" (").
-                    append(percent).
-                    append("%):").append(LINE_SEPARATOR).
-                    append(best.getKey()).
-                    append(LINE_SEPARATOR);
+                append(percent).
+                append("%):").append(LINE_SEPARATOR).
+                append(best.getKey()).
+                append(LINE_SEPARATOR);
             }
         }
     }

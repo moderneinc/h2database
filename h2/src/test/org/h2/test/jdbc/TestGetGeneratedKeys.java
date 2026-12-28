@@ -96,7 +96,7 @@ public class TestGetGeneratedKeys extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID BIGINT AUTO_INCREMENT, UID UUID DEFAULT RANDOM_UUID(), V INT)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (?), (?)",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         prep.setInt(1, 1);
         prep.setInt(2, 2);
         prep.addBatch();
@@ -129,7 +129,7 @@ public class TestGetGeneratedKeys extends TestDb {
         assertFalse(u2.equals(u3));
         assertFalse(u3.equals(u4));
         prep = conn.prepareStatement("MERGE INTO TEST(ID, V) KEY(ID) VALUES (?, ?)",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         prep.setInt(1, 2);
         prep.setInt(2, 10);
         prep.execute();
@@ -160,7 +160,7 @@ public class TestGetGeneratedKeys extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST(ID BIGINT PRIMARY KEY, V INT)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(ID, V) VALUES (?, ?)",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         prep.setLong(1, 10);
         prep.setInt(2, 100);
         prep.executeUpdate();
@@ -186,7 +186,7 @@ public class TestGetGeneratedKeys extends TestDb {
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT, V INT NOT NULL)");
 
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) SELECT 10",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
         assertTrue(rs.next());
@@ -209,7 +209,7 @@ public class TestGetGeneratedKeys extends TestDb {
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT, V INT NOT NULL)");
         stat.execute("INSERT INTO TEST(V) VALUES 10");
         PreparedStatement prep = conn.prepareStatement("UPDATE TEST SET V = ? WHERE V = ?",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         prep.setInt(1, 20);
         prep.setInt(2, 10);
         assertEquals(1, prep.executeUpdate());
@@ -231,9 +231,9 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testMergeUsing(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE SOURCE (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + " UID INT NOT NULL UNIQUE, V INT NOT NULL)");
+        + " UID INT NOT NULL UNIQUE, V INT NOT NULL)");
         stat.execute("CREATE TABLE DESTINATION (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + " UID INT NOT NULL UNIQUE, V INT NOT NULL)");
+        + " UID INT NOT NULL UNIQUE, V INT NOT NULL)");
         PreparedStatement ps = conn.prepareStatement("INSERT INTO SOURCE(UID, V) VALUES (?, ?)");
         for (int i = 1; i <= 100; i++) {
             ps.setInt(1, i);
@@ -249,10 +249,10 @@ public class TestGetGeneratedKeys extends TestDb {
         }
         // And merge second half into it, first half will be updated with a new values
         ps = conn.prepareStatement(
-                "MERGE INTO DESTINATION USING SOURCE ON (DESTINATION.UID = SOURCE.UID)"
-                        + " WHEN MATCHED THEN UPDATE SET V = SOURCE.V"
-                        + " WHEN NOT MATCHED THEN INSERT (UID, V) VALUES (SOURCE.UID, SOURCE.V)",
-                Statement.RETURN_GENERATED_KEYS);
+        "MERGE INTO DESTINATION USING SOURCE ON (DESTINATION.UID = SOURCE.UID)"
+        + " WHEN MATCHED THEN UPDATE SET V = SOURCE.V"
+        + " WHEN NOT MATCHED THEN INSERT (UID, V) VALUES (SOURCE.UID, SOURCE.V)",
+        Statement.RETURN_GENERATED_KEYS);
         // All rows should be either updated or inserted
         assertEquals(100, ps.executeUpdate());
         ResultSet rs = ps.getGeneratedKeys();
@@ -320,7 +320,7 @@ public class TestGetGeneratedKeys extends TestDb {
                 public void run() {
                     try {
                         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (?)",
-                                Statement.RETURN_GENERATED_KEYS);
+                        Statement.RETURN_GENERATED_KEYS);
                         for (int i = 0; i < iterations; i++) {
                             int value = iterations * num + i;
                             prep.setInt(1, value);
@@ -364,10 +364,10 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testNameCase(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "\"id\" UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "\"id\" UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         // Test columns with only difference in case
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)",
-                new String[] { "id", "ID" });
+        new String[] { "id", "ID" });
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
         assertEquals(2, rs.getMetaData().getColumnCount());
@@ -412,11 +412,11 @@ public class TestGetGeneratedKeys extends TestDb {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT, V INT NOT NULL)");
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).execute("INSERT INTO TEST(V) VALUES (1)", //
-                new int[] { 0 });
+        new int[] { 0 });
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).execute("INSERT INTO TEST(V) VALUES (1)", //
-                new int[] { 3 });
+        new int[] { 3 });
         assertThrows(ErrorCode.COLUMN_NOT_FOUND_1, stat).execute("INSERT INTO TEST(V) VALUES (1)", //
-                new String[] { "X" });
+        new String[] { "X" });
         stat.execute("DROP TABLE TEST");
     }
 
@@ -433,7 +433,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_Execute(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)");
         prep.execute();
         ResultSet rs = prep.getGeneratedKeys();
@@ -455,7 +455,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_ExecuteBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)");
         prep.addBatch();
         prep.addBatch();
@@ -479,7 +479,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_ExecuteLargeBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)");
         prep.addBatch();
         prep.addBatch();
@@ -503,7 +503,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_ExecuteLargeUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)");
         prep.executeLargeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -525,7 +525,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_ExecuteUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)");
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -547,9 +547,9 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_int_Execute(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)",
-                Statement.NO_GENERATED_KEYS);
+        Statement.NO_GENERATED_KEYS);
         prep.execute();
         ResultSet rs = prep.getGeneratedKeys();
         assertFalse(rs.next());
@@ -581,9 +581,9 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_int_ExecuteBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)",
-                Statement.NO_GENERATED_KEYS);
+        Statement.NO_GENERATED_KEYS);
         prep.addBatch();
         prep.addBatch();
         prep.executeBatch();
@@ -627,9 +627,9 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_int_ExecuteLargeBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)",
-                Statement.NO_GENERATED_KEYS);
+        Statement.NO_GENERATED_KEYS);
         prep.addBatch();
         prep.addBatch();
         prep.executeLargeBatch();
@@ -674,9 +674,9 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_int_ExecuteLargeUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)",
-                Statement.NO_GENERATED_KEYS);
+        Statement.NO_GENERATED_KEYS);
         prep.executeLargeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
         assertFalse(rs.next());
@@ -708,9 +708,9 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_int_ExecuteUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)",
-                Statement.NO_GENERATED_KEYS);
+        Statement.NO_GENERATED_KEYS);
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
         assertFalse(rs.next());
@@ -742,7 +742,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_intArray_Execute(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         prep.execute();
         ResultSet rs = prep.getGeneratedKeys();
@@ -795,7 +795,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_intArray_ExecuteBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         prep.addBatch();
         prep.addBatch();
@@ -864,7 +864,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_intArray_ExecuteLargeBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         prep.addBatch();
         prep.addBatch();
@@ -933,7 +933,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_intArray_ExecuteLargeUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         prep.executeLargeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -986,7 +986,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_intArray_ExecuteUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -1039,7 +1039,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_StringArray_Execute(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -1092,7 +1092,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_StringArray_ExecuteBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         prep.addBatch();
         prep.addBatch();
@@ -1161,7 +1161,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_StringArray_ExecuteLargeBatch(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         prep.addBatch();
         prep.addBatch();
@@ -1230,7 +1230,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_StringArray_ExecuteLargeUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         prep.executeLargeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -1282,7 +1282,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testPrepareStatement_StringArray_ExecuteUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         PreparedStatement prep = conn.prepareStatement("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         prep.executeUpdate();
         ResultSet rs = prep.getGeneratedKeys();
@@ -1333,7 +1333,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecute(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.execute("INSERT INTO TEST(V) VALUES (10)");
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1352,7 +1352,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecute_int(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         stat.execute("INSERT INTO TEST(V) VALUES (10)", Statement.NO_GENERATED_KEYS);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1381,7 +1381,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecute_intArray(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.execute("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1428,7 +1428,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecute_StringArray(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.execute("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1475,7 +1475,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteLargeUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.executeLargeUpdate("INSERT INTO TEST(V) VALUES (10)");
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1494,7 +1494,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteLargeUpdate_int(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         stat.executeLargeUpdate("INSERT INTO TEST(V) VALUES (10)", Statement.NO_GENERATED_KEYS);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1523,7 +1523,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteLargeUpdate_intArray(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.executeLargeUpdate("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1570,7 +1570,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteLargeUpdate_StringArray(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.executeLargeUpdate("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1617,7 +1617,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteUpdate(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.executeUpdate("INSERT INTO TEST(V) VALUES (10)");
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1636,7 +1636,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteUpdate_int(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL, OTHER INT DEFAULT 0)");
         stat.executeUpdate("INSERT INTO TEST(V) VALUES (10)", Statement.NO_GENERATED_KEYS);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1665,7 +1665,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteUpdate_intArray(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.executeUpdate("INSERT INTO TEST(V) VALUES (10)", new int[0]);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());
@@ -1712,7 +1712,7 @@ public class TestGetGeneratedKeys extends TestDb {
     private void testStatementExecuteUpdate_StringArray(Connection conn) throws Exception {
         Statement stat = conn.createStatement();
         stat.execute("CREATE TABLE TEST (ID BIGINT PRIMARY KEY AUTO_INCREMENT,"
-                + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
+        + "UID UUID NOT NULL DEFAULT RANDOM_UUID(), V INT NOT NULL)");
         stat.executeUpdate("INSERT INTO TEST(V) VALUES (10)", new String[0]);
         ResultSet rs = stat.getGeneratedKeys();
         assertFalse(rs.next());

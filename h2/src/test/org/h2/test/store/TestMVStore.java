@@ -121,7 +121,7 @@ public class TestMVStore extends TestBase {
 
     private void testRemoveMapRollback() {
         try (MVStore store = new MVStore.Builder().
-                open()) {
+             open()) {
             MVMap<String, String> map = store.openMap("test");
             map.put("1", "Hello");
             store.commit();
@@ -137,9 +137,9 @@ public class TestMVStore extends TestBase {
         FileUtils.createDirectories(getBaseDir());
         FileUtils.delete(fileName);
         try (MVStore store = new MVStore.Builder().
-                autoCommitDisabled().
-                fileName(fileName).
-                open()) {
+             autoCommitDisabled().
+             fileName(fileName).
+             open()) {
             MVMap<String, String> map = store.openMap("test");
             map.put("1", "Hello");
             store.commit();
@@ -169,8 +169,8 @@ public class TestMVStore extends TestBase {
             }
         };
         MVStore store = new MVStore.Builder().
-                fileStore(fileStore).
-                open();
+        fileStore(fileStore).
+        open();
         store.close();
         assertEquals(0, openClose.get());
     }
@@ -179,8 +179,8 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         try (MVStore store = new MVStore.Builder().
-                fileName(fileName).
-                open()) {
+             fileName(fileName).
+             open()) {
             MVMap<String, String> map = store.openMap("test");
             assertFalse(map.isVolatile());
             map.setVolatile(true);
@@ -190,8 +190,8 @@ public class TestMVStore extends TestBase {
             assertEquals(1, map.size());
         }
         try (MVStore store = new MVStore.Builder().
-                fileName(fileName).
-                open()) {
+             fileName(fileName).
+             open()) {
             assertTrue(store.hasMap("test"));
             MVMap<String, String> map = store.openMap("test");
             assertEquals(0, map.size());
@@ -217,17 +217,17 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         MVStore store = new MVStore.Builder().
-                cacheSize(100).fileName(fileName).
-                compress().
-                autoCommitBufferSize(10 * 1024).
-                open();
+        cacheSize(100).fileName(fileName).
+        compress().
+        autoCommitBufferSize(10 * 1024).
+        open();
         MVMap<String, String> map = store.openMap("test");
         store.removeMap(map);
         store.commit();
         store.close();
         store = new MVStore.Builder().
-                compress().
-                open();
+        compress().
+        open();
         store.close();
     }
 
@@ -363,8 +363,8 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         try (MVStore s = new MVStore.Builder().
-            fileName(fileName).
-            open()) {
+             fileName(fileName).
+             open()) {
             MVMap<Integer, Integer> map = s.openMap("data");
             map.put(1, 1);
             assertEquals(1, map.get(1).intValue());
@@ -381,8 +381,8 @@ public class TestMVStore extends TestBase {
 
     private void testIsEmpty() {
         try (MVStore s = new MVStore.Builder().
-                pageSplitSize(50).
-                open()) {
+             pageSplitSize(50).
+             open()) {
             Map<Integer, byte[]> m = s.openMap("data");
             m.put(1, new byte[50]);
             m.put(2, new byte[50]);
@@ -399,8 +399,8 @@ public class TestMVStore extends TestBase {
         OffHeapStore offHeap = new OffHeapStore();
         int count = 1000;
         try (MVStore s = new MVStore.Builder().
-                fileStore(offHeap).
-                open()) {
+             fileStore(offHeap).
+             open()) {
             Map<Integer, String> map = s.openMap("data");
             for (int i = 0; i < count; i++) {
                 map.put(i, "Hello " + i);
@@ -410,8 +410,8 @@ public class TestMVStore extends TestBase {
         }
 
         try (MVStore s = new MVStore.Builder().
-                fileStore(offHeap).
-                open()) {
+             fileStore(offHeap).
+             open()) {
             Map<Integer, String> map = s.openMap("data");
             for (int i = 0; i < count; i++) {
                 assertEquals("Hello " + i, map.get(i));
@@ -423,9 +423,9 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         MVStore s = new MVStore.Builder().
-                encryptionKey("007".toCharArray()).
-                fileName(fileName).
-                open();
+        encryptionKey("007".toCharArray()).
+        fileName(fileName).
+        open();
         s.setRetentionTime(Integer.MAX_VALUE);
         Map<String, Object> header = s.getStoreHeader();
         assertEquals(Integer.toString(CURRENT_FORMAT), header.get("format").toString());
@@ -438,20 +438,20 @@ public class TestMVStore extends TestBase {
         s.close();
         try {
             s = new MVStore.Builder().
-                    encryptionKey("007".toCharArray()).
-                    fileName(fileName).
-                    open();
+            encryptionKey("007".toCharArray()).
+            fileName(fileName).
+            open();
             header = s.getStoreHeader();
             fail(header.toString());
         } catch (MVStoreException e) {
             assertEquals(DataUtils.ERROR_UNSUPPORTED_FORMAT,
-                    e.getErrorCode());
+            e.getErrorCode());
         }
         s = new MVStore.Builder().
-                encryptionKey("007".toCharArray()).
-                readOnly().
-                fileName(fileName).
-                open();
+        encryptionKey("007".toCharArray()).
+        readOnly().
+        fileName(fileName).
+        open();
         assertTrue(s.getFileStore().isReadOnly());
         m = s.openMap("data");
         assertEquals("Hello World", m.get(0));
@@ -459,9 +459,9 @@ public class TestMVStore extends TestBase {
 
         FileUtils.setReadOnly(fileName);
         s = new MVStore.Builder().
-                encryptionKey("007".toCharArray()).
-                fileName(fileName).
-                open();
+        encryptionKey("007".toCharArray()).
+        fileName(fileName).
+        open();
         assertTrue(s.getFileStore().isReadOnly());
         m = s.openMap("data");
         assertEquals("Hello World", m.get(0));
@@ -473,9 +473,9 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                autoCommitDisabled().
-                open();
+        fileName(fileName).
+        autoCommitDisabled().
+        open();
         s.setRetentionTime(0);
         s.setVersionsToKeep(0);
         MVMap<Integer, String> m;
@@ -509,9 +509,9 @@ public class TestMVStore extends TestBase {
         FileUtils.delete(fileName);
         AtomicReference<Throwable> exRef = new AtomicReference<>();
         MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                backgroundExceptionHandler((t, e) -> exRef.set(e)).
-                open();
+        fileName(fileName).
+        backgroundExceptionHandler((t, e) -> exRef.set(e)).
+        open();
         s.setAutoCommitDelay(10);
         MVMap<Integer, String> m = s.openMap("data");
         s.getFileStore().close();
@@ -539,8 +539,8 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         try (MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                open()) {
+             fileName(fileName).
+             open()) {
             MVMap<Integer, byte[]> m = s.openMap("data");
 
             // putIfAbsent
@@ -577,9 +577,9 @@ public class TestMVStore extends TestBase {
         int len = 1000;
         for (int bs = 0; bs <= 1; bs++) {
             s = new MVStore.Builder().
-                    fileName(fileName).
-                    autoCommitBufferSize(bs).
-                    open();
+            fileName(fileName).
+            autoCommitBufferSize(bs).
+            open();
             m = s.openMap("data");
             for (int i = 0; i < len; i++) {
                 m.put(i, data);
@@ -591,8 +591,8 @@ public class TestMVStore extends TestBase {
         }
 
         s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         m = s.openMap("data");
         assertTrue(m.containsKey(1));
 
@@ -602,8 +602,8 @@ public class TestMVStore extends TestBase {
         s.close();
 
         s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         m = s.openMap("data");
         assertTrue(m.containsKey(-1));
         assertTrue(m.containsKey(-2));
@@ -620,23 +620,23 @@ public class TestMVStore extends TestBase {
 
         FileUtils.delete(fileName);
         s = new MVStore.Builder().
-                autoCommitDisabled().
-                fileName(fileName).open();
+        autoCommitDisabled().
+        fileName(fileName).open();
         m = s.openMap("data");
         m.put(1, "1");
         s.commit();
         s.close();
         s = new MVStore.Builder().
-                autoCommitDisabled().
-                fileName(fileName).open();
+        autoCommitDisabled().
+        fileName(fileName).open();
         m = s.openMap("data");
         assertEquals(1, m.size());
         s.close();
 
         FileUtils.delete(fileName);
         s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         m = s.openMap("data");
         m.put(1, "Hello");
         m.put(2, "World.");
@@ -644,8 +644,8 @@ public class TestMVStore extends TestBase {
         s.close();
 
         s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         s.setAutoCommitDelay(2);
         m = s.openMap("data");
         assertEquals("World.", m.get(2));
@@ -668,8 +668,8 @@ public class TestMVStore extends TestBase {
         s.closeImmediately();
 
         s = new MVStore.Builder().
-                fileName(fileName).
-                open();
+        fileName(fileName).
+        open();
         m = s.openMap("data");
         assertEquals("Hello", m.get(1));
         assertEquals("World", m.get(2));
@@ -694,7 +694,7 @@ public class TestMVStore extends TestBase {
 
         char[] passwordChars2 = "008".toCharArray();
         assertThrows(DataUtils.ERROR_FILE_CORRUPT,
-                () -> new MVStore.Builder().fileName(fileName).encryptionKey(passwordChars2).open());
+        () -> new MVStore.Builder().fileName(fileName).encryptionKey(passwordChars2).open());
         assertPasswordErased(passwordChars2);
 
         passwordChars = "007".toCharArray();
@@ -787,9 +787,9 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         try (MVStore s = new MVStore.Builder().
-                fileName(fileName).
-                autoCommitDisabled().
-                compress().open()) {
+             fileName(fileName).
+             autoCommitDisabled().
+             compress().open()) {
             s.setReuseSpace(false); // disable free space scanning
             MVMap<Integer, String> map = s.openMap("test");
             // add 10 MB of data
@@ -798,16 +798,16 @@ public class TestMVStore extends TestBase {
             }
         }
         int[] expectedReadsForCacheSize = {
-                7176, 1750, 940, 940, 940, 940, 940   // compressed
+        7176, 1750, 940, 940, 940, 940, 940   // compressed
 //                1880, 490, 476, 501, 476, 476, 541   // compressed
 //                1887, 1775, 1599, 1355, 1035, 732, 507    // uncompressed
         };
         for (int cacheSizeMB = 0; cacheSizeMB <= 6; cacheSizeMB += 1) {
             Utils.collectGarbage();
             try (MVStore s = new MVStore.Builder().
-                    fileName(fileName).
-                    autoCommitDisabled().
-                    cacheSize(cacheSizeMB).open()) {
+                 fileName(fileName).
+                 autoCommitDisabled().
+                 cacheSize(cacheSizeMB).open()) {
                 assertEquals(cacheSizeMB, s.getCacheSize());
                 MVMap<Integer, String> map = s.openMap("test");
                 for (int i = 0; i < 1024; i += 128) {
@@ -820,12 +820,12 @@ public class TestMVStore extends TestBase {
                 long readCount = fileStore.getReadCount();
                 int expected = expectedReadsForCacheSize[cacheSizeMB];
                 assertTrue("Cache " + cacheSizeMB + "Mb, reads: " + readCount + " expected: " + expected +
-                                " size: " + fileStore.getReadBytes() +
-                                " cache used: " + s.getCacheSizeUsed() +
-                                " cache hit ratio: " + s.getFileStore().getCacheHitRatio() +
-                                " cache ToC hit ratio: " + s.getFileStore().getTocCacheHitRatio() +
-                                "",
-                        Math.abs(100 - (100 * expected / readCount)) < 20);
+                " size: " + fileStore.getReadBytes() +
+                " cache used: " + s.getCacheSizeUsed() +
+                " cache hit ratio: " + s.getFileStore().getCacheHitRatio() +
+                " cache ToC hit ratio: " + s.getFileStore().getTocCacheHitRatio() +
+                "",
+                Math.abs(100 - (100 * expected / readCount)) < 20);
             }
         }
     }
@@ -836,7 +836,7 @@ public class TestMVStore extends TestBase {
         try (MVStore s = new MVStore.Builder().fileName(fileName).open()) {
             assertThrows(MVStoreException.class, () -> new MVStore.Builder().fileName(fileName).open().close());
             assertThrows(MVStoreException.class,
-                    () -> new MVStore.Builder().fileName(fileName).readOnly().open().close());
+            () -> new MVStore.Builder().fileName(fileName).readOnly().open().close());
             assertFalse(s.getFileStore().isReadOnly());
         }
         try (MVStore s = new MVStore.Builder().fileName(fileName).readOnly().open()) {
@@ -900,7 +900,7 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         MVStore.Builder builder = new MVStore.Builder().
-                fileName(fileName).pageSplitSize(1000).autoCommitDisabled();
+        fileName(fileName).pageSplitSize(1000).autoCommitDisabled();
         try (MVStore s = builder.open()) {
             s.setRetentionTime(0);
             MVMap<Integer, byte[]> map = s.openMap("test");
@@ -943,7 +943,7 @@ public class TestMVStore extends TestBase {
                 int old = Character.digit(h.charAt(idx + "fletcher:".length()), 16);
                 int bad = (old + 1) & 15;
                 buff.put(idx + "fletcher:".length(),
-                        (byte) Character.forDigit(bad, 16));
+                (byte) Character.forDigit(bad, 16));
 
                 // now intentionally corrupt first or both headers
                 // note that headers may be overwritten upon successfull opening
@@ -1169,7 +1169,7 @@ public class TestMVStore extends TestBase {
             Map<Object, Object> map = s.openMap("test");
             map.put(1, "Hello");
             map.put("2", 200);
-            map.put(new Object[1], new Object[]{1, "2"});
+            map.put(new Object[1], new Object[] { 1, "2" });
         }
 
         try (MVStore s = new MVStore.Builder().fileName(fileName).open()) {
@@ -1231,7 +1231,7 @@ public class TestMVStore extends TestBase {
 
             // access the old data (before the commit)
             MVMap<Integer, String> oldMap =
-                    map.openVersion(oldVersion);
+            map.openVersion(oldVersion);
 
             // print the old version (can be done
             // concurrently with further modifications)
@@ -1627,11 +1627,11 @@ public class TestMVStore extends TestBase {
             FileUtils.delete(fileName);
             try (MVStore s = openStore(fileName, 40)) {
                 MVMap<Integer, Object[]> m = s.openMap("data",
-                        new MVMap.Builder<Integer, Object[]>()
-                                .valueType(new RowDataType(new DataType[]{
-                                        new ObjectDataType(),
-                                        StringDataType.INSTANCE,
-                                        StringDataType.INSTANCE})));
+                new MVMap.Builder<Integer, Object[]>()
+                .valueType(new RowDataType(new DataType[] {
+                new ObjectDataType(),
+                StringDataType.INSTANCE,
+                StringDataType.INSTANCE })));
 
                 // Profiler prof = new Profiler();
                 // prof.startCollecting();
@@ -1735,7 +1735,7 @@ public class TestMVStore extends TestBase {
             int chunkCount3 = getChunkCount(s);
 
             assertTrue(chunkCount1 + " >= " + chunkCount2 + " > " + chunkCount3,
-                    chunkCount3 < chunkCount1);
+            chunkCount3 < chunkCount1);
 
             for (int i = 0; i < 10 * factor; i++) {
                 assertEquals("x" + i, "Hello" + (i / factor), m.get(i));
@@ -1770,11 +1770,11 @@ public class TestMVStore extends TestBase {
                 FileStore fileStore = s.getFileStore();
                 assertNotNull(fileStore);
                 trace("Before - fill rate: " + s.getFillRate() + "%, chunks fill rate: "
-                        + fileStore.getChunksFillRate() + ", len: " + FileUtils.size(fileName));
+                + fileStore.getChunksFillRate() + ", len: " + FileUtils.size(fileName));
                 s.compact(80, 2048);
                 compactMoveChunks(s);
                 trace("After  - fill rate: " + s.getFillRate() + "%, chunks fill rate: "
-                        + fileStore.getChunksFillRate() + ", len: " + FileUtils.size(fileName));
+                + fileStore.getChunksFillRate() + ", len: " + FileUtils.size(fileName));
             }
             long len = FileUtils.size(fileName);
             // System.out.println("   len:" + len);
@@ -1782,7 +1782,7 @@ public class TestMVStore extends TestBase {
                 initialLength = len;
             } else {
                 assertTrue("initial: " + initialLength + " len: " + len,
-                        len <= initialLength * 3);
+                len <= initialLength * 3);
             }
         }
         // long len = FileUtils.size(fileName);
@@ -1829,7 +1829,7 @@ public class TestMVStore extends TestBase {
                 initialLength = len;
             } else {
                 assertTrue("len: " + len + " initial: " + initialLength + " j: " + j,
-                        len <= initialLength * 3);
+                len <= initialLength * 3);
             }
         }
     }
@@ -2029,7 +2029,7 @@ public class TestMVStore extends TestBase {
 
     private void testInvalidSettings() {
         assertThrows(IllegalArgumentException.class,
-                () -> new MVStore.Builder().fileName("test").fileStore(new OffHeapStore()).open());
+        () -> new MVStore.Builder().fileName("test").fileStore(new OffHeapStore()).open());
     }
 
     private void testLargerThan2G() {
@@ -2039,12 +2039,12 @@ public class TestMVStore extends TestBase {
         String fileName = getBaseDir() + "/" + getTestName();
         FileUtils.delete(fileName);
         MVStore store = new MVStore.Builder().cacheSize(16).
-                fileName(fileName).open();
+        fileName(fileName).open();
         try {
             MVMap<Integer, String> map = store.openMap("test");
             long last = System.nanoTime();
             String data = new String(new char[2500]).replace((char) 0, 'x');
-            for (int i = 0;; i++) {
+            for (int i = 0; ; i++) {
                 map.put(i, data);
                 if (i % 10000 == 0) {
                     store.commit();
@@ -2086,7 +2086,7 @@ public class TestMVStore extends TestBase {
      */
     protected static MVStore openStore(String fileName, int pageSplitSize) {
         MVStore store = new MVStore.Builder().
-                fileName(fileName).pageSplitSize(pageSplitSize).open();
+        fileName(fileName).pageSplitSize(pageSplitSize).open();
         return store;
     }
 

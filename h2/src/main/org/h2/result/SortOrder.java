@@ -73,7 +73,7 @@ public final class SortOrder implements Comparator<Value[]> {
      * @param queryColumnIndexes the column index list
      */
     public SortOrder(SessionLocal session, int[] queryColumnIndexes) {
-        this (session, queryColumnIndexes, new int[queryColumnIndexes.length], null);
+        this(session, queryColumnIndexes, new int[queryColumnIndexes.length], null);
     }
 
     /**
@@ -85,7 +85,7 @@ public final class SortOrder implements Comparator<Value[]> {
      * @param orderList the original query order list (if this is a query)
      */
     public SortOrder(SessionLocal session, int[] queryColumnIndexes, int[] sortType,
-            ArrayList<QueryOrderBy> orderList) {
+    ArrayList<QueryOrderBy> orderList) {
         this.session = session;
         this.queryColumnIndexes = queryColumnIndexes;
         this.sortTypes = sortType;

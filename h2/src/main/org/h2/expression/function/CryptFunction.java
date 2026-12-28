@@ -34,7 +34,7 @@ public final class CryptFunction extends FunctionN {
     public static final int DECRYPT = ENCRYPT + 1;
 
     private static final String[] NAMES = { //
-            "ENCRYPT", "DECRYPT" //
+    "ENCRYPT", "DECRYPT" //
     };
 
     private final int function;
@@ -50,14 +50,14 @@ public final class CryptFunction extends FunctionN {
         cipher.setKey(getPaddedArrayCopy(v2.getBytesNoCopy(), cipher.getKeyLength()));
         byte[] newData = getPaddedArrayCopy(v3.getBytesNoCopy(), BlockCipher.ALIGN);
         switch (function) {
-        case ENCRYPT:
-            cipher.encrypt(newData, 0, newData.length);
-            break;
-        case DECRYPT:
-            cipher.decrypt(newData, 0, newData.length);
-            break;
-        default:
-            throw DbException.getInternalError("function=" + function);
+            case ENCRYPT:
+                cipher.encrypt(newData, 0, newData.length);
+                break;
+            case DECRYPT:
+                cipher.decrypt(newData, 0, newData.length);
+                break;
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         return ValueVarbinary.getNoCopy(newData);
     }
@@ -71,8 +71,8 @@ public final class CryptFunction extends FunctionN {
         boolean allConst = optimizeArguments(session, true);
         TypeInfo t = args[2].getType();
         type = DataType.isBinaryStringType(t.getValueType())
-                ? TypeInfo.getTypeInfo(Value.VARBINARY, t.getPrecision(), 0, null)
-                : TypeInfo.TYPE_VARBINARY;
+        ? TypeInfo.getTypeInfo(Value.VARBINARY, t.getPrecision(), 0, null)
+        : TypeInfo.TYPE_VARBINARY;
         if (allConst) {
             return TypedValueExpression.getTypedIfNull(getValue(session), type);
         }

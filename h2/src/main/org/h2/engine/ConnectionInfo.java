@@ -117,25 +117,25 @@ public class ConnectionInfo implements Cloneable {
 
     static {
         String[] commonSettings = { //
-                "ACCESS_MODE_DATA", "AUTO_RECONNECT", "AUTO_SERVER", "AUTO_SERVER_PORT", //
-                "CACHE_TYPE", //
-                "DB_CLOSE_ON_EXIT", //
-                "FILE_LOCK", //
-                "JMX", //
-                "NETWORK_TIMEOUT", //
-                "OLD_INFORMATION_SCHEMA", "OPEN_NEW", //
-                "PAGE_SIZE", //
-                "RECOVER", //
+        "ACCESS_MODE_DATA", "AUTO_RECONNECT", "AUTO_SERVER", "AUTO_SERVER_PORT", //
+        "CACHE_TYPE", //
+        "DB_CLOSE_ON_EXIT", //
+        "FILE_LOCK", //
+        "JMX", //
+        "NETWORK_TIMEOUT", //
+        "OLD_INFORMATION_SCHEMA", "OPEN_NEW", //
+        "PAGE_SIZE", //
+        "RECOVER" , //
         };
         String[] settings = { //
-                "AUTHREALM", "AUTHZPWD", "AUTOCOMMIT", //
-                "CIPHER", "CREATE", //
-                "FORBID_CREATION", //
-                "IGNORE_UNKNOWN_SETTINGS", "IFEXISTS", "INIT", //
-                "NO_UPGRADE", //
-                "PASSWORD", "PASSWORD_HASH", //
-                "RECOVER_TEST", //
-                "USER" //
+        "AUTHREALM", "AUTHZPWD", "AUTOCOMMIT", //
+        "CIPHER", "CREATE", //
+        "FORBID_CREATION", //
+        "IGNORE_UNKNOWN_SETTINGS", "IFEXISTS", "INIT", //
+        "NO_UPGRADE", //
+        "PASSWORD", "PASSWORD_HASH", //
+        "RECOVER_TEST", //
+        "USER" //
         };
         HashSet<String> set = new HashSet<>(128);
         set.addAll(SetTypes.getTypes());
@@ -151,11 +151,11 @@ public class ConnectionInfo implements Cloneable {
         }
         KNOWN_SETTINGS = set;
         settings = new String[] { //
-                "ASSERT", //
-                "BINARY_COLLATION", //
-                "DB_CLOSE_ON_EXIT", //
-                "PAGE_STORE", //
-                "UUID_COLLATION", //
+        "ASSERT", //
+        "BINARY_COLLATION", //
+        "DB_CLOSE_ON_EXIT", //
+        "PAGE_STORE", //
+        "UUID_COLLATION" , //
         };
         set = new HashSet<>(32);
         for (String setting : commonSettings) {
@@ -239,7 +239,7 @@ public class ConnectionInfo implements Cloneable {
             if (absolute) {
                 n = name;
             } else {
-                n  = FileUtils.unwrap(name);
+                n = FileUtils.unwrap(name);
                 prefix = name.substring(0, name.length() - n.length());
                 n = dir + File.separatorChar + n;
             }
@@ -248,7 +248,7 @@ public class ConnectionInfo implements Cloneable {
                 // database name matches the baseDir or
                 // database name is clearly outside of the baseDir
                 throw DbException.get(ErrorCode.IO_EXCEPTION_1, normalizedName + " outside " +
-                        absDir);
+                absDir);
             }
             if (absDir.endsWith("/") || absDir.endsWith("\\")) {
                 // no further checks are needed for C:/ and similar
@@ -257,7 +257,7 @@ public class ConnectionInfo implements Cloneable {
                 // (with baseDir=/test, the database name must not be
                 // /test2/x and not /test2)
                 throw DbException.get(ErrorCode.IO_EXCEPTION_1, normalizedName + " outside " +
-                        absDir);
+                absDir);
             }
             if (!absolute) {
                 name = prefix + dir + File.separatorChar + FileUtils.unwrap(name);
@@ -344,15 +344,15 @@ public class ConnectionInfo implements Cloneable {
                 }
             }
             if (unknownSetting != null //
-                    && !Utils.parseBoolean(prop.getProperty("IGNORE_UNKNOWN_SETTINGS"), false, false)) {
+            && !Utils.parseBoolean(prop.getProperty("IGNORE_UNKNOWN_SETTINGS"), false, false)) {
                 throw DbException.get(ErrorCode.UNSUPPORTED_SETTING_1, unknownSetting);
             }
         }
     }
 
     private void preservePasswordForAuthentication(Object password) {
-        if ((!isRemote() || isSSL()) &&  prop.containsKey("AUTHREALM") && password!=null) {
-            prop.put("AUTHZPWD",password instanceof char[] ? new String((char[])password) : password);
+        if ((!isRemote() || isSSL()) && prop.containsKey("AUTHREALM") && password != null) {
+            prop.put("AUTHZPWD", password instanceof char[] ? new String((char[]) password) : password);
         }
     }
 
@@ -398,7 +398,7 @@ public class ConnectionInfo implements Cloneable {
     }
 
     private static byte[] hashPassword(boolean passwordHash, String userName,
-            char[] password) {
+    char[] password) {
         if (passwordHash) {
             return StringUtils.convertHexToBytes(new String(password));
         }
@@ -456,7 +456,7 @@ public class ConnectionInfo implements Cloneable {
         }
         if (nameNormalized == null) {
             if (!FileUtils.isAbsolute(name) && !name.contains("./") && !name.contains(".\\") && !name.contains(":/")
-                    && !name.contains(":\\")) {
+            && !name.contains(":\\")) {
                 // the name could start with "./", or
                 // it could start with a prefix such as "nioMapped:./"
                 // for Windows, the path "\test" is not considered

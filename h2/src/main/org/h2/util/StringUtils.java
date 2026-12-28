@@ -159,7 +159,7 @@ public class StringUtils {
     public static String decodeUnicodeStringSQL(String s, int uencode) {
         int l = s.length();
         StringBuilder builder = new StringBuilder(l);
-        for (int i = 0; i < l;) {
+        for (int i = 0; i < l; ) {
             int cp = s.codePointAt(i);
             i += Character.charCount(cp);
             if (cp == uencode) {
@@ -226,52 +226,52 @@ public class StringUtils {
 //                // not supported in properties files
 //                buff.append("\\b");
 //                break;
-            case '\t':
-                // HT horizontal tab
-                buff.append("\\t");
-                break;
-            case '\n':
-                // LF linefeed
-                buff.append("\\n");
-                break;
-            case '\f':
-                // FF form feed
-                buff.append("\\f");
-                break;
-            case '\r':
-                // CR carriage return
-                buff.append("\\r");
-                break;
-            case '"':
-                // double quote
-                buff.append("\\\"");
-                break;
-            case '\'':
-                // quote:
-                if (forSQL) {
+                case '\t':
+                    // HT horizontal tab
+                    buff.append("\\t");
+                    break;
+                case '\n':
+                    // LF linefeed
+                    buff.append("\\n");
+                    break;
+                case '\f':
+                    // FF form feed
+                    buff.append("\\f");
+                    break;
+                case '\r':
+                    // CR carriage return
+                    buff.append("\\r");
+                    break;
+                case '"':
+                    // double quote
+                    buff.append("\\\"");
+                    break;
+                case '\'':
+                    // quote:
+                    if (forSQL) {
+                        buff.append('\'');
+                    }
                     buff.append('\'');
-                }
-                buff.append('\'');
-                break;
-            case '\\':
-                // backslash
-                buff.append("\\\\");
-                break;
-            default:
-                if (c >= ' ' && (c < 0x80)) {
-                    buff.append(c);
-                // not supported in properties files
-                // } else if (c < 0xff) {
-                // buff.append("\\");
-                // // make sure it's three characters (0x200 is octal 1000)
-                // buff.append(Integer.toOctalString(0x200 | c).substring(1));
-                } else {
-                    buff.append("\\u")
-                            .append(HEX[c >>> 12])
-                            .append(HEX[c >>> 8 & 0xf])
-                            .append(HEX[c >>> 4 & 0xf])
-                            .append(HEX[c & 0xf]);
-                }
+                    break;
+                case '\\':
+                    // backslash
+                    buff.append("\\\\");
+                    break;
+                default:
+                    if (c >= ' ' && (c < 0x80)) {
+                        buff.append(c);
+                        // not supported in properties files
+                        // } else if (c < 0xff) {
+                        // buff.append("\\");
+                        // // make sure it's three characters (0x200 is octal 1000)
+                        // buff.append(Integer.toOctalString(0x200 | c).substring(1));
+                    } else {
+                        buff.append("\\u")
+                        .append(HEX[c >>> 12])
+                        .append(HEX[c >>> 8 & 0xf])
+                        .append(HEX[c >>> 4 & 0xf])
+                        .append(HEX[c & 0xf]);
+                    }
             }
         }
     }
@@ -315,64 +315,64 @@ public class StringUtils {
                 }
                 c = s.charAt(++i);
                 switch (c) {
-                case 't':
-                    buff.append('\t');
-                    break;
-                case 'r':
-                    buff.append('\r');
-                    break;
-                case 'n':
-                    buff.append('\n');
-                    break;
-                case 'b':
-                    buff.append('\b');
-                    break;
-                case 'f':
-                    buff.append('\f');
-                    break;
-                case '#':
-                    // for properties files
-                    buff.append('#');
-                    break;
-                case '=':
-                    // for properties files
-                    buff.append('=');
-                    break;
-                case ':':
-                    // for properties files
-                    buff.append(':');
-                    break;
-                case '"':
-                    buff.append('"');
-                    break;
-                case '\\':
-                    buff.append('\\');
-                    break;
-                case 'u': {
-                    if (i + 4 >= length) {
-                        throw getFormatException(s, i);
-                    }
-                    try {
-                        c = (char) Integer.parseInt(s.substring(i + 1, i + 5), 16);
-                    } catch (NumberFormatException e) {
-                        throw getFormatException(s, i);
-                    }
-                    i += 4;
-                    buff.append(c);
-                    break;
-                }
-                default:
-                    if (c >= '0' && c <= '9' && i + 2 < length) {
+                    case 't':
+                        buff.append('\t');
+                        break;
+                    case 'r':
+                        buff.append('\r');
+                        break;
+                    case 'n':
+                        buff.append('\n');
+                        break;
+                    case 'b':
+                        buff.append('\b');
+                        break;
+                    case 'f':
+                        buff.append('\f');
+                        break;
+                    case '#':
+                        // for properties files
+                        buff.append('#');
+                        break;
+                    case '=':
+                        // for properties files
+                        buff.append('=');
+                        break;
+                    case ':':
+                        // for properties files
+                        buff.append(':');
+                        break;
+                    case '"':
+                        buff.append('"');
+                        break;
+                    case '\\':
+                        buff.append('\\');
+                        break;
+                    case 'u': {
+                        if (i + 4 >= length) {
+                            throw getFormatException(s, i);
+                        }
                         try {
-                            c = (char) Integer.parseInt(s.substring(i, i + 3), 8);
+                            c = (char) Integer.parseInt(s.substring(i + 1, i + 5), 16);
                         } catch (NumberFormatException e) {
                             throw getFormatException(s, i);
                         }
-                        i += 2;
+                        i += 4;
                         buff.append(c);
-                    } else {
-                        throw getFormatException(s, i);
+                        break;
                     }
+                    default:
+                        if (c >= '0' && c <= '9' && i + 2 < length) {
+                            try {
+                                c = (char) Integer.parseInt(s.substring(i, i + 3), 8);
+                            } catch (NumberFormatException e) {
+                                throw getFormatException(s, i);
+                            }
+                            i += 2;
+                            buff.append(c);
+                        } else {
+                            throw getFormatException(s, i);
+                        }
                 }
             } else {
                 buff.append(c);
@@ -584,7 +584,7 @@ public class StringUtils {
      * @return the node
      */
     public static String xmlNode(String name, String attributes,
-            String content, boolean indent) {
+    String content, boolean indent) {
         StringBuilder builder = new StringBuilder();
         builder.append('<').append(name);
         if (attributes != null) {
@@ -615,7 +615,7 @@ public class StringUtils {
      * @return the specified string builder
      */
     public static StringBuilder indent(StringBuilder builder, String s, int spaces, boolean newline) {
-        for (int i = 0, length = s.length(); i < length;) {
+        for (int i = 0, length = s.length(); i < length; ) {
             for (int j = 0; j < spaces; j++) {
                 builder.append(' ');
             }
@@ -703,43 +703,43 @@ public class StringUtils {
         for (int i = 0; i < length; i++) {
             char ch = text.charAt(i);
             switch (ch) {
-            case '<':
-                buff.append("&lt;");
-                break;
-            case '>':
-                buff.append("&gt;");
-                break;
-            case '&':
-                buff.append("&amp;");
-                break;
-            case '\'':
-                // &apos; is not valid in HTML
-                buff.append("&#39;");
-                break;
-            case '\"':
-                buff.append("&quot;");
-                break;
-            case '\r':
-            case '\n':
-                if (escapeNewline) {
-                    buff.append("&#x").
+                case '<':
+                    buff.append("&lt;");
+                    break;
+                case '>':
+                    buff.append("&gt;");
+                    break;
+                case '&':
+                    buff.append("&amp;");
+                    break;
+                case '\'':
+                    // &apos; is not valid in HTML
+                    buff.append("&#39;");
+                    break;
+                case '\"':
+                    buff.append("&quot;");
+                    break;
+                case '\r':
+                case '\n':
+                    if (escapeNewline) {
+                        buff.append("&#x").
                         append(Integer.toHexString(ch)).
                         append(';');
-                } else {
+                    } else {
+                        buff.append(ch);
+                    }
+                    break;
+                case '\t':
                     buff.append(ch);
-                }
-                break;
-            case '\t':
-                buff.append(ch);
-                break;
-            default:
-                if (ch < ' ' || ch > 127) {
-                    buff.append("&#x").
+                    break;
+                default:
+                    if (ch < ' ' || ch > 127) {
+                        buff.append("&#x").
                         append(Integer.toHexString(ch)).
                         append(';');
-                } else {
-                    buff.append(ch);
-                }
+                    } else {
+                        buff.append(ch);
+                    }
             }
         }
         return buff.toString();
@@ -762,7 +762,7 @@ public class StringUtils {
             return s;
         }
         StringBuilder buff = new StringBuilder(
-                s.length() - before.length() + after.length());
+        s.length() - before.length() + after.length());
         int index = 0;
         while (true) {
             buff.append(s, index, next).append(after);
@@ -803,14 +803,14 @@ public class StringUtils {
     private static StringBuilder quoteIdentifierOrLiteral(StringBuilder builder, String s, char q) {
         int builderLength = builder.length();
         builder.append(q);
-        for (int i = 0, l = s.length(); i < l;) {
+        for (int i = 0, l = s.length(); i < l; ) {
             int cp = s.codePointAt(i);
             i += Character.charCount(cp);
             if (cp < ' ' || cp > 127) {
                 // need to start from the beginning
                 builder.setLength(builderLength);
                 builder.append("U&").append(q);
-                for (i = 0; i < l;) {
+                for (i = 0; i < l; ) {
                     cp = s.codePointAt(i);
                     i += Character.charCount(cp);
                     if (cp >= ' ' && cp < 127) {
@@ -1052,9 +1052,9 @@ public class StringUtils {
     public static String truncateString(String s, int maximumLength) {
         if (s.length() > maximumLength) {
             s = maximumLength > 0 ? s.substring(0,
-                    Character.isSurrogatePair(s.charAt(maximumLength - 1), s.charAt(maximumLength)) ? maximumLength - 1
-                            : maximumLength)
-                    : "";
+            Character.isSurrogatePair(s.charAt(maximumLength - 1), s.charAt(maximumLength)) ? maximumLength - 1
+            : maximumLength)
+            : "";
         }
         return s;
     }
@@ -1169,14 +1169,14 @@ public class StringUtils {
      * @return the specified output stream or a new output stream
      */
     public static ByteArrayOutputStream convertHexWithSpacesToBytes(ByteArrayOutputStream baos, String s, int start,
-            int end) {
+    int end) {
         if (baos == null) {
             baos = new ByteArrayOutputStream((end - start) >>> 1);
         }
         int mask = 0;
         int[] hex = HEX_DECODE;
         try {
-            loop: for (int i = start;;) {
+            loop: for (int i = start; ; ) {
                 char c1, c2;
                 do {
                     if (i >= end) {
@@ -1280,7 +1280,7 @@ public class StringUtils {
      */
     public static StringBuilder appendHex(StringBuilder builder, long x, int bytes) {
         char[] hex = HEX;
-        for (int i = bytes * 8; i > 0;) {
+        for (int i = bytes * 8; i > 0; ) {
             builder.append(hex[(int) (x >> (i -= 4)) & 0xf]).append(hex[(int) (x >> (i -= 4)) & 0xf]);
         }
         return builder;

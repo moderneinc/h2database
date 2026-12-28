@@ -30,8 +30,8 @@ public final class ToDateParser {
     private String formatStr;
 
     private boolean doyValid = false, absoluteDayValid = false,
-            hour12Valid = false,
-            timeZoneHMValid = false;
+    hour12Valid = false,
+    timeZoneHMValid = false;
 
     private boolean bc;
 
@@ -77,7 +77,7 @@ public final class ToDateParser {
     }
 
     private static ToDateParser getTimestampParser(SessionLocal session, ConfigParam param, String input,
-            String format) {
+    String format) {
         ToDateParser result = new ToDateParser(session, param, input, format);
         parse(result);
         return result;
@@ -97,7 +97,7 @@ public final class ToDateParser {
             }
             if (doyValid) {
                 dateValue = DateTimeUtils.dateValueFromAbsoluteDay(
-                        DateTimeUtils.absoluteDayFromYear(year) + dayOfYear - 1);
+                DateTimeUtils.absoluteDayFromYear(year) + dayOfYear - 1);
             } else {
                 int month = this.month;
                 if (month == 0) {
@@ -128,7 +128,7 @@ public final class ToDateParser {
             offset = (timeZoneHour * 60 + ((timeZoneHour >= 0) ? timeZoneMinute : -timeZoneMinute)) * 60;
         } else {
             offset = (timeZone != null ? timeZone : session.currentTimeZone())
-                    .getTimeZoneOffsetLocal(dateValue, timeNanos);
+            .getTimeZoneOffsetLocal(dateValue, timeNanos);
         }
         return ValueTimestampTimeZone.fromDateValueAndNanos(dateValue, ts.getTimeNanos(), offset);
     }
@@ -265,7 +265,7 @@ public final class ToDateParser {
     private static ToDateParser parse(ToDateParser p) {
         while (p.hasToParseData()) {
             List<ToDateTokenizer.FormatTokenEnum> tokenList =
-                    ToDateTokenizer.FormatTokenEnum.getTokensInQuestion(p.getFormatStr());
+            ToDateTokenizer.FormatTokenEnum.getTokensInQuestion(p.getFormatStr());
             if (tokenList == null) {
                 p.removeFirstChar();
                 continue;
@@ -310,10 +310,10 @@ public final class ToDateParser {
         int currentFormatPos = orgFormatLen - formatStr.length();
 
         return format("\n    %s('%s', '%s')", functionName, unmodifiedInputStr, unmodifiedFormatStr)
-                + format("\n      %s^%s ,  %s^ <-- Parsing failed at this point",
-                format("%" + (functionName.name().length() + currentInputPos) + "s", ""),
-                restInputLen <= 0 ? "" : format("%" + restInputLen + "s", ""),
-                currentFormatPos <= 0 ? "" : format("%" + currentFormatPos + "s", ""));
+        + format("\n      %s^%s ,  %s^ <-- Parsing failed at this point",
+        format("%" + (functionName.name().length() + currentInputPos) + "s", ""),
+        restInputLen <= 0 ? "" : format("%" + restInputLen + "s", ""),
+        currentFormatPos <= 0 ? "" : format("%" + currentFormatPos + "s", ""));
     }
 
     /**
@@ -364,9 +364,11 @@ public final class ToDateParser {
         TO_TIMESTAMP_TZ("DD MON YYYY HH:MI:SS TZR");
 
         private final String defaultFormatStr;
+
         ConfigParam(String defaultFormatStr) {
             this.defaultFormatStr = defaultFormatStr;
         }
+
         String getDefaultFormatStr() {
             return defaultFormatStr;
         }

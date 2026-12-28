@@ -76,7 +76,7 @@ public class Listener implements Runnable {
             time = System.nanoTime() - time;
             int operationsPerSecond = (int) (TimeUnit.SECONDS.toNanos(1) * maxValue / time);
             System.out.println("Max=" + maxValue +
-                    " operations/sec=" + operationsPerSecond);
+            " operations/sec=" + operationsPerSecond);
         }
     }
 

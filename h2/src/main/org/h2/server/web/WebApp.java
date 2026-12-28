@@ -73,7 +73,7 @@ import org.h2.value.DataType;
 public class WebApp {
 
     private static final Comparator<DbTableOrView> SYSTEM_SCHEMA_COMPARATOR = Comparator
-            .comparing(DbTableOrView::getName, String.CASE_INSENSITIVE_ORDER);
+    .comparing(DbTableOrView::getName, String.CASE_INSENSITIVE_ORDER);
 
     /**
      * The web server.
@@ -152,13 +152,13 @@ public class WebApp {
             cache = true;
             mimeType = "text/css";
         } else if ("html".equals(suffix) ||
-                "do".equals(suffix) ||
-                "jsp".equals(suffix)) {
+        "do".equals(suffix) ||
+        "jsp".equals(suffix)) {
             cache = false;
             mimeType = "text/html";
             if (session == null) {
                 session = server.createNewSession(
-                        NetUtils.ipToShortForm(null, networkConnectionInfo.getClientAddr(), false).toString());
+                NetUtils.ipToShortForm(null, networkConnectionInfo.getClientAddr(), false).toString());
                 if (!"notAllowed.jsp".equals(file)) {
                     file = "index.do";
                 }
@@ -176,11 +176,11 @@ public class WebApp {
             file = process(file, networkConnectionInfo);
         } else if (file.endsWith(".jsp")) {
             switch (file) {
-            case "admin.jsp":
-            case "tools.jsp":
-                if (!checkAdmin(file)) {
-                    file = process("adminLogin.do", networkConnectionInfo);
-                }
+                case "admin.jsp":
+                case "tools.jsp":
+                    if (!checkAdmin(file)) {
+                        file = process("adminLogin.do", networkConnectionInfo);
+                    }
             }
         }
         return file;
@@ -190,14 +190,14 @@ public class WebApp {
         StringBuilder buff = new StringBuilder();
         for (String value : elements) {
             buff.append("<option value=\"").
-                append(PageParser.escapeHtmlData(value)).
-                append('\"');
+            append(PageParser.escapeHtmlData(value)).
+            append('\"');
             if (value.equals(selected)) {
                 buff.append(" selected");
             }
             buff.append('>').
-                append(PageParser.escapeHtml(value)).
-                append("</option>");
+            append(PageParser.escapeHtml(value)).
+            append("</option>");
         }
         return buff.toString();
     }
@@ -206,14 +206,14 @@ public class WebApp {
         StringBuilder buff = new StringBuilder();
         for (String[] n : elements) {
             buff.append("<option value=\"").
-                append(PageParser.escapeHtmlData(n[0])).
-                append('\"');
+            append(PageParser.escapeHtmlData(n[0])).
+            append('\"');
             if (n[0].equals(selected)) {
                 buff.append(" selected");
             }
             buff.append('>').
-                append(PageParser.escapeHtml(n[1])).
-                append("</option>");
+            append(PageParser.escapeHtml(n[1])).
+            append("</option>");
         }
         return buff.toString();
     }
@@ -222,60 +222,60 @@ public class WebApp {
         trace("process " + file);
         while (file.endsWith(".do")) {
             switch (file) {
-            case "login.do":
-                file = login(networkConnectionInfo);
-                break;
-            case "index.do":
-                file = index();
-                break;
-            case "logout.do":
-                file = logout();
-                break;
-            case "settingRemove.do":
-                file = settingRemove();
-                break;
-            case "settingSave.do":
-                file = settingSave();
-                break;
-            case "test.do":
-                file = test(networkConnectionInfo);
-                break;
-            case "query.do":
-                file = query();
-                break;
-            case "tables.do":
-                file = tables();
-                break;
-            case "editResult.do":
-                file = editResult();
-                break;
-            case "getHistory.do":
-                file = getHistory();
-                break;
-            case "admin.do":
-                file = checkAdmin(file) ? admin() : "adminLogin.do";
-                break;
-            case "adminSave.do":
-                file = checkAdmin(file) ? adminSave() : "adminLogin.do";
-                break;
-            case "adminStartTranslate.do":
-                file = checkAdmin(file) ? adminStartTranslate() : "adminLogin.do";
-                break;
-            case "adminShutdown.do":
-                file = checkAdmin(file) ? adminShutdown() : "adminLogin.do";
-                break;
-            case "autoCompleteList.do":
-                file = autoCompleteList();
-                break;
-            case "tools.do":
-                file = checkAdmin(file) ? tools() : "adminLogin.do";
-                break;
-            case "adminLogin.do":
-                file = adminLogin();
-                break;
-            default:
-                file = "error.jsp";
-                break;
+                case "login.do":
+                    file = login(networkConnectionInfo);
+                    break;
+                case "index.do":
+                    file = index();
+                    break;
+                case "logout.do":
+                    file = logout();
+                    break;
+                case "settingRemove.do":
+                    file = settingRemove();
+                    break;
+                case "settingSave.do":
+                    file = settingSave();
+                    break;
+                case "test.do":
+                    file = test(networkConnectionInfo);
+                    break;
+                case "query.do":
+                    file = query();
+                    break;
+                case "tables.do":
+                    file = tables();
+                    break;
+                case "editResult.do":
+                    file = editResult();
+                    break;
+                case "getHistory.do":
+                    file = getHistory();
+                    break;
+                case "admin.do":
+                    file = checkAdmin(file) ? admin() : "adminLogin.do";
+                    break;
+                case "adminSave.do":
+                    file = checkAdmin(file) ? adminSave() : "adminLogin.do";
+                    break;
+                case "adminStartTranslate.do":
+                    file = checkAdmin(file) ? adminStartTranslate() : "adminLogin.do";
+                    break;
+                case "adminShutdown.do":
+                    file = checkAdmin(file) ? adminShutdown() : "adminLogin.do";
+                    break;
+                case "autoCompleteList.do":
+                    file = autoCompleteList();
+                    break;
+                case "tools.do":
+                    file = checkAdmin(file) ? tools() : "adminLogin.do";
+                    break;
+                case "adminLogin.do":
+                    file = adminLogin();
+                    break;
+                default:
+                    file = "error.jsp";
+                    break;
             }
         }
         trace("return " + file);
@@ -352,7 +352,7 @@ public class WebApp {
                 if (sql.length() > 0) {
                     char last = sql.charAt(sql.length() - 1);
                     if (!Character.isWhitespace(last) && (last != '.' &&
-                            last >= ' ' && last != '\'' && last != '"')) {
+                    last >= ' ' && last != '\'' && last != '"')) {
                         space = " ";
                     }
                 }
@@ -497,7 +497,7 @@ public class WebApp {
         Locale locale = session.locale;
         if (language != null) {
             if (locale == null || !StringUtils.toLowerEnglish(
-                    locale.getLanguage()).equals(language)) {
+            locale.getLanguage()).equals(language)) {
                 locale = new Locale(language, "");
                 server.readTranslations(session, locale.getLanguage());
                 session.put("language", language);
@@ -539,7 +539,7 @@ public class WebApp {
     }
 
     private static int addColumns(boolean mainSchema, DbTableOrView table, StringBuilder builder, int treeIndex,
-            boolean showColumnTypes, StringBuilder columnsBuilder) {
+    boolean showColumnTypes, StringBuilder columnsBuilder) {
         DbColumn[] columns = table.getColumns();
         for (int i = 0; columns != null && i < columns.length; i++) {
             DbColumn column = columns[i];
@@ -550,15 +550,15 @@ public class WebApp {
             String col = escapeIdentifier(column.getName());
             String level = mainSchema ? ", 1, 1" : ", 2, 2";
             builder.append("setNode(").append(treeIndex).append(level)
-                    .append(", 'column', '")
-                    .append(PageParser.escapeJavaScript(column.getName()))
-                    .append("', 'javascript:ins(\\'").append(col).append("\\')');\n");
+            .append(", 'column', '")
+            .append(PageParser.escapeJavaScript(column.getName()))
+            .append("', 'javascript:ins(\\'").append(col).append("\\')');\n");
             treeIndex++;
             if (mainSchema && showColumnTypes) {
                 builder.append("setNode(").append(treeIndex)
-                        .append(", 2, 2, 'type', '")
-                        .append(PageParser.escapeJavaScript(column.getDataType()))
-                        .append("', null);\n");
+                .append(", 2, 2, 'type', '")
+                .append(PageParser.escapeJavaScript(column.getDataType()))
+                .append("', null);\n");
                 treeIndex++;
             }
         }
@@ -567,7 +567,7 @@ public class WebApp {
 
     private static String escapeIdentifier(String name) {
         return StringUtils.urlEncode(
-                PageParser.escapeJavaScript(name)).replace('+', ' ');
+        PageParser.escapeJavaScript(name)).replace('+', ' ');
     }
 
     /**
@@ -592,8 +592,8 @@ public class WebApp {
     }
 
     private static int addIndexes(boolean mainSchema, DatabaseMetaData meta,
-            String table, String schema, StringBuilder buff, int treeIndex)
-            throws SQLException {
+    String table, String schema, StringBuilder buff, int treeIndex)
+    throws SQLException {
         ResultSet rs;
         try {
             rs = meta.getIndexInfo(null, schema, table, false, true);
@@ -621,7 +621,7 @@ public class WebApp {
                     info = new IndexInfo();
                     info.name = name;
                     type = (rs.getBoolean("NON_UNIQUE") ?
-                            "${text.tree.nonUnique}" : "${text.tree.unique}") + type;
+                    "${text.tree.nonUnique}" : "${text.tree.unique}") + type;
                     info.type = type;
                     info.columns = rs.getString("COLUMN_NAME");
                     indexMap.put(name, info);
@@ -636,21 +636,21 @@ public class WebApp {
             String levelIndex = mainSchema ? ", 2, 1" : ", 3, 1";
             String levelColumnType = mainSchema ? ", 3, 2" : ", 4, 2";
             buff.append("setNode(").append(treeIndex).append(level)
-                    .append(", 'index_az', '${text.tree.indexes}', null);\n");
+            .append(", 'index_az', '${text.tree.indexes}', null);\n");
             treeIndex++;
             for (IndexInfo info : indexMap.values()) {
                 buff.append("setNode(").append(treeIndex).append(levelIndex)
-                        .append(", 'index', '")
-                        .append(PageParser.escapeJavaScript(info.name))
-                        .append("', null);\n");
+                .append(", 'index', '")
+                .append(PageParser.escapeJavaScript(info.name))
+                .append("', null);\n");
                 treeIndex++;
                 buff.append("setNode(").append(treeIndex).append(levelColumnType)
-                        .append(", 'type', '").append(info.type).append("', null);\n");
+                .append(", 'type', '").append(info.type).append("', null);\n");
                 treeIndex++;
                 buff.append("setNode(").append(treeIndex).append(levelColumnType)
-                        .append(", 'type', '")
-                        .append(PageParser.escapeJavaScript(info.columns))
-                        .append("', null);\n");
+                .append(", 'type', '")
+                .append(PageParser.escapeJavaScript(info.columns))
+                .append("', null);\n");
                 treeIndex++;
             }
         }
@@ -658,7 +658,7 @@ public class WebApp {
     }
 
     private int addTablesAndViews(DbSchema schema, boolean mainSchema, StringBuilder builder, int treeIndex)
-            throws SQLException {
+    throws SQLException {
         if (schema == null) {
             return treeIndex;
         }
@@ -684,7 +684,7 @@ public class WebApp {
                 Arrays.sort(tables, SYSTEM_SCHEMA_COMPARATOR);
                 for (DbTableOrView table : tables) {
                     treeIndex = addTableOrView(schema, mainSchema, builder, treeIndex, meta, false, indentation,
-                            isOracle, notManyTables, table, table.isView(), prepRef, indentNode);
+                    isOracle, notManyTables, table, table.isView(), prepRef, indentNode);
                 }
             } else {
                 for (DbTableOrView table : tables) {
@@ -692,14 +692,14 @@ public class WebApp {
                         continue;
                     }
                     treeIndex = addTableOrView(schema, mainSchema, builder, treeIndex, meta, showColumns, indentation,
-                            isOracle, notManyTables, table, false, null, indentNode);
+                    isOracle, notManyTables, table, false, null, indentNode);
                 }
                 for (DbTableOrView table : tables) {
                     if (!table.isView()) {
                         continue;
                     }
                     treeIndex = addTableOrView(schema, mainSchema, builder, treeIndex, meta, showColumns, indentation,
-                            isOracle, notManyTables, table, true, prepRef, indentNode);
+                    isOracle, notManyTables, table, true, prepRef, indentNode);
                 }
             }
         }
@@ -710,7 +710,7 @@ public class WebApp {
         if (contents.mayHaveStandardViews()) {
             try {
                 return conn.prepareStatement("SELECT VIEW_DEFINITION FROM INFORMATION_SCHEMA.VIEWS"
-                        + " WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?");
+                + " WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?");
             } catch (SQLException e) {
                 contents.setMayHaveStandardViews(false);
             }
@@ -719,9 +719,9 @@ public class WebApp {
     }
 
     private static int addTableOrView(DbSchema schema, boolean mainSchema, StringBuilder builder, int treeIndex,
-            DatabaseMetaData meta, boolean showColumns, String indentation, boolean isOracle, boolean notManyTables,
-            DbTableOrView table, boolean isView, AtomicReference<PreparedStatement> prepRef, String indentNode)
-                    throws SQLException {
+    DatabaseMetaData meta, boolean showColumns, String indentation, boolean isOracle, boolean notManyTables,
+    DbTableOrView table, boolean isView, AtomicReference<PreparedStatement> prepRef, String indentNode)
+    throws SQLException {
         int tableId = treeIndex;
         String tab = table.getQuotedName();
         if (!mainSchema) {
@@ -729,9 +729,9 @@ public class WebApp {
         }
         tab = escapeIdentifier(tab);
         builder.append("setNode(").append(treeIndex).append(indentation)
-                .append(" '").append(isView ? "view" : "table").append("', '")
-                .append(PageParser.escapeJavaScript(table.getName()))
-                .append("', 'javascript:ins(\\'").append(tab).append("\\',true)');\n");
+        .append(" '").append(isView ? "view" : "table").append("', '")
+        .append(PageParser.escapeJavaScript(table.getName()))
+        .append("', 'javascript:ins(\\'").append(tab).append("\\',true)');\n");
         treeIndex++;
         if (showColumns) {
             StringBuilder columnsBuilder = new StringBuilder();
@@ -745,7 +745,7 @@ public class WebApp {
                             String sql = rs.getString(1);
                             if (sql != null) {
                                 builder.append("setNode(").append(treeIndex).append(indentNode).append(" 'type', '")
-                                        .append(PageParser.escapeJavaScript(sql)).append("', null);\n");
+                                .append(PageParser.escapeJavaScript(sql)).append("', null);\n");
                                 treeIndex++;
                             }
                         }
@@ -757,9 +757,9 @@ public class WebApp {
                 treeIndex = addIndexes(mainSchema, meta, table.getName(), schema.name, builder, treeIndex);
             }
             builder.append("addTable('")
-                    .append(PageParser.escapeJavaScript(table.getName())).append("', '")
-                    .append(PageParser.escapeJavaScript(columnsBuilder.toString())).append("', ")
-                    .append(tableId).append(");\n");
+            .append(PageParser.escapeJavaScript(table.getName())).append("', '")
+            .append(PageParser.escapeJavaScript(columnsBuilder.toString())).append("', ")
+            .append(tableId).append(");\n");
         }
         return treeIndex;
     }
@@ -775,9 +775,9 @@ public class WebApp {
             isH2 = contents.isH2();
 
             StringBuilder buff = new StringBuilder()
-                    .append("setNode(0, 0, 0, 'database', '")
-                    .append(PageParser.escapeJavaScript(url))
-                    .append("', null);\n");
+            .append("setNode(0, 0, 0, 'database', '")
+            .append(PageParser.escapeJavaScript(url))
+            .append("', null);\n");
             int treeIndex = 1;
 
             DbSchema defaultSchema = contents.getDefaultSchema();
@@ -788,8 +788,8 @@ public class WebApp {
                     continue;
                 }
                 buff.append("setNode(").append(treeIndex).append(", 0, 1, 'folder', '")
-                        .append(PageParser.escapeJavaScript(schema.name))
-                        .append("', null);\n");
+                .append(PageParser.escapeJavaScript(schema.name))
+                .append("', null);\n");
                 treeIndex++;
                 treeIndex = addTablesAndViews(schema, false, buff, treeIndex);
             }
@@ -798,61 +798,61 @@ public class WebApp {
                     ResultSet rs;
                     try {
                         rs = stat.executeQuery("SELECT SEQUENCE_NAME, BASE_VALUE, INCREMENT FROM " +
-                                "INFORMATION_SCHEMA.SEQUENCES ORDER BY SEQUENCE_NAME");
+                        "INFORMATION_SCHEMA.SEQUENCES ORDER BY SEQUENCE_NAME");
                     } catch (SQLException e) {
                         rs = stat.executeQuery("SELECT SEQUENCE_NAME, CURRENT_VALUE, INCREMENT FROM " +
-                                "INFORMATION_SCHEMA.SEQUENCES ORDER BY SEQUENCE_NAME");
+                        "INFORMATION_SCHEMA.SEQUENCES ORDER BY SEQUENCE_NAME");
                     }
                     for (int i = 0; rs.next(); i++) {
                         if (i == 0) {
                             buff.append("setNode(").append(treeIndex)
-                                    .append(", 0, 1, 'sequences', '${text.tree.sequences}', null);\n");
+                            .append(", 0, 1, 'sequences', '${text.tree.sequences}', null);\n");
                             treeIndex++;
                         }
                         String name = rs.getString(1);
                         String currentBase = rs.getString(2);
                         String increment = rs.getString(3);
                         buff.append("setNode(").append(treeIndex)
-                                .append(", 1, 1, 'sequence', '")
-                                .append(PageParser.escapeJavaScript(name))
-                                .append("', null);\n");
+                        .append(", 1, 1, 'sequence', '")
+                        .append(PageParser.escapeJavaScript(name))
+                        .append("', null);\n");
                         treeIndex++;
                         buff.append("setNode(").append(treeIndex)
-                                .append(", 2, 2, 'type', '${text.tree.current}: ")
-                                .append(PageParser.escapeJavaScript(currentBase))
-                                .append("', null);\n");
+                        .append(", 2, 2, 'type', '${text.tree.current}: ")
+                        .append(PageParser.escapeJavaScript(currentBase))
+                        .append("', null);\n");
                         treeIndex++;
                         if (!"1".equals(increment)) {
                             buff.append("setNode(").append(treeIndex)
-                                    .append(", 2, 2, 'type', '${text.tree.increment}: ")
-                                    .append(PageParser.escapeJavaScript(increment))
-                                    .append("', null);\n");
+                            .append(", 2, 2, 'type', '${text.tree.increment}: ")
+                            .append(PageParser.escapeJavaScript(increment))
+                            .append("', null);\n");
                             treeIndex++;
                         }
                     }
                     rs.close();
                     try {
                         rs = stat.executeQuery(
-                                "SELECT USER_NAME, IS_ADMIN FROM INFORMATION_SCHEMA.USERS ORDER BY USER_NAME");
+                        "SELECT USER_NAME, IS_ADMIN FROM INFORMATION_SCHEMA.USERS ORDER BY USER_NAME");
                     } catch (SQLException e) {
                         rs = stat.executeQuery("SELECT NAME, ADMIN FROM INFORMATION_SCHEMA.USERS ORDER BY NAME");
                     }
                     for (int i = 0; rs.next(); i++) {
                         if (i == 0) {
                             buff.append("setNode(").append(treeIndex)
-                                    .append(", 0, 1, 'users', '${text.tree.users}', null);\n");
+                            .append(", 0, 1, 'users', '${text.tree.users}', null);\n");
                             treeIndex++;
                         }
                         String name = rs.getString(1);
                         String admin = rs.getString(2);
                         buff.append("setNode(").append(treeIndex)
-                                .append(", 1, 1, 'user', '")
-                                .append(PageParser.escapeJavaScript(name))
-                                .append("', null);\n");
+                        .append(", 1, 1, 'user', '")
+                        .append(PageParser.escapeJavaScript(name))
+                        .append("', null);\n");
                         treeIndex++;
                         if (admin.equalsIgnoreCase("TRUE")) {
                             buff.append("setNode(").append(treeIndex)
-                                    .append(", 2, 2, 'type', '${text.tree.admin}', null);\n");
+                            .append(", 2, 2, 'type', '${text.tree.admin}', null);\n");
                             treeIndex++;
                         }
                     }
@@ -861,12 +861,12 @@ public class WebApp {
             }
             DatabaseMetaData meta = session.getMetaData();
             String version = meta.getDatabaseProductName() + " " +
-                    meta.getDatabaseProductVersion();
+            meta.getDatabaseProductVersion();
             buff.append("setNode(").append(treeIndex)
-                    .append(", 0, 0, 'info', '")
-                    .append(PageParser.escapeJavaScript(version))
-                    .append("', null);\n")
-                    .append("refreshQueryTables();");
+            .append(", 0, 0, 'info', '")
+            .append(PageParser.escapeJavaScript(version))
+            .append("', null);\n")
+            .append("refreshQueryTables();");
             session.put("tree", buff.toString());
         } catch (Exception e) {
             session.put("tree", "");
@@ -885,24 +885,24 @@ public class WebApp {
                 stackTrace = linkToSource(stackTrace);
             }
             stackTrace = StringUtils.replaceAll(stackTrace, "\t",
-                    "&nbsp;&nbsp;&nbsp;&nbsp;");
+            "&nbsp;&nbsp;&nbsp;&nbsp;");
             String message = PageParser.escapeHtml(e.getMessage());
             String error = "<a class=\"error\" href=\"#\" " +
-                    "onclick=\"var x=document.getElementById('st" + id +
-                    "').style;x.display=x.display==''?'none':'';\">" + message +
-                    "</a>";
+            "onclick=\"var x=document.getElementById('st" + id +
+            "').style;x.display=x.display==''?'none':'';\">" + message +
+            "</a>";
             if (e instanceof SQLException) {
                 SQLException se = (SQLException) e;
                 error += " " + se.getSQLState() + "/" + se.getErrorCode();
                 if (isH2) {
                     int code = se.getErrorCode();
                     error += " <a href=\"https://h2database.com/javadoc/" +
-                            "org/h2/api/ErrorCode.html#c" + code +
-                            "\">(${text.a.help})</a>";
+                    "org/h2/api/ErrorCode.html#c" + code +
+                    "\">(${text.a.help})</a>";
                 }
             }
             error += "<span style=\"display: none;\" id=\"st" + id +
-                    "\"><br />" + stackTrace + "</span>";
+            "\"><br />" + stackTrace + "</span>";
             error = formatAsError(error);
             return error;
         } catch (OutOfMemoryError e2) {
@@ -991,14 +991,14 @@ public class WebApp {
             String success;
             if (time > 1000) {
                 success = "<a class=\"error\" href=\"#\" " +
-                    "onclick=\"var x=document.getElementById('prof').style;x." +
-                    "display=x.display==''?'none':'';\">" +
-                    "${text.login.testSuccessful}</a>" +
-                    "<span style=\"display: none;\" id=\"prof\"><br />" +
-                    PageParser.escapeHtml(profOpen) +
-                    "<br />" +
-                    PageParser.escapeHtml(profClose) +
-                    "</span>";
+                "onclick=\"var x=document.getElementById('prof').style;x." +
+                "display=x.display==''?'none':'';\">" +
+                "${text.login.testSuccessful}</a>" +
+                "<span style=\"display: none;\" id=\"prof\"><br />" +
+                PageParser.escapeHtml(profOpen) +
+                "<br />" +
+                PageParser.escapeHtml(profClose) +
+                "</span>";
             } else {
                 success = "<div class=\"success\">${text.login.testSuccessful}</div>";
             }
@@ -1036,7 +1036,7 @@ public class WebApp {
         boolean isH2 = url.startsWith("jdbc:h2:");
         try {
             Connection conn = server.getConnection(driver, url, user, password, (String) session.get("key"),
-                    networkConnectionInfo);
+            networkConnectionInfo);
             session.setConnection(conn);
             session.put("url", url);
             session.put("user", user);
@@ -1094,10 +1094,12 @@ public class WebApp {
                 list.add(page.substring(idx + "${result}".length()));
                 session.put("chunks", new Iterator<String>() {
                     private int i;
+
                     @Override
                     public boolean hasNext() {
                         return i < list.size();
                     }
+
                     @Override
                     public String next() {
                         String s = list.get(i++);
@@ -1140,7 +1142,7 @@ public class WebApp {
         }
         boolean forceEdit = s.startsWith("@edit");
         buff.append(getResult(conn, i + 1, s, size == 1, forceEdit)).
-            append("<br />");
+        append("<br />");
     }
 
     private String editResult() {
@@ -1188,25 +1190,25 @@ public class WebApp {
     }
 
     private String getResult(Connection conn, int id, String sql,
-            boolean allowEdit, boolean forceEdit) {
+    boolean allowEdit, boolean forceEdit) {
         try {
             sql = sql.trim();
             StringBuilder buff = new StringBuilder();
             String sqlUpper = StringUtils.toUpperEnglish(sql);
             if (sqlUpper.contains("CREATE") ||
-                    sqlUpper.contains("DROP") ||
-                    sqlUpper.contains("ALTER") ||
-                    sqlUpper.contains("RUNSCRIPT")) {
+            sqlUpper.contains("DROP") ||
+            sqlUpper.contains("ALTER") ||
+            sqlUpper.contains("RUNSCRIPT")) {
                 String sessionId = attributes.getProperty("jsessionid");
                 buff.append("<script type=\"text/javascript\">parent['h2menu'].location='tables.do?jsessionid=")
-                        .append(sessionId).append("';</script>");
+                .append(sessionId).append("';</script>");
             }
             Statement stat;
             DbContents contents = session.getContents();
             if (forceEdit || (allowEdit && contents.isH2())) {
                 stat = conn.createStatement(
-                        ResultSet.TYPE_SCROLL_INSENSITIVE,
-                        ResultSet.CONCUR_UPDATABLE);
+                ResultSet.TYPE_SCROLL_INSENSITIVE,
+                ResultSet.CONCUR_UPDATABLE);
             } else {
                 stat = conn.createStatement();
             }
@@ -1283,7 +1285,7 @@ public class WebApp {
                 sql = StringUtils.trimSubstring(sql, "@password_hash".length());
                 String[] p = JdbcUtils.split(sql);
                 return StringUtils.convertBytesToHex(
-                        SHA256.getKeyPasswordHash(p[0], p[1].toCharArray()));
+                SHA256.getKeyPasswordHash(p[0], p[1].toCharArray()));
             } else if (JdbcUtils.isBuiltIn(sql, "@prof_start")) {
                 if (profiler != null) {
                     profiler.stopCollecting();
@@ -1306,18 +1308,18 @@ public class WebApp {
                     conn.setTransactionIsolation(level);
                 }
                 buff.append("Transaction Isolation: ")
-                        .append(conn.getTransactionIsolation())
-                        .append("<br />");
+                .append(conn.getTransactionIsolation())
+                .append("<br />");
                 buff.append(Connection.TRANSACTION_READ_UNCOMMITTED)
-                        .append(": read_uncommitted<br />");
+                .append(": read_uncommitted<br />");
                 buff.append(Connection.TRANSACTION_READ_COMMITTED)
-                        .append(": read_committed<br />");
+                .append(": read_committed<br />");
                 buff.append(Connection.TRANSACTION_REPEATABLE_READ)
-                        .append(": repeatable_read<br />");
+                .append(": repeatable_read<br />");
                 buff.append(Constants.TRANSACTION_SNAPSHOT)
-                        .append(": snapshot<br />");
+                .append(": snapshot<br />");
                 buff.append(Connection.TRANSACTION_SERIALIZABLE)
-                        .append(": serializable");
+                .append(": serializable");
             }
             if (sql.startsWith("@")) {
                 rs = JdbcUtils.getMetaResultSet(conn, sql);
@@ -1344,7 +1346,7 @@ public class WebApp {
                     isResultSet = stat.execute(sql);
                 } else if (generatedKeys instanceof Boolean) {
                     isResultSet = stat.execute(sql,
-                            ((Boolean) generatedKeys) ? Statement.RETURN_GENERATED_KEYS : Statement.NO_GENERATED_KEYS);
+                    ((Boolean) generatedKeys) ? Statement.RETURN_GENERATED_KEYS : Statement.NO_GENERATED_KEYS);
                 } else if (generatedKeys instanceof String[]) {
                     isResultSet = stat.execute(sql, (String[]) generatedKeys);
                 } else {
@@ -1391,7 +1393,7 @@ public class WebApp {
     }
 
     private String executeLoop(Connection conn, int count, String sql)
-            throws SQLException {
+    throws SQLException {
         ArrayList<Integer> params = new ArrayList<>();
         int idx = 0;
         while (!stop) {
@@ -1460,7 +1462,7 @@ public class WebApp {
         }
         time = System.currentTimeMillis() - time;
         StringBuilder builder = new StringBuilder().append(time).append(" ms: ").append(count).append(" * ")
-                .append(prepared ? "(Prepared) " : "(Statement) ").append('(');
+        .append(prepared ? "(Prepared) " : "(Statement) ").append('(');
         for (int i = 0, size = params.size(); i < size; i++) {
             if (i > 0) {
                 builder.append(", ");
@@ -1474,66 +1476,66 @@ public class WebApp {
         StringBuilder buff = new StringBuilder();
         ArrayList<String> history = session.getCommandHistory();
         buff.append("<table cellspacing=0 cellpadding=0>" +
-                "<tr><th></th><th>Command</th></tr>");
+        "<tr><th></th><th>Command</th></tr>");
         for (int i = history.size() - 1; i >= 0; i--) {
             String sql = history.get(i);
             buff.append("<tr><td><a href=\"getHistory.do?id=").
-                append(i).
-                append("&jsessionid=${sessionId}\" target=\"h2query\" >").
-                append("<img width=16 height=16 src=\"ico_write.gif\" " +
-                        "onmouseover = \"this.className ='icon_hover'\" ").
-                append("onmouseout = \"this.className ='icon'\" " +
-                        "class=\"icon\" alt=\"${text.resultEdit.edit}\" ").
-                append("title=\"${text.resultEdit.edit}\" border=\"1\"/></a>").
-                append("</td><td>").
-                append(PageParser.escapeHtml(sql)).
-                append("</td></tr>");
+            append(i).
+            append("&jsessionid=${sessionId}\" target=\"h2query\" >").
+            append("<img width=16 height=16 src=\"ico_write.gif\" " +
+            "onmouseover = \"this.className ='icon_hover'\" ").
+            append("onmouseout = \"this.className ='icon'\" " +
+            "class=\"icon\" alt=\"${text.resultEdit.edit}\" ").
+            append("title=\"${text.resultEdit.edit}\" border=\"1\"/></a>").
+            append("</td><td>").
+            append(PageParser.escapeHtml(sql)).
+            append("</td></tr>");
         }
         buff.append("</table>");
         return buff.toString();
     }
 
     private static String getParameterResultSet(ParameterMetaData meta)
-            throws SQLException {
+    throws SQLException {
         StringBuilder buff = new StringBuilder();
         if (meta == null) {
             return "No parameter meta data";
         }
         buff.append("<table cellspacing=0 cellpadding=0>").
-            append("<tr><th>className</th><th>mode</th><th>type</th>").
-            append("<th>typeName</th><th>precision</th><th>scale</th></tr>");
+        append("<tr><th>className</th><th>mode</th><th>type</th>").
+        append("<th>typeName</th><th>precision</th><th>scale</th></tr>");
         for (int i = 0; i < meta.getParameterCount(); i++) {
             buff.append("</tr><td>").
-                append(meta.getParameterClassName(i + 1)).
-                append("</td><td>").
-                append(meta.getParameterMode(i + 1)).
-                append("</td><td>").
-                append(meta.getParameterType(i + 1)).
-                append("</td><td>").
-                append(meta.getParameterTypeName(i + 1)).
-                append("</td><td>").
-                append(meta.getPrecision(i + 1)).
-                append("</td><td>").
-                append(meta.getScale(i + 1)).
-                append("</td></tr>");
+            append(meta.getParameterClassName(i + 1)).
+            append("</td><td>").
+            append(meta.getParameterMode(i + 1)).
+            append("</td><td>").
+            append(meta.getParameterType(i + 1)).
+            append("</td><td>").
+            append(meta.getParameterTypeName(i + 1)).
+            append("</td><td>").
+            append(meta.getPrecision(i + 1)).
+            append("</td><td>").
+            append(meta.getScale(i + 1)).
+            append("</td></tr>");
         }
         buff.append("</table>");
         return buff.toString();
     }
 
     private String getResultSet(String sql, ResultSet rs, boolean metadata,
-            boolean list, boolean edit, long time, boolean allowEdit)
-            throws SQLException {
+    boolean list, boolean edit, long time, boolean allowEdit)
+    throws SQLException {
         int maxrows = getMaxrows();
         time = System.currentTimeMillis() - time;
         StringBuilder buff = new StringBuilder();
         if (edit) {
             buff.append("<form id=\"editing\" name=\"editing\" method=\"post\" " +
-                    "action=\"editResult.do?jsessionid=${sessionId}\" " +
-                    "id=\"mainForm\" target=\"h2result\">" +
-                    "<input type=\"hidden\" name=\"op\" value=\"1\" />" +
-                    "<input type=\"hidden\" name=\"row\" value=\"\" />" +
-                    "<table class=\"resultSet\" cellspacing=\"0\" cellpadding=\"0\" id=\"editTable\">");
+            "action=\"editResult.do?jsessionid=${sessionId}\" " +
+            "id=\"mainForm\" target=\"h2result\">" +
+            "<input type=\"hidden\" name=\"op\" value=\"1\" />" +
+            "<input type=\"hidden\" name=\"row\" value=\"\" />" +
+            "<table class=\"resultSet\" cellspacing=\"0\" cellpadding=\"0\" id=\"editTable\">");
         } else {
             buff.append("<table class=\"resultSet\" cellspacing=\"0\" cellpadding=\"0\">");
         }
@@ -1563,26 +1565,26 @@ public class WebApp {
             ResultSetMetaData m = rs.getMetaData();
             for (int i = 1; i <= m.getColumnCount(); i++) {
                 r.addRow(i,
-                        m.getColumnLabel(i),
-                        m.getCatalogName(i),
-                        m.getSchemaName(i),
-                        m.getTableName(i),
-                        m.getColumnName(i),
-                        m.getColumnType(i),
-                        m.getColumnTypeName(i),
-                        m.getColumnClassName(i),
-                        m.getPrecision(i),
-                        m.getScale(i),
-                        m.getColumnDisplaySize(i),
-                        m.isAutoIncrement(i),
-                        m.isCaseSensitive(i),
-                        m.isCurrency(i),
-                        m.isNullable(i),
-                        m.isReadOnly(i),
-                        m.isSearchable(i),
-                        m.isSigned(i),
-                        m.isWritable(i),
-                        m.isDefinitelyWritable(i));
+                m.getColumnLabel(i),
+                m.getCatalogName(i),
+                m.getSchemaName(i),
+                m.getTableName(i),
+                m.getColumnName(i),
+                m.getColumnType(i),
+                m.getColumnTypeName(i),
+                m.getColumnClassName(i),
+                m.getPrecision(i),
+                m.getScale(i),
+                m.getColumnDisplaySize(i),
+                m.isAutoIncrement(i),
+                m.isCaseSensitive(i),
+                m.isCurrency(i),
+                m.isNullable(i),
+                m.isReadOnly(i),
+                m.isSearchable(i),
+                m.isSigned(i),
+                m.isWritable(i),
+                m.isDefinitelyWritable(i));
             }
             rs = r;
         }
@@ -1597,13 +1599,13 @@ public class WebApp {
                 }
                 rows++;
                 buff.append("<tr><td>Row #</td><td>").
-                    append(rows).append("</tr>");
+                append(rows).append("</tr>");
                 for (int i = 0; i < columns; i++) {
                     buff.append("<tr><td>").
-                        append(PageParser.escapeHtml(meta.getColumnLabel(i + 1))).
-                        append("</td><td>").
-                        append(escapeData(rs, i + 1)).
-                        append("</td></tr>");
+                    append(PageParser.escapeHtml(meta.getColumnLabel(i + 1))).
+                    append("</td><td>").
+                    append(escapeData(rs, i + 1)).
+                    append("</td></tr>");
                 }
             }
         } else {
@@ -1613,8 +1615,8 @@ public class WebApp {
             }
             for (int i = 0; i < columns; i++) {
                 buff.append("<th>").
-                    append(PageParser.escapeHtml(meta.getColumnLabel(i + 1))).
-                    append("</th>");
+                append(PageParser.escapeHtml(meta.getColumnLabel(i + 1))).
+                append("</th>");
             }
             buff.append("</tr>");
             while (rs.next()) {
@@ -1625,30 +1627,30 @@ public class WebApp {
                 buff.append("<tr>");
                 if (edit) {
                     buff.append("<td>").
-                        append("<img onclick=\"javascript:editRow(").
-                        append(rs.getRow()).
-                        append(",'${sessionId}', '${text.resultEdit.save}', " +
-                                "'${text.resultEdit.cancel}'").
-                        append(")\" width=16 height=16 src=\"ico_write.gif\" " +
-                                "onmouseover = \"this.className ='icon_hover'\" " +
-                                "onmouseout = \"this.className ='icon'\" " +
-                                "class=\"icon\" alt=\"${text.resultEdit.edit}\" " +
-                                "title=\"${text.resultEdit.edit}\" border=\"1\"/>").
-                        append("<img onclick=\"javascript:deleteRow(").
-                        append(rs.getRow()).
-                        append(",'${sessionId}', '${text.resultEdit.delete}', " +
-                                "'${text.resultEdit.cancel}'").
-                        append(")\" width=16 height=16 src=\"ico_remove.gif\" " +
-                                "onmouseover = \"this.className ='icon_hover'\" " +
-                                "onmouseout = \"this.className ='icon'\" " +
-                                "class=\"icon\" alt=\"${text.resultEdit.delete}\" " +
-                                "title=\"${text.resultEdit.delete}\" border=\"1\" /></a>").
-                        append("</td>");
+                    append("<img onclick=\"javascript:editRow(").
+                    append(rs.getRow()).
+                    append(",'${sessionId}', '${text.resultEdit.save}', " +
+                    "'${text.resultEdit.cancel}'").
+                    append(")\" width=16 height=16 src=\"ico_write.gif\" " +
+                    "onmouseover = \"this.className ='icon_hover'\" " +
+                    "onmouseout = \"this.className ='icon'\" " +
+                    "class=\"icon\" alt=\"${text.resultEdit.edit}\" " +
+                    "title=\"${text.resultEdit.edit}\" border=\"1\"/>").
+                    append("<img onclick=\"javascript:deleteRow(").
+                    append(rs.getRow()).
+                    append(",'${sessionId}', '${text.resultEdit.delete}', " +
+                    "'${text.resultEdit.cancel}'").
+                    append(")\" width=16 height=16 src=\"ico_remove.gif\" " +
+                    "onmouseover = \"this.className ='icon_hover'\" " +
+                    "onmouseout = \"this.className ='icon'\" " +
+                    "class=\"icon\" alt=\"${text.resultEdit.delete}\" " +
+                    "title=\"${text.resultEdit.delete}\" border=\"1\" /></a>").
+                    append("</td>");
                 }
                 for (int i = 0; i < columns; i++) {
                     buff.append("<td>").
-                        append(escapeData(rs, i + 1)).
-                        append("</td>");
+                    append(escapeData(rs, i + 1)).
+                    append("</td>");
                 }
                 buff.append("</tr>");
             }
@@ -1657,7 +1659,7 @@ public class WebApp {
         try {
             if (!session.getContents().isDB2()) {
                 isUpdatable = rs.getConcurrency() == ResultSet.CONCUR_UPDATABLE
-                    && rs.getType() != ResultSet.TYPE_FORWARD_ONLY;
+                && rs.getType() != ResultSet.TYPE_FORWARD_ONLY;
             }
         } catch (NullPointerException e) {
             // ignore
@@ -1674,14 +1676,14 @@ public class WebApp {
         }
         if (edit) {
             buff.append("<tr><td>").
-                append("<img onclick=\"javascript:editRow(-1, " +
-                        "'${sessionId}', '${text.resultEdit.save}', '${text.resultEdit.cancel}'").
-                append(")\" width=16 height=16 src=\"ico_add.gif\" " +
-                        "onmouseover = \"this.className ='icon_hover'\" " +
-                        "onmouseout = \"this.className ='icon'\" " +
-                        "class=\"icon\" alt=\"${text.resultEdit.add}\" " +
-                        "title=\"${text.resultEdit.add}\" border=\"1\"/>").
-                append("</td>");
+            append("<img onclick=\"javascript:editRow(-1, " +
+            "'${sessionId}', '${text.resultEdit.save}', '${text.resultEdit.cancel}'").
+            append(")\" width=16 height=16 src=\"ico_add.gif\" " +
+            "onmouseover = \"this.className ='icon_hover'\" " +
+            "onmouseout = \"this.className ='icon'\" " +
+            "class=\"icon\" alt=\"${text.resultEdit.add}\" " +
+            "title=\"${text.resultEdit.add}\" border=\"1\"/>").
+            append("</td>");
             for (int i = 0; i < columns; i++) {
                 buff.append("<td></td>");
             }
@@ -1703,11 +1705,11 @@ public class WebApp {
         buff.append(time).append(" ms)");
         if (!edit && isUpdatable && allowEdit) {
             buff.append("<br /><br />" +
-                    "<form name=\"editResult\" method=\"post\" " +
-                    "action=\"query.do?jsessionid=${sessionId}\" target=\"h2result\">" +
-                    "<input type=\"submit\" class=\"button\" " +
-                    "value=\"${text.resultEdit.editResult}\" />" +
-                    "<input type=\"hidden\" name=\"sql\" value=\"@edit ").
+            "<form name=\"editResult\" method=\"post\" " +
+            "action=\"query.do?jsessionid=${sessionId}\" target=\"h2result\">" +
+            "<input type=\"submit\" class=\"button\" " +
+            "value=\"${text.resultEdit.editResult}\" />" +
+            "<input type=\"hidden\" name=\"sql\" value=\"@edit ").
             append(PageParser.escapeHtmlData(sql)).
             append("\" /></form>");
         }
@@ -1738,7 +1740,7 @@ public class WebApp {
                 return "<i>null</i>";
             } else if (d.length > 50_000) {
                 return "<div style='display: none'>=+</div>" + StringUtils.convertBytesToHex(d, 3) + "... ("
-                        + d.length + " ${text.result.bytes})";
+                + d.length + " ${text.result.bytes})";
             }
             return StringUtils.convertBytesToHex(d);
         }
@@ -1747,7 +1749,7 @@ public class WebApp {
             return "<i>null</i>";
         } else if (d.length() > 100_000) {
             return "<div style='display: none'>=+</div>" + PageParser.escapeHtml(d.substring(0, 100)) + "... ("
-                    + d.length() + " ${text.result.characters})";
+            + d.length() + " ${text.result.characters})";
         } else if (d.equals("null") || d.startsWith("= ") || d.startsWith("=+")) {
             return "<div style='display: none'>= </div>" + PageParser.escapeHtml(d);
         } else if (d.equals("")) {
@@ -1758,7 +1760,7 @@ public class WebApp {
     }
 
     private void unescapeData(String x, ResultSet rs, int columnIndex)
-            throws SQLException {
+    throws SQLException {
         if (x.equals("null")) {
             rs.updateNull(columnIndex);
             return;
@@ -1769,16 +1771,16 @@ public class WebApp {
             // set an appropriate default value
             int type = rs.getMetaData().getColumnType(columnIndex);
             switch (type) {
-            case Types.TIME:
-                rs.updateString(columnIndex, "12:00:00");
-                break;
-            case Types.TIMESTAMP:
-            case Types.DATE:
-                rs.updateString(columnIndex, "2001-01-01");
-                break;
-            default:
-                rs.updateString(columnIndex, "1");
-                break;
+                case Types.TIME:
+                    rs.updateString(columnIndex, "12:00:00");
+                    break;
+                case Types.TIMESTAMP:
+                case Types.DATE:
+                    rs.updateString(columnIndex, "2001-01-01");
+                    break;
+                default:
+                    rs.updateString(columnIndex, "1");
+                    break;
             }
             return;
         } else if (x.startsWith("= ")) {
@@ -1795,27 +1797,27 @@ public class WebApp {
             return;
         }
         switch (type) {
-        case Types.BIGINT:
-            rs.updateLong(columnIndex, Long.decode(x));
-            break;
-        case Types.DECIMAL:
-            rs.updateBigDecimal(columnIndex, new BigDecimal(x));
-            break;
-        case Types.DOUBLE:
-        case Types.FLOAT:
-            rs.updateDouble(columnIndex, Double.parseDouble(x));
-            break;
-        case Types.REAL:
-            rs.updateFloat(columnIndex, Float.parseFloat(x));
-            break;
-        case Types.INTEGER:
-            rs.updateInt(columnIndex, Integer.decode(x));
-            break;
-        case Types.TINYINT:
-            rs.updateShort(columnIndex, Short.decode(x));
-            break;
-        default:
-            rs.updateString(columnIndex, x);
+            case Types.BIGINT:
+                rs.updateLong(columnIndex, Long.decode(x));
+                break;
+            case Types.DECIMAL:
+                rs.updateBigDecimal(columnIndex, new BigDecimal(x));
+                break;
+            case Types.DOUBLE:
+            case Types.FLOAT:
+                rs.updateDouble(columnIndex, Double.parseDouble(x));
+                break;
+            case Types.REAL:
+                rs.updateFloat(columnIndex, Float.parseFloat(x));
+                break;
+            case Types.INTEGER:
+                rs.updateInt(columnIndex, Integer.decode(x));
+                break;
+            case Types.TINYINT:
+                rs.updateShort(columnIndex, Short.decode(x));
+                break;
+            default:
+                rs.updateString(columnIndex, x);
         }
     }
 

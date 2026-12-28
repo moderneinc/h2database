@@ -37,16 +37,16 @@ public class TestMode extends TestBase {
         Mode db2Mode = Mode.getInstance("DB2");
 
         assertTrue(db2Mode.supportedClientInfoPropertiesRegEx.matcher(
-                "ApplicationName").matches());
+        "ApplicationName").matches());
         assertTrue(db2Mode.supportedClientInfoPropertiesRegEx.matcher(
-                "ClientAccountingInformation").matches());
+        "ClientAccountingInformation").matches());
         assertTrue(db2Mode.supportedClientInfoPropertiesRegEx.matcher(
-                "ClientUser").matches());
+        "ClientUser").matches());
         assertTrue(db2Mode.supportedClientInfoPropertiesRegEx.matcher(
-                "ClientCorrelationToken").matches());
+        "ClientCorrelationToken").matches());
 
         assertFalse(db2Mode.supportedClientInfoPropertiesRegEx.matcher(
-                "AnyOtherValue").matches());
+        "AnyOtherValue").matches());
     }
 
     private void testDerbyClientInfo() {
@@ -67,24 +67,24 @@ public class TestMode extends TestBase {
     private void testMySqlClientInfo() {
         Mode mySqlMode = Mode.getInstance("MySQL");
         assertTrue(mySqlMode.supportedClientInfoPropertiesRegEx.matcher(
-                "AnyString").matches());
+        "AnyString").matches());
     }
 
     private void testOracleClientInfo() {
         Mode oracleMode = Mode.getInstance("Oracle");
         assertTrue(oracleMode.supportedClientInfoPropertiesRegEx.matcher(
-                "anythingContaining.aDot").matches());
+        "anythingContaining.aDot").matches());
         assertFalse(oracleMode.supportedClientInfoPropertiesRegEx.matcher(
-                "anythingContainingNoDot").matches());
+        "anythingContainingNoDot").matches());
     }
 
 
     private void testPostgresqlClientInfo() {
         Mode postgresqlMode = Mode.getInstance("PostgreSQL");
         assertTrue(postgresqlMode.supportedClientInfoPropertiesRegEx.matcher(
-                "ApplicationName").matches());
+        "ApplicationName").matches());
         assertFalse(postgresqlMode.supportedClientInfoPropertiesRegEx.matcher(
-                "AnyOtherValue").matches());
+        "AnyOtherValue").matches());
     }
 
 }

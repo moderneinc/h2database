@@ -67,44 +67,44 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     private static final ValueSmallint BEST_ROW_SESSION = ValueSmallint.get((short) DatabaseMetaData.bestRowSession);
 
     private static final ValueSmallint BEST_ROW_NOT_PSEUDO = ValueSmallint
-            .get((short) DatabaseMetaData.bestRowNotPseudo);
+    .get((short) DatabaseMetaData.bestRowNotPseudo);
 
     private static final ValueInteger COLUMN_NO_NULLS = ValueInteger.get(DatabaseMetaData.columnNoNulls);
 
     private static final ValueSmallint COLUMN_NO_NULLS_SMALL = ValueSmallint
-            .get((short) DatabaseMetaData.columnNoNulls);
+    .get((short) DatabaseMetaData.columnNoNulls);
 
     private static final ValueInteger COLUMN_NULLABLE = ValueInteger.get(DatabaseMetaData.columnNullable);
 
     private static final ValueSmallint COLUMN_NULLABLE_UNKNOWN_SMALL = ValueSmallint
-            .get((short) DatabaseMetaData.columnNullableUnknown);
+    .get((short) DatabaseMetaData.columnNullableUnknown);
 
     private static final ValueSmallint IMPORTED_KEY_CASCADE = ValueSmallint
-            .get((short) DatabaseMetaData.importedKeyCascade);
+    .get((short) DatabaseMetaData.importedKeyCascade);
 
     private static final ValueSmallint IMPORTED_KEY_RESTRICT = ValueSmallint
-            .get((short) DatabaseMetaData.importedKeyRestrict);
+    .get((short) DatabaseMetaData.importedKeyRestrict);
 
     private static final ValueSmallint IMPORTED_KEY_DEFAULT = ValueSmallint
-            .get((short) DatabaseMetaData.importedKeySetDefault);
+    .get((short) DatabaseMetaData.importedKeySetDefault);
 
     private static final ValueSmallint IMPORTED_KEY_SET_NULL = ValueSmallint
-            .get((short) DatabaseMetaData.importedKeySetNull);
+    .get((short) DatabaseMetaData.importedKeySetNull);
 
     private static final ValueSmallint IMPORTED_KEY_NOT_DEFERRABLE = ValueSmallint
-            .get((short) DatabaseMetaData.importedKeyNotDeferrable);
+    .get((short) DatabaseMetaData.importedKeyNotDeferrable);
 
     private static final ValueSmallint PROCEDURE_COLUMN_IN = ValueSmallint
-            .get((short) DatabaseMetaData.procedureColumnIn);
+    .get((short) DatabaseMetaData.procedureColumnIn);
 
     private static final ValueSmallint PROCEDURE_COLUMN_RETURN = ValueSmallint
-            .get((short) DatabaseMetaData.procedureColumnReturn);
+    .get((short) DatabaseMetaData.procedureColumnReturn);
 
     private static final ValueSmallint PROCEDURE_NO_RESULT = ValueSmallint
-            .get((short) DatabaseMetaData.procedureNoResult);
+    .get((short) DatabaseMetaData.procedureNoResult);
 
     private static final ValueSmallint PROCEDURE_RETURNS_RESULT = ValueSmallint
-            .get((short) DatabaseMetaData.procedureReturnsResult);
+    .get((short) DatabaseMetaData.procedureReturnsResult);
 
     private static final ValueSmallint TABLE_INDEX_HASHED = ValueSmallint.get(DatabaseMetaData.tableIndexHashed);
 
@@ -112,7 +112,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
 
     // This list must be ordered
     private static final String[] TABLE_TYPES = { "BASE TABLE", "GLOBAL TEMPORARY", "LOCAL TEMPORARY", "SYNONYM",
-            "VIEW" };
+    "VIEW" };
 
     private static final ValueSmallint TYPE_NULLABLE = ValueSmallint.get((short) DatabaseMetaData.typeNullable);
 
@@ -134,11 +134,11 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     @Override
     public String getSQLKeywords() {
         StringBuilder builder = new StringBuilder(103).append( //
-                "CURRENT_CATALOG," //
-                        + "CURRENT_SCHEMA," //
-                        + "GROUPS," //
-                        + "IF,ILIKE," //
-                        + "KEY,");
+        "CURRENT_CATALOG," //
+        + "CURRENT_SCHEMA," //
+        + "GROUPS," //
+        + "IF,ILIKE," //
+        + "KEY,");
         Mode mode = session.getMode();
         if (mode.limit) {
             builder.append("LIMIT,");
@@ -147,14 +147,14 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
             builder.append("MINUS,");
         }
         builder.append( //
-                "OFFSET," //
-                        + "QUALIFY," //
-                        + "REGEXP,ROWNUM,");
+        "OFFSET," //
+        + "QUALIFY," //
+        + "REGEXP,ROWNUM,");
         if (mode.topInSelect || mode.topInDML) {
             builder.append("TOP,");
         }
         return builder.append("_ROWID_") //
-                .toString();
+        .toString();
     }
 
     @Override
@@ -246,14 +246,14 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                         JavaMethod method = methods[i];
                         TypeInfo typeInfo = method.getDataType();
                         getProceduresAdd(result, catalogValue, schemaValue, procedureNameValue,
-                                userDefinedFunction.getComment(),
-                                typeInfo == null || typeInfo.getValueType() != Value.NULL ? PROCEDURE_RETURNS_RESULT
-                                        : PROCEDURE_NO_RESULT,
-                                getString(procedureName + '_' + (i + 1)));
+                        userDefinedFunction.getComment(),
+                        typeInfo == null || typeInfo.getValueType() != Value.NULL ? PROCEDURE_RETURNS_RESULT
+                        : PROCEDURE_NO_RESULT,
+                        getString(procedureName + '_' + (i + 1)));
                     }
                 } else {
                     getProceduresAdd(result, catalogValue, schemaValue, procedureNameValue,
-                            userDefinedFunction.getComment(), PROCEDURE_RETURNS_RESULT, procedureNameValue);
+                    userDefinedFunction.getComment(), PROCEDURE_RETURNS_RESULT, procedureNameValue);
                 }
             }
         }
@@ -263,31 +263,31 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getProceduresAdd(SimpleResult result, Value catalogValue, Value schemaValue, Value procedureNameValue,
-            String comment, ValueSmallint procedureType, Value specificNameValue) {
+    String comment, ValueSmallint procedureType, Value specificNameValue) {
         result.addRow(
-                // PROCEDURE_CAT
-                catalogValue,
-                // PROCEDURE_SCHEM
-                schemaValue,
-                // PROCEDURE_NAME
-                procedureNameValue,
-                // RESERVED1
-                ValueNull.INSTANCE,
-                // RESERVED2
-                ValueNull.INSTANCE,
-                // RESERVED3
-                ValueNull.INSTANCE,
-                // REMARKS
-                getString(comment),
-                // PROCEDURE_TYPE
-                procedureType,
-                // SPECIFIC_NAME
-                specificNameValue);
+        // PROCEDURE_CAT
+        catalogValue,
+        // PROCEDURE_SCHEM
+        schemaValue,
+        // PROCEDURE_NAME
+        procedureNameValue,
+        // RESERVED1
+        ValueNull.INSTANCE,
+        // RESERVED2
+        ValueNull.INSTANCE,
+        // RESERVED3
+        ValueNull.INSTANCE,
+        // REMARKS
+        getString(comment),
+        // PROCEDURE_TYPE
+        procedureType,
+        // SPECIFIC_NAME
+        specificNameValue);
     }
 
     @Override
     public ResultInterface getProcedureColumns(String catalog, String schemaPattern, String procedureNamePattern,
-            String columnNamePattern) {
+    String columnNamePattern) {
         checkClosed();
         SimpleResult result = new SimpleResult();
         result.addColumn("PROCEDURE_CAT", TypeInfo.TYPE_VARCHAR);
@@ -339,13 +339,13 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                     TypeInfo typeInfo = method.getDataType();
                     if (typeInfo != null && typeInfo.getValueType() != Value.NULL) {
                         getProcedureColumnAdd(result, catalogValue, schemaValue, procedureNameValue, specificNameValue,
-                                typeInfo, method.getClass().isPrimitive(), 0);
+                        typeInfo, method.getClass().isPrimitive(), 0);
                     }
                     Class<?>[] columnList = method.getColumnClasses();
                     for (int o = 1, p = method.hasConnectionParam() ? 1 : 0, n = columnList.length; p < n; o++, p++) {
                         Class<?> clazz = columnList[p];
                         getProcedureColumnAdd(result, catalogValue, schemaValue, procedureNameValue, specificNameValue,
-                                ValueToObjectConverter2.classToType(clazz), clazz.isPrimitive(), o);
+                        ValueToObjectConverter2.classToType(clazz), clazz.isPrimitive(), o);
                     }
                 }
             }
@@ -357,54 +357,54 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getProcedureColumnAdd(SimpleResult result, Value catalogValue, Value schemaValue,
-            Value procedureNameValue, Value specificNameValue, TypeInfo type, boolean notNull, int ordinal) {
+    Value procedureNameValue, Value specificNameValue, TypeInfo type, boolean notNull, int ordinal) {
         int valueType = type.getValueType();
         DataType dt = DataType.getDataType(valueType);
         ValueInteger precisionValue = ValueInteger.get(MathUtils.convertLongToInt(type.getPrecision()));
         result.addRow(
-                // PROCEDURE_CAT
-                catalogValue,
-                // PROCEDURE_SCHEM
-                schemaValue,
-                // PROCEDURE_NAME
-                procedureNameValue,
-                // COLUMN_NAME
-                getString(ordinal == 0 ? "RESULT" : "P" + ordinal),
-                // COLUMN_TYPE
-                ordinal == 0 ? PROCEDURE_COLUMN_RETURN : PROCEDURE_COLUMN_IN,
-                // DATA_TYPE
-                ValueInteger.get(DataType.convertTypeToSQLType(type)),
-                // TYPE_NAME
-                getDataTypeName(type),
-                // PRECISION
-                precisionValue,
-                // LENGTH
-                precisionValue,
-                // SCALE
-                dt.supportsScale //
-                        ? ValueSmallint.get(MathUtils.convertIntToShort(dt.defaultScale))
-                        : ValueNull.INSTANCE,
-                // RADIX
-                getRadix(valueType, true),
-                // NULLABLE
-                notNull ? COLUMN_NO_NULLS_SMALL : COLUMN_NULLABLE_UNKNOWN_SMALL,
-                // REMARKS
-                ValueNull.INSTANCE,
-                // COLUMN_DEF
-                ValueNull.INSTANCE,
-                // SQL_DATA_TYPE
-                ValueNull.INSTANCE,
-                // SQL_DATETIME_SUB
-                ValueNull.INSTANCE,
-                // CHAR_OCTET_LENGTH
-                DataType.isBinaryStringType(valueType) || DataType.isCharacterStringType(valueType) ? precisionValue
-                        : ValueNull.INSTANCE,
-                // ORDINAL_POSITION
-                ValueInteger.get(ordinal),
-                // IS_NULLABLE
-                ValueVarchar.EMPTY,
-                // SPECIFIC_NAME
-                specificNameValue);
+        // PROCEDURE_CAT
+        catalogValue,
+        // PROCEDURE_SCHEM
+        schemaValue,
+        // PROCEDURE_NAME
+        procedureNameValue,
+        // COLUMN_NAME
+        getString(ordinal == 0 ? "RESULT" : "P" + ordinal),
+        // COLUMN_TYPE
+        ordinal == 0 ? PROCEDURE_COLUMN_RETURN : PROCEDURE_COLUMN_IN,
+        // DATA_TYPE
+        ValueInteger.get(DataType.convertTypeToSQLType(type)),
+        // TYPE_NAME
+        getDataTypeName(type),
+        // PRECISION
+        precisionValue,
+        // LENGTH
+        precisionValue,
+        // SCALE
+        dt.supportsScale //
+        ? ValueSmallint.get(MathUtils.convertIntToShort(dt.defaultScale))
+        : ValueNull.INSTANCE,
+        // RADIX
+        getRadix(valueType, true),
+        // NULLABLE
+        notNull ? COLUMN_NO_NULLS_SMALL : COLUMN_NULLABLE_UNKNOWN_SMALL,
+        // REMARKS
+        ValueNull.INSTANCE,
+        // COLUMN_DEF
+        ValueNull.INSTANCE,
+        // SQL_DATA_TYPE
+        ValueNull.INSTANCE,
+        // SQL_DATETIME_SUB
+        ValueNull.INSTANCE,
+        // CHAR_OCTET_LENGTH
+        DataType.isBinaryStringType(valueType) || DataType.isCharacterStringType(valueType) ? precisionValue
+        : ValueNull.INSTANCE,
+        // ORDINAL_POSITION
+        ValueInteger.get(ordinal),
+        // IS_NULLABLE
+        ValueVarchar.EMPTY,
+        // SPECIFIC_NAME
+        specificNameValue);
     }
 
     @Override
@@ -450,7 +450,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                     getTablesAdd(result, catalogValue, schemaValue, tableName, (Table) object, false, typesSet);
                 } else {
                     getTablesAdd(result, catalogValue, schemaValue, tableName, ((TableSynonym) object).getSynonymFor(),
-                            true, typesSet);
+                    true, typesSet);
                 }
             }
         }
@@ -460,32 +460,32 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getTablesAdd(SimpleResult result, Value catalogValue, Value schemaValue, Value tableName, Table t,
-            boolean synonym, HashSet<String> typesSet) {
+    boolean synonym, HashSet<String> typesSet) {
         String type = synonym ? "SYNONYM" : t.getSQLTableType();
         if (typesSet != null && !typesSet.contains(type)) {
             return;
         }
         result.addRow(
-                // TABLE_CAT
-                catalogValue,
-                // TABLE_SCHEM
-                schemaValue,
-                // TABLE_NAME
-                tableName,
-                // TABLE_TYPE
-                getString(type),
-                // REMARKS
-                getString(t.getComment()),
-                // TYPE_CAT
-                ValueNull.INSTANCE,
-                // TYPE_SCHEM
-                ValueNull.INSTANCE,
-                // TYPE_NAME
-                ValueNull.INSTANCE,
-                // SELF_REFERENCING_COL_NAME
-                ValueNull.INSTANCE,
-                // REF_GENERATION
-                ValueNull.INSTANCE);
+        // TABLE_CAT
+        catalogValue,
+        // TABLE_SCHEM
+        schemaValue,
+        // TABLE_NAME
+        tableName,
+        // TABLE_TYPE
+        getString(type),
+        // REMARKS
+        getString(t.getComment()),
+        // TYPE_CAT
+        ValueNull.INSTANCE,
+        // TYPE_SCHEM
+        ValueNull.INSTANCE,
+        // TYPE_NAME
+        ValueNull.INSTANCE,
+        // SELF_REFERENCING_COL_NAME
+        ValueNull.INSTANCE,
+        // REF_GENERATION
+        ValueNull.INSTANCE);
     }
 
     @Override
@@ -517,7 +517,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
 
     @Override
     public ResultInterface getColumns(String catalog, String schemaPattern, String tableNamePattern,
-            String columnNamePattern) {
+    String columnNamePattern) {
         SimpleResult result = new SimpleResult();
         result.addColumn("TABLE_CAT", TypeInfo.TYPE_VARCHAR);
         result.addColumn("TABLE_SCHEM", TypeInfo.TYPE_VARCHAR);
@@ -568,7 +568,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getColumnsAdd(SimpleResult result, Value catalogValue, Value schemaValue, Value tableName, Table t,
-            CompareLike columnLike) {
+    CompareLike columnLike) {
         int ordinal = 0;
         for (Column c : t.getColumns()) {
             if (!c.getVisible()) {
@@ -583,54 +583,54 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
             ValueInteger precision = ValueInteger.get(MathUtils.convertLongToInt(type.getPrecision()));
             boolean nullable = c.isNullable(), isGenerated = c.isGenerated();
             result.addRow(
-                    // TABLE_CAT
-                    catalogValue,
-                    // TABLE_SCHEM
-                    schemaValue,
-                    // TABLE_NAME
-                    tableName,
-                    // COLUMN_NAME
-                    getString(name),
-                    // DATA_TYPE
-                    ValueInteger.get(DataType.convertTypeToSQLType(type)),
-                    // TYPE_NAME
-                    getDataTypeName(type),
-                    // COLUMN_SIZE
-                    precision,
-                    // BUFFER_LENGTH
-                    ValueNull.INSTANCE,
-                    // DECIMAL_DIGITS
-                    ValueInteger.get(type.getScale()),
-                    // NUM_PREC_RADIX
-                    getRadix(type.getValueType(), false),
-                    // NULLABLE
-                    nullable ? COLUMN_NULLABLE : COLUMN_NO_NULLS,
-                    // REMARKS
-                    getString(c.getComment()),
-                    // COLUMN_DEF
-                    isGenerated ? ValueNull.INSTANCE : getString(c.getDefaultSQL()),
-                    // SQL_DATA_TYPE (unused)
-                    ValueNull.INSTANCE,
-                    // SQL_DATETIME_SUB (unused)
-                    ValueNull.INSTANCE,
-                    // CHAR_OCTET_LENGTH
-                    precision,
-                    // ORDINAL_POSITION
-                    ValueInteger.get(ordinal),
-                    // IS_NULLABLE
-                    nullable ? YES : NO,
-                    // SCOPE_CATALOG
-                    ValueNull.INSTANCE,
-                    // SCOPE_SCHEMA
-                    ValueNull.INSTANCE,
-                    // SCOPE_TABLE
-                    ValueNull.INSTANCE,
-                    // SOURCE_DATA_TYPE
-                    ValueNull.INSTANCE,
-                    // IS_AUTOINCREMENT
-                    c.isIdentity() ? YES : NO,
-                    // IS_GENERATEDCOLUMN
-                    isGenerated ? YES : NO);
+            // TABLE_CAT
+            catalogValue,
+            // TABLE_SCHEM
+            schemaValue,
+            // TABLE_NAME
+            tableName,
+            // COLUMN_NAME
+            getString(name),
+            // DATA_TYPE
+            ValueInteger.get(DataType.convertTypeToSQLType(type)),
+            // TYPE_NAME
+            getDataTypeName(type),
+            // COLUMN_SIZE
+            precision,
+            // BUFFER_LENGTH
+            ValueNull.INSTANCE,
+            // DECIMAL_DIGITS
+            ValueInteger.get(type.getScale()),
+            // NUM_PREC_RADIX
+            getRadix(type.getValueType(), false),
+            // NULLABLE
+            nullable ? COLUMN_NULLABLE : COLUMN_NO_NULLS,
+            // REMARKS
+            getString(c.getComment()),
+            // COLUMN_DEF
+            isGenerated ? ValueNull.INSTANCE : getString(c.getDefaultSQL()),
+            // SQL_DATA_TYPE (unused)
+            ValueNull.INSTANCE,
+            // SQL_DATETIME_SUB (unused)
+            ValueNull.INSTANCE,
+            // CHAR_OCTET_LENGTH
+            precision,
+            // ORDINAL_POSITION
+            ValueInteger.get(ordinal),
+            // IS_NULLABLE
+            nullable ? YES : NO,
+            // SCOPE_CATALOG
+            ValueNull.INSTANCE,
+            // SCOPE_SCHEMA
+            ValueNull.INSTANCE,
+            // SCOPE_TABLE
+            ValueNull.INSTANCE,
+            // SOURCE_DATA_TYPE
+            ValueNull.INSTANCE,
+            // IS_AUTOINCREMENT
+            c.isIdentity() ? YES : NO,
+            // IS_GENERATEDCOLUMN
+            isGenerated ? YES : NO);
         }
     }
 
@@ -670,7 +670,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                 continue;
             }
             addPrivileges(result, catalogValue, s.getName(), tableName, r.getGrantee(), r.getRightMask(), columnLike,
-                    t.getColumns());
+            t.getColumns());
         }
         // COLUMN_NAME, PRIVILEGE
         result.sortRows(new SortOrder(session, new int[] { 3, 6 }));
@@ -726,47 +726,47 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void addPrivileges(SimpleResult result, Value catalogValue, String schemaName, String tableName,
-            DbObject grantee, int rightMask, CompareLike columnLike, Column[] columns) {
+    DbObject grantee, int rightMask, CompareLike columnLike, Column[] columns) {
         Value schemaValue = getString(schemaName);
         Value tableValue = getString(tableName);
         Value granteeValue = getString(grantee.getName());
         boolean isAdmin = grantee.getType() == DbObject.USER && ((User) grantee).isAdmin();
         if ((rightMask & Right.SELECT) != 0) {
             addPrivilege(result, catalogValue, schemaValue, tableValue, granteeValue, "SELECT", isAdmin, columnLike,
-                    columns);
+            columns);
         }
         if ((rightMask & Right.INSERT) != 0) {
             addPrivilege(result, catalogValue, schemaValue, tableValue, granteeValue, "INSERT", isAdmin, columnLike,
-                    columns);
+            columns);
         }
         if ((rightMask & Right.UPDATE) != 0) {
             addPrivilege(result, catalogValue, schemaValue, tableValue, granteeValue, "UPDATE", isAdmin, columnLike,
-                    columns);
+            columns);
         }
         if ((rightMask & Right.DELETE) != 0) {
             addPrivilege(result, catalogValue, schemaValue, tableValue, granteeValue, "DELETE", isAdmin, columnLike,
-                    columns);
+            columns);
         }
     }
 
     private void addPrivilege(SimpleResult result, Value catalogValue, Value schemaValue, Value tableValue,
-            Value granteeValue, String right, boolean isAdmin, CompareLike columnLike, Column[] columns) {
+    Value granteeValue, String right, boolean isAdmin, CompareLike columnLike, Column[] columns) {
         if (columns == null) {
             result.addRow(
-                    // TABLE_CAT
-                    catalogValue,
-                    // TABLE_SCHEM
-                    schemaValue,
-                    // TABLE_NAME
-                    tableValue,
-                    // GRANTOR
-                    ValueNull.INSTANCE,
-                    // GRANTEE
-                    granteeValue,
-                    // PRIVILEGE
-                    getString(right),
-                    // IS_GRANTABLE
-                    isAdmin ? YES : NO);
+            // TABLE_CAT
+            catalogValue,
+            // TABLE_SCHEM
+            schemaValue,
+            // TABLE_NAME
+            tableValue,
+            // GRANTOR
+            ValueNull.INSTANCE,
+            // GRANTEE
+            granteeValue,
+            // PRIVILEGE
+            getString(right),
+            // IS_GRANTABLE
+            isAdmin ? YES : NO);
         } else {
             for (Column column : columns) {
                 String columnName = column.getName();
@@ -774,29 +774,29 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                     continue;
                 }
                 result.addRow(
-                        // TABLE_CAT
-                        catalogValue,
-                        // TABLE_SCHEM
-                        schemaValue,
-                        // TABLE_NAME
-                        tableValue,
-                        // COLUMN_NAME
-                        getString(columnName),
-                        // GRANTOR
-                        ValueNull.INSTANCE,
-                        // GRANTEE
-                        granteeValue,
-                        // PRIVILEGE
-                        getString(right),
-                        // IS_GRANTABLE
-                        isAdmin ? YES : NO);
+                // TABLE_CAT
+                catalogValue,
+                // TABLE_SCHEM
+                schemaValue,
+                // TABLE_NAME
+                tableValue,
+                // COLUMN_NAME
+                getString(columnName),
+                // GRANTOR
+                ValueNull.INSTANCE,
+                // GRANTEE
+                granteeValue,
+                // PRIVILEGE
+                getString(right),
+                // IS_GRANTABLE
+                isAdmin ? YES : NO);
             }
         }
     }
 
     @Override
     public ResultInterface getBestRowIdentifier(String catalog, String schema, String table, int scope,
-            boolean nullable) {
+    boolean nullable) {
         if (table == null) {
             throw DbException.getInvalidValueException("table", null);
         }
@@ -833,23 +833,23 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                     TypeInfo type = c.getType();
                     DataType dt = DataType.getDataType(type.getValueType());
                     result.addRow(
-                            // SCOPE
-                            BEST_ROW_SESSION,
-                            // COLUMN_NAME
-                            getString(c.getName()),
-                            // DATA_TYPE
-                            ValueInteger.get(DataType.convertTypeToSQLType(type)),
-                            // TYPE_NAME
-                            getDataTypeName(type),
-                            // COLUMN_SIZE
-                            ValueInteger.get(MathUtils.convertLongToInt(type.getPrecision())),
-                            // BUFFER_LENGTH
-                            ValueNull.INSTANCE,
-                            // DECIMAL_DIGITS
-                            dt.supportsScale ? ValueSmallint.get(MathUtils.convertIntToShort(type.getScale()))
-                                    : ValueNull.INSTANCE,
-                            // PSEUDO_COLUMN
-                            BEST_ROW_NOT_PSEUDO);
+                    // SCOPE
+                    BEST_ROW_SESSION,
+                    // COLUMN_NAME
+                    getString(c.getName()),
+                    // DATA_TYPE
+                    ValueInteger.get(DataType.convertTypeToSQLType(type)),
+                    // TYPE_NAME
+                    getDataTypeName(type),
+                    // COLUMN_SIZE
+                    ValueInteger.get(MathUtils.convertLongToInt(type.getPrecision())),
+                    // BUFFER_LENGTH
+                    ValueNull.INSTANCE,
+                    // DECIMAL_DIGITS
+                    dt.supportsScale ? ValueSmallint.get(MathUtils.convertIntToShort(type.getScale()))
+                    : ValueNull.INSTANCE,
+                    // PSEUDO_COLUMN
+                    BEST_ROW_NOT_PSEUDO);
                 }
             }
         }
@@ -896,20 +896,20 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                 Value tableValue = getString(t.getName());
                 Value pkValue = getString(constraint.getName());
                 IndexColumn[] columns = ((ConstraintUnique) constraint).getColumns();
-                for (int i = 0, l = columns.length; i < l;) {
+                for (int i = 0, l = columns.length; i < l; ) {
                     result.addRow(
-                            // TABLE_CAT
-                            catalogValue,
-                            // TABLE_SCHEM
-                            schemaValue,
-                            // TABLE_NAME
-                            tableValue,
-                            // COLUMN_NAME
-                            getString(columns[i].column.getName()),
-                            // KEY_SEQ
-                            ValueSmallint.get((short) ++i),
-                            // PK_NAME
-                            pkValue);
+                    // TABLE_CAT
+                    catalogValue,
+                    // TABLE_SCHEM
+                    schemaValue,
+                    // TABLE_NAME
+                    tableValue,
+                    // COLUMN_NAME
+                    getString(columns[i].column.getName()),
+                    // KEY_SEQ
+                    ValueSmallint.get((short) ++i),
+                    // PK_NAME
+                    pkValue);
                 }
             }
         }
@@ -949,7 +949,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                 }
                 Table pkTable = fk.getRefTable();
                 addCrossReferenceResult(result, catalogValue, pkTable.getSchema().getName(), pkTable,
-                        fkTable.getSchema().getName(), fkTable, fk);
+                fkTable.getSchema().getName(), fkTable, fk);
             }
         }
         // PKTABLE_CAT, PKTABLE_SCHEM, PKTABLE_NAME, KEY_SEQ
@@ -988,7 +988,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                 }
                 Table fkTable = fk.getTable();
                 addCrossReferenceResult(result, catalogValue, pkTable.getSchema().getName(), pkTable,
-                        fkTable.getSchema().getName(), fkTable, fk);
+                fkTable.getSchema().getName(), fkTable, fk);
             }
         }
         // FKTABLE_CAT FKTABLE_SCHEM, FKTABLE_NAME, KEY_SEQ
@@ -998,7 +998,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
 
     @Override
     public ResultInterface getCrossReference(String primaryCatalog, String primarySchema, String primaryTable,
-            String foreignCatalog, String foreignSchema, String foreignTable) {
+    String foreignCatalog, String foreignSchema, String foreignTable) {
         if (primaryTable == null) {
             throw DbException.getInvalidValueException("primaryTable", null);
         }
@@ -1038,7 +1038,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                     continue;
                 }
                 addCrossReferenceResult(result, catalogValue, pkSchema.getName(), pkTable,
-                        fkTable.getSchema().getName(), fkTable, fk);
+                fkTable.getSchema().getName(), fkTable, fk);
             }
         }
         // FKTABLE_CAT FKTABLE_SCHEM, FKTABLE_NAME, KEY_SEQ
@@ -1067,7 +1067,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void addCrossReferenceResult(SimpleResult result, Value catalog, String pkSchema, Table pkTable,
-            String fkSchema, Table fkTable, ConstraintReferential fk) {
+    String fkSchema, Table fkTable, ConstraintReferential fk) {
         Value pkSchemaValue = getString(pkSchema);
         Value pkTableValue = getString(pkTable.getName());
         Value fkSchemaValue = getString(fkSchema);
@@ -1080,49 +1080,49 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
         Value pkNameValue = getString(fk.getReferencedConstraint().getName());
         for (int j = 0, len = fkCols.length; j < len; j++) {
             result.addRow(
-                    // PKTABLE_CAT
-                    catalog,
-                    // PKTABLE_SCHEM
-                    pkSchemaValue,
-                    // PKTABLE_NAME
-                    pkTableValue,
-                    // PKCOLUMN_NAME
-                    getString(pkCols[j].column.getName()),
-                    // FKTABLE_CAT
-                    catalog,
-                    // FKTABLE_SCHEM
-                    fkSchemaValue,
-                    // FKTABLE_NAME
-                    fkTableValue,
-                    // FKCOLUMN_NAME
-                    getString(fkCols[j].column.getName()),
-                    // KEY_SEQ
-                    ValueSmallint.get((short) (j + 1)),
-                    // UPDATE_RULE
-                    update,
-                    // DELETE_RULE
-                    delete,
-                    // FK_NAME
-                    fkNameValue,
-                    // PK_NAME
-                    pkNameValue,
-                    // DEFERRABILITY
-                    IMPORTED_KEY_NOT_DEFERRABLE);
+            // PKTABLE_CAT
+            catalog,
+            // PKTABLE_SCHEM
+            pkSchemaValue,
+            // PKTABLE_NAME
+            pkTableValue,
+            // PKCOLUMN_NAME
+            getString(pkCols[j].column.getName()),
+            // FKTABLE_CAT
+            catalog,
+            // FKTABLE_SCHEM
+            fkSchemaValue,
+            // FKTABLE_NAME
+            fkTableValue,
+            // FKCOLUMN_NAME
+            getString(fkCols[j].column.getName()),
+            // KEY_SEQ
+            ValueSmallint.get((short) (j + 1)),
+            // UPDATE_RULE
+            update,
+            // DELETE_RULE
+            delete,
+            // FK_NAME
+            fkNameValue,
+            // PK_NAME
+            pkNameValue,
+            // DEFERRABILITY
+            IMPORTED_KEY_NOT_DEFERRABLE);
         }
     }
 
     private static ValueSmallint getRefAction(ConstraintActionType action) {
         switch (action) {
-        case CASCADE:
-            return IMPORTED_KEY_CASCADE;
-        case RESTRICT:
-            return IMPORTED_KEY_RESTRICT;
-        case SET_DEFAULT:
-            return IMPORTED_KEY_DEFAULT;
-        case SET_NULL:
-            return IMPORTED_KEY_SET_NULL;
-        default:
-            throw DbException.getInternalError("action=" + action);
+            case CASCADE:
+                return IMPORTED_KEY_CASCADE;
+            case RESTRICT:
+                return IMPORTED_KEY_RESTRICT;
+            case SET_DEFAULT:
+                return IMPORTED_KEY_DEFAULT;
+            case SET_NULL:
+                return IMPORTED_KEY_SET_NULL;
+            default:
+                throw DbException.getInternalError("action=" + action);
         }
     }
 
@@ -1152,42 +1152,42 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
             DataType t = DataType.getDataType(i);
             Value name = getString(Value.getTypeName(t.type));
             result.addRow(
-                    // TYPE_NAME
-                    name,
-                    // DATA_TYPE
-                    ValueInteger.get(t.sqlType),
-                    // PRECISION
-                    ValueInteger.get(MathUtils.convertLongToInt(t.maxPrecision)),
-                    // LITERAL_PREFIX
-                    getString(t.prefix),
-                    // LITERAL_SUFFIX
-                    getString(t.suffix),
-                    // CREATE_PARAMS
-                    getString(t.params),
-                    // NULLABLE
-                    TYPE_NULLABLE,
-                    // CASE_SENSITIVE
-                    ValueBoolean.get(t.caseSensitive),
-                    // SEARCHABLE
-                    TYPE_SEARCHABLE,
-                    // UNSIGNED_ATTRIBUTE
-                    ValueBoolean.FALSE,
-                    // FIXED_PREC_SCALE
-                    ValueBoolean.get(t.type == Value.NUMERIC),
-                    // AUTO_INCREMENT
-                    ValueBoolean.get(DataType.isNumericType(i)),
-                    // LOCAL_TYPE_NAME
-                    name,
-                    // MINIMUM_SCALE
-                    ValueSmallint.get(MathUtils.convertIntToShort(t.minScale)),
-                    // MAXIMUM_SCALE
-                    ValueSmallint.get(MathUtils.convertIntToShort(t.maxScale)),
-                    // SQL_DATA_TYPE (unused)
-                    ValueNull.INSTANCE,
-                    // SQL_DATETIME_SUB (unused)
-                    ValueNull.INSTANCE,
-                    // NUM_PREC_RADIX
-                    getRadix(t.type, false));
+            // TYPE_NAME
+            name,
+            // DATA_TYPE
+            ValueInteger.get(t.sqlType),
+            // PRECISION
+            ValueInteger.get(MathUtils.convertLongToInt(t.maxPrecision)),
+            // LITERAL_PREFIX
+            getString(t.prefix),
+            // LITERAL_SUFFIX
+            getString(t.suffix),
+            // CREATE_PARAMS
+            getString(t.params),
+            // NULLABLE
+            TYPE_NULLABLE,
+            // CASE_SENSITIVE
+            ValueBoolean.get(t.caseSensitive),
+            // SEARCHABLE
+            TYPE_SEARCHABLE,
+            // UNSIGNED_ATTRIBUTE
+            ValueBoolean.FALSE,
+            // FIXED_PREC_SCALE
+            ValueBoolean.get(t.type == Value.NUMERIC),
+            // AUTO_INCREMENT
+            ValueBoolean.get(DataType.isNumericType(i)),
+            // LOCAL_TYPE_NAME
+            name,
+            // MINIMUM_SCALE
+            ValueSmallint.get(MathUtils.convertIntToShort(t.minScale)),
+            // MAXIMUM_SCALE
+            ValueSmallint.get(MathUtils.convertIntToShort(t.maxScale)),
+            // SQL_DATA_TYPE (unused)
+            ValueNull.INSTANCE,
+            // SQL_DATETIME_SUB (unused)
+            ValueNull.INSTANCE,
+            // NUM_PREC_RADIX
+            getRadix(t.type, false));
         }
         // DATA_TYPE, better types first
         result.sortRows(new SortOrder(session, new int[] { 1 }));
@@ -1204,7 +1204,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
 
     @Override
     public ResultInterface getIndexInfo(String catalog, String schema, String table, boolean unique,
-            boolean approximate) {
+    boolean approximate) {
         if (table == null) {
             throw DbException.getInvalidValueException("table", null);
         }
@@ -1241,7 +1241,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getIndexInfo(Value catalogValue, Value schemaValue, Table table, boolean unique, boolean approximate,
-            SimpleResult result, Database db) {
+    SimpleResult result, Database db) {
         ArrayList<Index> indexes = table.getIndexes();
         if (indexes != null) {
             for (Index index : indexes) {
@@ -1263,34 +1263,34 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
                         break;
                     }
                     result.addRow(
-                            // TABLE_CAT
-                            catalogValue,
-                            // TABLE_SCHEM
-                            schemaValue,
-                            // TABLE_NAME
-                            tableValue,
-                            // NON_UNIQUE
-                            ValueBoolean.get(nonUnique),
-                            // INDEX_QUALIFIER
-                            catalogValue,
-                            // INDEX_NAME
-                            indexValue,
-                            // TYPE
-                            type,
-                            // ORDINAL_POSITION
-                            ValueSmallint.get((short) (i + 1)),
-                            // COLUMN_NAME
-                            getString(c.column.getName()),
-                            // ASC_OR_DESC
-                            getString((c.sortType & SortOrder.DESCENDING) != 0 ? "D" : "A"),
-                            // CARDINALITY
-                            ValueBigint.get(approximate //
-                                    ? index.getRowCountApproximation(session)
-                                    : index.getRowCount(session)),
-                            // PAGES
-                            ValueBigint.get(index.getDiskSpaceUsed(approximate) / db.getPageSize()),
-                            // FILTER_CONDITION
-                            ValueNull.INSTANCE);
+                    // TABLE_CAT
+                    catalogValue,
+                    // TABLE_SCHEM
+                    schemaValue,
+                    // TABLE_NAME
+                    tableValue,
+                    // NON_UNIQUE
+                    ValueBoolean.get(nonUnique),
+                    // INDEX_QUALIFIER
+                    catalogValue,
+                    // INDEX_NAME
+                    indexValue,
+                    // TYPE
+                    type,
+                    // ORDINAL_POSITION
+                    ValueSmallint.get((short) (i + 1)),
+                    // COLUMN_NAME
+                    getString(c.column.getName()),
+                    // ASC_OR_DESC
+                    getString((c.sortType & SortOrder.DESCENDING) != 0 ? "D" : "A"),
+                    // CARDINALITY
+                    ValueBigint.get(approximate //
+                    ? index.getRowCountApproximation(session)
+                    : index.getRowCount(session)),
+                    // PAGES
+                    ValueBigint.get(index.getDiskSpaceUsed(approximate) / db.getPageSize()),
+                    // FILTER_CONDITION
+                    ValueNull.INSTANCE);
                 }
             }
         }
@@ -1327,7 +1327,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
 
     @Override
     public ResultInterface getPseudoColumns(String catalog, String schemaPattern, String tableNamePattern,
-            String columnNamePattern) {
+    String columnNamePattern) {
         SimpleResult result = getPseudoColumnsResult();
         if (!checkCatalogName(catalog)) {
             return result;
@@ -1354,7 +1354,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getPseudoColumnsAdd(SimpleResult result, Value catalogValue, Value schemaValue, Value tableName,
-            Table t, CompareLike columnLike) {
+    Table t, CompareLike columnLike) {
         Column rowId = t.getRowIdColumn();
         if (rowId != null) {
             getPseudoColumnsAdd(result, catalogValue, schemaValue, tableName, columnLike, rowId);
@@ -1367,7 +1367,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
     }
 
     private void getPseudoColumnsAdd(SimpleResult result, Value catalogValue, Value schemaValue, Value tableName,
-            CompareLike columnLike, Column c) {
+    CompareLike columnLike, Column c) {
         String name = c.getName();
         if (columnLike != null && !columnLike.test(name)) {
             return;
@@ -1375,30 +1375,30 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
         TypeInfo type = c.getType();
         ValueInteger precision = ValueInteger.get(MathUtils.convertLongToInt(type.getPrecision()));
         result.addRow(
-                // TABLE_CAT
-                catalogValue,
-                // TABLE_SCHEM
-                schemaValue,
-                // TABLE_NAME
-                tableName,
-                // COLUMN_NAME
-                getString(name),
-                // DATA_TYPE
-                ValueInteger.get(DataType.convertTypeToSQLType(type)),
-                // COLUMN_SIZE
-                precision,
-                // DECIMAL_DIGITS
-                ValueInteger.get(type.getScale()),
-                // NUM_PREC_RADIX
-                getRadix(type.getValueType(), false),
-                // COLUMN_USAGE
-                NO_USAGE_RESTRICTIONS,
-                // REMARKS
-                getString(c.getComment()),
-                // CHAR_OCTET_LENGTH
-                precision,
-                // IS_NULLABLE
-                c.isNullable() ? YES : NO);
+        // TABLE_CAT
+        catalogValue,
+        // TABLE_SCHEM
+        schemaValue,
+        // TABLE_NAME
+        tableName,
+        // COLUMN_NAME
+        getString(name),
+        // DATA_TYPE
+        ValueInteger.get(DataType.convertTypeToSQLType(type)),
+        // COLUMN_SIZE
+        precision,
+        // DECIMAL_DIGITS
+        ValueInteger.get(type.getScale()),
+        // NUM_PREC_RADIX
+        getRadix(type.getValueType(), false),
+        // COLUMN_USAGE
+        NO_USAGE_RESTRICTIONS,
+        // REMARKS
+        getString(c.getComment()),
+        // CHAR_OCTET_LENGTH
+        precision,
+        // IS_NULLABLE
+        c.isNullable() ? YES : NO);
     }
 
     @Override
@@ -1500,7 +1500,7 @@ public final class DatabaseMetaLocal extends DatabaseMetaLocalBase {
             return null;
         }
         CompareLike like = new CompareLike(session.getDatabase().getCompareMode(), "\\", null, false, false, null, //
-                null, CompareLike.LikeType.LIKE);
+        null, CompareLike.LikeType.LIKE);
         like.initPattern(pattern, '\\');
         return like;
     }

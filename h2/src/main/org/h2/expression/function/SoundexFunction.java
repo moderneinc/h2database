@@ -32,12 +32,12 @@ public final class SoundexFunction extends Function1_2 {
     public static final int DIFFERENCE = SOUNDEX + 1;
 
     private static final String[] NAMES = { //
-            "SOUNDEX", "DIFFERENCE" //
+    "SOUNDEX", "DIFFERENCE" //
     };
 
     private static final byte[] SOUNDEX_INDEX = //
-            "71237128722455712623718272\000\000\000\000\000\00071237128722455712623718272"
-                    .getBytes(StandardCharsets.ISO_8859_1);
+    "71237128722455712623718272\000\000\000\000\000\00071237128722455712623718272"
+    .getBytes(StandardCharsets.ISO_8859_1);
 
     private final int function;
 
@@ -49,15 +49,15 @@ public final class SoundexFunction extends Function1_2 {
     @Override
     public Value getValue(SessionLocal session, Value v1, Value v2) {
         switch (function) {
-        case SOUNDEX:
-            v1 = ValueVarchar.get(new String(getSoundex(v1.getString()), StandardCharsets.ISO_8859_1), session);
-            break;
-        case DIFFERENCE: {
-            v1 = ValueInteger.get(getDifference(v1.getString(), v2.getString()));
-            break;
-        }
-        default:
-            throw DbException.getInternalError("function=" + function);
+            case SOUNDEX:
+                v1 = ValueVarchar.get(new String(getSoundex(v1.getString()), StandardCharsets.ISO_8859_1), session);
+                break;
+            case DIFFERENCE: {
+                v1 = ValueInteger.get(getDifference(v1.getString(), v2.getString()));
+                break;
+            }
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         return v1;
     }
@@ -105,14 +105,14 @@ public final class SoundexFunction extends Function1_2 {
             right = right.optimize(session);
         }
         switch (function) {
-        case SOUNDEX:
-            type = TypeInfo.getTypeInfo(Value.VARCHAR, 4, 0, null);
-            break;
-        case DIFFERENCE:
-            type = TypeInfo.TYPE_INTEGER;
-            break;
-        default:
-            throw DbException.getInternalError("function=" + function);
+            case SOUNDEX:
+                type = TypeInfo.getTypeInfo(Value.VARCHAR, 4, 0, null);
+                break;
+            case DIFFERENCE:
+                type = TypeInfo.TYPE_INTEGER;
+                break;
+            default:
+                throw DbException.getInternalError("function=" + function);
         }
         if (left.isConstant() && (right == null || right.isConstant())) {
             return TypedValueExpression.getTypedIfNull(getValue(session), type);

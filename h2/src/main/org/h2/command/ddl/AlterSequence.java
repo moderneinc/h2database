@@ -86,10 +86,10 @@ public class AlterSequence extends SchemaOwnerCommand {
         options.setDataType(sequence.getDataType());
         Long startValue = options.getStartValue(session);
         sequence.modify(
-                options.getRestartValue(session, startValue != null ? startValue : sequence.getStartValue()),
-                startValue,
-                options.getMinValue(sequence, session), options.getMaxValue(sequence, session),
-                options.getIncrement(session), options.getCycle(), options.getCacheSize(session));
+        options.getRestartValue(session, startValue != null ? startValue : sequence.getStartValue()),
+        startValue,
+        options.getMinValue(sequence, session), options.getMaxValue(sequence, session),
+        options.getIncrement(session), options.getCycle(), options.getCacheSize(session));
         sequence.flush(session);
         if (column != null && always != null) {
             column.setSequence(sequence, always);

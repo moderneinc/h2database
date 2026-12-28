@@ -29,7 +29,7 @@ class FileMemData {
     private static final byte[] COMPRESSED_EMPTY_BLOCK;
 
     private static final Cache<CompressItem, CompressItem> COMPRESS_LATER =
-        new Cache<>(CACHE_SIZE);
+    new Cache<>(CACHE_SIZE);
 
     private String name;
     private final int id;

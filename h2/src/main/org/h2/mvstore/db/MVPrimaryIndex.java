@@ -108,10 +108,10 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
             }
         }
 
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         long rowKey = row.getKey();
         try {
-            Row old = (Row)map.putIfAbsent(rowKey, row);
+            Row old = (Row) map.putIfAbsent(rowKey, row);
             if (old != null) {
                 int errorCode = ErrorCode.CONCURRENT_UPDATE_1;
                 if (map.getImmediate(rowKey) != null || map.getFromSnapshot(rowKey) != null) {
@@ -119,7 +119,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
                     errorCode = ErrorCode.DUPLICATE_KEY_1;
                 }
                 DbException e = DbException.get(errorCode,
-                        getDuplicatePrimaryKeyMessage(mainIndexColumn).append(' ').append(old).toString());
+                getDuplicatePrimaryKeyMessage(mainIndexColumn).append(' ').append(old).toString());
                 e.setSource(this);
                 throw e;
             }
@@ -130,7 +130,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
         // syntax
         long last;
         while (rowKey > (last = lastKey.get())) {
-            if(lastKey.compareAndSet(last, rowKey)) break;
+            if (lastKey.compareAndSet(last, rowKey)) break;
         }
     }
 
@@ -144,9 +144,9 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
                 }
             }
         }
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         try {
-            Row existing = (Row)map.remove(row.getKey());
+            Row existing = (Row) map.remove(row.getKey());
             if (existing == null) {
                 StringBuilder builder = new StringBuilder();
                 getSQL(builder, TRACE_SQL_FLAGS).append(": ").append(row.getKey());
@@ -185,9 +185,9 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
             }
         }
 
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         try {
-            Row existing = (Row)map.put(key, newRow);
+            Row existing = (Row) map.put(key, newRow);
             if (existing == null) {
                 StringBuilder builder = new StringBuilder();
                 getSQL(builder, TRACE_SQL_FLAGS).append(": ").append(key);
@@ -216,12 +216,12 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
      * @return row object if it exists
      */
     Row lockRow(SessionLocal session, Row row, int timeoutMillis) {
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         long key = row.getKey();
         return lockRow(map, key, timeoutMillis);
     }
 
-    private Row lockRow(TransactionMap<Long,SearchRow> map, long key, int timeoutMillis) {
+    private Row lockRow(TransactionMap<Long, SearchRow> map, long key, int timeoutMillis) {
         try {
             return setRowKey((Row) map.lock(key, timeoutMillis), key);
         } catch (MVStoreException ex) {
@@ -239,41 +239,41 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
             min = first.getKey();
         } else {
             switch (v.getValueType()) {
-            case Value.NULL:
-                return SingleRowCursor.EMPTY;
-            case Value.REAL:
-            case Value.DOUBLE: {
-                double d = v.getDouble();
-                if (Double.isNaN(d)) {
+                case Value.NULL:
                     return SingleRowCursor.EMPTY;
-                } else {
-                    min = (long) d;
-                }
-                break;
-            }
-            case Value.DECFLOAT:
-                if (!((ValueDecfloat) v).isFinite()) {
-                    if (v == ValueDecfloat.NEGATIVE_INFINITY) {
-                        min = null;
-                    } else {
+                case Value.REAL:
+                case Value.DOUBLE: {
+                    double d = v.getDouble();
+                    if (Double.isNaN(d)) {
                         return SingleRowCursor.EMPTY;
+                    } else {
+                        min = (long) d;
                     }
                     break;
                 }
+                case Value.DECFLOAT:
+                    if (!((ValueDecfloat) v).isFinite()) {
+                        if (v == ValueDecfloat.NEGATIVE_INFINITY) {
+                            min = null;
+                        } else {
+                            return SingleRowCursor.EMPTY;
+                        }
+                        break;
+                    }
                 //$FALL-THROUGH$
-            case Value.NUMERIC: {
-                BigDecimal bd = v.getBigDecimal();
-                if (bd.compareTo(Value.MAX_LONG_DECIMAL) > 0) {
-                    return SingleRowCursor.EMPTY;
-                } else if (bd.compareTo(Value.MIN_LONG_DECIMAL) < 0) {
-                    min = null;
-                } else {
-                    min = bd.longValue();
+                case Value.NUMERIC: {
+                    BigDecimal bd = v.getBigDecimal();
+                    if (bd.compareTo(Value.MAX_LONG_DECIMAL) > 0) {
+                        return SingleRowCursor.EMPTY;
+                    } else if (bd.compareTo(Value.MIN_LONG_DECIMAL) < 0) {
+                        min = null;
+                    } else {
+                        min = bd.longValue();
+                    }
+                    break;
                 }
-                break;
-            }
-            default:
-                min = v.getLong();
+                default:
+                    min = v.getLong();
             }
         }
         if (last == null) {
@@ -282,44 +282,44 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
             max = last.getKey();
         } else {
             switch (v.getValueType()) {
-            case Value.NULL:
-                return SingleRowCursor.EMPTY;
-            case Value.REAL:
-            case Value.DOUBLE: {
-                double d = v.getDouble();
-                if (Double.isNaN(d)) {
-                    max = null;
-                } else {
-                    max = (long) d;
-                }
-                break;
-            }
-            case Value.DECFLOAT:
-                if (!((ValueDecfloat) v).isFinite()) {
-                    if (v == ValueDecfloat.NEGATIVE_INFINITY) {
-                        return SingleRowCursor.EMPTY;
-                    } else {
+                case Value.NULL:
+                    return SingleRowCursor.EMPTY;
+                case Value.REAL:
+                case Value.DOUBLE: {
+                    double d = v.getDouble();
+                    if (Double.isNaN(d)) {
                         max = null;
+                    } else {
+                        max = (long) d;
                     }
                     break;
                 }
+                case Value.DECFLOAT:
+                    if (!((ValueDecfloat) v).isFinite()) {
+                        if (v == ValueDecfloat.NEGATIVE_INFINITY) {
+                            return SingleRowCursor.EMPTY;
+                        } else {
+                            max = null;
+                        }
+                        break;
+                    }
                 //$FALL-THROUGH$
-            case Value.NUMERIC: {
-                BigDecimal bd = v.getBigDecimal();
-                if (bd.compareTo(Value.MAX_LONG_DECIMAL) > 0) {
-                    max = null;
-                } else if (bd.compareTo(Value.MIN_LONG_DECIMAL) < 0) {
-                    return SingleRowCursor.EMPTY;
-                } else {
-                    max = bd.longValue();
+                case Value.NUMERIC: {
+                    BigDecimal bd = v.getBigDecimal();
+                    if (bd.compareTo(Value.MAX_LONG_DECIMAL) > 0) {
+                        max = null;
+                    } else if (bd.compareTo(Value.MIN_LONG_DECIMAL) < 0) {
+                        return SingleRowCursor.EMPTY;
+                    } else {
+                        max = bd.longValue();
+                    }
+                    break;
                 }
-                break;
-            }
-            default:
-                max = v.getLong();
+                default:
+                    max = v.getLong();
             }
         }
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         if (min != null && max != null && min.longValue() == max.longValue()) {
             return new SingleRowCursor(setRowKey((Row) map.getFromSnapshot(min), min));
         }
@@ -333,7 +333,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
 
     @Override
     public Row getRow(SessionLocal session, long key) {
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         Row row = (Row) map.getFromSnapshot(key);
         if (row == null) {
             throw DbException.get(ErrorCode.ROW_NOT_FOUND_IN_PRIMARY_INDEX, getTraceSQL(), String.valueOf(key));
@@ -343,11 +343,11 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
 
     @Override
     public double getCost(SessionLocal session, int[] masks,
-            TableFilter[] filters, int filter, SortOrder sortOrder,
-            AllColumnsForPlan allColumnsSet) {
+    TableFilter[] filters, int filter, SortOrder sortOrder,
+    AllColumnsForPlan allColumnsSet) {
         try {
             return 10 * getCostRangeIndex(masks, dataMap.sizeAsLongMax(),
-                    filters, filter, sortOrder, true, allColumnsSet);
+            filters, filter, sortOrder, true, allColumnsSet);
         } catch (MVStoreException e) {
             throw DbException.get(ErrorCode.OBJECT_CLOSED, e);
         }
@@ -366,7 +366,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
 
     @Override
     public void remove(SessionLocal session) {
-        TransactionMap<Long,SearchRow> map = getMap(session);
+        TransactionMap<Long, SearchRow> map = getMap(session);
         if (!map.isClosed()) {
             Transaction t = session.getTransaction();
             t.removeMap(map);
@@ -391,7 +391,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
         TransactionMap<Long, SearchRow> map = getMap(session);
         Entry<Long, SearchRow> entry = first ? map.firstEntry() : map.lastEntry();
         return entry != null ? new SingleRowCursor(setRowKey((Row) entry.getValue(), entry.getKey()))
-                : SingleRowCursor.EMPTY;
+        : SingleRowCursor.EMPTY;
     }
 
     @Override
@@ -443,7 +443,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
      * @param session the session
      * @return the map
      */
-    TransactionMap<Long,SearchRow> getMap(SessionLocal session) {
+    TransactionMap<Long, SearchRow> getMap(SessionLocal session) {
         if (session == null) {
             return dataMap;
         }
@@ -480,7 +480,7 @@ public class MVPrimaryIndex extends MVIndex<Long, SearchRow> {
         public Row get() {
             if (row == null) {
                 if (current != null) {
-                    row = (Row)current.getValue();
+                    row = (Row) current.getValue();
                     if (row.getKey() == 0) {
                         row.setKey(current.getKey());
                     }

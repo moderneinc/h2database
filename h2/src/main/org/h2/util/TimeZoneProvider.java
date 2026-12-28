@@ -375,8 +375,8 @@ public abstract class TimeZoneProvider {
             int hour = minute / 60;
             minute -= hour * 60;
             return ZonedDateTime.of(LocalDateTime.of(yearForCalendar(DateTimeUtils.yearFromDateValue(dateValue)),
-                    DateTimeUtils.monthFromDateValue(dateValue), DateTimeUtils.dayFromDateValue(dateValue), hour,
-                    minute, second), zoneId).getOffset().getTotalSeconds();
+            DateTimeUtils.monthFromDateValue(dateValue), DateTimeUtils.dayFromDateValue(dateValue), hour,
+            minute, second), zoneId).getOffset().getTotalSeconds();
         }
 
         @Override
@@ -389,9 +389,9 @@ public abstract class TimeZoneProvider {
             int year = DateTimeUtils.yearFromDateValue(dateValue);
             int yearForCalendar = yearForCalendar(year);
             long epoch = ZonedDateTime
-                    .of(LocalDateTime.of(yearForCalendar, DateTimeUtils.monthFromDateValue(dateValue),
-                            DateTimeUtils.dayFromDateValue(dateValue), hour, minute, second), zoneId)
-                    .toOffsetDateTime().toEpochSecond();
+            .of(LocalDateTime.of(yearForCalendar, DateTimeUtils.monthFromDateValue(dateValue),
+            DateTimeUtils.dayFromDateValue(dateValue), hour, minute, second), zoneId)
+            .toOffsetDateTime().toEpochSecond();
             return epoch + (year - yearForCalendar) * SECONDS_PER_YEAR;
         }
 

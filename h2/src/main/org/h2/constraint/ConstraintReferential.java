@@ -75,7 +75,7 @@ public class ConstraintReferential extends Constraint {
      * @return the SQL statement
      */
     public String getCreateSQLForCopy(Table forTable, Table forRefTable,
-            String quotedName, boolean internalIndex) {
+    String quotedName, boolean internalIndex) {
         StringBuilder builder = new StringBuilder("ALTER TABLE ");
         forTable.getSQL(builder, DEFAULT_SQL_FLAGS).append(" ADD CONSTRAINT ");
         builder.append(quotedName);
@@ -241,7 +241,7 @@ public class ConstraintReferential extends Constraint {
             return;
         }
         if (!table.getCheckForeignKeyConstraints() ||
-                !refTable.getCheckForeignKeyConstraints()) {
+        !refTable.getCheckForeignKeyConstraints()) {
             return;
         }
         if (t == table) {
@@ -306,12 +306,12 @@ public class ConstraintReferential extends Constraint {
         Index refIndex = refConstraint.getIndex();
         if (!existsRow(session, refIndex, check, null)) {
             throw DbException.get(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1,
-                    getShortDescription(refIndex, check));
+            getShortDescription(refIndex, check));
         }
     }
 
     private boolean existsRow(SessionLocal session, Index searchIndex,
-            SearchRow check, Row excluding) {
+    SearchRow check, Row excluding) {
         Table searchTable = searchIndex.getTable();
         searchTable.lock(session, Table.READ_LOCK);
         Cursor cursor = searchIndex.find(session, check, check, false);
@@ -360,7 +360,7 @@ public class ConstraintReferential extends Constraint {
         Row excluding = (refTable == table) ? oldRow : null;
         if (existsRow(session, index, check, excluding)) {
             throw DbException.get(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_CHILD_EXISTS_1,
-                    getShortDescription(index, check));
+            getShortDescription(index, check));
         }
     }
 
@@ -607,7 +607,7 @@ public class ConstraintReferential extends Constraint {
             ResultInterface r = session.prepare(builder.toString()).query(1);
             if (r.next()) {
                 throw DbException.get(ErrorCode.REFERENTIAL_INTEGRITY_VIOLATED_PARENT_MISSING_1,
-                        getShortDescription(null, null));
+                getShortDescription(null, null));
             }
         } finally {
             session.endStatement();

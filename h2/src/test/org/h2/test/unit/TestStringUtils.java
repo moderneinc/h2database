@@ -73,14 +73,14 @@ public class TestStringUtils extends TestBase {
 
     private void testHex() {
         assertEquals("face",
-                StringUtils.convertBytesToHex(new byte[]
-                        { (byte) 0xfa, (byte) 0xce }));
+        StringUtils.convertBytesToHex(new byte[]
+        { (byte) 0xfa, (byte) 0xce }));
         assertEquals(new byte[] { (byte) 0xfa, (byte) 0xce },
-                StringUtils.convertHexToBytes("face"));
+        StringUtils.convertHexToBytes("face"));
         assertEquals(new byte[] { (byte) 0xfa, (byte) 0xce },
-                StringUtils.convertHexToBytes("fAcE"));
+        StringUtils.convertHexToBytes("fAcE"));
         assertEquals(new byte[] { (byte) 0xfa, (byte) 0xce },
-                StringUtils.convertHexToBytes("FaCe"));
+        StringUtils.convertHexToBytes("FaCe"));
         assertThrows(DbException.class, () -> StringUtils.convertHexToBytes("120"));
         assertThrows(DbException.class, () -> StringUtils.convertHexToBytes("fast"));
         assertThrows(DbException.class, () -> StringUtils.convertHexToBytes("012=abcf"));
@@ -95,66 +95,66 @@ public class TestStringUtils extends TestBase {
 
     private void testXML() {
         assertEquals("<!-- - - - - - -abc- - - - - - -->\n",
-                StringUtils.xmlComment("------abc------"));
+        StringUtils.xmlComment("------abc------"));
         assertEquals("<test/>\n",
-                StringUtils.xmlNode("test", null, null));
+        StringUtils.xmlNode("test", null, null));
         assertEquals("<test>Gr&#xfc;bel</test>\n",
-                StringUtils.xmlNode("test", null,
-                        StringUtils.xmlText("Gr\u00fcbel")));
+        StringUtils.xmlNode("test", null,
+        StringUtils.xmlText("Gr\u00fcbel")));
         assertEquals("Rand&amp;Blue",
-                StringUtils.xmlText("Rand&Blue"));
+        StringUtils.xmlText("Rand&Blue"));
         assertEquals("&lt;&lt;[[[]]]&gt;&gt;",
-                StringUtils.xmlCData("<<[[[]]]>>"));
+        StringUtils.xmlCData("<<[[[]]]>>"));
         ValueTimestampTimeZone dt = DateTimeFormatFunction.parseDateTime(null,
-                "2001-02-03 04:05:06 GMT",
-                "yyyy-MM-dd HH:mm:ss z", "en", "GMT");
+        "2001-02-03 04:05:06 GMT",
+        "yyyy-MM-dd HH:mm:ss z", "en", "GMT");
         String s = StringUtils.xmlStartDoc()
-                + StringUtils.xmlComment("Test Comment")
-                + StringUtils.xmlNode("rss",
-                    StringUtils.xmlAttr("version", "2.0"),
-                    StringUtils.xmlComment("Test Comment\nZeile2")
-                    + StringUtils.xmlNode("channel", null,
-                        StringUtils.xmlNode("title", null, "H2 Database Engine")
-                        + StringUtils.xmlNode("link", null, "https://h2database.com")
-                        + StringUtils.xmlNode("description", null, "H2 Database Engine")
-                        + StringUtils.xmlNode("language", null, "en-us")
-                        + StringUtils.xmlNode("pubDate", null,
-                                DateTimeFormatFunction.formatDateTime(null, dt,
-                                "EEE, d MMM yyyy HH:mm:ss z", "en", "GMT"))
-                        + StringUtils.xmlNode("lastBuildDate", null,
-                                DateTimeFormatFunction.formatDateTime(null, dt,
-                                "EEE, d MMM yyyy HH:mm:ss z", "en", "GMT"))
-                        + StringUtils.xmlNode("item", null,
-                                StringUtils.xmlNode("title", null,
-                                "New Version 0.9.9.9.9")
-                                + StringUtils.xmlNode("link", null, "https://h2database.com")
-                                + StringUtils.xmlNode("description", null,
-                                        StringUtils.xmlCData("\nNew Features\nTest\n")))));
+        + StringUtils.xmlComment("Test Comment")
+        + StringUtils.xmlNode("rss",
+        StringUtils.xmlAttr("version", "2.0"),
+        StringUtils.xmlComment("Test Comment\nZeile2")
+        + StringUtils.xmlNode("channel", null,
+        StringUtils.xmlNode("title", null, "H2 Database Engine")
+        + StringUtils.xmlNode("link", null, "https://h2database.com")
+        + StringUtils.xmlNode("description", null, "H2 Database Engine")
+        + StringUtils.xmlNode("language", null, "en-us")
+        + StringUtils.xmlNode("pubDate", null,
+        DateTimeFormatFunction.formatDateTime(null, dt,
+        "EEE, d MMM yyyy HH:mm:ss z", "en", "GMT"))
+        + StringUtils.xmlNode("lastBuildDate", null,
+        DateTimeFormatFunction.formatDateTime(null, dt,
+        "EEE, d MMM yyyy HH:mm:ss z", "en", "GMT"))
+        + StringUtils.xmlNode("item", null,
+        StringUtils.xmlNode("title", null,
+        "New Version 0.9.9.9.9")
+        + StringUtils.xmlNode("link", null, "https://h2database.com")
+        + StringUtils.xmlNode("description", null,
+        StringUtils.xmlCData("\nNew Features\nTest\n")))));
         assertEquals(
-                s,
-                "<?xml version=\"1.0\"?>\n"
-                        + "<!-- Test Comment -->\n"
-                        + "<rss version=\"2.0\">\n"
-                        + "    <!--\n"
-                        + "        Test Comment\n"
-                        + "        Zeile2\n"
-                        + "    -->\n"
-                        + "    <channel>\n"
-                        + "        <title>H2 Database Engine</title>\n"
-                        + "        <link>https://h2database.com</link>\n"
-                        + "        <description>H2 Database Engine</description>\n"
-                        + "        <language>en-us</language>\n"
-                        + "        <pubDate>Sat, 3 Feb 2001 04:05:06 GMT</pubDate>\n"
-                        + "        <lastBuildDate>Sat, 3 Feb 2001 04:05:06 GMT</lastBuildDate>\n"
-                        + "        <item>\n"
-                        + "            <title>New Version 0.9.9.9.9</title>\n"
-                        + "            <link>https://h2database.com</link>\n"
-                        + "            <description>\n"
-                        + "                <![CDATA[\n"
-                        + "                New Features\n"
-                        + "                Test\n" + "                ]]>\n"
-                        + "            </description>\n" + "        </item>\n"
-                        + "    </channel>\n" + "</rss>\n");
+        s,
+        "<?xml version=\"1.0\"?>\n"
+        + "<!-- Test Comment -->\n"
+        + "<rss version=\"2.0\">\n"
+        + "    <!--\n"
+        + "        Test Comment\n"
+        + "        Zeile2\n"
+        + "    -->\n"
+        + "    <channel>\n"
+        + "        <title>H2 Database Engine</title>\n"
+        + "        <link>https://h2database.com</link>\n"
+        + "        <description>H2 Database Engine</description>\n"
+        + "        <language>en-us</language>\n"
+        + "        <pubDate>Sat, 3 Feb 2001 04:05:06 GMT</pubDate>\n"
+        + "        <lastBuildDate>Sat, 3 Feb 2001 04:05:06 GMT</lastBuildDate>\n"
+        + "        <item>\n"
+        + "            <title>New Version 0.9.9.9.9</title>\n"
+        + "            <link>https://h2database.com</link>\n"
+        + "            <description>\n"
+        + "                <![CDATA[\n"
+        + "                New Features\n"
+        + "                Test\n" + "                ]]>\n"
+        + "            </description>\n" + "        </item>\n"
+        + "    </channel>\n" + "</rss>\n");
     }
 
     private void testURL() throws UnsupportedEncodingException {
@@ -200,10 +200,10 @@ public class TestStringUtils extends TestBase {
 
     private void testSplit() {
         assertEquals(3,
-                StringUtils.arraySplit("ABC,DEF,G\\,HI", ',', false).length);
+        StringUtils.arraySplit("ABC,DEF,G\\,HI", ',', false).length);
         assertEquals(
-                StringUtils.arrayCombine(new String[] { "", " ", "," }, ','),
-                ", ,\\,");
+        StringUtils.arrayCombine(new String[] { "", " ", "," }, ','),
+        ", ,\\,");
         Random random = new Random(1);
         for (int i = 0; i < 100; i++) {
             int len = random.nextInt(10);
@@ -228,48 +228,48 @@ public class TestStringUtils extends TestBase {
 
     private void testReplaceAll() {
         assertEquals("def",
-                StringUtils.replaceAll("abc def", "abc ", ""));
+        StringUtils.replaceAll("abc def", "abc ", ""));
         assertEquals("af",
-                StringUtils.replaceAll("abc def", "bc de", ""));
+        StringUtils.replaceAll("abc def", "bc de", ""));
         assertEquals("abc def",
-                StringUtils.replaceAll("abc def", "bc ", "bc "));
+        StringUtils.replaceAll("abc def", "bc ", "bc "));
         assertEquals("abc ",
-                StringUtils.replaceAll("abc def", "def", ""));
+        StringUtils.replaceAll("abc def", "def", ""));
         assertEquals(" ",
-                StringUtils.replaceAll("abc abc", "abc", ""));
+        StringUtils.replaceAll("abc abc", "abc", ""));
         assertEquals("xyz xyz",
-                StringUtils.replaceAll("abc abc", "abc", "xyz"));
+        StringUtils.replaceAll("abc abc", "abc", "xyz"));
         assertEquals("abc def",
-                StringUtils.replaceAll("abc def", "xyz", "abc"));
+        StringUtils.replaceAll("abc def", "xyz", "abc"));
         assertEquals("",
-                StringUtils.replaceAll("abcabcabc", "abc", ""));
+        StringUtils.replaceAll("abcabcabc", "abc", ""));
         assertEquals("abcabcabc",
-                StringUtils.replaceAll("abcabcabc", "aBc", ""));
+        StringUtils.replaceAll("abcabcabc", "aBc", ""));
         assertEquals("abcabcabc",
-                StringUtils.replaceAll("abcabcabc", "", "abc"));
+        StringUtils.replaceAll("abcabcabc", "", "abc"));
     }
 
     private void testTrim() {
         assertEquals("a a",
-                StringUtils.trim("a a", true, true, null));
+        StringUtils.trim("a a", true, true, null));
         assertEquals("  a a  ",
-                StringUtils.trim("  a a  ", false, false, null));
+        StringUtils.trim("  a a  ", false, false, null));
         assertEquals("  a a",
-                StringUtils.trim("  a a  ", false, true, null));
+        StringUtils.trim("  a a  ", false, true, null));
         assertEquals("a a  ",
-                StringUtils.trim("  a a  ", true, false, null));
+        StringUtils.trim("  a a  ", true, false, null));
         assertEquals("a a",
-                StringUtils.trim("  a a  ", true, true, null));
+        StringUtils.trim("  a a  ", true, true, null));
         assertEquals("a a",
-                StringUtils.trim("  a a  ", true, true, ""));
+        StringUtils.trim("  a a  ", true, true, ""));
         assertEquals("zzbbzz",
-                StringUtils.trim("zzbbzz", false, false, "z"));
+        StringUtils.trim("zzbbzz", false, false, "z"));
         assertEquals("zzbb",
-                StringUtils.trim("zzbbzz", false, true, "z"));
+        StringUtils.trim("zzbbzz", false, true, "z"));
         assertEquals("bbzz",
-                StringUtils.trim("zzbbzz", true, false, "z"));
+        StringUtils.trim("zzbbzz", true, false, "z"));
         assertEquals("bb",
-                StringUtils.trim("zzbbzz", true, true, "z"));
+        StringUtils.trim("zzbbzz", true, true, "z"));
     }
 
     private void testTrimSubstring() {
@@ -286,7 +286,7 @@ public class TestStringUtils extends TestBase {
     private void testTrimSubstringImpl(String expected, String string, int startIndex, int endIndex) {
         assertEquals(expected, StringUtils.trimSubstring(string, startIndex, endIndex));
         assertEquals(expected, StringUtils
-                .trimSubstring(new StringBuilder(endIndex - startIndex), string, startIndex, endIndex).toString());
+        .trimSubstring(new StringBuilder(endIndex - startIndex), string, startIndex, endIndex).toString());
     }
 
     private void testTruncateString() {

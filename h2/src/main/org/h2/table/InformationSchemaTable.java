@@ -176,685 +176,685 @@ public final class InformationSchemaTable extends MetaTable {
         String indexColumnName = null;
         boolean isView = true;
         switch (type) {
-        // Standard table
-        case INFORMATION_SCHEMA_CATALOG_NAME:
-            setMetaTableName("INFORMATION_SCHEMA_CATALOG_NAME");
-            isView = false;
-            cols = new Column[] {
-                    column("CATALOG_NAME"), //
+            // Standard table
+            case INFORMATION_SCHEMA_CATALOG_NAME:
+                setMetaTableName("INFORMATION_SCHEMA_CATALOG_NAME");
+                isView = false;
+                cols = new Column[] {
+                column("CATALOG_NAME") , //
             };
-            break;
-        // Standard views
-        case CHECK_CONSTRAINTS:
-            setMetaTableName("CHECK_CONSTRAINTS");
-            cols = new Column[] {
-                    column("CONSTRAINT_CATALOG"), //
-                    column("CONSTRAINT_SCHEMA"), //
-                    column("CONSTRAINT_NAME"), //
-                    column("CHECK_CLAUSE"), //
+                break;
+            // Standard views
+            case CHECK_CONSTRAINTS:
+                setMetaTableName("CHECK_CONSTRAINTS");
+                cols = new Column[] {
+                column("CONSTRAINT_CATALOG"), //
+                column("CONSTRAINT_SCHEMA"), //
+                column("CONSTRAINT_NAME"), //
+                column("CHECK_CLAUSE") , //
             };
-            indexColumnName = "CONSTRAINT_NAME";
-            break;
-        case COLLATIONS:
-            setMetaTableName("COLLATIONS");
-            cols = new Column[] {
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("PAD_ATTRIBUTE"), //
-                    // extensions
-                    column("LANGUAGE_TAG"), //
+                indexColumnName = "CONSTRAINT_NAME";
+                break;
+            case COLLATIONS:
+                setMetaTableName("COLLATIONS");
+                cols = new Column[] {
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("PAD_ATTRIBUTE"), //
+                // extensions
+                column("LANGUAGE_TAG") , //
             };
-            break;
-        case COLUMNS:
-            setMetaTableName("COLUMNS");
-            cols = new Column[] {
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("COLUMN_NAME"), //
-                    column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
-                    column("COLUMN_DEFAULT"), //
-                    column("IS_NULLABLE"), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("DOMAIN_CATALOG"), //
-                    column("DOMAIN_SCHEMA"), //
-                    column("DOMAIN_NAME"), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("IS_IDENTITY"), //
-                    column("IDENTITY_GENERATION"), //
-                    column("IDENTITY_START", TypeInfo.TYPE_BIGINT), //
-                    column("IDENTITY_INCREMENT", TypeInfo.TYPE_BIGINT), //
-                    column("IDENTITY_MAXIMUM", TypeInfo.TYPE_BIGINT), //
-                    column("IDENTITY_MINIMUM", TypeInfo.TYPE_BIGINT), //
-                    column("IDENTITY_CYCLE"), //
-                    column("IS_GENERATED"), //
-                    column("GENERATION_EXPRESSION"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    // extensions
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
-                    column("IDENTITY_BASE", TypeInfo.TYPE_BIGINT), //
-                    column("IDENTITY_CACHE", TypeInfo.TYPE_BIGINT), //
-                    column("COLUMN_ON_UPDATE"), //
-                    column("IS_VISIBLE", TypeInfo.TYPE_BOOLEAN), //
-                    column("DEFAULT_ON_NULL", TypeInfo.TYPE_BOOLEAN), //
-                    column("SELECTIVITY", TypeInfo.TYPE_INTEGER), //
-                    column("REMARKS"), //
+                break;
+            case COLUMNS:
+                setMetaTableName("COLUMNS");
+                cols = new Column[] {
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("COLUMN_NAME"), //
+                column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
+                column("COLUMN_DEFAULT"), //
+                column("IS_NULLABLE"), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("DOMAIN_CATALOG"), //
+                column("DOMAIN_SCHEMA"), //
+                column("DOMAIN_NAME"), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("IS_IDENTITY"), //
+                column("IDENTITY_GENERATION"), //
+                column("IDENTITY_START", TypeInfo.TYPE_BIGINT), //
+                column("IDENTITY_INCREMENT", TypeInfo.TYPE_BIGINT), //
+                column("IDENTITY_MAXIMUM", TypeInfo.TYPE_BIGINT), //
+                column("IDENTITY_MINIMUM", TypeInfo.TYPE_BIGINT), //
+                column("IDENTITY_CYCLE"), //
+                column("IS_GENERATED"), //
+                column("GENERATION_EXPRESSION"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                // extensions
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                column("IDENTITY_BASE", TypeInfo.TYPE_BIGINT), //
+                column("IDENTITY_CACHE", TypeInfo.TYPE_BIGINT), //
+                column("COLUMN_ON_UPDATE"), //
+                column("IS_VISIBLE", TypeInfo.TYPE_BOOLEAN), //
+                column("DEFAULT_ON_NULL", TypeInfo.TYPE_BOOLEAN), //
+                column("SELECTIVITY", TypeInfo.TYPE_INTEGER), //
+                column("REMARKS") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case COLUMN_PRIVILEGES:
-            setMetaTableName("COLUMN_PRIVILEGES");
-            cols = new Column[] {
-                    column("GRANTOR"), //
-                    column("GRANTEE"), //
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("COLUMN_NAME"), //
-                    column("PRIVILEGE_TYPE"), //
-                    column("IS_GRANTABLE"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case COLUMN_PRIVILEGES:
+                setMetaTableName("COLUMN_PRIVILEGES");
+                cols = new Column[] {
+                column("GRANTOR"), //
+                column("GRANTEE"), //
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("COLUMN_NAME"), //
+                column("PRIVILEGE_TYPE"), //
+                column("IS_GRANTABLE") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case CONSTRAINT_COLUMN_USAGE:
-            setMetaTableName("CONSTRAINT_COLUMN_USAGE");
-            cols = new Column[] {
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("COLUMN_NAME"), //
-                    column("CONSTRAINT_CATALOG"), //
-                    column("CONSTRAINT_SCHEMA"), //
-                    column("CONSTRAINT_NAME"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case CONSTRAINT_COLUMN_USAGE:
+                setMetaTableName("CONSTRAINT_COLUMN_USAGE");
+                cols = new Column[] {
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("COLUMN_NAME"), //
+                column("CONSTRAINT_CATALOG"), //
+                column("CONSTRAINT_SCHEMA"), //
+                column("CONSTRAINT_NAME") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case DOMAINS:
-            setMetaTableName("DOMAINS");
-            cols = new Column[] {
-                    column("DOMAIN_CATALOG"), //
-                    column("DOMAIN_SCHEMA"), //
-                    column("DOMAIN_NAME"), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DOMAIN_DEFAULT"), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    // extensions
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
-                    column("DOMAIN_ON_UPDATE"), //
-                    column("PARENT_DOMAIN_CATALOG"), //
-                    column("PARENT_DOMAIN_SCHEMA"), //
-                    column("PARENT_DOMAIN_NAME"), //
-                    column("REMARKS"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case DOMAINS:
+                setMetaTableName("DOMAINS");
+                cols = new Column[] {
+                column("DOMAIN_CATALOG"), //
+                column("DOMAIN_SCHEMA"), //
+                column("DOMAIN_NAME"), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DOMAIN_DEFAULT"), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                // extensions
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                column("DOMAIN_ON_UPDATE"), //
+                column("PARENT_DOMAIN_CATALOG"), //
+                column("PARENT_DOMAIN_SCHEMA"), //
+                column("PARENT_DOMAIN_NAME"), //
+                column("REMARKS") , //
             };
-            indexColumnName = "DOMAIN_NAME";
-            break;
-        case DOMAIN_CONSTRAINTS:
-            setMetaTableName("DOMAIN_CONSTRAINTS");
-            cols = new Column[] {
-                    column("CONSTRAINT_CATALOG"), //
-                    column("CONSTRAINT_SCHEMA"), //
-                    column("CONSTRAINT_NAME"), //
-                    column("DOMAIN_CATALOG"), //
-                    column("DOMAIN_SCHEMA"), //
-                    column("DOMAIN_NAME"), //
-                    column("IS_DEFERRABLE"), //
-                    column("INITIALLY_DEFERRED"), //
-                    // extensions
-                    column("REMARKS"), //
+                indexColumnName = "DOMAIN_NAME";
+                break;
+            case DOMAIN_CONSTRAINTS:
+                setMetaTableName("DOMAIN_CONSTRAINTS");
+                cols = new Column[] {
+                column("CONSTRAINT_CATALOG"), //
+                column("CONSTRAINT_SCHEMA"), //
+                column("CONSTRAINT_NAME"), //
+                column("DOMAIN_CATALOG"), //
+                column("DOMAIN_SCHEMA"), //
+                column("DOMAIN_NAME"), //
+                column("IS_DEFERRABLE"), //
+                column("INITIALLY_DEFERRED"), //
+                // extensions
+                column("REMARKS") , //
             };
-            indexColumnName = "DOMAIN_NAME";
-            break;
-        case ELEMENT_TYPES:
-            setMetaTableName("ELEMENT_TYPES");
-            cols = new Column[] {
-                    column("OBJECT_CATALOG"), //
-                    column("OBJECT_SCHEMA"), //
-                    column("OBJECT_NAME"), //
-                    column("OBJECT_TYPE"), //
-                    column("COLLECTION_TYPE_IDENTIFIER"), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    // extensions
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                indexColumnName = "DOMAIN_NAME";
+                break;
+            case ELEMENT_TYPES:
+                setMetaTableName("ELEMENT_TYPES");
+                cols = new Column[] {
+                column("OBJECT_CATALOG"), //
+                column("OBJECT_SCHEMA"), //
+                column("OBJECT_NAME"), //
+                column("OBJECT_TYPE"), //
+                column("COLLECTION_TYPE_IDENTIFIER"), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                // extensions
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER) , //
             };
-            break;
-        case FIELDS:
-            setMetaTableName("FIELDS");
-            cols = new Column[] {
-                    column("OBJECT_CATALOG"), //
-                    column("OBJECT_SCHEMA"), //
-                    column("OBJECT_NAME"), //
-                    column("OBJECT_TYPE"), //
-                    column("ROW_IDENTIFIER"), //
-                    column("FIELD_NAME"), //
-                    column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    // extensions
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                break;
+            case FIELDS:
+                setMetaTableName("FIELDS");
+                cols = new Column[] {
+                column("OBJECT_CATALOG"), //
+                column("OBJECT_SCHEMA"), //
+                column("OBJECT_NAME"), //
+                column("OBJECT_TYPE"), //
+                column("ROW_IDENTIFIER"), //
+                column("FIELD_NAME"), //
+                column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                // extensions
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER) , //
             };
-            break;
-        case KEY_COLUMN_USAGE:
-            setMetaTableName("KEY_COLUMN_USAGE");
-            cols = new Column[] {
-                    column("CONSTRAINT_CATALOG"), //
-                    column("CONSTRAINT_SCHEMA"), //
-                    column("CONSTRAINT_NAME"), //
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("COLUMN_NAME"), //
-                    column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
-                    column("POSITION_IN_UNIQUE_CONSTRAINT", TypeInfo.TYPE_INTEGER), //
+                break;
+            case KEY_COLUMN_USAGE:
+                setMetaTableName("KEY_COLUMN_USAGE");
+                cols = new Column[] {
+                column("CONSTRAINT_CATALOG"), //
+                column("CONSTRAINT_SCHEMA"), //
+                column("CONSTRAINT_NAME"), //
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("COLUMN_NAME"), //
+                column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
+                column("POSITION_IN_UNIQUE_CONSTRAINT", TypeInfo.TYPE_INTEGER) , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case PARAMETERS:
-            setMetaTableName("PARAMETERS");
-            cols = new Column[] {
-                    column("SPECIFIC_CATALOG"), //
-                    column("SPECIFIC_SCHEMA"), //
-                    column("SPECIFIC_NAME"), //
-                    column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
-                    column("PARAMETER_MODE"), //
-                    column("IS_RESULT"), //
-                    column("AS_LOCATOR"), //
-                    column("PARAMETER_NAME"), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("PARAMETER_DEFAULT"), //
-                    // extensions
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case PARAMETERS:
+                setMetaTableName("PARAMETERS");
+                cols = new Column[] {
+                column("SPECIFIC_CATALOG"), //
+                column("SPECIFIC_SCHEMA"), //
+                column("SPECIFIC_NAME"), //
+                column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
+                column("PARAMETER_MODE"), //
+                column("IS_RESULT"), //
+                column("AS_LOCATOR"), //
+                column("PARAMETER_NAME"), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("PARAMETER_DEFAULT"), //
+                // extensions
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER) , //
             };
-            break;
-        case REFERENTIAL_CONSTRAINTS:
-            setMetaTableName("REFERENTIAL_CONSTRAINTS");
-            cols = new Column[] {
-                    column("CONSTRAINT_CATALOG"), //
-                    column("CONSTRAINT_SCHEMA"), //
-                    column("CONSTRAINT_NAME"), //
-                    column("UNIQUE_CONSTRAINT_CATALOG"), //
-                    column("UNIQUE_CONSTRAINT_SCHEMA"), //
-                    column("UNIQUE_CONSTRAINT_NAME"), //
-                    column("MATCH_OPTION"), //
-                    column("UPDATE_RULE"), //
-                    column("DELETE_RULE"), //
+                break;
+            case REFERENTIAL_CONSTRAINTS:
+                setMetaTableName("REFERENTIAL_CONSTRAINTS");
+                cols = new Column[] {
+                column("CONSTRAINT_CATALOG"), //
+                column("CONSTRAINT_SCHEMA"), //
+                column("CONSTRAINT_NAME"), //
+                column("UNIQUE_CONSTRAINT_CATALOG"), //
+                column("UNIQUE_CONSTRAINT_SCHEMA"), //
+                column("UNIQUE_CONSTRAINT_NAME"), //
+                column("MATCH_OPTION"), //
+                column("UPDATE_RULE"), //
+                column("DELETE_RULE") , //
             };
-            indexColumnName = "CONSTRAINT_NAME";
-            break;
-        case ROUTINES:
-            setMetaTableName("ROUTINES");
-            cols = new Column[] {
-                    column("SPECIFIC_CATALOG"), //
-                    column("SPECIFIC_SCHEMA"), //
-                    column("SPECIFIC_NAME"), //
-                    column("ROUTINE_CATALOG"), //
-                    column("ROUTINE_SCHEMA"), //
-                    column("ROUTINE_NAME"), //
-                    column("ROUTINE_TYPE"), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("ROUTINE_BODY"), //
-                    column("ROUTINE_DEFINITION"), //
-                    column("EXTERNAL_NAME"), //
-                    column("EXTERNAL_LANGUAGE"), //
-                    column("PARAMETER_STYLE"), //
-                    column("IS_DETERMINISTIC"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    // extensions
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
-                    column("REMARKS"), //
+                indexColumnName = "CONSTRAINT_NAME";
+                break;
+            case ROUTINES:
+                setMetaTableName("ROUTINES");
+                cols = new Column[] {
+                column("SPECIFIC_CATALOG"), //
+                column("SPECIFIC_SCHEMA"), //
+                column("SPECIFIC_NAME"), //
+                column("ROUTINE_CATALOG"), //
+                column("ROUTINE_SCHEMA"), //
+                column("ROUTINE_NAME"), //
+                column("ROUTINE_TYPE"), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("ROUTINE_BODY"), //
+                column("ROUTINE_DEFINITION"), //
+                column("EXTERNAL_NAME"), //
+                column("EXTERNAL_LANGUAGE"), //
+                column("PARAMETER_STYLE"), //
+                column("IS_DETERMINISTIC"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                // extensions
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                column("REMARKS") , //
             };
-            break;
-        case SCHEMATA:
-            setMetaTableName("SCHEMATA");
-            cols = new Column[] {
-                    column("CATALOG_NAME"), //
-                    column("SCHEMA_NAME"), //
-                    column("SCHEMA_OWNER"), //
-                    column("DEFAULT_CHARACTER_SET_CATALOG"), //
-                    column("DEFAULT_CHARACTER_SET_SCHEMA"), //
-                    column("DEFAULT_CHARACTER_SET_NAME"), //
-                    column("SQL_PATH"), //
-                    // extensions
-                    column("DEFAULT_COLLATION_NAME"), // // MySQL
-                    column("REMARKS"), //
+                break;
+            case SCHEMATA:
+                setMetaTableName("SCHEMATA");
+                cols = new Column[] {
+                column("CATALOG_NAME"), //
+                column("SCHEMA_NAME"), //
+                column("SCHEMA_OWNER"), //
+                column("DEFAULT_CHARACTER_SET_CATALOG"), //
+                column("DEFAULT_CHARACTER_SET_SCHEMA"), //
+                column("DEFAULT_CHARACTER_SET_NAME"), //
+                column("SQL_PATH"), //
+                // extensions
+                column("DEFAULT_COLLATION_NAME"), // // MySQL
+                column("REMARKS") , //
             };
-            break;
-        case SEQUENCES:
-            setMetaTableName("SEQUENCES");
-            cols = new Column[] {
-                    column("SEQUENCE_CATALOG"), //
-                    column("SEQUENCE_SCHEMA"), //
-                    column("SEQUENCE_NAME"), //
-                    column("DATA_TYPE"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("START_VALUE", TypeInfo.TYPE_BIGINT), //
-                    column("MINIMUM_VALUE", TypeInfo.TYPE_BIGINT), //
-                    column("MAXIMUM_VALUE", TypeInfo.TYPE_BIGINT), //
-                    column("INCREMENT", TypeInfo.TYPE_BIGINT), //
-                    column("CYCLE_OPTION"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    // extensions
-                    column("BASE_VALUE", TypeInfo.TYPE_BIGINT), //
-                    column("CACHE", TypeInfo.TYPE_BIGINT), //
-                    column("REMARKS"), //
+                break;
+            case SEQUENCES:
+                setMetaTableName("SEQUENCES");
+                cols = new Column[] {
+                column("SEQUENCE_CATALOG"), //
+                column("SEQUENCE_SCHEMA"), //
+                column("SEQUENCE_NAME"), //
+                column("DATA_TYPE"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("START_VALUE", TypeInfo.TYPE_BIGINT), //
+                column("MINIMUM_VALUE", TypeInfo.TYPE_BIGINT), //
+                column("MAXIMUM_VALUE", TypeInfo.TYPE_BIGINT), //
+                column("INCREMENT", TypeInfo.TYPE_BIGINT), //
+                column("CYCLE_OPTION"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                // extensions
+                column("BASE_VALUE", TypeInfo.TYPE_BIGINT), //
+                column("CACHE", TypeInfo.TYPE_BIGINT), //
+                column("REMARKS") , //
             };
-            indexColumnName = "SEQUENCE_NAME";
-            break;
-        case TABLES:
-            setMetaTableName("TABLES");
-            cols = new Column[] {
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("TABLE_TYPE"), //
-                    column("IS_INSERTABLE_INTO"), //
-                    column("COMMIT_ACTION"), //
-                    // extensions
-                    column("STORAGE_TYPE"), //
-                    column("REMARKS"), //
-                    column("LAST_MODIFICATION", TypeInfo.TYPE_BIGINT), //
-                    column("TABLE_CLASS"), //
-                    column("ROW_COUNT_ESTIMATE", TypeInfo.TYPE_BIGINT), //
+                indexColumnName = "SEQUENCE_NAME";
+                break;
+            case TABLES:
+                setMetaTableName("TABLES");
+                cols = new Column[] {
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("TABLE_TYPE"), //
+                column("IS_INSERTABLE_INTO"), //
+                column("COMMIT_ACTION"), //
+                // extensions
+                column("STORAGE_TYPE"), //
+                column("REMARKS"), //
+                column("LAST_MODIFICATION", TypeInfo.TYPE_BIGINT), //
+                column("TABLE_CLASS"), //
+                column("ROW_COUNT_ESTIMATE", TypeInfo.TYPE_BIGINT) , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case TABLE_CONSTRAINTS:
-            setMetaTableName("TABLE_CONSTRAINTS");
-            cols = new Column[] {
-                    column("CONSTRAINT_CATALOG"), //
-                    column("CONSTRAINT_SCHEMA"), //
-                    column("CONSTRAINT_NAME"), //
-                    column("CONSTRAINT_TYPE"), //
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("IS_DEFERRABLE"), //
-                    column("INITIALLY_DEFERRED"), //
-                    column("ENFORCED"), //
-                    column("NULLS_DISTINCT"), //
-                    // extensions
-                    column("INDEX_CATALOG"), //
-                    column("INDEX_SCHEMA"), //
-                    column("INDEX_NAME"), //
-                    column("REMARKS"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case TABLE_CONSTRAINTS:
+                setMetaTableName("TABLE_CONSTRAINTS");
+                cols = new Column[] {
+                column("CONSTRAINT_CATALOG"), //
+                column("CONSTRAINT_SCHEMA"), //
+                column("CONSTRAINT_NAME"), //
+                column("CONSTRAINT_TYPE"), //
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("IS_DEFERRABLE"), //
+                column("INITIALLY_DEFERRED"), //
+                column("ENFORCED"), //
+                column("NULLS_DISTINCT"), //
+                // extensions
+                column("INDEX_CATALOG"), //
+                column("INDEX_SCHEMA"), //
+                column("INDEX_NAME"), //
+                column("REMARKS") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case TABLE_PRIVILEGES:
-            setMetaTableName("TABLE_PRIVILEGES");
-            cols = new Column[] {
-                    column("GRANTOR"), //
-                    column("GRANTEE"), //
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("PRIVILEGE_TYPE"), //
-                    column("IS_GRANTABLE"), //
-                    column("WITH_HIERARCHY"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case TABLE_PRIVILEGES:
+                setMetaTableName("TABLE_PRIVILEGES");
+                cols = new Column[] {
+                column("GRANTOR"), //
+                column("GRANTEE"), //
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("PRIVILEGE_TYPE"), //
+                column("IS_GRANTABLE"), //
+                column("WITH_HIERARCHY") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case TRIGGERS:
-            setMetaTableName("TRIGGERS");
-            cols = new Column[] {
-                    column("TRIGGER_CATALOG"), //
-                    column("TRIGGER_SCHEMA"), //
-                    column("TRIGGER_NAME"), //
-                    column("EVENT_MANIPULATION"), //
-                    column("EVENT_OBJECT_CATALOG"), //
-                    column("EVENT_OBJECT_SCHEMA"), //
-                    column("EVENT_OBJECT_TABLE"), //
-                    column("ACTION_ORIENTATION"), //
-                    column("ACTION_TIMING"), //
-                    // extensions
-                    column("IS_ROLLBACK", TypeInfo.TYPE_BOOLEAN), //
-                    column("JAVA_CLASS"), //
-                    column("QUEUE_SIZE", TypeInfo.TYPE_INTEGER), //
-                    column("NO_WAIT", TypeInfo.TYPE_BOOLEAN), //
-                    column("REMARKS"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case TRIGGERS:
+                setMetaTableName("TRIGGERS");
+                cols = new Column[] {
+                column("TRIGGER_CATALOG"), //
+                column("TRIGGER_SCHEMA"), //
+                column("TRIGGER_NAME"), //
+                column("EVENT_MANIPULATION"), //
+                column("EVENT_OBJECT_CATALOG"), //
+                column("EVENT_OBJECT_SCHEMA"), //
+                column("EVENT_OBJECT_TABLE"), //
+                column("ACTION_ORIENTATION"), //
+                column("ACTION_TIMING"), //
+                // extensions
+                column("IS_ROLLBACK", TypeInfo.TYPE_BOOLEAN), //
+                column("JAVA_CLASS"), //
+                column("QUEUE_SIZE", TypeInfo.TYPE_INTEGER), //
+                column("NO_WAIT", TypeInfo.TYPE_BOOLEAN), //
+                column("REMARKS") , //
             };
-            indexColumnName = "EVENT_OBJECT_TABLE";
-            break;
-        case VIEWS:
-            setMetaTableName("VIEWS");
-            cols = new Column[] {
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("VIEW_DEFINITION"), //
-                    column("CHECK_OPTION"), //
-                    column("IS_UPDATABLE"), //
-                    column("INSERTABLE_INTO"), //
-                    column("IS_TRIGGER_UPDATABLE"), //
-                    column("IS_TRIGGER_DELETABLE"), //
-                    column("IS_TRIGGER_INSERTABLE_INTO"), //
-                    // extensions
-                    column("STATUS"), //
-                    column("REMARKS"), //
+                indexColumnName = "EVENT_OBJECT_TABLE";
+                break;
+            case VIEWS:
+                setMetaTableName("VIEWS");
+                cols = new Column[] {
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("VIEW_DEFINITION"), //
+                column("CHECK_OPTION"), //
+                column("IS_UPDATABLE"), //
+                column("INSERTABLE_INTO"), //
+                column("IS_TRIGGER_UPDATABLE"), //
+                column("IS_TRIGGER_DELETABLE"), //
+                column("IS_TRIGGER_INSERTABLE_INTO"), //
+                // extensions
+                column("STATUS"), //
+                column("REMARKS") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        // Extensions
-        case CONSTANTS:
-            setMetaTableName("CONSTANTS");
-            isView = false;
-            cols = new Column[] {
-                    column("CONSTANT_CATALOG"), //
-                    column("CONSTANT_SCHEMA"), //
-                    column("CONSTANT_NAME"), //
-                    column("VALUE_DEFINITION"), //
-                    column("DATA_TYPE"), //
-                    column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
-                    column("CHARACTER_SET_CATALOG"), //
-                    column("CHARACTER_SET_SCHEMA"), //
-                    column("CHARACTER_SET_NAME"), //
-                    column("COLLATION_CATALOG"), //
-                    column("COLLATION_SCHEMA"), //
-                    column("COLLATION_NAME"), //
-                    column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
-                    column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("INTERVAL_TYPE"), //
-                    column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
-                    column("DTD_IDENTIFIER"), //
-                    column("DECLARED_DATA_TYPE"), //
-                    column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
-                    column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
-                    column("GEOMETRY_TYPE"), //
-                    column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
-                    column("REMARKS"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            // Extensions
+            case CONSTANTS:
+                setMetaTableName("CONSTANTS");
+                isView = false;
+                cols = new Column[] {
+                column("CONSTANT_CATALOG"), //
+                column("CONSTANT_SCHEMA"), //
+                column("CONSTANT_NAME"), //
+                column("VALUE_DEFINITION"), //
+                column("DATA_TYPE"), //
+                column("CHARACTER_MAXIMUM_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_OCTET_LENGTH", TypeInfo.TYPE_BIGINT), //
+                column("CHARACTER_SET_CATALOG"), //
+                column("CHARACTER_SET_SCHEMA"), //
+                column("CHARACTER_SET_NAME"), //
+                column("COLLATION_CATALOG"), //
+                column("COLLATION_SCHEMA"), //
+                column("COLLATION_NAME"), //
+                column("NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_PRECISION_RADIX", TypeInfo.TYPE_INTEGER), //
+                column("NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("DATETIME_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("INTERVAL_TYPE"), //
+                column("INTERVAL_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("MAXIMUM_CARDINALITY", TypeInfo.TYPE_INTEGER), //
+                column("DTD_IDENTIFIER"), //
+                column("DECLARED_DATA_TYPE"), //
+                column("DECLARED_NUMERIC_PRECISION", TypeInfo.TYPE_INTEGER), //
+                column("DECLARED_NUMERIC_SCALE", TypeInfo.TYPE_INTEGER), //
+                column("GEOMETRY_TYPE"), //
+                column("GEOMETRY_SRID", TypeInfo.TYPE_INTEGER), //
+                column("REMARKS") , //
             };
-            indexColumnName = "CONSTANT_NAME";
-            break;
-        case ENUM_VALUES:
-            setMetaTableName("ENUM_VALUES");
-            isView = false;
-            cols = new Column[] {
-                    column("OBJECT_CATALOG"), //
-                    column("OBJECT_SCHEMA"), //
-                    column("OBJECT_NAME"), //
-                    column("OBJECT_TYPE"), //
-                    column("ENUM_IDENTIFIER"), //
-                    column("VALUE_NAME"), //
-                    column("VALUE_ORDINAL"), //
+                indexColumnName = "CONSTANT_NAME";
+                break;
+            case ENUM_VALUES:
+                setMetaTableName("ENUM_VALUES");
+                isView = false;
+                cols = new Column[] {
+                column("OBJECT_CATALOG"), //
+                column("OBJECT_SCHEMA"), //
+                column("OBJECT_NAME"), //
+                column("OBJECT_TYPE"), //
+                column("ENUM_IDENTIFIER"), //
+                column("VALUE_NAME"), //
+                column("VALUE_ORDINAL") , //
             };
-            break;
-        case INDEXES:
-            setMetaTableName("INDEXES");
-            isView = false;
-            cols = new Column[] {
-                    column("INDEX_CATALOG"), //
-                    column("INDEX_SCHEMA"), //
-                    column("INDEX_NAME"), //
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("INDEX_TYPE_NAME"), //
-                    column("NULLS_DISTINCT"), //
-                    column("IS_GENERATED", TypeInfo.TYPE_BOOLEAN), //
-                    column("REMARKS"), //
-                    column("INDEX_CLASS"), //
+                break;
+            case INDEXES:
+                setMetaTableName("INDEXES");
+                isView = false;
+                cols = new Column[] {
+                column("INDEX_CATALOG"), //
+                column("INDEX_SCHEMA"), //
+                column("INDEX_NAME"), //
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("INDEX_TYPE_NAME"), //
+                column("NULLS_DISTINCT"), //
+                column("IS_GENERATED", TypeInfo.TYPE_BOOLEAN), //
+                column("REMARKS"), //
+                column("INDEX_CLASS") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case INDEX_COLUMNS:
-            setMetaTableName("INDEX_COLUMNS");
-            isView = false;
-            cols = new Column[] {
-                    column("INDEX_CATALOG"), //
-                    column("INDEX_SCHEMA"), //
-                    column("INDEX_NAME"), //
-                    column("TABLE_CATALOG"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("COLUMN_NAME"), //
-                    column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
-                    column("ORDERING_SPECIFICATION"), //
-                    column("NULL_ORDERING"), //
-                    column("IS_UNIQUE", TypeInfo.TYPE_BOOLEAN), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case INDEX_COLUMNS:
+                setMetaTableName("INDEX_COLUMNS");
+                isView = false;
+                cols = new Column[] {
+                column("INDEX_CATALOG"), //
+                column("INDEX_SCHEMA"), //
+                column("INDEX_NAME"), //
+                column("TABLE_CATALOG"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("COLUMN_NAME"), //
+                column("ORDINAL_POSITION", TypeInfo.TYPE_INTEGER), //
+                column("ORDERING_SPECIFICATION"), //
+                column("NULL_ORDERING"), //
+                column("IS_UNIQUE", TypeInfo.TYPE_BOOLEAN) , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case IN_DOUBT:
-            setMetaTableName("IN_DOUBT");
-            isView = false;
-            cols = new Column[] {
-                    column("TRANSACTION_NAME"), //
-                    column("TRANSACTION_STATE"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case IN_DOUBT:
+                setMetaTableName("IN_DOUBT");
+                isView = false;
+                cols = new Column[] {
+                column("TRANSACTION_NAME"), //
+                column("TRANSACTION_STATE") , //
             };
-            break;
-        case LOCKS:
-            setMetaTableName("LOCKS");
-            isView = false;
-            cols = new Column[] {
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
-                    column("SESSION_ID", TypeInfo.TYPE_INTEGER), //
-                    column("LOCK_TYPE"), //
+                break;
+            case LOCKS:
+                setMetaTableName("LOCKS");
+                isView = false;
+                cols = new Column[] {
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME"), //
+                column("SESSION_ID", TypeInfo.TYPE_INTEGER), //
+                column("LOCK_TYPE") , //
             };
-            break;
-        case QUERY_STATISTICS:
-            setMetaTableName("QUERY_STATISTICS");
-            isView = false;
-            cols = new Column[] {
-                    column("SQL_STATEMENT"), //
-                    column("EXECUTION_COUNT", TypeInfo.TYPE_INTEGER), //
-                    column("MIN_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
-                    column("MAX_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
-                    column("CUMULATIVE_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
-                    column("AVERAGE_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
-                    column("STD_DEV_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
-                    column("MIN_ROW_COUNT", TypeInfo.TYPE_BIGINT), //
-                    column("MAX_ROW_COUNT", TypeInfo.TYPE_BIGINT), //
-                    column("CUMULATIVE_ROW_COUNT", TypeInfo.TYPE_BIGINT), //
-                    column("AVERAGE_ROW_COUNT", TypeInfo.TYPE_DOUBLE), //
-                    column("STD_DEV_ROW_COUNT", TypeInfo.TYPE_DOUBLE), //
+                break;
+            case QUERY_STATISTICS:
+                setMetaTableName("QUERY_STATISTICS");
+                isView = false;
+                cols = new Column[] {
+                column("SQL_STATEMENT"), //
+                column("EXECUTION_COUNT", TypeInfo.TYPE_INTEGER), //
+                column("MIN_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
+                column("MAX_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
+                column("CUMULATIVE_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
+                column("AVERAGE_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
+                column("STD_DEV_EXECUTION_TIME", TypeInfo.TYPE_DOUBLE), //
+                column("MIN_ROW_COUNT", TypeInfo.TYPE_BIGINT), //
+                column("MAX_ROW_COUNT", TypeInfo.TYPE_BIGINT), //
+                column("CUMULATIVE_ROW_COUNT", TypeInfo.TYPE_BIGINT), //
+                column("AVERAGE_ROW_COUNT", TypeInfo.TYPE_DOUBLE), //
+                column("STD_DEV_ROW_COUNT", TypeInfo.TYPE_DOUBLE) , //
             };
-            break;
-        case RIGHTS:
-            setMetaTableName("RIGHTS");
-            isView = false;
-            cols = new Column[] {
-                    column("GRANTEE"), //
-                    column("GRANTEETYPE"), //
-                    column("GRANTEDROLE"), //
-                    column("RIGHTS"), //
-                    column("TABLE_SCHEMA"), //
-                    column("TABLE_NAME"), //
+                break;
+            case RIGHTS:
+                setMetaTableName("RIGHTS");
+                isView = false;
+                cols = new Column[] {
+                column("GRANTEE"), //
+                column("GRANTEETYPE"), //
+                column("GRANTEDROLE"), //
+                column("RIGHTS"), //
+                column("TABLE_SCHEMA"), //
+                column("TABLE_NAME") , //
             };
-            indexColumnName = "TABLE_NAME";
-            break;
-        case ROLES:
-            setMetaTableName("ROLES");
-            isView = false;
-            cols = new Column[] {
-                    column("ROLE_NAME"), //
-                    column("REMARKS"), //
+                indexColumnName = "TABLE_NAME";
+                break;
+            case ROLES:
+                setMetaTableName("ROLES");
+                isView = false;
+                cols = new Column[] {
+                column("ROLE_NAME"), //
+                column("REMARKS") , //
             };
-            break;
-        case SESSIONS:
-            setMetaTableName("SESSIONS");
-            isView = false;
-            cols = new Column[] {
-                    column("SESSION_ID", TypeInfo.TYPE_INTEGER), //
-                    column("USER_NAME"), //
-                    column("SERVER"), //
-                    column("CLIENT_ADDR"), //
-                    column("CLIENT_INFO"), //
-                    column("SESSION_START", TypeInfo.TYPE_TIMESTAMP_TZ), //
-                    column("ISOLATION_LEVEL"), //
-                    column("EXECUTING_STATEMENT"), //
-                    column("EXECUTING_STATEMENT_START", TypeInfo.TYPE_TIMESTAMP_TZ), //
-                    column("CONTAINS_UNCOMMITTED", TypeInfo.TYPE_BOOLEAN), //
-                    column("SESSION_STATE"), //
-                    column("BLOCKER_ID", TypeInfo.TYPE_INTEGER), //
-                    column("SLEEP_SINCE", TypeInfo.TYPE_TIMESTAMP_TZ), //
+                break;
+            case SESSIONS:
+                setMetaTableName("SESSIONS");
+                isView = false;
+                cols = new Column[] {
+                column("SESSION_ID", TypeInfo.TYPE_INTEGER), //
+                column("USER_NAME"), //
+                column("SERVER"), //
+                column("CLIENT_ADDR"), //
+                column("CLIENT_INFO"), //
+                column("SESSION_START", TypeInfo.TYPE_TIMESTAMP_TZ), //
+                column("ISOLATION_LEVEL"), //
+                column("EXECUTING_STATEMENT"), //
+                column("EXECUTING_STATEMENT_START", TypeInfo.TYPE_TIMESTAMP_TZ), //
+                column("CONTAINS_UNCOMMITTED", TypeInfo.TYPE_BOOLEAN), //
+                column("SESSION_STATE"), //
+                column("BLOCKER_ID", TypeInfo.TYPE_INTEGER), //
+                column("SLEEP_SINCE", TypeInfo.TYPE_TIMESTAMP_TZ) , //
             };
-            break;
-        case SESSION_STATE:
-            setMetaTableName("SESSION_STATE");
-            isView = false;
-            cols = new Column[] {
-                    column("STATE_KEY"), //
-                    column("STATE_COMMAND"), //
+                break;
+            case SESSION_STATE:
+                setMetaTableName("SESSION_STATE");
+                isView = false;
+                cols = new Column[] {
+                column("STATE_KEY"), //
+                column("STATE_COMMAND") , //
             };
-            break;
-        case SETTINGS:
-            setMetaTableName("SETTINGS");
-            isView = false;
-            cols = new Column[] {
-                    column("SETTING_NAME"), //
-                    column("SETTING_VALUE"), //
+                break;
+            case SETTINGS:
+                setMetaTableName("SETTINGS");
+                isView = false;
+                cols = new Column[] {
+                column("SETTING_NAME"), //
+                column("SETTING_VALUE") , //
             };
-            break;
-        case SYNONYMS:
-            setMetaTableName("SYNONYMS");
-            isView = false;
-            cols = new Column[] {
-                    column("SYNONYM_CATALOG"), //
-                    column("SYNONYM_SCHEMA"), //
-                    column("SYNONYM_NAME"), //
-                    column("SYNONYM_FOR"), //
-                    column("SYNONYM_FOR_SCHEMA"), //
-                    column("TYPE_NAME"), //
-                    column("STATUS"), //
-                    column("REMARKS"), //
+                break;
+            case SYNONYMS:
+                setMetaTableName("SYNONYMS");
+                isView = false;
+                cols = new Column[] {
+                column("SYNONYM_CATALOG"), //
+                column("SYNONYM_SCHEMA"), //
+                column("SYNONYM_NAME"), //
+                column("SYNONYM_FOR"), //
+                column("SYNONYM_FOR_SCHEMA"), //
+                column("TYPE_NAME"), //
+                column("STATUS"), //
+                column("REMARKS") , //
             };
-            indexColumnName = "SYNONYM_NAME";
-            break;
-        case USERS:
-            setMetaTableName("USERS");
-            isView = false;
-            cols = new Column[] {
-                    column("USER_NAME"), //
-                    column("IS_ADMIN", TypeInfo.TYPE_BOOLEAN),
-                    column("REMARKS"), //
+                indexColumnName = "SYNONYM_NAME";
+                break;
+            case USERS:
+                setMetaTableName("USERS");
+                isView = false;
+                cols = new Column[] {
+                column("USER_NAME"), //
+                column("IS_ADMIN", TypeInfo.TYPE_BOOLEAN),
+                column("REMARKS") , //
             };
-            break;
-        default:
-            throw DbException.getInternalError("type=" + type);
+                break;
+            default:
+                throw DbException.getInternalError("type=" + type);
         }
         setColumns(cols);
 
@@ -883,144 +883,144 @@ public final class InformationSchemaTable extends MetaTable {
         ArrayList<Row> rows = Utils.newSmallArrayList();
         String catalog = database.getShortName();
         switch (type) {
-        // Standard table
-        case INFORMATION_SCHEMA_CATALOG_NAME:
-            informationSchemaCatalogName(session, rows, catalog);
-            break;
-        // Standard views
-        case CHECK_CONSTRAINTS:
-            checkConstraints(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case COLLATIONS:
-            collations(session, rows, catalog);
-            break;
-        case COLUMNS:
-            columns(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case COLUMN_PRIVILEGES:
-            columnPrivileges(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case CONSTRAINT_COLUMN_USAGE:
-            constraintColumnUsage(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case DOMAINS:
-            domains(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case DOMAIN_CONSTRAINTS:
-            domainConstraints(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case ELEMENT_TYPES:
-            elementTypesFields(session, rows, catalog, ELEMENT_TYPES);
-            break;
-        case FIELDS:
-            elementTypesFields(session, rows, catalog, FIELDS);
-            break;
-        case KEY_COLUMN_USAGE:
-            keyColumnUsage(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case PARAMETERS:
-            parameters(session, rows, catalog);
-            break;
-        case REFERENTIAL_CONSTRAINTS:
-            referentialConstraints(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case ROUTINES:
-            routines(session, rows, catalog);
-            break;
-        case SCHEMATA:
-            schemata(session, rows, catalog);
-            break;
-        case SEQUENCES:
-            sequences(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case TABLES:
-            tables(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case TABLE_CONSTRAINTS:
-            tableConstraints(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case TABLE_PRIVILEGES:
-            tablePrivileges(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case TRIGGERS:
-            triggers(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case VIEWS:
-            views(session, indexFrom, indexTo, rows, catalog);
-            break;
-        // Extensions
-        case CONSTANTS:
-            constants(session, indexFrom, indexTo, rows, catalog);
-            break;
-        case ENUM_VALUES:
-            elementTypesFields(session, rows, catalog, ENUM_VALUES);
-            break;
-        case INDEXES:
-            indexes(session, indexFrom, indexTo, rows, catalog, false);
-            break;
-        case INDEX_COLUMNS:
-            indexes(session, indexFrom, indexTo, rows, catalog, true);
-            break;
-        case IN_DOUBT:
-            inDoubt(session, rows);
-            break;
-        case LOCKS:
-            locks(session, rows);
-            break;
-        case QUERY_STATISTICS:
-            queryStatistics(session, rows);
-            break;
-        case RIGHTS:
-            rights(session, indexFrom, indexTo, rows);
-            break;
-        case ROLES:
-            roles(session, rows);
-            break;
-        case SESSIONS:
-            sessions(session, rows);
-            break;
-        case SESSION_STATE:
-            sessionState(session, rows);
-            break;
-        case SETTINGS:
-            settings(session, rows);
-            break;
-        case SYNONYMS:
-            synonyms(session, rows, catalog);
-            break;
-        case USERS:
-            users(session, rows);
-            break;
-        default:
-            throw DbException.getInternalError("type=" + type);
+            // Standard table
+            case INFORMATION_SCHEMA_CATALOG_NAME:
+                informationSchemaCatalogName(session, rows, catalog);
+                break;
+            // Standard views
+            case CHECK_CONSTRAINTS:
+                checkConstraints(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case COLLATIONS:
+                collations(session, rows, catalog);
+                break;
+            case COLUMNS:
+                columns(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case COLUMN_PRIVILEGES:
+                columnPrivileges(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case CONSTRAINT_COLUMN_USAGE:
+                constraintColumnUsage(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case DOMAINS:
+                domains(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case DOMAIN_CONSTRAINTS:
+                domainConstraints(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case ELEMENT_TYPES:
+                elementTypesFields(session, rows, catalog, ELEMENT_TYPES);
+                break;
+            case FIELDS:
+                elementTypesFields(session, rows, catalog, FIELDS);
+                break;
+            case KEY_COLUMN_USAGE:
+                keyColumnUsage(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case PARAMETERS:
+                parameters(session, rows, catalog);
+                break;
+            case REFERENTIAL_CONSTRAINTS:
+                referentialConstraints(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case ROUTINES:
+                routines(session, rows, catalog);
+                break;
+            case SCHEMATA:
+                schemata(session, rows, catalog);
+                break;
+            case SEQUENCES:
+                sequences(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case TABLES:
+                tables(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case TABLE_CONSTRAINTS:
+                tableConstraints(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case TABLE_PRIVILEGES:
+                tablePrivileges(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case TRIGGERS:
+                triggers(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case VIEWS:
+                views(session, indexFrom, indexTo, rows, catalog);
+                break;
+            // Extensions
+            case CONSTANTS:
+                constants(session, indexFrom, indexTo, rows, catalog);
+                break;
+            case ENUM_VALUES:
+                elementTypesFields(session, rows, catalog, ENUM_VALUES);
+                break;
+            case INDEXES:
+                indexes(session, indexFrom, indexTo, rows, catalog, false);
+                break;
+            case INDEX_COLUMNS:
+                indexes(session, indexFrom, indexTo, rows, catalog, true);
+                break;
+            case IN_DOUBT:
+                inDoubt(session, rows);
+                break;
+            case LOCKS:
+                locks(session, rows);
+                break;
+            case QUERY_STATISTICS:
+                queryStatistics(session, rows);
+                break;
+            case RIGHTS:
+                rights(session, indexFrom, indexTo, rows);
+                break;
+            case ROLES:
+                roles(session, rows);
+                break;
+            case SESSIONS:
+                sessions(session, rows);
+                break;
+            case SESSION_STATE:
+                sessionState(session, rows);
+                break;
+            case SETTINGS:
+                settings(session, rows);
+                break;
+            case SYNONYMS:
+                synonyms(session, rows, catalog);
+                break;
+            case USERS:
+                users(session, rows);
+                break;
+            default:
+                throw DbException.getInternalError("type=" + type);
         }
         return rows;
     }
 
     private void informationSchemaCatalogName(SessionLocal session, ArrayList<Row> rows, String catalog) {
         add(session, rows,
-                // CATALOG_NAME
-                catalog);
+        // CATALOG_NAME
+        catalog);
     }
 
     private void checkConstraints(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         getAllConstraints(session)
-                .filter(constraint -> constraint.getConstraintType().isCheck()
-                        && checkIndex(session, constraint.getName(), indexFrom, indexTo))
-                .forEach(constraint -> checkConstraints(session, rows, catalog, constraint));
+        .filter(constraint -> constraint.getConstraintType().isCheck()
+        && checkIndex(session, constraint.getName(), indexFrom, indexTo))
+        .forEach(constraint -> checkConstraints(session, rows, catalog, constraint));
     }
 
     private void checkConstraints(SessionLocal session, ArrayList<Row> rows, String catalog, Constraint constraint) {
         add(session, rows,
-                // CONSTRAINT_CATALOG
-                catalog,
-                // CONSTRAINT_SCHEMA
-                constraint.getSchema().getName(),
-                // CONSTRAINT_NAME
-                constraint.getName(),
-                // CHECK_CLAUSE
-                constraint.getExpression().getSQL(DEFAULT_SQL_FLAGS, Expression.WITHOUT_PARENTHESES)
+        // CONSTRAINT_CATALOG
+        catalog,
+        // CONSTRAINT_SCHEMA
+        constraint.getSchema().getName(),
+        // CONSTRAINT_NAME
+        constraint.getName(),
+        // CHECK_CLAUSE
+        constraint.getExpression().getSQL(DEFAULT_SQL_FLAGS, Expression.WITHOUT_PARENTHESES)
         );
     }
 
@@ -1033,22 +1033,22 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void collations(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String name, String languageTag) {
+    String name, String languageTag) {
         if ("und".equals(languageTag)) {
             languageTag = null;
         }
         add(session, rows,
-                // COLLATION_CATALOG
-                catalog,
-                // COLLATION_SCHEMA
-                mainSchemaName,
-                // COLLATION_NAME
-                name,
-                // PAD_ATTRIBUTE
-                "NO PAD",
-                // extensions
-                // LANGUAGE_TAG
-                languageTag
+        // COLLATION_CATALOG
+        catalog,
+        // COLLATION_SCHEMA
+        mainSchemaName,
+        // COLLATION_NAME
+        name,
+        // PAD_ATTRIBUTE
+        "NO PAD",
+        // extensions
+        // LANGUAGE_TAG
+        languageTag
         );
     }
 
@@ -1056,19 +1056,19 @@ public final class InformationSchemaTable extends MetaTable {
         String mainSchemaName = database.getMainSchema().getName();
         String collation = database.getCompareMode().getName();
         getAllTables(session, indexFrom, indexTo)
-                .forEach(table -> columns(session, rows, catalog, mainSchemaName, collation, table));
+        .forEach(table -> columns(session, rows, catalog, mainSchemaName, collation, table));
     }
 
     private void columns(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, Table table) {
+    String collation, Table table) {
         Column[] cols = table.getColumns();
-        for (int i = 0, l = cols.length; i < l;) {
+        for (int i = 0, l = cols.length; i < l; ) {
             columns(session, rows, catalog, mainSchemaName, collation, table, cols[i], ++i);
         }
     }
 
     private void columns(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, Table table, Column c, int ordinalPosition) {
+    String collation, Table table, Column c, int ordinalPosition) {
         TypeInfo typeInfo = c.getType();
         DataTypeInformation dt = DataTypeInformation.valueOf(typeInfo);
         String characterSetCatalog, characterSetSchema, characterSetName, collationName;
@@ -1118,111 +1118,111 @@ public final class InformationSchemaTable extends MetaTable {
             isIdentity = "NO";
             identityGeneration = identityCycle = null;
             identityStart = identityIncrement = identityMaximum = identityMinimum = identityBase = identityCache
-                    = null;
+            = null;
         }
         add(session, rows,
-                // TABLE_CATALOG
-                catalog,
-                // TABLE_SCHEMA
-                table.getSchema().getName(),
-                // TABLE_NAME
-                table.getName(),
-                // COLUMN_NAME
-                c.getName(),
-                // ORDINAL_POSITION
-                ValueInteger.get(ordinalPosition),
-                // COLUMN_DEFAULT
-                columnDefault,
-                // IS_NULLABLE
-                c.isNullable() ? "YES" : "NO",
-                // DATA_TYPE
-                identifier(dt.dataType),
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // DOMAIN_CATALOG
-                domainCatalog,
-                // DOMAIN_SCHEMA
-                domainSchema,
-                // DOMAIN_NAME
-                domainName,
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                Integer.toString(ordinalPosition),
-                // IS_IDENTITY
-                isIdentity,
-                // IDENTITY_GENERATION
-                identityGeneration,
-                // IDENTITY_START
-                identityStart,
-                // IDENTITY_INCREMENT
-                identityIncrement,
-                // IDENTITY_MAXIMUM
-                identityMaximum,
-                // IDENTITY_MINIMUM
-                identityMinimum,
-                // IDENTITY_CYCLE
-                identityCycle,
-                // IS_GENERATED
-                isGenerated,
-                // GENERATION_EXPRESSION
-                generationExpression,
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE
-                dt.declaredNumericScale,
-                // extensions
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID
-                dt.geometrySrid,
-                // IDENTITY_BASE
-                identityBase,
-                // IDENTITY_CACHE
-                identityCache,
-                // COLUMN_ON_UPDATE
-                c.getOnUpdateSQL(),
-                // IS_VISIBLE
-                ValueBoolean.get(c.getVisible()),
-                // DEFAULT_ON_NULL
-                ValueBoolean.get(c.isDefaultOnNull()),
-                // SELECTIVITY
-                ValueInteger.get(c.getSelectivity()),
-                // REMARKS
-                c.getComment()
+        // TABLE_CATALOG
+        catalog,
+        // TABLE_SCHEMA
+        table.getSchema().getName(),
+        // TABLE_NAME
+        table.getName(),
+        // COLUMN_NAME
+        c.getName(),
+        // ORDINAL_POSITION
+        ValueInteger.get(ordinalPosition),
+        // COLUMN_DEFAULT
+        columnDefault,
+        // IS_NULLABLE
+        c.isNullable() ? "YES" : "NO",
+        // DATA_TYPE
+        identifier(dt.dataType),
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // DOMAIN_CATALOG
+        domainCatalog,
+        // DOMAIN_SCHEMA
+        domainSchema,
+        // DOMAIN_NAME
+        domainName,
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        Integer.toString(ordinalPosition),
+        // IS_IDENTITY
+        isIdentity,
+        // IDENTITY_GENERATION
+        identityGeneration,
+        // IDENTITY_START
+        identityStart,
+        // IDENTITY_INCREMENT
+        identityIncrement,
+        // IDENTITY_MAXIMUM
+        identityMaximum,
+        // IDENTITY_MINIMUM
+        identityMinimum,
+        // IDENTITY_CYCLE
+        identityCycle,
+        // IS_GENERATED
+        isGenerated,
+        // GENERATION_EXPRESSION
+        generationExpression,
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE
+        dt.declaredNumericScale,
+        // extensions
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID
+        dt.geometrySrid,
+        // IDENTITY_BASE
+        identityBase,
+        // IDENTITY_CACHE
+        identityCache,
+        // COLUMN_ON_UPDATE
+        c.getOnUpdateSQL(),
+        // IS_VISIBLE
+        ValueBoolean.get(c.getVisible()),
+        // DEFAULT_ON_NULL
+        ValueBoolean.get(c.isDefaultOnNull()),
+        // SELECTIVITY
+        ValueInteger.get(c.getSelectivity()),
+        // REMARKS
+        c.getComment()
         );
     }
 
     private void columnPrivileges(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         for (Right r : database.getAllRights()) {
             DbObject object = r.getGrantedObject();
             if (!(object instanceof Table)) {
@@ -1241,44 +1241,44 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void constraintColumnUsage(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         getAllConstraints(session)
-                .forEach(constraint -> constraintColumnUsage(session, indexFrom, indexTo, rows, catalog, constraint));
+        .forEach(constraint -> constraintColumnUsage(session, indexFrom, indexTo, rows, catalog, constraint));
     }
 
     private void constraintColumnUsage(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog, Constraint constraint) {
+    String catalog, Constraint constraint) {
         switch (constraint.getConstraintType()) {
-        case CHECK:
-        case DOMAIN: {
-            HashSet<Column> columns = new HashSet<>();
-            constraint.getExpression().isEverything(ExpressionVisitor.getColumnsVisitor(columns, null));
-            for (Column column : columns) {
-                Table table = column.getTable();
+            case CHECK:
+            case DOMAIN: {
+                HashSet<Column> columns = new HashSet<>();
+                constraint.getExpression().isEverything(ExpressionVisitor.getColumnsVisitor(columns, null));
+                for (Column column : columns) {
+                    Table table = column.getTable();
+                    if (checkIndex(session, table.getName(), indexFrom, indexTo)) {
+                        addConstraintColumnUsage(session, rows, catalog, constraint, column);
+                    }
+                }
+                break;
+            }
+            case REFERENTIAL: {
+                Table table = constraint.getRefTable();
                 if (checkIndex(session, table.getName(), indexFrom, indexTo)) {
-                    addConstraintColumnUsage(session, rows, catalog, constraint, column);
+                    for (Column column : constraint.getReferencedColumns(table)) {
+                        addConstraintColumnUsage(session, rows, catalog, constraint, column);
+                    }
                 }
             }
-            break;
-        }
-        case REFERENTIAL: {
-            Table table = constraint.getRefTable();
-            if (checkIndex(session, table.getName(), indexFrom, indexTo)) {
-                for (Column column : constraint.getReferencedColumns(table)) {
-                    addConstraintColumnUsage(session, rows, catalog, constraint, column);
+            //$FALL-THROUGH$
+            case PRIMARY_KEY:
+            case UNIQUE: {
+                Table table = constraint.getTable();
+                if (checkIndex(session, table.getName(), indexFrom, indexTo)) {
+                    for (Column column : constraint.getReferencedColumns(table)) {
+                        addConstraintColumnUsage(session, rows, catalog, constraint, column);
+                    }
                 }
             }
-        }
-        //$FALL-THROUGH$
-        case PRIMARY_KEY:
-        case UNIQUE: {
-            Table table = constraint.getTable();
-            if (checkIndex(session, table.getName(), indexFrom, indexTo)) {
-                for (Column column : constraint.getReferencedColumns(table)) {
-                    addConstraintColumnUsage(session, rows, catalog, constraint, column);
-                }
-            }
-        }
         }
     }
 
@@ -1297,7 +1297,7 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void domains(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, Domain domain, String domainName) {
+    String collation, Domain domain, String domainName) {
         Domain parentDomain = domain.getDomain();
         TypeInfo typeInfo = domain.getDataType();
         DataTypeInformation dt = DataTypeInformation.valueOf(typeInfo);
@@ -1311,74 +1311,74 @@ public final class InformationSchemaTable extends MetaTable {
             characterSetCatalog = characterSetSchema = characterSetName = collationName = null;
         }
         add(session, rows,
-                // DOMAIN_CATALOG
-                catalog,
-                // DOMAIN_SCHEMA
-                domain.getSchema().getName(),
-                // DOMAIN_NAME
-                domainName,
-                // DATA_TYPE
-                dt.dataType,
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // DOMAIN_DEFAULT
-                domain.getDefaultSQL(),
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                "TYPE",
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION INT
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE INT
-                dt.declaredNumericScale,
-                // extensions
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID INT
-                dt.geometrySrid,
-                // DOMAIN_ON_UPDATE
-                domain.getOnUpdateSQL(),
-                // PARENT_DOMAIN_CATALOG
-                parentDomain != null ? catalog : null,
-                // PARENT_DOMAIN_SCHEMA
-                parentDomain != null ? parentDomain.getSchema().getName() : null,
-                // PARENT_DOMAIN_NAME
-                parentDomain != null ? parentDomain.getName() : null,
-                // REMARKS
-                domain.getComment()
+        // DOMAIN_CATALOG
+        catalog,
+        // DOMAIN_SCHEMA
+        domain.getSchema().getName(),
+        // DOMAIN_NAME
+        domainName,
+        // DATA_TYPE
+        dt.dataType,
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // DOMAIN_DEFAULT
+        domain.getDefaultSQL(),
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        "TYPE",
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION INT
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE INT
+        dt.declaredNumericScale,
+        // extensions
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID INT
+        dt.geometrySrid,
+        // DOMAIN_ON_UPDATE
+        domain.getOnUpdateSQL(),
+        // PARENT_DOMAIN_CATALOG
+        parentDomain != null ? catalog : null,
+        // PARENT_DOMAIN_SCHEMA
+        parentDomain != null ? parentDomain.getSchema().getName() : null,
+        // PARENT_DOMAIN_NAME
+        parentDomain != null ? parentDomain.getName() : null,
+        // REMARKS
+        domain.getComment()
         );
     }
 
     private void domainConstraints(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         for (Schema schema : database.getAllSchemas()) {
             for (Constraint constraint : schema.getAllConstraints()) {
                 if (constraint.getConstraintType() != Constraint.Type.DOMAIN) {
@@ -1396,27 +1396,27 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void domainConstraints(SessionLocal session, ArrayList<Row> rows, String catalog,
-            ConstraintDomain constraint, Domain domain, String domainName) {
+    ConstraintDomain constraint, Domain domain, String domainName) {
         add(session, rows,
-                // CONSTRAINT_CATALOG
-                catalog,
-                // CONSTRAINT_SCHEMA
-                constraint.getSchema().getName(),
-                // CONSTRAINT_NAME
-                constraint.getName(),
-                // DOMAIN_CATALOG
-                catalog,
-                // DOMAIN_SCHEMA
-                domain.getSchema().getName(),
-                // DOMAIN_NAME
-                domainName,
-                // IS_DEFERRABLE
-                "NO",
-                // INITIALLY_DEFERRED
-                "NO",
-                // extensions
-                // REMARKS
-                constraint.getComment()
+        // CONSTRAINT_CATALOG
+        catalog,
+        // CONSTRAINT_SCHEMA
+        constraint.getSchema().getName(),
+        // CONSTRAINT_NAME
+        constraint.getName(),
+        // DOMAIN_CATALOG
+        catalog,
+        // DOMAIN_SCHEMA
+        domain.getSchema().getName(),
+        // DOMAIN_NAME
+        domainName,
+        // IS_DEFERRABLE
+        "NO",
+        // INITIALLY_DEFERRED
+        "NO",
+        // extensions
+        // REMARKS
+        constraint.getComment()
         );
     }
 
@@ -1427,11 +1427,11 @@ public final class InformationSchemaTable extends MetaTable {
             String schemaName = schema.getName();
             for (Table table : schema.getAllTablesAndViews(session)) {
                 elementTypesFieldsForTable(session, rows, catalog, type, mainSchemaName, collation, schemaName,
-                        table);
+                table);
             }
             for (Domain domain : schema.getAllDomains()) {
                 elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, schemaName,
-                        domain.getName(), "DOMAIN", "TYPE", domain.getDataType());
+                domain.getName(), "DOMAIN", "TYPE", domain.getDataType());
             }
             for (UserDefinedFunction userDefinedFunction : schema.getAllFunctionsAndAggregates()) {
                 if (userDefinedFunction instanceof FunctionAlias) {
@@ -1448,81 +1448,81 @@ public final class InformationSchemaTable extends MetaTable {
                         String specificName = name + '_' + (i + 1);
                         if (typeInfo != null && typeInfo.getValueType() != Value.NULL) {
                             elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, schemaName,
-                                    specificName, "ROUTINE", "RESULT", typeInfo);
+                            specificName, "ROUTINE", "RESULT", typeInfo);
                         }
                         Class<?>[] columnList = method.getColumnClasses();
                         for (int o = 1, p = method.hasConnectionParam() ? 1
-                                : 0, n = columnList.length; p < n; o++, p++) {
+                        : 0, n = columnList.length; p < n; o++, p++) {
                             elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, schemaName,
-                                    specificName, "ROUTINE", Integer.toString(o),
-                                    ValueToObjectConverter2.classToType(columnList[p]));
+                            specificName, "ROUTINE", Integer.toString(o),
+                            ValueToObjectConverter2.classToType(columnList[p]));
                         }
                     }
                 }
             }
             for (Constant constant : schema.getAllConstants()) {
                 elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, schemaName,
-                        constant.getName(), "CONSTANT", "TYPE", constant.getValue().getType());
+                constant.getName(), "CONSTANT", "TYPE", constant.getValue().getType());
             }
         }
         for (Table table : session.getLocalTempTables()) {
             elementTypesFieldsForTable(session, rows, catalog, type, mainSchemaName, collation,
-                    table.getSchema().getName(),
-                    table);
+            table.getSchema().getName(),
+            table);
         }
     }
 
     private void elementTypesFieldsForTable(SessionLocal session, ArrayList<Row> rows, String catalog, int type,
-            String mainSchemaName, String collation, String schemaName, Table table) {
+    String mainSchemaName, String collation, String schemaName, Table table) {
         String tableName = table.getName();
         Column[] cols = table.getColumns();
         for (int i = 0; i < cols.length; i++) {
             elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, schemaName,
-                    tableName, "TABLE", Integer.toString(i + 1), cols[i].getType());
+            tableName, "TABLE", Integer.toString(i + 1), cols[i].getType());
         }
     }
 
     private void elementTypesFieldsRow(SessionLocal session, ArrayList<Row> rows, String catalog, int type,
-            String mainSchemaName, String collation, String objectSchema, String objectName, String objectType,
-            String identifier, TypeInfo typeInfo) {
+    String mainSchemaName, String collation, String objectSchema, String objectName, String objectType,
+    String identifier, TypeInfo typeInfo) {
         switch (typeInfo.getValueType()) {
-        case Value.ENUM:
-            if (type == ENUM_VALUES) {
-                enumValues(session, rows, catalog, objectSchema, objectName, objectType, identifier, typeInfo);
-            }
-            break;
-        case Value.ARRAY: {
-            typeInfo = (TypeInfo) typeInfo.getExtTypeInfo();
-            String dtdIdentifier = identifier + '_';
-            if (type == ELEMENT_TYPES) {
-                elementTypes(session, rows, catalog, mainSchemaName, collation, objectSchema, objectName,
-                        objectType, identifier, dtdIdentifier, typeInfo);
-            }
-            elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, objectSchema,
-                    objectName, objectType, dtdIdentifier, typeInfo);
-            break;
-        }
-        case Value.ROW: {
-            ExtTypeInfoRow ext = (ExtTypeInfoRow) typeInfo.getExtTypeInfo();
-            int ordinalPosition = 0;
-            for (Map.Entry<String, TypeInfo> entry : ext.getFields()) {
-                typeInfo = entry.getValue();
-                String fieldName = entry.getKey();
-                String dtdIdentifier = identifier + '_' + ++ordinalPosition;
-                if (type == FIELDS) {
-                    fields(session, rows, catalog, mainSchemaName, collation, objectSchema, objectName,
-                            objectType, identifier, fieldName, ordinalPosition, dtdIdentifier, typeInfo);
+            case Value.ENUM:
+                if (type == ENUM_VALUES) {
+                    enumValues(session, rows, catalog, objectSchema, objectName, objectType, identifier, typeInfo);
+                }
+                break;
+            case Value.ARRAY: {
+                typeInfo = (TypeInfo) typeInfo.getExtTypeInfo();
+                String dtdIdentifier = identifier + '_';
+                if (type == ELEMENT_TYPES) {
+                    elementTypes(session, rows, catalog, mainSchemaName, collation, objectSchema, objectName,
+                    objectType, identifier, dtdIdentifier, typeInfo);
                 }
                 elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, objectSchema,
-                        objectName, objectType, dtdIdentifier, typeInfo);
+                objectName, objectType, dtdIdentifier, typeInfo);
+                break;
             }
-        }
+            case Value.ROW: {
+                ExtTypeInfoRow ext = (ExtTypeInfoRow) typeInfo.getExtTypeInfo();
+                int ordinalPosition = 0;
+                for (Map.Entry<String, TypeInfo> entry : ext.getFields()) {
+                    typeInfo = entry.getValue();
+                    String fieldName = entry.getKey();
+                    String dtdIdentifier = identifier + '_' + ++ordinalPosition;
+                    if (type == FIELDS) {
+                        fields(session, rows, catalog, mainSchemaName, collation, objectSchema, objectName,
+                        objectType, identifier, fieldName, ordinalPosition, dtdIdentifier, typeInfo);
+                    }
+                    elementTypesFieldsRow(session, rows, catalog, type, mainSchemaName, collation, objectSchema,
+                    objectName, objectType, dtdIdentifier, typeInfo);
+                }
+            }
         }
     }
 
     private void elementTypes(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, String objectSchema, String objectName, String objectType, String collectionIdentifier,
-            String dtdIdentifier, TypeInfo typeInfo) {
+    String collation, String objectSchema, String objectName, String objectType, String collectionIdentifier,
+    String dtdIdentifier, TypeInfo typeInfo) {
         DataTypeInformation dt = DataTypeInformation.valueOf(typeInfo);
         String characterSetCatalog, characterSetSchema, characterSetName, collationName;
         if (dt.hasCharsetAndCollation) {
@@ -1534,67 +1534,67 @@ public final class InformationSchemaTable extends MetaTable {
             characterSetCatalog = characterSetSchema = characterSetName = collationName = null;
         }
         add(session, rows,
-                // OBJECT_CATALOG
-                catalog,
-                // OBJECT_SCHEMA
-                objectSchema,
-                // OBJECT_NAME
-                objectName,
-                // OBJECT_TYPE
-                objectType,
-                // COLLECTION_TYPE_IDENTIFIER
-                collectionIdentifier,
-                // DATA_TYPE
-                dt.dataType,
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                dtdIdentifier,
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION INT
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE INT
-                dt.declaredNumericScale,
-                // extensions
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID INT
-                dt.geometrySrid
+        // OBJECT_CATALOG
+        catalog,
+        // OBJECT_SCHEMA
+        objectSchema,
+        // OBJECT_NAME
+        objectName,
+        // OBJECT_TYPE
+        objectType,
+        // COLLECTION_TYPE_IDENTIFIER
+        collectionIdentifier,
+        // DATA_TYPE
+        dt.dataType,
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        dtdIdentifier,
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION INT
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE INT
+        dt.declaredNumericScale,
+        // extensions
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID INT
+        dt.geometrySrid
         );
     }
 
     private void fields(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, String objectSchema, String objectName, String objectType, String rowIdentifier,
-            String fieldName, int ordinalPosition, String dtdIdentifier, TypeInfo typeInfo) {
+    String collation, String objectSchema, String objectName, String objectType, String rowIdentifier,
+    String fieldName, int ordinalPosition, String dtdIdentifier, TypeInfo typeInfo) {
         DataTypeInformation dt = DataTypeInformation.valueOf(typeInfo);
         String characterSetCatalog, characterSetSchema, characterSetName, collationName;
         if (dt.hasCharsetAndCollation) {
@@ -1606,70 +1606,70 @@ public final class InformationSchemaTable extends MetaTable {
             characterSetCatalog = characterSetSchema = characterSetName = collationName = null;
         }
         add(session, rows,
-                // OBJECT_CATALOG
-                catalog,
-                // OBJECT_SCHEMA
-                objectSchema,
-                // OBJECT_NAME
-                objectName,
-                // OBJECT_TYPE
-                objectType,
-                // ROW_IDENTIFIER
-                rowIdentifier,
-                // FIELD_NAME
-                fieldName,
-                // ORDINAL_POSITION
-                ValueInteger.get(ordinalPosition),
-                // DATA_TYPE
-                dt.dataType,
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                dtdIdentifier,
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION INT
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE INT
-                dt.declaredNumericScale,
-                // extensions
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID INT
-                dt.geometrySrid
+        // OBJECT_CATALOG
+        catalog,
+        // OBJECT_SCHEMA
+        objectSchema,
+        // OBJECT_NAME
+        objectName,
+        // OBJECT_TYPE
+        objectType,
+        // ROW_IDENTIFIER
+        rowIdentifier,
+        // FIELD_NAME
+        fieldName,
+        // ORDINAL_POSITION
+        ValueInteger.get(ordinalPosition),
+        // DATA_TYPE
+        dt.dataType,
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        dtdIdentifier,
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION INT
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE INT
+        dt.declaredNumericScale,
+        // extensions
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID INT
+        dt.geometrySrid
         );
     }
 
     private void keyColumnUsage(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         getAllConstraints(session).forEach(constraint -> {
             Constraint.Type constraintType = constraint.getConstraintType();
             IndexColumn[] indexColumns;
@@ -1690,7 +1690,7 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void keyColumnUsage(SessionLocal session, ArrayList<Row> rows, String catalog, Constraint constraint,
-            Constraint.Type constraintType, IndexColumn[] indexColumns, Table table, String tableName) {
+    Constraint.Type constraintType, IndexColumn[] indexColumns, Table table, String tableName) {
         ConstraintUnique referenced;
         if (constraintType == Constraint.Type.REFERENTIAL) {
             referenced = constraint.getReferencedConstraint();
@@ -1712,24 +1712,24 @@ public final class InformationSchemaTable extends MetaTable {
                 }
             }
             add(session, rows,
-                    // CONSTRAINT_CATALOG
-                    catalog,
-                    // CONSTRAINT_SCHEMA
-                    constraint.getSchema().getName(),
-                    // CONSTRAINT_NAME
-                    constraint.getName(),
-                    // TABLE_CATALOG
-                    catalog,
-                    // TABLE_SCHEMA
-                    table.getSchema().getName(),
-                    // TABLE_NAME
-                    tableName,
-                    // COLUMN_NAME
-                    indexColumn.columnName,
-                    // ORDINAL_POSITION
-                    ordinalPosition,
-                    // POSITION_IN_UNIQUE_CONSTRAINT
-                    positionInUniqueConstraint
+            // CONSTRAINT_CATALOG
+            catalog,
+            // CONSTRAINT_SCHEMA
+            constraint.getSchema().getName(),
+            // CONSTRAINT_NAME
+            constraint.getName(),
+            // TABLE_CATALOG
+            catalog,
+            // TABLE_SCHEMA
+            table.getSchema().getName(),
+            // TABLE_NAME
+            tableName,
+            // COLUMN_NAME
+            indexColumn.columnName,
+            // ORDINAL_POSITION
+            ordinalPosition,
+            // POSITION_IN_UNIQUE_CONSTRAINT
+            positionInUniqueConstraint
             );
         }
     }
@@ -1750,10 +1750,10 @@ public final class InformationSchemaTable extends MetaTable {
                         FunctionAlias.JavaMethod method = methods[i];
                         Class<?>[] columnList = method.getColumnClasses();
                         for (int o = 1, p = method.hasConnectionParam() ? 1
-                                : 0, n = columnList.length; p < n; o++, p++) {
+                        : 0, n = columnList.length; p < n; o++, p++) {
                             parameters(session, rows, catalog, mainSchemaName, collation, schema.getName(),
-                                    userDefinedFunction.getName() + '_' + (i + 1),
-                                    ValueToObjectConverter2.classToType(columnList[p]), o);
+                            userDefinedFunction.getName() + '_' + (i + 1),
+                            ValueToObjectConverter2.classToType(columnList[p]), o);
                         }
                     }
                 }
@@ -1762,7 +1762,7 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void parameters(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, String schema, String specificName, TypeInfo typeInfo, int pos) {
+    String collation, String schema, String specificName, TypeInfo typeInfo, int pos) {
         DataTypeInformation dt = DataTypeInformation.valueOf(typeInfo);
         String characterSetCatalog, characterSetSchema, characterSetName, collationName;
         if (dt.hasCharsetAndCollation) {
@@ -1774,103 +1774,103 @@ public final class InformationSchemaTable extends MetaTable {
             characterSetCatalog = characterSetSchema = characterSetName = collationName = null;
         }
         add(session, rows,
-                // SPECIFIC_CATALOG
-                catalog,
-                // SPECIFIC_SCHEMA
-                schema,
-                // SPECIFIC_NAME
-                specificName,
-                // ORDINAL_POSITION
-                ValueInteger.get(pos),
-                // PARAMETER_MODE
-                "IN",
-                // IS_RESULT
-                "NO",
-                // AS_LOCATOR
-                DataType.isLargeObject(typeInfo.getValueType()) ? "YES" : "NO",
-                // PARAMETER_NAME
-                "P" + pos,
-                // DATA_TYPE
-                identifier(dt.dataType),
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                Integer.toString(pos),
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION INT
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE INT
-                dt.declaredNumericScale,
-                // PARAMETER_DEFAULT
-                null,
-                // extensions
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID INT
-                dt.geometrySrid
+        // SPECIFIC_CATALOG
+        catalog,
+        // SPECIFIC_SCHEMA
+        schema,
+        // SPECIFIC_NAME
+        specificName,
+        // ORDINAL_POSITION
+        ValueInteger.get(pos),
+        // PARAMETER_MODE
+        "IN",
+        // IS_RESULT
+        "NO",
+        // AS_LOCATOR
+        DataType.isLargeObject(typeInfo.getValueType()) ? "YES" : "NO",
+        // PARAMETER_NAME
+        "P" + pos,
+        // DATA_TYPE
+        identifier(dt.dataType),
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        Integer.toString(pos),
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION INT
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE INT
+        dt.declaredNumericScale,
+        // PARAMETER_DEFAULT
+        null,
+        // extensions
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID INT
+        dt.geometrySrid
         );
     }
 
     private void referentialConstraints(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         getAllConstraints(session)
-                .filter(constraint -> constraint.getConstraintType() == Type.REFERENTIAL
-                        && checkIndex(session, constraint.getName(), indexFrom, indexTo))
-                .forEach(constraint -> referentialConstraints(session, rows, catalog,
-                        (ConstraintReferential) constraint));
+        .filter(constraint -> constraint.getConstraintType() == Type.REFERENTIAL
+        && checkIndex(session, constraint.getName(), indexFrom, indexTo))
+        .forEach(constraint -> referentialConstraints(session, rows, catalog,
+        (ConstraintReferential) constraint));
     }
 
     private void referentialConstraints(SessionLocal session, ArrayList<Row> rows, String catalog,
-            ConstraintReferential constraint) {
+    ConstraintReferential constraint) {
         ConstraintUnique unique = constraint.getReferencedConstraint();
         add(session, rows,
-                // CONSTRAINT_CATALOG
-                catalog,
-                // CONSTRAINT_SCHEMA
-                constraint.getSchema().getName(),
-                // CONSTRAINT_NAME
-                constraint.getName(),
-                // UNIQUE_CONSTRAINT_CATALOG
-                catalog,
-                // UNIQUE_CONSTRAINT_SCHEMA
-                unique.getSchema().getName(),
-                // UNIQUE_CONSTRAINT_NAME
-                unique.getName(),
-                // MATCH_OPTION
-                "NONE",
-                // UPDATE_RULE
-                constraint.getUpdateAction().getSqlName(),
-                // DELETE_RULE
-                constraint.getDeleteAction().getSqlName()
+        // CONSTRAINT_CATALOG
+        catalog,
+        // CONSTRAINT_SCHEMA
+        constraint.getSchema().getName(),
+        // CONSTRAINT_NAME
+        constraint.getName(),
+        // UNIQUE_CONSTRAINT_CATALOG
+        catalog,
+        // UNIQUE_CONSTRAINT_SCHEMA
+        unique.getSchema().getName(),
+        // UNIQUE_CONSTRAINT_NAME
+        unique.getName(),
+        // MATCH_OPTION
+        "NONE",
+        // UPDATE_RULE
+        constraint.getUpdateAction().getSqlName(),
+        // DELETE_RULE
+        constraint.getDeleteAction().getSqlName()
         );
     }
 
@@ -1902,22 +1902,22 @@ public final class InformationSchemaTable extends MetaTable {
                         }
                         String javaClassName = alias.getJavaClassName();
                         routines(session, rows, catalog, mainSchemaName, collation, schemaName, name,
-                                name + '_' + (i + 1), routineType, admin ? alias.getSource() : null,
-                                javaClassName != null ? javaClassName + '.' + alias.getJavaMethodName() : null,
-                                typeInfo, alias.isDeterministic(), alias.getComment());
+                        name + '_' + (i + 1), routineType, admin ? alias.getSource() : null,
+                        javaClassName != null ? javaClassName + '.' + alias.getJavaMethodName() : null,
+                        typeInfo, alias.isDeterministic(), alias.getComment());
                     }
                 } else {
                     routines(session, rows, catalog, mainSchemaName, collation, schemaName, name, name, "AGGREGATE",
-                            null, userDefinedFunction.getJavaClassName(), TypeInfo.TYPE_NULL, false,
-                            userDefinedFunction.getComment());
+                    null, userDefinedFunction.getJavaClassName(), TypeInfo.TYPE_NULL, false,
+                    userDefinedFunction.getComment());
                 }
             }
         }
     }
 
     private void routines(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName, //
-            String collation, String schema, String name, String specificName, String routineType, String definition,
-            String externalName, TypeInfo typeInfo, boolean deterministic, String remarks) {
+    String collation, String schema, String name, String specificName, String routineType, String definition,
+    String externalName, TypeInfo typeInfo, boolean deterministic, String remarks) {
         DataTypeInformation dt = typeInfo != null ? DataTypeInformation.valueOf(typeInfo) : DataTypeInformation.NULL;
         String characterSetCatalog, characterSetSchema, characterSetName, collationName;
         if (dt.hasCharsetAndCollation) {
@@ -1929,79 +1929,79 @@ public final class InformationSchemaTable extends MetaTable {
             characterSetCatalog = characterSetSchema = characterSetName = collationName = null;
         }
         add(session, rows,
-                // SPECIFIC_CATALOG
-                catalog,
-                // SPECIFIC_SCHEMA
-                schema,
-                // SPECIFIC_NAME
-                specificName,
-                // ROUTINE_CATALOG
-                catalog,
-                // ROUTINE_SCHEMA
-                schema,
-                // ROUTINE_NAME
-                name,
-                // ROUTINE_TYPE
-                routineType,
-                // DATA_TYPE
-                identifier(dt.dataType),
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                "RESULT",
-                // ROUTINE_BODY
-                "EXTERNAL",
-                // ROUTINE_DEFINITION
-                definition,
-                // EXTERNAL_NAME
-                externalName,
-                // EXTERNAL_LANGUAGE
-                "JAVA",
-                // PARAMETER_STYLE
-                "GENERAL",
-                // IS_DETERMINISTIC
-                deterministic ? "YES" : "NO",
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION INT
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE INT
-                dt.declaredNumericScale,
-                // extensions
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID INT
-                dt.geometrySrid,
-                // REMARKS
-                remarks
+        // SPECIFIC_CATALOG
+        catalog,
+        // SPECIFIC_SCHEMA
+        schema,
+        // SPECIFIC_NAME
+        specificName,
+        // ROUTINE_CATALOG
+        catalog,
+        // ROUTINE_SCHEMA
+        schema,
+        // ROUTINE_NAME
+        name,
+        // ROUTINE_TYPE
+        routineType,
+        // DATA_TYPE
+        identifier(dt.dataType),
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        "RESULT",
+        // ROUTINE_BODY
+        "EXTERNAL",
+        // ROUTINE_DEFINITION
+        definition,
+        // EXTERNAL_NAME
+        externalName,
+        // EXTERNAL_LANGUAGE
+        "JAVA",
+        // PARAMETER_STYLE
+        "GENERAL",
+        // IS_DETERMINISTIC
+        deterministic ? "YES" : "NO",
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION INT
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE INT
+        dt.declaredNumericScale,
+        // extensions
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID INT
+        dt.geometrySrid,
+        // REMARKS
+        remarks
         );
     }
 
@@ -2010,25 +2010,25 @@ public final class InformationSchemaTable extends MetaTable {
         String collation = database.getCompareMode().getName();
         for (Schema schema : database.getAllSchemas()) {
             add(session, rows,
-                    // CATALOG_NAME
-                    catalog,
-                    // SCHEMA_NAME
-                    schema.getName(),
-                    // SCHEMA_OWNER
-                    identifier(schema.getOwner().getName()),
-                    // DEFAULT_CHARACTER_SET_CATALOG
-                    catalog,
-                    // DEFAULT_CHARACTER_SET_SCHEMA
-                    mainSchemaName,
-                    // DEFAULT_CHARACTER_SET_NAME
-                    CHARACTER_SET_NAME,
-                    // SQL_PATH
-                    null,
-                    // extensions
-                    // DEFAULT_COLLATION_NAME
-                    collation,
-                    // REMARKS
-                    schema.getComment()
+            // CATALOG_NAME
+            catalog,
+            // SCHEMA_NAME
+            schema.getName(),
+            // SCHEMA_OWNER
+            identifier(schema.getOwner().getName()),
+            // DEFAULT_CHARACTER_SET_CATALOG
+            catalog,
+            // DEFAULT_CHARACTER_SET_SCHEMA
+            mainSchemaName,
+            // DEFAULT_CHARACTER_SET_NAME
+            CHARACTER_SET_NAME,
+            // SQL_PATH
+            null,
+            // extensions
+            // DEFAULT_COLLATION_NAME
+            collation,
+            // REMARKS
+            schema.getComment()
             );
         }
     }
@@ -2049,48 +2049,48 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void sequences(SessionLocal session, ArrayList<Row> rows, String catalog, Sequence sequence,
-            String sequenceName) {
+    String sequenceName) {
         DataTypeInformation dt = DataTypeInformation.valueOf(sequence.getDataType());
         Sequence.Cycle cycle = sequence.getCycle();
         add(session, rows,
-                // SEQUENCE_CATALOG
-                catalog,
-                // SEQUENCE_SCHEMA
-                sequence.getSchema().getName(),
-                // SEQUENCE_NAME
-                sequenceName,
-                // DATA_TYPE
-                dt.dataType,
-                // NUMERIC_PRECISION
-                ValueInteger.get(sequence.getEffectivePrecision()),
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // START_VALUE
-                ValueBigint.get(sequence.getStartValue()),
-                // MINIMUM_VALUE
-                ValueBigint.get(sequence.getMinValue()),
-                // MAXIMUM_VALUE
-                ValueBigint.get(sequence.getMaxValue()),
-                // INCREMENT
-                ValueBigint.get(sequence.getIncrement()),
-                // CYCLE_OPTION
-                cycle.isCycle() ? "YES" : "NO",
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE
-                dt.declaredNumericScale,
-                // extensions
-                // BASE_VALUE
-                cycle != Sequence.Cycle.EXHAUSTED ? ValueBigint.get(sequence.getBaseValue()) : null,
-                // CACHE
-                ValueBigint.get(sequence.getCacheSize()),
-                // REMARKS
-                sequence.getComment()
-            );
+        // SEQUENCE_CATALOG
+        catalog,
+        // SEQUENCE_SCHEMA
+        sequence.getSchema().getName(),
+        // SEQUENCE_NAME
+        sequenceName,
+        // DATA_TYPE
+        dt.dataType,
+        // NUMERIC_PRECISION
+        ValueInteger.get(sequence.getEffectivePrecision()),
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // START_VALUE
+        ValueBigint.get(sequence.getStartValue()),
+        // MINIMUM_VALUE
+        ValueBigint.get(sequence.getMinValue()),
+        // MAXIMUM_VALUE
+        ValueBigint.get(sequence.getMaxValue()),
+        // INCREMENT
+        ValueBigint.get(sequence.getIncrement()),
+        // CYCLE_OPTION
+        cycle.isCycle() ? "YES" : "NO",
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE
+        dt.declaredNumericScale,
+        // extensions
+        // BASE_VALUE
+        cycle != Sequence.Cycle.EXHAUSTED ? ValueBigint.get(sequence.getBaseValue()) : null,
+        // CACHE
+        ValueBigint.get(sequence.getCacheSize()),
+        // REMARKS
+        sequence.getComment()
+        );
     }
 
     private void tables(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows, String catalog) {
@@ -2105,51 +2105,51 @@ public final class InformationSchemaTable extends MetaTable {
         } else {
             commitAction = null;
             switch (table.getTableType()) {
-            case TABLE_LINK:
-                storageType = "TABLE LINK";
-                break;
-            case EXTERNAL_TABLE_ENGINE:
-                storageType = "EXTERNAL";
-                break;
-            default:
-                storageType = table.isPersistIndexes() ? "CACHED" : "MEMORY";
-                break;
+                case TABLE_LINK:
+                    storageType = "TABLE LINK";
+                    break;
+                case EXTERNAL_TABLE_ENGINE:
+                    storageType = "EXTERNAL";
+                    break;
+                default:
+                    storageType = table.isPersistIndexes() ? "CACHED" : "MEMORY";
+                    break;
             }
         }
         long lastModification = table.getMaxDataModificationId();
         add(session, rows,
-                // TABLE_CATALOG
-                catalog,
-                // TABLE_SCHEMA
-                table.getSchema().getName(),
-                // TABLE_NAME
-                table.getName(),
-                // TABLE_TYPE
-                table.getSQLTableType(),
-                // IS_INSERTABLE_INTO"
-                table.isInsertable() ? "YES" : "NO",
-                // COMMIT_ACTION
-                commitAction,
-                // extensions
-                // STORAGE_TYPE
-                storageType,
-                // REMARKS
-                table.getComment(),
-                // LAST_MODIFICATION
-                lastModification != Long.MAX_VALUE ? ValueBigint.get(lastModification) : null,
-                // TABLE_CLASS
-                table.getClass().getName(),
-                // ROW_COUNT_ESTIMATE
-                ValueBigint.get(table.getRowCountApproximation(session))
+        // TABLE_CATALOG
+        catalog,
+        // TABLE_SCHEMA
+        table.getSchema().getName(),
+        // TABLE_NAME
+        table.getName(),
+        // TABLE_TYPE
+        table.getSQLTableType(),
+        // IS_INSERTABLE_INTO"
+        table.isInsertable() ? "YES" : "NO",
+        // COMMIT_ACTION
+        commitAction,
+        // extensions
+        // STORAGE_TYPE
+        storageType,
+        // REMARKS
+        table.getComment(),
+        // LAST_MODIFICATION
+        lastModification != Long.MAX_VALUE ? ValueBigint.get(lastModification) : null,
+        // TABLE_CLASS
+        table.getClass().getName(),
+        // ROW_COUNT_ESTIMATE
+        ValueBigint.get(table.getRowCountApproximation(session))
         );
     }
 
     private void tableConstraints(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows,
-            String catalog) {
+    String catalog) {
         getAllConstraints(session)
-                .filter(constraint -> constraint.getConstraintType() != Constraint.Type.DOMAIN
-                        && checkIndex(session, constraint.getTable().getName(), indexFrom, indexTo))
-                .forEach(constraint -> tableConstraints(session, rows, catalog, constraint));
+        .filter(constraint -> constraint.getConstraintType() != Constraint.Type.DOMAIN
+        && checkIndex(session, constraint.getTable().getName(), indexFrom, indexTo))
+        .forEach(constraint -> tableConstraints(session, rows, catalog, constraint));
     }
 
     private void tableConstraints(SessionLocal session, ArrayList<Row> rows, String catalog, Constraint constraint) {
@@ -2161,47 +2161,47 @@ public final class InformationSchemaTable extends MetaTable {
             enforced = true;
         } else {
             enforced = database.getReferentialIntegrity() && table.getCheckForeignKeyConstraints()
-                    && constraint.getRefTable().getCheckForeignKeyConstraints();
+            && constraint.getRefTable().getCheckForeignKeyConstraints();
         }
         add(session, rows,
-                // CONSTRAINT_CATALOG
-                catalog,
-                // CONSTRAINT_SCHEMA
-                constraint.getSchema().getName(),
-                // CONSTRAINT_NAME
-                constraint.getName(),
-                // CONSTRAINT_TYPE
-                constraintType.getSqlName(),
-                // TABLE_CATALOG
-                catalog,
-                // TABLE_SCHEMA
-                table.getSchema().getName(),
-                // TABLE_NAME
-                table.getName(),
-                // IS_DEFERRABLE
-                "NO",
-                // INITIALLY_DEFERRED
-                "NO",
-                // ENFORCED
-                enforced ? "YES" : "NO",
-                // NULLS_DISTINCT
-                constraintType == Constraint.Type.UNIQUE
-                        ? nullsDistinctToString(((ConstraintUnique) constraint).getNullsDistinct())
-                        : null,
-                // extensions
-                // INDEX_CATALOG
-                index != null ? catalog : null,
-                // INDEX_SCHEMA
-                index != null ? index.getSchema().getName() : null,
-                // INDEX_NAME
-                index != null ? index.getName() : null,
-                // REMARKS
-                constraint.getComment()
+        // CONSTRAINT_CATALOG
+        catalog,
+        // CONSTRAINT_SCHEMA
+        constraint.getSchema().getName(),
+        // CONSTRAINT_NAME
+        constraint.getName(),
+        // CONSTRAINT_TYPE
+        constraintType.getSqlName(),
+        // TABLE_CATALOG
+        catalog,
+        // TABLE_SCHEMA
+        table.getSchema().getName(),
+        // TABLE_NAME
+        table.getName(),
+        // IS_DEFERRABLE
+        "NO",
+        // INITIALLY_DEFERRED
+        "NO",
+        // ENFORCED
+        enforced ? "YES" : "NO",
+        // NULLS_DISTINCT
+        constraintType == Constraint.Type.UNIQUE
+        ? nullsDistinctToString(((ConstraintUnique) constraint).getNullsDistinct())
+        : null,
+        // extensions
+        // INDEX_CATALOG
+        index != null ? catalog : null,
+        // INDEX_SCHEMA
+        index != null ? index.getSchema().getName() : null,
+        // INDEX_NAME
+        index != null ? index.getName() : null,
+        // REMARKS
+        constraint.getComment()
         );
     }
 
     private void tablePrivileges(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows, //
-            String catalog) {
+    String catalog) {
         for (Right r : database.getAllRights()) {
             DbObject object = r.getGrantedObject();
             if (!(object instanceof Table)) {
@@ -2241,43 +2241,43 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void triggers(SessionLocal session, ArrayList<Row> rows, String catalog, TriggerObject trigger,
-            String eventManipulation, Table table, String tableName) {
+    String eventManipulation, Table table, String tableName) {
         add(session, rows,
-                // TRIGGER_CATALOG
-                catalog,
-                // TRIGGER_SCHEMA
-                trigger.getSchema().getName(),
-                // TRIGGER_NAME
-                trigger.getName(),
-                // EVENT_MANIPULATION
-                eventManipulation,
-                // EVENT_OBJECT_CATALOG
-                catalog,
-                // EVENT_OBJECT_SCHEMA
-                table.getSchema().getName(),
-                // EVENT_OBJECT_TABLE
-                tableName,
-                // ACTION_ORIENTATION
-                trigger.isRowBased() ? "ROW" : "STATEMENT",
-                // ACTION_TIMING
-                trigger.isInsteadOf() ? "INSTEAD OF" : trigger.isBefore() ? "BEFORE" : "AFTER",
-                // extensions
-                // IS_ROLLBACK
-                ValueBoolean.get(trigger.isOnRollback()),
-                // JAVA_CLASS
-                trigger.getTriggerClassName(),
-                // QUEUE_SIZE
-                ValueInteger.get(trigger.getQueueSize()),
-                // NO_WAIT
-                ValueBoolean.get(trigger.isNoWait()),
-                // REMARKS
-                trigger.getComment()
+        // TRIGGER_CATALOG
+        catalog,
+        // TRIGGER_SCHEMA
+        trigger.getSchema().getName(),
+        // TRIGGER_NAME
+        trigger.getName(),
+        // EVENT_MANIPULATION
+        eventManipulation,
+        // EVENT_OBJECT_CATALOG
+        catalog,
+        // EVENT_OBJECT_SCHEMA
+        table.getSchema().getName(),
+        // EVENT_OBJECT_TABLE
+        tableName,
+        // ACTION_ORIENTATION
+        trigger.isRowBased() ? "ROW" : "STATEMENT",
+        // ACTION_TIMING
+        trigger.isInsteadOf() ? "INSTEAD OF" : trigger.isBefore() ? "BEFORE" : "AFTER",
+        // extensions
+        // IS_ROLLBACK
+        ValueBoolean.get(trigger.isOnRollback()),
+        // JAVA_CLASS
+        trigger.getTriggerClassName(),
+        // QUEUE_SIZE
+        ValueInteger.get(trigger.getQueueSize()),
+        // NO_WAIT
+        ValueBoolean.get(trigger.isNoWait()),
+        // REMARKS
+        trigger.getComment()
         );
     }
 
     private void views(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows, String catalog) {
         getAllTables(session, indexFrom, indexTo).filter(Table::isView)
-                .forEach(table -> views(session, rows, catalog, table));
+        .forEach(table -> views(session, rows, catalog, table));
     }
 
     private void views(SessionLocal session, ArrayList<Row> rows, String catalog, Table table) {
@@ -2301,31 +2301,31 @@ public final class InformationSchemaTable extends MetaTable {
             }
         }
         add(session, rows,
-                // TABLE_CATALOG
-                catalog,
-                // TABLE_SCHEMA
-                table.getSchema().getName(),
-                // TABLE_NAME
-                table.getName(),
-                // VIEW_DEFINITION
-                viewDefinition,
-                // CHECK_OPTION
-                "NONE",
-                // IS_UPDATABLE
-                "NO",
-                // INSERTABLE_INTO
-                "NO",
-                // IS_TRIGGER_UPDATABLE
-                (mask & Trigger.UPDATE) != 0 ? "YES" : "NO",
-                // IS_TRIGGER_DELETABLE
-                (mask & Trigger.DELETE) != 0 ? "YES" : "NO",
-                // IS_TRIGGER_INSERTABLE_INTO
-                (mask & Trigger.INSERT) != 0 ? "YES" : "NO",
-                // extensions
-                // STATUS
-                status,
-                // REMARKS
-                table.getComment()
+        // TABLE_CATALOG
+        catalog,
+        // TABLE_SCHEMA
+        table.getSchema().getName(),
+        // TABLE_NAME
+        table.getName(),
+        // VIEW_DEFINITION
+        viewDefinition,
+        // CHECK_OPTION
+        "NONE",
+        // IS_UPDATABLE
+        "NO",
+        // INSERTABLE_INTO
+        "NO",
+        // IS_TRIGGER_UPDATABLE
+        (mask & Trigger.UPDATE) != 0 ? "YES" : "NO",
+        // IS_TRIGGER_DELETABLE
+        (mask & Trigger.DELETE) != 0 ? "YES" : "NO",
+        // IS_TRIGGER_INSERTABLE_INTO
+        (mask & Trigger.INSERT) != 0 ? "YES" : "NO",
+        // extensions
+        // STATUS
+        status,
+        // REMARKS
+        table.getComment()
         );
     }
 
@@ -2344,7 +2344,7 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void constants(SessionLocal session, ArrayList<Row> rows, String catalog, String mainSchemaName,
-            String collation, Constant constant, String constantName) {
+    String collation, Constant constant, String constantName) {
         ValueExpression expr = constant.getValue();
         TypeInfo typeInfo = expr.getType();
         DataTypeInformation dt = DataTypeInformation.valueOf(typeInfo);
@@ -2358,91 +2358,91 @@ public final class InformationSchemaTable extends MetaTable {
             characterSetCatalog = characterSetSchema = characterSetName = collationName = null;
         }
         add(session, rows,
-                // CONSTANT_CATALOG
-                catalog,
-                // CONSTANT_SCHEMA
-                constant.getSchema().getName(),
-                // CONSTANT_NAME
-                constantName,
-                // VALUE_DEFINITION
-                expr.getSQL(DEFAULT_SQL_FLAGS),
-                // DATA_TYPE
-                dt.dataType,
-                // CHARACTER_MAXIMUM_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_OCTET_LENGTH
-                dt.characterPrecision,
-                // CHARACTER_SET_CATALOG
-                characterSetCatalog,
-                // CHARACTER_SET_SCHEMA
-                characterSetSchema,
-                // CHARACTER_SET_NAME
-                characterSetName,
-                // COLLATION_CATALOG
-                characterSetCatalog,
-                // COLLATION_SCHEMA
-                characterSetSchema,
-                // COLLATION_NAME
-                collationName,
-                // NUMERIC_PRECISION
-                dt.numericPrecision,
-                // NUMERIC_PRECISION_RADIX
-                dt.numericPrecisionRadix,
-                // NUMERIC_SCALE
-                dt.numericScale,
-                // DATETIME_PRECISION
-                dt.datetimePrecision,
-                // INTERVAL_TYPE
-                dt.intervalType,
-                // INTERVAL_PRECISION
-                dt.intervalPrecision,
-                // MAXIMUM_CARDINALITY
-                dt.maximumCardinality,
-                // DTD_IDENTIFIER
-                "TYPE",
-                // DECLARED_DATA_TYPE
-                dt.declaredDataType,
-                // DECLARED_NUMERIC_PRECISION INT
-                dt.declaredNumericPrecision,
-                // DECLARED_NUMERIC_SCALE INT
-                dt.declaredNumericScale,
-                // GEOMETRY_TYPE
-                dt.geometryType,
-                // GEOMETRY_SRID INT
-                dt.geometrySrid,
-                // REMARKS
-                constant.getComment()
-            );
+        // CONSTANT_CATALOG
+        catalog,
+        // CONSTANT_SCHEMA
+        constant.getSchema().getName(),
+        // CONSTANT_NAME
+        constantName,
+        // VALUE_DEFINITION
+        expr.getSQL(DEFAULT_SQL_FLAGS),
+        // DATA_TYPE
+        dt.dataType,
+        // CHARACTER_MAXIMUM_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_OCTET_LENGTH
+        dt.characterPrecision,
+        // CHARACTER_SET_CATALOG
+        characterSetCatalog,
+        // CHARACTER_SET_SCHEMA
+        characterSetSchema,
+        // CHARACTER_SET_NAME
+        characterSetName,
+        // COLLATION_CATALOG
+        characterSetCatalog,
+        // COLLATION_SCHEMA
+        characterSetSchema,
+        // COLLATION_NAME
+        collationName,
+        // NUMERIC_PRECISION
+        dt.numericPrecision,
+        // NUMERIC_PRECISION_RADIX
+        dt.numericPrecisionRadix,
+        // NUMERIC_SCALE
+        dt.numericScale,
+        // DATETIME_PRECISION
+        dt.datetimePrecision,
+        // INTERVAL_TYPE
+        dt.intervalType,
+        // INTERVAL_PRECISION
+        dt.intervalPrecision,
+        // MAXIMUM_CARDINALITY
+        dt.maximumCardinality,
+        // DTD_IDENTIFIER
+        "TYPE",
+        // DECLARED_DATA_TYPE
+        dt.declaredDataType,
+        // DECLARED_NUMERIC_PRECISION INT
+        dt.declaredNumericPrecision,
+        // DECLARED_NUMERIC_SCALE INT
+        dt.declaredNumericScale,
+        // GEOMETRY_TYPE
+        dt.geometryType,
+        // GEOMETRY_SRID INT
+        dt.geometrySrid,
+        // REMARKS
+        constant.getComment()
+        );
     }
 
     private void enumValues(SessionLocal session, ArrayList<Row> rows, String catalog, String objectSchema,
-            String objectName, String objectType, String enumIdentifier, TypeInfo typeInfo) {
+    String objectName, String objectType, String enumIdentifier, TypeInfo typeInfo) {
         ExtTypeInfoEnum ext = (ExtTypeInfoEnum) typeInfo.getExtTypeInfo();
         if (ext == null) {
             return;
         }
         for (int i = 0, ordinal = session.zeroBasedEnums() ? 0 : 1, l = ext.getCount(); i < l; i++, ordinal++) {
             add(session, rows,
-                    // OBJECT_CATALOG
-                    catalog,
-                    // OBJECT_SCHEMA
-                    objectSchema,
-                    // OBJECT_NAME
-                    objectName,
-                    // OBJECT_TYPE
-                    objectType,
-                    // ENUM_IDENTIFIER
-                    enumIdentifier,
-                    // VALUE_NAME
-                    ext.getEnumerator(i),
-                    // VALUE_ORDINAL
-                    ValueInteger.get(ordinal)
+            // OBJECT_CATALOG
+            catalog,
+            // OBJECT_SCHEMA
+            objectSchema,
+            // OBJECT_NAME
+            objectName,
+            // OBJECT_TYPE
+            objectType,
+            // ENUM_IDENTIFIER
+            enumIdentifier,
+            // VALUE_NAME
+            ext.getEnumerator(i),
+            // VALUE_ORDINAL
+            ValueInteger.get(ordinal)
             );
         }
     }
 
     private void indexes(SessionLocal session, Value indexFrom, Value indexTo, ArrayList<Row> rows, String catalog,
-            boolean columns) {
+    boolean columns) {
         getAllTables(session, indexFrom, indexTo).forEach(table -> indexes(session, rows, catalog, columns, table));
     }
 
@@ -2466,62 +2466,62 @@ public final class InformationSchemaTable extends MetaTable {
     private void indexes(SessionLocal session, ArrayList<Row> rows, String catalog, Table table, Index index) {
         IndexType indexType = index.getIndexType();
         add(session, rows,
-                // INDEX_CATALOG
-                catalog,
-                // INDEX_SCHEMA
-                index.getSchema().getName(),
-                // INDEX_NAME
-                index.getName(),
-                // TABLE_CATALOG
-                catalog,
-                // TABLE_SCHEMA
-                table.getSchema().getName(),
-                // TABLE_NAME
-                table.getName(),
-                // INDEX_TYPE_NAME
-                indexType.getSQL(false),
-                // NULLS_DISTINCT
-                nullsDistinctToString(indexType.getNullsDistinct()),
-                // IS_GENERATED
-                ValueBoolean.get(indexType.getBelongsToConstraint()),
-                // REMARKS
-                index.getComment(),
-                // INDEX_CLASS
-                index.getClass().getName()
-            );
+        // INDEX_CATALOG
+        catalog,
+        // INDEX_SCHEMA
+        index.getSchema().getName(),
+        // INDEX_NAME
+        index.getName(),
+        // TABLE_CATALOG
+        catalog,
+        // TABLE_SCHEMA
+        table.getSchema().getName(),
+        // TABLE_NAME
+        table.getName(),
+        // INDEX_TYPE_NAME
+        indexType.getSQL(false),
+        // NULLS_DISTINCT
+        nullsDistinctToString(indexType.getNullsDistinct()),
+        // IS_GENERATED
+        ValueBoolean.get(indexType.getBelongsToConstraint()),
+        // REMARKS
+        index.getComment(),
+        // INDEX_CLASS
+        index.getClass().getName()
+        );
     }
 
     private void indexColumns(SessionLocal session, ArrayList<Row> rows, String catalog, Table table, Index index) {
         IndexColumn[] cols = index.getIndexColumns();
         int uniqueColumnCount = index.getUniqueColumnCount();
-        for (int i = 0, l = cols.length; i < l;) {
+        for (int i = 0, l = cols.length; i < l; ) {
             IndexColumn idxCol = cols[i];
             int sortType = idxCol.sortType;
             add(session, rows,
-                    // INDEX_CATALOG
-                    catalog,
-                    // INDEX_SCHEMA
-                    index.getSchema().getName(),
-                    // INDEX_NAME
-                    index.getName(),
-                    // TABLE_CATALOG
-                    catalog,
-                    // TABLE_SCHEMA
-                    table.getSchema().getName(),
-                    // TABLE_NAME
-                    table.getName(),
-                    // COLUMN_NAME
-                    idxCol.column.getName(),
-                    // ORDINAL_POSITION
-                    ValueInteger.get(++i),
-                    // ORDERING_SPECIFICATION
-                    (sortType & SortOrder.DESCENDING) == 0 ? "ASC" : "DESC",
-                    // NULL_ORDERING
-                    (sortType & SortOrder.NULLS_FIRST) != 0 ? "FIRST"
-                            : (sortType & SortOrder.NULLS_LAST) != 0 ? "LAST" : null,
-                    // IS_UNIQUE
-                    ValueBoolean.get(i <= uniqueColumnCount)
-                );
+            // INDEX_CATALOG
+            catalog,
+            // INDEX_SCHEMA
+            index.getSchema().getName(),
+            // INDEX_NAME
+            index.getName(),
+            // TABLE_CATALOG
+            catalog,
+            // TABLE_SCHEMA
+            table.getSchema().getName(),
+            // TABLE_NAME
+            table.getName(),
+            // COLUMN_NAME
+            idxCol.column.getName(),
+            // ORDINAL_POSITION
+            ValueInteger.get(++i),
+            // ORDERING_SPECIFICATION
+            (sortType & SortOrder.DESCENDING) == 0 ? "ASC" : "DESC",
+            // NULL_ORDERING
+            (sortType & SortOrder.NULLS_FIRST) != 0 ? "FIRST"
+            : (sortType & SortOrder.NULLS_LAST) != 0 ? "LAST" : null,
+            // IS_UNIQUE
+            ValueBoolean.get(i <= uniqueColumnCount)
+            );
         }
     }
 
@@ -2530,10 +2530,10 @@ public final class InformationSchemaTable extends MetaTable {
             ArrayList<InDoubtTransaction> prepared = database.getInDoubtTransactions();
             for (InDoubtTransaction prep : prepared) {
                 add(session, rows,
-                        // TRANSACTION_NAME
-                        prep.getTransactionName(),
-                        // TRANSACTION_STATE
-                        prep.getStateDescription()
+                // TRANSACTION_NAME
+                prep.getTransactionName(),
+                // TRANSACTION_STATE
+                prep.getStateDescription()
                 );
             }
         }
@@ -2552,14 +2552,14 @@ public final class InformationSchemaTable extends MetaTable {
     private void locks(SessionLocal session, ArrayList<Row> rows, SessionLocal sessionWithLocks) {
         for (Table table : sessionWithLocks.getLocks()) {
             add(session, rows,
-                    // TABLE_SCHEMA
-                    table.getSchema().getName(),
-                    // TABLE_NAME
-                    table.getName(),
-                    // SESSION_ID
-                    ValueInteger.get(sessionWithLocks.getId()),
-                    // LOCK_TYPE
-                    table.isLockedExclusivelyBy(sessionWithLocks) ? "WRITE" : "READ"
+            // TABLE_SCHEMA
+            table.getSchema().getName(),
+            // TABLE_NAME
+            table.getName(),
+            // SESSION_ID
+            ValueInteger.get(sessionWithLocks.getId()),
+            // LOCK_TYPE
+            table.isLockedExclusivelyBy(sessionWithLocks) ? "WRITE" : "READ"
             );
         }
     }
@@ -2569,30 +2569,30 @@ public final class InformationSchemaTable extends MetaTable {
         if (control != null) {
             for (QueryStatisticsData.QueryEntry entry : control.getQueries()) {
                 add(session, rows,
-                        // SQL_STATEMENT
-                        entry.sqlStatement,
-                        // EXECUTION_COUNT
-                        ValueInteger.get(entry.count),
-                        // MIN_EXECUTION_TIME
-                        ValueDouble.get(entry.executionTimeMinNanos / 1_000_000d),
-                        // MAX_EXECUTION_TIME
-                        ValueDouble.get(entry.executionTimeMaxNanos / 1_000_000d),
-                        // CUMULATIVE_EXECUTION_TIME
-                        ValueDouble.get(entry.executionTimeCumulativeNanos / 1_000_000d),
-                        // AVERAGE_EXECUTION_TIME
-                        ValueDouble.get(entry.executionTimeMeanNanos / 1_000_000d),
-                        // STD_DEV_EXECUTION_TIME
-                        ValueDouble.get(entry.getExecutionTimeStandardDeviation() / 1_000_000d),
-                        // MIN_ROW_COUNT
-                        ValueBigint.get(entry.rowCountMin),
-                        // MAX_ROW_COUNT
-                        ValueBigint.get(entry.rowCountMax),
-                        // CUMULATIVE_ROW_COUNT
-                        ValueBigint.get(entry.rowCountCumulative),
-                        // AVERAGE_ROW_COUNT
-                        ValueDouble.get(entry.rowCountMean),
-                        // STD_DEV_ROW_COUNT
-                        ValueDouble.get(entry.getRowCountStandardDeviation())
+                // SQL_STATEMENT
+                entry.sqlStatement,
+                // EXECUTION_COUNT
+                ValueInteger.get(entry.count),
+                // MIN_EXECUTION_TIME
+                ValueDouble.get(entry.executionTimeMinNanos / 1_000_000d),
+                // MAX_EXECUTION_TIME
+                ValueDouble.get(entry.executionTimeMaxNanos / 1_000_000d),
+                // CUMULATIVE_EXECUTION_TIME
+                ValueDouble.get(entry.executionTimeCumulativeNanos / 1_000_000d),
+                // AVERAGE_EXECUTION_TIME
+                ValueDouble.get(entry.executionTimeMeanNanos / 1_000_000d),
+                // STD_DEV_EXECUTION_TIME
+                ValueDouble.get(entry.getExecutionTimeStandardDeviation() / 1_000_000d),
+                // MIN_ROW_COUNT
+                ValueBigint.get(entry.rowCountMin),
+                // MAX_ROW_COUNT
+                ValueBigint.get(entry.rowCountMax),
+                // CUMULATIVE_ROW_COUNT
+                ValueBigint.get(entry.rowCountCumulative),
+                // AVERAGE_ROW_COUNT
+                ValueDouble.get(entry.rowCountMean),
+                // STD_DEV_ROW_COUNT
+                ValueDouble.get(entry.getRowCountStandardDeviation())
                 );
             }
         }
@@ -2624,33 +2624,33 @@ public final class InformationSchemaTable extends MetaTable {
                     continue;
                 }
                 add(session, rows,
-                        // GRANTEE
-                        identifier(grantee.getName()),
-                        // GRANTEETYPE
-                        rightType,
-                        // GRANTEDROLE
-                        null,
-                        // RIGHTS
-                        r.getRights(),
-                        // TABLE_SCHEMA
-                        schemaName,
-                        // TABLE_NAME
-                        tableName
+                // GRANTEE
+                identifier(grantee.getName()),
+                // GRANTEETYPE
+                rightType,
+                // GRANTEDROLE
+                null,
+                // RIGHTS
+                r.getRights(),
+                // TABLE_SCHEMA
+                schemaName,
+                // TABLE_NAME
+                tableName
                 );
             } else {
                 add(session, rows,
-                        // GRANTEE
-                        identifier(grantee.getName()),
-                        // GRANTEETYPE
-                        rightType,
-                        // GRANTEDROLE
-                        identifier(role.getName()),
-                        // RIGHTS
-                        null,
-                        // TABLE_SCHEMA
-                        null,
-                        // TABLE_NAME
-                        null
+                // GRANTEE
+                identifier(grantee.getName()),
+                // GRANTEETYPE
+                rightType,
+                // GRANTEDROLE
+                identifier(role.getName()),
+                // RIGHTS
+                null,
+                // TABLE_SCHEMA
+                null,
+                // TABLE_NAME
+                null
                 );
             }
         }
@@ -2663,10 +2663,10 @@ public final class InformationSchemaTable extends MetaTable {
                 Role r = (Role) rightOwner;
                 if (admin || session.getUser().isRoleGranted(r)) {
                     add(session, rows,
-                            // ROLE_NAME
-                            identifier(r.getName()),
-                            // REMARKS
-                            r.getComment()
+                    // ROLE_NAME
+                    identifier(r.getName()),
+                    // REMARKS
+                    r.getComment()
                     );
                 }
             }
@@ -2693,32 +2693,32 @@ public final class InformationSchemaTable extends MetaTable {
             return;
         }
         add(session, rows,
-                // SESSION_ID
-                ValueInteger.get(s.getId()),
-                // USER_NAME
-                user.getName(),
-                // SERVER
-                networkConnectionInfo == null ? null : networkConnectionInfo.getServer(),
-                // CLIENT_ADDR
-                networkConnectionInfo == null ? null : networkConnectionInfo.getClient(),
-                // CLIENT_INFO
-                networkConnectionInfo == null ? null : networkConnectionInfo.getClientInfo(),
-                // SESSION_START
-                s.getSessionStart(),
-                // ISOLATION_LEVEL
-                s.getIsolationLevel().getSQL(),
-                // EXECUTING_STATEMENT
-                command == null ? null : command.toString(),
-                // EXECUTING_STATEMENT_START
-                command == null ? null : s.getCommandStartOrEnd(),
-                // CONTAINS_UNCOMMITTED
-                ValueBoolean.get(s.hasPendingTransaction()),
-                // SESSION_STATE
-                String.valueOf(s.getState()),
-                // BLOCKER_ID
-                blockingSessionId == 0 ? null : ValueInteger.get(blockingSessionId),
-                // SLEEP_SINCE
-                s.getState() == State.SLEEP ? s.getCommandStartOrEnd() : null
+        // SESSION_ID
+        ValueInteger.get(s.getId()),
+        // USER_NAME
+        user.getName(),
+        // SERVER
+        networkConnectionInfo == null ? null : networkConnectionInfo.getServer(),
+        // CLIENT_ADDR
+        networkConnectionInfo == null ? null : networkConnectionInfo.getClient(),
+        // CLIENT_INFO
+        networkConnectionInfo == null ? null : networkConnectionInfo.getClientInfo(),
+        // SESSION_START
+        s.getSessionStart(),
+        // ISOLATION_LEVEL
+        s.getIsolationLevel().getSQL(),
+        // EXECUTING_STATEMENT
+        command == null ? null : command.toString(),
+        // EXECUTING_STATEMENT_START
+        command == null ? null : s.getCommandStartOrEnd(),
+        // CONTAINS_UNCOMMITTED
+        ValueBoolean.get(s.hasPendingTransaction()),
+        // SESSION_STATE
+        String.valueOf(s.getState()),
+        // BLOCKER_ID
+        blockingSessionId == 0 ? null : ValueInteger.get(blockingSessionId),
+        // SLEEP_SINCE
+        s.getState() == State.SLEEP ? s.getCommandStartOrEnd() : null
         );
     }
 
@@ -2728,18 +2728,18 @@ public final class InformationSchemaTable extends MetaTable {
             StringBuilder builder = new StringBuilder().append("SET @").append(name).append(' ');
             v.getSQL(builder, DEFAULT_SQL_FLAGS);
             add(session, rows,
-                    // STATE_KEY
-                    "@" + name,
-                    // STATE_COMMAND
-                    builder.toString()
+            // STATE_KEY
+            "@" + name,
+            // STATE_COMMAND
+            builder.toString()
             );
         }
         for (Table table : session.getLocalTempTables()) {
             add(session, rows,
-                    // STATE_KEY
-                    "TABLE " + table.getName(),
-                    // STATE_COMMAND
-                    table.getCreateSQL()
+            // STATE_KEY
+            "TABLE " + table.getName(),
+            // STATE_COMMAND
+            table.getCreateSQL()
             );
         }
         String[] path = session.getSchemaSearchPath();
@@ -2752,29 +2752,29 @@ public final class InformationSchemaTable extends MetaTable {
                 StringUtils.quoteIdentifier(builder, path[i]);
             }
             add(session, rows,
-                    // STATE_KEY
-                    "SCHEMA_SEARCH_PATH",
-                    // STATE_COMMAND
-                    builder.toString()
+            // STATE_KEY
+            "SCHEMA_SEARCH_PATH",
+            // STATE_COMMAND
+            builder.toString()
             );
         }
         String schema = session.getCurrentSchemaName();
         if (schema != null) {
             add(session, rows,
-                    // STATE_KEY
-                    "SCHEMA",
-                    // STATE_COMMAND
-                    StringUtils.quoteIdentifier(new StringBuilder("SET SCHEMA "), schema).toString()
+            // STATE_KEY
+            "SCHEMA",
+            // STATE_COMMAND
+            StringUtils.quoteIdentifier(new StringBuilder("SET SCHEMA "), schema).toString()
             );
         }
         TimeZoneProvider currentTimeZone = session.currentTimeZone();
         if (!currentTimeZone.equals(DateTimeUtils.getTimeZone())) {
             add(session, rows,
-                    // STATE_KEY
-                    "TIME ZONE",
-                    // STATE_COMMAND
-                    StringUtils.quoteStringSQL(new StringBuilder("SET TIME ZONE "), currentTimeZone.getId())
-                            .toString()
+            // STATE_KEY
+            "TIME ZONE",
+            // STATE_COMMAND
+            StringUtils.quoteStringSQL(new StringBuilder("SET TIME ZONE "), currentTimeZone.getId())
+            .toString()
             );
         }
     }
@@ -2793,11 +2793,11 @@ public final class InformationSchemaTable extends MetaTable {
         add(session, rows, "info.VERSION", Constants.FULL_VERSION);
         if (session.getUser().isAdmin()) {
             String[] settings = {
-                    "java.runtime.version", "java.vm.name",
-                    "java.vendor", "os.name", "os.arch", "os.version",
-                    "sun.os.patch.level", "file.separator",
-                    "path.separator", "line.separator", "user.country",
-                    "user.language", "user.variant", "file.encoding" };
+            "java.runtime.version", "java.vm.name",
+            "java.vendor", "os.name", "os.arch", "os.version",
+            "sun.os.patch.level", "file.separator",
+            "path.separator", "line.separator", "user.country",
+            "user.language", "user.variant", "file.encoding" };
             for (String s : settings) {
                 add(session, rows, "property." + s, Utils.getProperty(s, ""));
             }
@@ -2826,22 +2826,22 @@ public final class InformationSchemaTable extends MetaTable {
     private void synonyms(SessionLocal session, ArrayList<Row> rows, String catalog) {
         for (TableSynonym synonym : database.getAllSynonyms()) {
             add(session, rows,
-                    // SYNONYM_CATALOG
-                    catalog,
-                    // SYNONYM_SCHEMA
-                    synonym.getSchema().getName(),
-                    // SYNONYM_NAME
-                    synonym.getName(),
-                    // SYNONYM_FOR
-                    synonym.getSynonymForName(),
-                    // SYNONYM_FOR_SCHEMA
-                    synonym.getSynonymForSchema().getName(),
-                    // TYPE NAME
-                    "SYNONYM",
-                    // STATUS
-                    "VALID",
-                    // REMARKS
-                    synonym.getComment()
+            // SYNONYM_CATALOG
+            catalog,
+            // SYNONYM_SCHEMA
+            synonym.getSchema().getName(),
+            // SYNONYM_NAME
+            synonym.getName(),
+            // SYNONYM_FOR
+            synonym.getSynonymForName(),
+            // SYNONYM_FOR_SCHEMA
+            synonym.getSynonymForSchema().getName(),
+            // TYPE NAME
+            "SYNONYM",
+            // STATUS
+            "VALID",
+            // REMARKS
+            synonym.getComment()
             );
         }
     }
@@ -2861,38 +2861,38 @@ public final class InformationSchemaTable extends MetaTable {
 
     private void users(SessionLocal session, ArrayList<Row> rows, User user) {
         add(session, rows,
-                // USER_NAME
-                identifier(user.getName()),
-                // IS_ADMIN
-                ValueBoolean.get(user.isAdmin()),
-                // REMARKS
-                user.getComment()
+        // USER_NAME
+        identifier(user.getName()),
+        // IS_ADMIN
+        ValueBoolean.get(user.isAdmin()),
+        // REMARKS
+        user.getComment()
         );
     }
 
     private void addConstraintColumnUsage(SessionLocal session, ArrayList<Row> rows, String catalog,
-            Constraint constraint, Column column) {
+    Constraint constraint, Column column) {
         Table table = column.getTable();
         add(session, rows,
-                // TABLE_CATALOG
-                catalog,
-                // TABLE_SCHEMA
-                table.getSchema().getName(),
-                // TABLE_NAME
-                table.getName(),
-                // COLUMN_NAME
-                column.getName(),
-                // CONSTRAINT_CATALOG
-                catalog,
-                // CONSTRAINT_SCHEMA
-                constraint.getSchema().getName(),
-                // CONSTRAINT_NAME
-                constraint.getName()
+        // TABLE_CATALOG
+        catalog,
+        // TABLE_SCHEMA
+        table.getSchema().getName(),
+        // TABLE_NAME
+        table.getName(),
+        // COLUMN_NAME
+        column.getName(),
+        // CONSTRAINT_CATALOG
+        catalog,
+        // CONSTRAINT_SCHEMA
+        constraint.getSchema().getName(),
+        // CONSTRAINT_NAME
+        constraint.getName()
         );
     }
 
     private void addPrivileges(SessionLocal session, ArrayList<Row> rows, DbObject grantee, String catalog, //
-            Table table, String column, int rightMask) {
+    Table table, String column, int rightMask) {
         if ((rightMask & Right.SELECT) != 0) {
             addPrivilege(session, rows, grantee, catalog, table, column, "SELECT");
         }
@@ -2908,7 +2908,7 @@ public final class InformationSchemaTable extends MetaTable {
     }
 
     private void addPrivilege(SessionLocal session, ArrayList<Row> rows, DbObject grantee, String catalog, Table table,
-            String column, String right) {
+    String column, String right) {
         String isGrantable = "NO";
         if (grantee.getType() == DbObject.USER) {
             User user = (User) grantee;
@@ -2919,41 +2919,41 @@ public final class InformationSchemaTable extends MetaTable {
         }
         if (column == null) {
             add(session, rows,
-                    // GRANTOR
-                    null,
-                    // GRANTEE
-                    identifier(grantee.getName()),
-                    // TABLE_CATALOG
-                    catalog,
-                    // TABLE_SCHEMA
-                    table.getSchema().getName(),
-                    // TABLE_NAME
-                    table.getName(),
-                    // PRIVILEGE_TYPE
-                    right,
-                    // IS_GRANTABLE
-                    isGrantable,
-                    // WITH_HIERARCHY
-                    "NO"
+            // GRANTOR
+            null,
+            // GRANTEE
+            identifier(grantee.getName()),
+            // TABLE_CATALOG
+            catalog,
+            // TABLE_SCHEMA
+            table.getSchema().getName(),
+            // TABLE_NAME
+            table.getName(),
+            // PRIVILEGE_TYPE
+            right,
+            // IS_GRANTABLE
+            isGrantable,
+            // WITH_HIERARCHY
+            "NO"
             );
         } else {
             add(session, rows,
-                    // GRANTOR
-                    null,
-                    // GRANTEE
-                    identifier(grantee.getName()),
-                    // TABLE_CATALOG
-                    catalog,
-                    // TABLE_SCHEMA
-                    table.getSchema().getName(),
-                    // TABLE_NAME
-                    table.getName(),
-                    // COLUMN_NAME
-                    column,
-                    // PRIVILEGE_TYPE
-                    right,
-                    // IS_GRANTABLE
-                    isGrantable
+            // GRANTOR
+            null,
+            // GRANTEE
+            identifier(grantee.getName()),
+            // TABLE_CATALOG
+            catalog,
+            // TABLE_SCHEMA
+            table.getSchema().getName(),
+            // TABLE_NAME
+            table.getName(),
+            // COLUMN_NAME
+            column,
+            // PRIVILEGE_TYPE
+            right,
+            // IS_GRANTABLE
+            isGrantable
             );
         }
     }
@@ -2961,12 +2961,12 @@ public final class InformationSchemaTable extends MetaTable {
     private static String nullsDistinctToString(NullsDistinct nullsDistinct) {
         if (nullsDistinct != null) {
             switch (nullsDistinct) {
-            case DISTINCT:
-                return "YES";
-            case ALL_DISTINCT:
-                return "ALL";
-            case NOT_DISTINCT:
-                return "NO";
+                case DISTINCT:
+                    return "YES";
+                case ALL_DISTINCT:
+                    return "ALL";
+                case NOT_DISTINCT:
+                    return "NO";
             }
         }
         return null;
@@ -2975,13 +2975,13 @@ public final class InformationSchemaTable extends MetaTable {
     @Override
     public long getMaxDataModificationId() {
         switch (type) {
-        case SETTINGS:
-        case SEQUENCES:
-        case IN_DOUBT:
-        case SESSIONS:
-        case LOCKS:
-        case SESSION_STATE:
-            return Long.MAX_VALUE;
+            case SETTINGS:
+            case SEQUENCES:
+            case IN_DOUBT:
+            case SESSIONS:
+            case LOCKS:
+            case SESSION_STATE:
+                return Long.MAX_VALUE;
         }
         return database.getModificationDataId();
     }
@@ -3003,51 +3003,51 @@ public final class InformationSchemaTable extends MetaTable {
 
     private long getRowCount(SessionLocal session, boolean approximation) {
         switch (type) {
-        case INFORMATION_SCHEMA_CATALOG_NAME:
-            return 1L;
-        case COLLATIONS: {
-            Locale[] locales = CompareMode.getCollationLocales(approximation);
-            if (locales != null) {
-                return locales.length + 1;
-            }
-            break;
-        }
-        case SCHEMATA:
-            return session.getDatabase().getAllSchemas().size();
-        case IN_DOUBT:
-            if (session.getUser().isAdmin()) {
-                return session.getDatabase().getInDoubtTransactions().size();
-            }
-            return 0L;
-        case ROLES:
-            if (session.getUser().isAdmin()) {
-                long count = 0L;
-                for (RightOwner rightOwner : session.getDatabase().getAllUsersAndRoles()) {
-                    if (rightOwner instanceof Role) {
-                        count++;
-                    }
-                }
-                return count;
-            }
-            break;
-        case SESSIONS:
-            if (session.getUser().isAdmin()) {
-                return session.getDatabase().getSessionCount();
-            } else {
+            case INFORMATION_SCHEMA_CATALOG_NAME:
                 return 1L;
-            }
-        case USERS:
-            if (session.getUser().isAdmin()) {
-                long count = 0L;
-                for (RightOwner rightOwner : session.getDatabase().getAllUsersAndRoles()) {
-                    if (rightOwner instanceof User) {
-                        count++;
-                    }
+            case COLLATIONS: {
+                Locale[] locales = CompareMode.getCollationLocales(approximation);
+                if (locales != null) {
+                    return locales.length + 1;
                 }
-                return count;
-            } else {
-                return 1L;
+                break;
             }
+            case SCHEMATA:
+                return session.getDatabase().getAllSchemas().size();
+            case IN_DOUBT:
+                if (session.getUser().isAdmin()) {
+                    return session.getDatabase().getInDoubtTransactions().size();
+                }
+                return 0L;
+            case ROLES:
+                if (session.getUser().isAdmin()) {
+                    long count = 0L;
+                    for (RightOwner rightOwner : session.getDatabase().getAllUsersAndRoles()) {
+                        if (rightOwner instanceof Role) {
+                            count++;
+                        }
+                    }
+                    return count;
+                }
+                break;
+            case SESSIONS:
+                if (session.getUser().isAdmin()) {
+                    return session.getDatabase().getSessionCount();
+                } else {
+                    return 1L;
+                }
+            case USERS:
+                if (session.getUser().isAdmin()) {
+                    long count = 0L;
+                    for (RightOwner rightOwner : session.getDatabase().getAllUsersAndRoles()) {
+                        if (rightOwner instanceof User) {
+                            count++;
+                        }
+                    }
+                    return count;
+                } else {
+                    return 1L;
+                }
         }
         if (approximation) {
             return ROW_COUNT_APPROXIMATION;
@@ -3058,18 +3058,18 @@ public final class InformationSchemaTable extends MetaTable {
     @Override
     public boolean canGetRowCount(SessionLocal session) {
         switch (type) {
-        case INFORMATION_SCHEMA_CATALOG_NAME:
-        case COLLATIONS:
-        case SCHEMATA:
-        case IN_DOUBT:
-        case SESSIONS:
-        case USERS:
-            return true;
-        case ROLES:
-            if (session.getUser().isAdmin()) {
+            case INFORMATION_SCHEMA_CATALOG_NAME:
+            case COLLATIONS:
+            case SCHEMATA:
+            case IN_DOUBT:
+            case SESSIONS:
+            case USERS:
                 return true;
-            }
-            break;
+            case ROLES:
+                if (session.getUser().isAdmin()) {
+                    return true;
+                }
+                break;
         }
         return false;
     }
@@ -3080,7 +3080,7 @@ public final class InformationSchemaTable extends MetaTable {
     static final class DataTypeInformation {
 
         static final DataTypeInformation NULL = new DataTypeInformation(null, null, null, null, null, null, null, null,
-                null, false, null, null, null, null, null);
+        null, false, null, null, null, null, null);
 
         /**
          * DATA_TYPE.
@@ -3159,7 +3159,7 @@ public final class InformationSchemaTable extends MetaTable {
             String dataType = Value.getTypeName(type);
             ValueBigint characterPrecision = null;
             ValueInteger numericPrecision = null, numericScale = null, numericPrecisionRadix = null,
-                    datetimePrecision = null, intervalPrecision = null, maximumCardinality = null;
+            datetimePrecision = null, intervalPrecision = null, maximumCardinality = null;
             String intervalType = null;
             boolean hasCharsetAndCollation = false;
             String declaredDataType = null;
@@ -3167,117 +3167,117 @@ public final class InformationSchemaTable extends MetaTable {
             String geometryType = null;
             ValueInteger geometrySrid = null;
             switch (type) {
-            case Value.CHAR:
-            case Value.VARCHAR:
-            case Value.CLOB:
-            case Value.VARCHAR_IGNORECASE:
-                hasCharsetAndCollation = true;
+                case Value.CHAR:
+                case Value.VARCHAR:
+                case Value.CLOB:
+                case Value.VARCHAR_IGNORECASE:
+                    hasCharsetAndCollation = true;
                 //$FALL-THROUGH$
-            case Value.BINARY:
-            case Value.VARBINARY:
-            case Value.BLOB:
-            case Value.JAVA_OBJECT:
-            case Value.JSON:
-                characterPrecision = ValueBigint.get(typeInfo.getPrecision());
-                break;
-            case Value.TINYINT:
-            case Value.SMALLINT:
-            case Value.INTEGER:
-            case Value.BIGINT:
-                numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
-                numericScale = ValueInteger.get(0);
-                numericPrecisionRadix = ValueInteger.get(2);
-                declaredDataType = dataType;
-                break;
-            case Value.NUMERIC: {
-                numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
-                numericScale = ValueInteger.get(typeInfo.getScale());
-                numericPrecisionRadix = ValueInteger.get(10);
-                declaredDataType = typeInfo.getExtTypeInfo() != null ? "DECIMAL" : "NUMERIC";
-                if (typeInfo.getDeclaredPrecision() >= 0L) {
-                    declaredNumericPrecision = numericPrecision;
-                }
-                if (typeInfo.getDeclaredScale() >= 0) {
-                    declaredNumericScale = numericScale;
-                }
-                break;
-            }
-            case Value.REAL:
-            case Value.DOUBLE: {
-                numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
-                numericPrecisionRadix = ValueInteger.get(2);
-                long declaredPrecision = typeInfo.getDeclaredPrecision();
-                if (declaredPrecision >= 0) {
-                    declaredDataType = "FLOAT";
-                    if (declaredPrecision > 0) {
-                        declaredNumericPrecision = ValueInteger.get((int) declaredPrecision);
-                    }
-                } else {
+                case Value.BINARY:
+                case Value.VARBINARY:
+                case Value.BLOB:
+                case Value.JAVA_OBJECT:
+                case Value.JSON:
+                    characterPrecision = ValueBigint.get(typeInfo.getPrecision());
+                    break;
+                case Value.TINYINT:
+                case Value.SMALLINT:
+                case Value.INTEGER:
+                case Value.BIGINT:
+                    numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
+                    numericScale = ValueInteger.get(0);
+                    numericPrecisionRadix = ValueInteger.get(2);
                     declaredDataType = dataType;
+                    break;
+                case Value.NUMERIC: {
+                    numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
+                    numericScale = ValueInteger.get(typeInfo.getScale());
+                    numericPrecisionRadix = ValueInteger.get(10);
+                    declaredDataType = typeInfo.getExtTypeInfo() != null ? "DECIMAL" : "NUMERIC";
+                    if (typeInfo.getDeclaredPrecision() >= 0L) {
+                        declaredNumericPrecision = numericPrecision;
+                    }
+                    if (typeInfo.getDeclaredScale() >= 0) {
+                        declaredNumericScale = numericScale;
+                    }
+                    break;
                 }
-                break;
-            }
-            case Value.DECFLOAT:
-                numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
-                numericPrecisionRadix = ValueInteger.get(10);
-                declaredDataType = dataType;
-                if (typeInfo.getDeclaredPrecision() >= 0L) {
-                    declaredNumericPrecision = numericPrecision;
+                case Value.REAL:
+                case Value.DOUBLE: {
+                    numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
+                    numericPrecisionRadix = ValueInteger.get(2);
+                    long declaredPrecision = typeInfo.getDeclaredPrecision();
+                    if (declaredPrecision >= 0) {
+                        declaredDataType = "FLOAT";
+                        if (declaredPrecision > 0) {
+                            declaredNumericPrecision = ValueInteger.get((int) declaredPrecision);
+                        }
+                    } else {
+                        declaredDataType = dataType;
+                    }
+                    break;
                 }
-                break;
-            case Value.INTERVAL_YEAR:
-            case Value.INTERVAL_MONTH:
-            case Value.INTERVAL_DAY:
-            case Value.INTERVAL_HOUR:
-            case Value.INTERVAL_MINUTE:
-            case Value.INTERVAL_SECOND:
-            case Value.INTERVAL_YEAR_TO_MONTH:
-            case Value.INTERVAL_DAY_TO_HOUR:
-            case Value.INTERVAL_DAY_TO_MINUTE:
-            case Value.INTERVAL_DAY_TO_SECOND:
-            case Value.INTERVAL_HOUR_TO_MINUTE:
-            case Value.INTERVAL_HOUR_TO_SECOND:
-            case Value.INTERVAL_MINUTE_TO_SECOND:
-                intervalType = IntervalQualifier.valueOf(type - Value.INTERVAL_YEAR).toString();
-                dataType = "INTERVAL";
-                intervalPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
+                case Value.DECFLOAT:
+                    numericPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
+                    numericPrecisionRadix = ValueInteger.get(10);
+                    declaredDataType = dataType;
+                    if (typeInfo.getDeclaredPrecision() >= 0L) {
+                        declaredNumericPrecision = numericPrecision;
+                    }
+                    break;
+                case Value.INTERVAL_YEAR:
+                case Value.INTERVAL_MONTH:
+                case Value.INTERVAL_DAY:
+                case Value.INTERVAL_HOUR:
+                case Value.INTERVAL_MINUTE:
+                case Value.INTERVAL_SECOND:
+                case Value.INTERVAL_YEAR_TO_MONTH:
+                case Value.INTERVAL_DAY_TO_HOUR:
+                case Value.INTERVAL_DAY_TO_MINUTE:
+                case Value.INTERVAL_DAY_TO_SECOND:
+                case Value.INTERVAL_HOUR_TO_MINUTE:
+                case Value.INTERVAL_HOUR_TO_SECOND:
+                case Value.INTERVAL_MINUTE_TO_SECOND:
+                    intervalType = IntervalQualifier.valueOf(type - Value.INTERVAL_YEAR).toString();
+                    dataType = "INTERVAL";
+                    intervalPrecision = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
                 //$FALL-THROUGH$
-            case Value.DATE:
-            case Value.TIME:
-            case Value.TIME_TZ:
-            case Value.TIMESTAMP:
-            case Value.TIMESTAMP_TZ:
-                datetimePrecision = ValueInteger.get(typeInfo.getScale());
-                break;
-            case Value.GEOMETRY: {
-                ExtTypeInfoGeometry extTypeInfo = (ExtTypeInfoGeometry) typeInfo.getExtTypeInfo();
-                if (extTypeInfo != null) {
-                    int typeCode = extTypeInfo.getType();
-                    if (typeCode != 0) {
-                        geometryType = EWKTUtils.formatGeometryTypeAndDimensionSystem(new StringBuilder(), typeCode)
-                                .toString();
+                case Value.DATE:
+                case Value.TIME:
+                case Value.TIME_TZ:
+                case Value.TIMESTAMP:
+                case Value.TIMESTAMP_TZ:
+                    datetimePrecision = ValueInteger.get(typeInfo.getScale());
+                    break;
+                case Value.GEOMETRY: {
+                    ExtTypeInfoGeometry extTypeInfo = (ExtTypeInfoGeometry) typeInfo.getExtTypeInfo();
+                    if (extTypeInfo != null) {
+                        int typeCode = extTypeInfo.getType();
+                        if (typeCode != 0) {
+                            geometryType = EWKTUtils.formatGeometryTypeAndDimensionSystem(new StringBuilder(), typeCode)
+                            .toString();
+                        }
+                        Integer srid = extTypeInfo.getSrid();
+                        if (srid != null) {
+                            geometrySrid = ValueInteger.get(srid);
+                        }
                     }
-                    Integer srid = extTypeInfo.getSrid();
-                    if (srid != null) {
-                        geometrySrid = ValueInteger.get(srid);
-                    }
+                    break;
                 }
-                break;
-            }
-            case Value.ARRAY:
-                maximumCardinality = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
+                case Value.ARRAY:
+                    maximumCardinality = ValueInteger.get(MathUtils.convertLongToInt(typeInfo.getPrecision()));
             }
             return new DataTypeInformation(dataType, characterPrecision, numericPrecision, numericPrecisionRadix,
-                    numericScale, datetimePrecision, intervalPrecision,
-                    intervalType != null ? ValueVarchar.get(intervalType) : ValueNull.INSTANCE, maximumCardinality,
-                    hasCharsetAndCollation, declaredDataType, declaredNumericPrecision, declaredNumericScale,
-                    geometryType, geometrySrid);
+            numericScale, datetimePrecision, intervalPrecision,
+            intervalType != null ? ValueVarchar.get(intervalType) : ValueNull.INSTANCE, maximumCardinality,
+            hasCharsetAndCollation, declaredDataType, declaredNumericPrecision, declaredNumericScale,
+            geometryType, geometrySrid);
         }
 
         private DataTypeInformation(String dataType, Value characterPrecision, Value numericPrecision,
-                Value numericPrecisionRadix, Value numericScale, Value datetimePrecision, Value intervalPrecision,
-                Value intervalType, Value maximumCardinality, boolean hasCharsetAndCollation, String declaredDataType,
-                Value declaredNumericPrecision, Value declaredNumericScale, String geometryType, Value geometrySrid) {
+        Value numericPrecisionRadix, Value numericScale, Value datetimePrecision, Value intervalPrecision,
+        Value intervalType, Value maximumCardinality, boolean hasCharsetAndCollation, String declaredDataType,
+        Value declaredNumericPrecision, Value declaredNumericScale, String geometryType, Value geometrySrid) {
             this.dataType = dataType;
             this.characterPrecision = characterPrecision;
             this.numericPrecision = numericPrecision;

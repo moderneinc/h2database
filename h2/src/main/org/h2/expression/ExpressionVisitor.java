@@ -30,7 +30,7 @@ public final class ExpressionVisitor {
      * The visitor singleton for the type INDEPENDENT.
      */
     public static final ExpressionVisitor INDEPENDENT_VISITOR =
-            new ExpressionVisitor(INDEPENDENT);
+    new ExpressionVisitor(INDEPENDENT);
 
     /**
      * Are all aggregates MIN(column), MAX(column), COUNT(*), MEDIAN(column),
@@ -47,7 +47,7 @@ public final class ExpressionVisitor {
      * The visitor singleton for the type DETERMINISTIC.
      */
     public static final ExpressionVisitor DETERMINISTIC_VISITOR =
-            new ExpressionVisitor(DETERMINISTIC);
+    new ExpressionVisitor(DETERMINISTIC);
 
     /**
      * Can the expression be evaluated, that means are all columns set to
@@ -59,7 +59,7 @@ public final class ExpressionVisitor {
      * The visitor singleton for the type EVALUATABLE.
      */
     public static final ExpressionVisitor EVALUATABLE_VISITOR =
-            new ExpressionVisitor(EVALUATABLE);
+    new ExpressionVisitor(EVALUATABLE);
 
     /**
      * Count of cached INDEPENDENT and EVALUATABLE visitors with different query
@@ -106,7 +106,7 @@ public final class ExpressionVisitor {
      * The visitor singleton for the type EVALUATABLE.
      */
     public static final ExpressionVisitor READONLY_VISITOR =
-            new ExpressionVisitor(READONLY);
+    new ExpressionVisitor(READONLY);
 
     /**
      * Does an expression have no relation to the given table filter
@@ -146,7 +146,7 @@ public final class ExpressionVisitor {
      * The visitor singleton for the type QUERY_COMPARABLE.
      */
     public static final ExpressionVisitor QUERY_COMPARABLE_VISITOR =
-            new ExpressionVisitor(QUERY_COMPARABLE);
+    new ExpressionVisitor(QUERY_COMPARABLE);
 
     private final int type;
     private final int queryLevel;
@@ -157,10 +157,10 @@ public final class ExpressionVisitor {
     private final ColumnResolver resolver;
 
     private ExpressionVisitor(int type,
-            int queryLevel,
-            HashSet<?> set,
-            AllColumnsForPlan columns1, Table table, ColumnResolver resolver,
-            long[] maxDataModificationId) {
+    int queryLevel,
+    HashSet<?> set,
+    AllColumnsForPlan columns1, Table table, ColumnResolver resolver,
+    long[] maxDataModificationId) {
         this.type = type;
         this.queryLevel = queryLevel;
         this.set = set;
@@ -197,9 +197,9 @@ public final class ExpressionVisitor {
      * @return the new visitor
      */
     public static ExpressionVisitor getDependenciesVisitor(
-            HashSet<DbObject> dependencies) {
+    HashSet<DbObject> dependencies) {
         return new ExpressionVisitor(GET_DEPENDENCIES, 0, dependencies, null,
-                null, null, null);
+        null, null, null);
     }
 
     /**
@@ -210,7 +210,7 @@ public final class ExpressionVisitor {
      */
     public static ExpressionVisitor getOptimizableVisitor(Table table) {
         return new ExpressionVisitor(OPTIMIZABLE_AGGREGATE, 0, null,
-                null, table, null, null);
+        null, table, null, null);
     }
 
     /**
@@ -222,7 +222,7 @@ public final class ExpressionVisitor {
      */
     public static ExpressionVisitor getNotFromResolverVisitor(ColumnResolver resolver) {
         return new ExpressionVisitor(NOT_FROM_RESOLVER, 0, null, null, null,
-                resolver, null);
+        resolver, null);
     }
 
     /**
@@ -248,7 +248,7 @@ public final class ExpressionVisitor {
 
     public static ExpressionVisitor getMaxModificationIdVisitor() {
         return new ExpressionVisitor(SET_MAX_DATA_MODIFICATION_ID, 0, null,
-                null, null, null, new long[1]);
+        null, null, null, new long[1]);
     }
 
     /**
@@ -263,7 +263,7 @@ public final class ExpressionVisitor {
      * @return the new visitor
      */
     public static ExpressionVisitor getDecrementQueryLevelVisitor(HashSet<ColumnResolver> columnResolvers,
-            int queryDecrement) {
+    int queryDecrement) {
         return new ExpressionVisitor(DECREMENT_QUERY_LEVEL, queryDecrement, columnResolvers, null, null, null, null);
     }
 

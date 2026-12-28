@@ -60,8 +60,8 @@ public class TestRecovery extends TestDb {
         Recover.main("-dir", getBaseDir(), "-db", "recovery");
         DeleteDbFiles.execute(getBaseDir(), "recovery", true);
         conn = getConnection(
-                "recovery;init=runscript from '" +
-                getBaseDir() + "/recovery.h2.sql'");
+        "recovery;init=runscript from '" +
+        getBaseDir() + "/recovery.h2.sql'");
         stat = conn.createStatement();
         stat.execute("select * from test");
         conn.close();
@@ -74,14 +74,14 @@ public class TestRecovery extends TestDb {
         stat.execute("CREATE ALIAS IF NOT EXISTS FTL_INIT FOR 'org.h2.fulltext.FullTextLucene.init'");
         stat.execute("CALL FTL_INIT()");
         stat.execute("create table test(id int primary key, name varchar) as " +
-                "select 1, 'Hello'");
+        "select 1, 'Hello'");
         stat.execute("CALL FTL_CREATE_INDEX('PUBLIC', 'TEST', 'NAME')");
         conn.close();
         Recover.main("-dir", getBaseDir(), "-db", "recovery");
         DeleteDbFiles.execute(getBaseDir(), "recovery", true);
         conn = getConnection(
-                "recovery;init=runscript from '" +
-                getBaseDir() + "/recovery.h2.sql'");
+        "recovery;init=runscript from '" +
+        getBaseDir() + "/recovery.h2.sql'");
         conn.close();
     }
 
@@ -124,23 +124,23 @@ public class TestRecovery extends TestDb {
         Connection conn = getConnection("recovery");
         Statement stat = conn.createStatement();
         stat.execute("create table \"Joe\"\"s Table\" as " +
-                "select 1");
+        "select 1");
         stat.execute("create table test as " +
-                "select * from system_range(1, 100)");
+        "select * from system_range(1, 100)");
         stat.execute("create view \"TEST VIEW OF TABLE TEST\" as " +
-                "select * from test");
+        "select * from test");
         stat.execute("create table a(id int primary key) as " +
-                "select * from system_range(1, 100)");
+        "select * from system_range(1, 100)");
         stat.execute("create table b(id int primary key references a(id)) as " +
-                "select * from system_range(1, 100)");
+        "select * from system_range(1, 100)");
         stat.execute("create table lob(c clob, b blob) as " +
-                "select space(10000) || 'end', SECURE_RAND(10000)");
+        "select space(10000) || 'end', SECURE_RAND(10000)");
         stat.execute("create table d(d varchar) as " +
-                "select space(10000) || 'end'");
+        "select space(10000) || 'end'");
         stat.execute("alter table a add foreign key(id) references b(id)");
         // all rows have the same value - so that SCRIPT can't re-order the rows
         stat.execute("create table e(id varchar) as " +
-                "select space(10) from system_range(1, 1000)");
+        "select space(10) from system_range(1, 1000)");
         stat.execute("create index idx_e_id on e(id)");
         conn.close();
 

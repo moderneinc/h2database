@@ -63,7 +63,7 @@ public class TestPattern extends TestBase {
         boolean result = comp.test(pattern, value, '\\');
         if (result != resultRegexp) {
             fail("Error: >" + value + "< LIKE >" + pattern + "< result=" +
-                    result + " resultReg=" + resultRegexp);
+            result + " resultReg=" + resultRegexp);
         }
     }
 

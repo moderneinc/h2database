@@ -100,7 +100,7 @@ public class TestTransactionStore extends TestBase {
             assertEquals(new SimpleImmutableEntry<>(10L, 100L), map.firstEntry());
             assertEquals((Object) 10L, map.firstKey());
             // lastEntry() & lastKey()
-            assertEquals(new SimpleImmutableEntry<>(40L, 400L),map.lastEntry());
+            assertEquals(new SimpleImmutableEntry<>(40L, 400L), map.lastEntry());
             assertEquals((Object) 40L, map.lastKey());
             // higherEntry() & higherKey()
             assertEquals(new SimpleImmutableEntry<>(20L, 200L), map.higherEntry(10L));
@@ -228,7 +228,7 @@ public class TestTransactionStore extends TestBase {
             task.get();
             // we expect at least 10% the operations were successful
             assertTrue(failCount + " >= " + (count * 0.9),
-                    failCount.get() < count * 0.9);
+            failCount.get() < count * 0.9);
             // we expect at least a few failures
             assertTrue(failCount.toString(), failCount.get() > 0);
         }
@@ -575,7 +575,7 @@ public class TestTransactionStore extends TestBase {
             Class.forName("org.postgresql.Driver");
             for (int i = 0; i < connectionCount; i++) {
                 Connection conn = DriverManager.getConnection(
-                        "jdbc:postgresql:test?loggerLevel=OFF", "sa", "sa");
+                "jdbc:postgresql:test?loggerLevel=OFF", "sa", "sa");
                 statements.add(conn.createStatement());
             }
         } catch (Exception e) {
@@ -583,9 +583,9 @@ public class TestTransactionStore extends TestBase {
             return;
         }
         statements.get(0).execute(
-                "drop table if exists test cascade");
+        "drop table if exists test cascade");
         statements.get(0).execute(
-                "create table test(id int primary key, name varchar(255))");
+        "create table test(id int primary key, name varchar(255))");
 
         try (MVStore s = MVStore.open(null)) {
             TransactionStore ts = new TransactionStore(s);
@@ -620,7 +620,7 @@ public class TestTransactionStore extends TestBase {
 
                         // read all data, to get a snapshot
                         ResultSet rs = stat.executeQuery(
-                                "select * from test order by id");
+                        "select * from test order by id");
                         buff.append(i).append(": [" + connIndex + "]=");
                         int size = 0;
                         while (rs.next()) {
@@ -669,7 +669,7 @@ public class TestTransactionStore extends TestBase {
                                 buff.append("update " + x + "=" + y + " (old:" + old + ")");
                                 if (map.tryPut(x, "" + y)) {
                                     int c = stat.executeUpdate("update test set name = '" + y
-                                            + "' where id = " + x);
+                                    + "' where id = " + x);
                                     assertEquals(1, c);
                                 } else {
                                     buff.append(" -> row was locked");
@@ -909,7 +909,7 @@ public class TestTransactionStore extends TestBase {
             TransactionStore ts = new TransactionStore(s);
             ts.init();
             Transaction t = ts.begin();
-            TransactionMap<Long,String> map = t.openMap("test", LongDataType.INSTANCE, StringDataType.INSTANCE);
+            TransactionMap<Long, String> map = t.openMap("test", LongDataType.INSTANCE, StringDataType.INSTANCE);
             map.put(1L, "A");
             s.removeMap("test");
             try {
@@ -938,12 +938,12 @@ public class TestTransactionStore extends TestBase {
         try (MVStore s = MVStore.open(null)) {
             s.setAutoCommitDelay(0);
             TransactionStore ts = new TransactionStore(s,
-                                    new MetaType<>(null, s.backgroundExceptionHandler), new ObjectDataType(), 10000);
+            new MetaType<>(null, s.backgroundExceptionHandler), new ObjectDataType(), 10000);
             ts.init();
             Transaction t = ts.begin();
-            TransactionMap<Long,Long> m = t.openMap("test", LongDataType.INSTANCE, LongDataType.INSTANCE);
+            TransactionMap<Long, Long> m = t.openMap("test", LongDataType.INSTANCE, LongDataType.INSTANCE);
             for (int i = 0; i < threadCount; i++) {
-                m.put((long)i, 0L);
+                m.put((long) i, 0L);
             }
             t.commit();
 
@@ -957,7 +957,7 @@ public class TestTransactionStore extends TestBase {
                         Transaction tx = ts.begin();
                         try {
                             TransactionMap<Long, Long> map = tx.openMap("test", LongDataType.INSTANCE,
-                                    LongDataType.INSTANCE);
+                            LongDataType.INSTANCE);
                             long key = initialKey;
                             map.computeIfPresent(key, (k, v) -> v + 1);
                             latch.countDown();
@@ -984,7 +984,7 @@ public class TestTransactionStore extends TestBase {
                     checkErrorCode(DataUtils.ERROR_TRANSACTIONS_DEADLOCK, exception);
                 }
             }
-            assertEquals(" "+stepCount, stepCount, failureCount);
+            assertEquals(" " + stepCount, stepCount, failureCount);
             t = ts.begin();
             m = t.openMap("test", LongDataType.INSTANCE, LongDataType.INSTANCE);
             int count = 0;
@@ -994,7 +994,7 @@ public class TestTransactionStore extends TestBase {
                 count += value;
             }
             t.commit();
-            assertEquals(" "+stepCount, (stepCount+1) * (threadCount - failureCount), count);
+            assertEquals(" " + stepCount, (stepCount + 1) * (threadCount - failureCount), count);
         }
     }
 }

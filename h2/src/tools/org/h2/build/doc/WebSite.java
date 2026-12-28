@@ -109,6 +109,7 @@ public class WebSite {
                 Files.createDirectories(target.resolve(source.relativize(dir)));
                 return FileVisitResult.CONTINUE;
             }
+
             @Override
             public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
                 copyFile(file, target.resolve(source.relativize(file)), replaceFragments, web);
@@ -158,9 +159,9 @@ public class WebSite {
             }
             if (name.endsWith("changelog.html")) {
                 page = page.replaceAll("Issue\\s+#?(\\d+)",
-                        "<a href=\"https://github.com/h2database/h2database/issues/$1\">Issue #$1</a>");
+                "<a href=\"https://github.com/h2database/h2database/issues/$1\">Issue #$1</a>");
                 page = page.replaceAll("PR\\s+#?(\\d+)",
-                        "<a href=\"https://github.com/h2database/h2database/pull/$1\">PR #$1</a>");
+                "<a href=\"https://github.com/h2database/h2database/pull/$1\">PR #$1</a>");
             }
             bytes = page.getBytes(StandardCharsets.UTF_8);
         }

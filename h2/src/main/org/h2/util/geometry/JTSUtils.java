@@ -85,8 +85,8 @@ public final class JTSUtils {
         @Override
         protected void init(int srid) {
             factory = new GeometryFactory(new PrecisionModel(), srid,
-                    (dimensionSystem & DIMENSION_SYSTEM_XYM) != 0 ? PackedCoordinateSequenceFactory.DOUBLE_FACTORY
-                            : CoordinateArraySequenceFactory.instance());
+            (dimensionSystem & DIMENSION_SYSTEM_XYM) != 0 ? PackedCoordinateSequenceFactory.DOUBLE_FACTORY
+            : CoordinateArraySequenceFactory.instance());
         }
 
         @Override
@@ -120,20 +120,20 @@ public final class JTSUtils {
         protected void startCollection(int type, int numItems) {
             this.type = type;
             switch (type) {
-            case MULTI_POINT:
-                subgeometries = new Point[numItems];
-                break;
-            case MULTI_LINE_STRING:
-                subgeometries = new LineString[numItems];
-                break;
-            case MULTI_POLYGON:
-                subgeometries = new Polygon[numItems];
-                break;
-            case GEOMETRY_COLLECTION:
-                subgeometries = new Geometry[numItems];
-                break;
-            default:
-                throw new IllegalArgumentException();
+                case MULTI_POINT:
+                    subgeometries = new Point[numItems];
+                    break;
+                case MULTI_LINE_STRING:
+                    subgeometries = new LineString[numItems];
+                    break;
+                case MULTI_POLYGON:
+                    subgeometries = new Polygon[numItems];
+                    break;
+                case GEOMETRY_COLLECTION:
+                    subgeometries = new Geometry[numItems];
+                    break;
+                default:
+                    throw new IllegalArgumentException();
             }
         }
 
@@ -154,24 +154,24 @@ public final class JTSUtils {
         private CoordinateSequence createCoordinates(int numPoints) {
             int d, m;
             switch (dimensionSystem) {
-            case DIMENSION_SYSTEM_XY:
-                d = 2;
-                m = 0;
-                break;
-            case DIMENSION_SYSTEM_XYZ:
-                d = 3;
-                m = 0;
-                break;
-            case DIMENSION_SYSTEM_XYM:
-                d = 3;
-                m = 1;
-                break;
-            case DIMENSION_SYSTEM_XYZM:
-                d = 4;
-                m = 1;
-                break;
-            default:
-                throw DbException.getInternalError();
+                case DIMENSION_SYSTEM_XY:
+                    d = 2;
+                    m = 0;
+                    break;
+                case DIMENSION_SYSTEM_XYZ:
+                    d = 3;
+                    m = 0;
+                    break;
+                case DIMENSION_SYSTEM_XYM:
+                    d = 3;
+                    m = 1;
+                    break;
+                case DIMENSION_SYSTEM_XYZM:
+                    d = 4;
+                    m = 1;
+                    break;
+                default:
+                    throw DbException.getInternalError();
             }
             return factory.getCoordinateSequenceFactory().create(numPoints, d, m);
         }
@@ -186,42 +186,42 @@ public final class JTSUtils {
             coordinates.setOrdinate(index, X, checkFinite(x));
             coordinates.setOrdinate(index, Y, checkFinite(y));
             switch (dimensionSystem) {
-            case DIMENSION_SYSTEM_XYZM:
-                coordinates.setOrdinate(index, M, checkFinite(m));
+                case DIMENSION_SYSTEM_XYZM:
+                    coordinates.setOrdinate(index, M, checkFinite(m));
                 //$FALL-THROUGH$
-            case DIMENSION_SYSTEM_XYZ:
-                coordinates.setOrdinate(index, Z, checkFinite(z));
-                break;
-            case DIMENSION_SYSTEM_XYM:
-                coordinates.setOrdinate(index, 2, checkFinite(m));
+                case DIMENSION_SYSTEM_XYZ:
+                    coordinates.setOrdinate(index, Z, checkFinite(z));
+                    break;
+                case DIMENSION_SYSTEM_XYM:
+                    coordinates.setOrdinate(index, 2, checkFinite(m));
             }
         }
 
         Geometry getGeometry() {
             switch (type) {
-            case POINT:
-                return new Point(coordinates, factory);
-            case LINE_STRING:
-                return new LineString(coordinates, factory);
-            case POLYGON: {
-                LinearRing shell = new LinearRing(coordinates, factory);
-                int innerCount = innerCoordinates.length;
-                LinearRing[] holes = new LinearRing[innerCount];
-                for (int i = 0; i < innerCount; i++) {
-                    holes[i] = new LinearRing(innerCoordinates[i], factory);
+                case POINT:
+                    return new Point(coordinates, factory);
+                case LINE_STRING:
+                    return new LineString(coordinates, factory);
+                case POLYGON: {
+                    LinearRing shell = new LinearRing(coordinates, factory);
+                    int innerCount = innerCoordinates.length;
+                    LinearRing[] holes = new LinearRing[innerCount];
+                    for (int i = 0; i < innerCount; i++) {
+                        holes[i] = new LinearRing(innerCoordinates[i], factory);
+                    }
+                    return new Polygon(shell, holes, factory);
                 }
-                return new Polygon(shell, holes, factory);
-            }
-            case MULTI_POINT:
-                return new MultiPoint((Point[]) subgeometries, factory);
-            case MULTI_LINE_STRING:
-                return new MultiLineString((LineString[]) subgeometries, factory);
-            case MULTI_POLYGON:
-                return new MultiPolygon((Polygon[]) subgeometries, factory);
-            case GEOMETRY_COLLECTION:
-                return new GeometryCollection(subgeometries, factory);
-            default:
-                throw new IllegalStateException();
+                case MULTI_POINT:
+                    return new MultiPoint((Point[]) subgeometries, factory);
+                case MULTI_LINE_STRING:
+                    return new MultiLineString((LineString[]) subgeometries, factory);
+                case MULTI_POLYGON:
+                    return new MultiPolygon((Polygon[]) subgeometries, factory);
+                case GEOMETRY_COLLECTION:
+                    return new GeometryCollection(subgeometries, factory);
+                default:
+                    throw new IllegalStateException();
             }
         }
 
@@ -402,7 +402,7 @@ public final class JTSUtils {
                 addCoordinate(sequence, target, i, size);
             }
             double endX = toCanonicalDouble(sequence.getX(size - 1)), //
-                    endY = toCanonicalDouble(sequence.getY(size - 1));
+            endY = toCanonicalDouble(sequence.getY(size - 1));
             /*
              * TODO OGC 06-103r4 determines points as equal if they have the
              * same X and Y coordinates. Should we check Z and M here too?
@@ -416,11 +416,11 @@ public final class JTSUtils {
 
     private static void addCoordinate(CoordinateSequence sequence, Target target, int index, int total) {
         addCoordinate(sequence, target, index, total, toCanonicalDouble(sequence.getX(index)),
-                toCanonicalDouble(sequence.getY(index)));
+        toCanonicalDouble(sequence.getY(index)));
     }
 
     private static void addCoordinate(CoordinateSequence sequence, Target target, int index, int total, double x,
-            double y) {
+    double y) {
         double z = toCanonicalDouble(sequence.getZ(index));
         double m = toCanonicalDouble(sequence.getM(index));
         target.addCoordinate(x, y, z, m, index, total);
@@ -479,7 +479,7 @@ public final class JTSUtils {
             return -1;
         }
         return (!Double.isNaN(sequence.getZ(index)) ? DIMENSION_SYSTEM_XYZ : 0)
-                | (!Double.isNaN(sequence.getM(index)) ? DIMENSION_SYSTEM_XYM : 0);
+        | (!Double.isNaN(sequence.getM(index)) ? DIMENSION_SYSTEM_XYM : 0);
     }
 
     private JTSUtils() {

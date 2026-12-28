@@ -88,12 +88,12 @@ public final class TriggerObject extends SchemaObject {
             }
             triggerCallback = (Trigger) obj;
             triggerCallback.init(c2, getSchema().getName(), getName(),
-                    table.getName(), before, typeMask);
+            table.getName(), before, typeMask);
         } catch (Throwable e) {
             // try again later
             triggerCallback = null;
             throw DbException.get(ErrorCode.ERROR_CREATING_TRIGGER_OBJECT_3, e, getName(),
-                triggerClassName != null ? triggerClassName : "..source..", e.toString());
+            triggerClassName != null ? triggerClassName : "..source..", e.toString());
         }
     }
 
@@ -218,7 +218,7 @@ public final class TriggerObject extends SchemaObject {
      * @return true if no further action is required (for 'instead of' triggers)
      */
     public boolean fireRow(SessionLocal session, Table table, Row oldRow, Row newRow,
-            boolean beforeAction, boolean rollback) {
+    boolean beforeAction, boolean rollback) {
         if (!rowBased || before != beforeAction) {
             return false;
         }
@@ -313,7 +313,7 @@ public final class TriggerObject extends SchemaObject {
     }
 
     private static JdbcResultSet createResultSet(JdbcConnection conn, Table table, Row row, boolean updatable)
-            throws SQLException {
+    throws SQLException {
         SimpleResult result = new SimpleResult(table.getSchema().getName(), table.getName());
         for (Column c : table.getColumns()) {
             result.addColumn(c.getName(), c.getType());
@@ -337,7 +337,7 @@ public final class TriggerObject extends SchemaObject {
             return DbException.convert(e);
         }
         return DbException.get(ErrorCode.ERROR_EXECUTING_TRIGGER_3, e, getName(),
-                triggerClassName != null ? triggerClassName : "..source..", e.toString());
+        triggerClassName != null ? triggerClassName : "..source..", e.toString());
     }
 
     /**

@@ -71,7 +71,7 @@ public final class ExpressionList extends Expression {
 
     void initializeType() {
         type = isArray ? TypeInfo.getTypeInfo(Value.ARRAY, list.length, 0, TypeInfo.getHigherType(list))
-                : TypeInfo.getTypeInfo(Value.ROW, 0, 0, new ExtTypeInfoRow(list));
+        : TypeInfo.getTypeInfo(Value.ROW, 0, 0, new ExtTypeInfoRow(list));
     }
 
     @Override
@@ -84,8 +84,8 @@ public final class ExpressionList extends Expression {
     @Override
     public StringBuilder getUnenclosedSQL(StringBuilder builder, int sqlFlags) {
         return isArray //
-                ? writeExpressions(builder.append("ARRAY ["), list, sqlFlags).append(']')
-                : writeExpressions(builder.append("ROW ("), list, sqlFlags).append(')');
+        ? writeExpressions(builder.append("ARRAY ["), list, sqlFlags).append(']')
+        : writeExpressions(builder.append("ROW ("), list, sqlFlags).append(')');
     }
 
     @Override
@@ -126,7 +126,7 @@ public final class ExpressionList extends Expression {
             types[i] = t;
         }
         return isArray ? TypeInfo.getTypeInfo(Value.ARRAY, list.length, 0, TypeInfo.getHigherType(types))
-                : TypeInfo.getTypeInfo(Value.ROW, 0, 0, new ExtTypeInfoRow(types));
+        : TypeInfo.getTypeInfo(Value.ROW, 0, 0, new ExtTypeInfoRow(types));
     }
 
     @Override

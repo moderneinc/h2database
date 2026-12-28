@@ -47,7 +47,7 @@ public class TestReorderWrites extends TestBase {
     private void testMVStore(final boolean partialWrite) {
         // Add partial write test
         // @since 2019-07-31 little-pan
-        println(String.format("testMVStore(): %s partial write", partialWrite? "Enable": "Disable"));
+        println(String.format("testMVStore(): %s partial write", partialWrite ? "Enable" : "Disable"));
         FilePathReorderWrites.setPartialWrites(partialWrite);
 
         FilePathReorderWrites fs = FilePathReorderWrites.register();
@@ -62,8 +62,8 @@ public class TestReorderWrites extends TestBase {
                 FileUtils.delete("memFS:test.mv");
                 FileUtils.delete("memFS:test.mv.copy");
                 MVStore store = new MVStore.Builder().
-                        fileName(fileName).
-                        autoCommitDisabled().open();
+                fileName(fileName).
+                autoCommitDisabled().open();
                 // store.setRetentionTime(10);
                 Map<Integer, byte[]> map = store.openMap("data");
                 map.put(-1, new byte[1]);
@@ -87,16 +87,16 @@ public class TestReorderWrites extends TestBase {
                         log("op " + j + ": ");
                         store.commit();
                         switch (r.nextInt(10)) {
-                        case 0:
-                            log("op compact");
-                            store.compact(100, 10 * 1024);
-                            break;
-                        case 1:
-                        default:
-                            log("op compactMoveChunks");
-                            store.compactFile(1000);
-                            log("op compactFile done");
-                            break;
+                            case 0:
+                                log("op compact");
+                                store.compact(100, 10 * 1024);
+                                break;
+                            case 1:
+                            default:
+                                log("op compactMoveChunks");
+                                store.compactFile(1000);
+                                log("op compactFile done");
+                                break;
                         }
                     }
                     // write has to fail at some point
@@ -117,8 +117,8 @@ public class TestReorderWrites extends TestBase {
                     MVStoreTool.dump(fileName, true);
                 }
                 store = new MVStore.Builder().
-                        fileName(fileName).
-                        autoCommitDisabled().open();
+                fileName(fileName).
+                autoCommitDisabled().open();
                 map = store.openMap("data");
                 if (!map.containsKey(-1)) {
                     fail("key not found, size=" + map.size() + " i=" + i);
@@ -151,7 +151,7 @@ public class TestReorderWrites extends TestBase {
         // Add partial write enable test
         // @since 2019-07-31 little-pan
         FilePathReorderWrites.setPartialWrites(partialWrite);
-        println(String.format("testFileSystem(): %s partial write", partialWrite? "Enable": "Disable"));
+        println(String.format("testFileSystem(): %s partial write", partialWrite ? "Enable" : "Disable"));
 
         String fileName = "reorder:memFS:test";
         final ByteBuffer empty = ByteBuffer.allocate(1024);

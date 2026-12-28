@@ -88,11 +88,11 @@ public class ObjectDataType extends BasicDataType<Object> {
     static final long DOUBLE_ONE_BITS = Double.doubleToLongBits(1.0d);
 
     static final Class<?>[] COMMON_CLASSES = { boolean.class, byte.class,
-            short.class, char.class, int.class, long.class, float.class,
-            double.class, Object.class, Boolean.class, Byte.class, Short.class,
-            Character.class, Integer.class, Long.class, BigInteger.class,
-            Float.class, Double.class, BigDecimal.class, String.class,
-            UUID.class, Date.class };
+    short.class, char.class, int.class, long.class, float.class,
+    double.class, Object.class, Boolean.class, Byte.class, Short.class,
+    Character.class, Integer.class, Long.class, BigInteger.class,
+    Float.class, Double.class, BigDecimal.class, String.class,
+    UUID.class, Date.class };
 
     private static class Holder {
         private static final HashMap<Class<?>, Integer> COMMON_CLASSES_MAP = new HashMap<>(32);
@@ -153,41 +153,41 @@ public class ObjectDataType extends BasicDataType<Object> {
     @SuppressWarnings("rawtypes")
     private AutoDetectDataType selectDataType(int typeId) {
         switch (typeId) {
-        case TYPE_NULL:
-            return NullType.INSTANCE;
-        case TYPE_BOOLEAN:
-            return BooleanType.INSTANCE;
-        case TYPE_BYTE:
-            return ByteType.INSTANCE;
-        case TYPE_SHORT:
-            return ShortType.INSTANCE;
-        case TYPE_CHAR:
-            return  CharacterType.INSTANCE;
-        case TYPE_INT:
-            return IntegerType.INSTANCE;
-        case TYPE_LONG:
-            return LongType.INSTANCE;
-        case TYPE_FLOAT:
-            return FloatType.INSTANCE;
-        case TYPE_DOUBLE:
-            return DoubleType.INSTANCE;
-        case TYPE_BIG_INTEGER:
-            return BigIntegerType.INSTANCE;
-        case TYPE_BIG_DECIMAL:
-            return BigDecimalType.INSTANCE;
-        case TYPE_STRING:
-            return StringType.INSTANCE;
-        case TYPE_UUID:
-            return UUIDType.INSTANCE;
-        case TYPE_DATE:
-            return DateType.INSTANCE;
-        case TYPE_ARRAY:
-            return new ObjectArrayType();
-        case TYPE_SERIALIZED_OBJECT:
-            return new SerializedObjectType(this);
-        default:
-            throw DataUtils.newMVStoreException(DataUtils.ERROR_INTERNAL,
-                    "Unsupported type {0}", typeId);
+            case TYPE_NULL:
+                return NullType.INSTANCE;
+            case TYPE_BOOLEAN:
+                return BooleanType.INSTANCE;
+            case TYPE_BYTE:
+                return ByteType.INSTANCE;
+            case TYPE_SHORT:
+                return ShortType.INSTANCE;
+            case TYPE_CHAR:
+                return CharacterType.INSTANCE;
+            case TYPE_INT:
+                return IntegerType.INSTANCE;
+            case TYPE_LONG:
+                return LongType.INSTANCE;
+            case TYPE_FLOAT:
+                return FloatType.INSTANCE;
+            case TYPE_DOUBLE:
+                return DoubleType.INSTANCE;
+            case TYPE_BIG_INTEGER:
+                return BigIntegerType.INSTANCE;
+            case TYPE_BIG_DECIMAL:
+                return BigDecimalType.INSTANCE;
+            case TYPE_STRING:
+                return StringType.INSTANCE;
+            case TYPE_UUID:
+                return UUIDType.INSTANCE;
+            case TYPE_DATE:
+                return DateType.INSTANCE;
+            case TYPE_ARRAY:
+                return new ObjectArrayType();
+            case TYPE_SERIALIZED_OBJECT:
+                return new SerializedObjectType(this);
+            default:
+                throw DataUtils.newMVStoreException(DataUtils.ERROR_INTERNAL,
+                "Unsupported type {0}", typeId);
         }
     }
 
@@ -199,54 +199,54 @@ public class ObjectDataType extends BasicDataType<Object> {
             typeId = tag;
         } else {
             switch (tag) {
-            case TAG_BOOLEAN_TRUE:
-                typeId = TYPE_BOOLEAN;
-                break;
-            case TAG_INTEGER_NEGATIVE:
-            case TAG_INTEGER_FIXED:
-                typeId = TYPE_INT;
-                break;
-            case TAG_LONG_NEGATIVE:
-            case TAG_LONG_FIXED:
-                typeId = TYPE_LONG;
-                break;
-            case TAG_BIG_INTEGER_0:
-            case TAG_BIG_INTEGER_1:
-            case TAG_BIG_INTEGER_SMALL:
-                typeId = TYPE_BIG_INTEGER;
-                break;
-            case TAG_FLOAT_0:
-            case TAG_FLOAT_1:
-            case TAG_FLOAT_FIXED:
-                typeId = TYPE_FLOAT;
-                break;
-            case TAG_DOUBLE_0:
-            case TAG_DOUBLE_1:
-            case TAG_DOUBLE_FIXED:
-                typeId = TYPE_DOUBLE;
-                break;
-            case TAG_BIG_DECIMAL_0:
-            case TAG_BIG_DECIMAL_1:
-            case TAG_BIG_DECIMAL_SMALL:
-            case TAG_BIG_DECIMAL_SMALL_SCALED:
-                typeId = TYPE_BIG_DECIMAL;
-                break;
-            default:
-                if (tag >= TAG_INTEGER_0_15 && tag <= TAG_INTEGER_0_15 + 15) {
+                case TAG_BOOLEAN_TRUE:
+                    typeId = TYPE_BOOLEAN;
+                    break;
+                case TAG_INTEGER_NEGATIVE:
+                case TAG_INTEGER_FIXED:
                     typeId = TYPE_INT;
-                } else if (tag >= TAG_STRING_0_15
-                        && tag <= TAG_STRING_0_15 + 15) {
-                    typeId = TYPE_STRING;
-                } else if (tag >= TAG_LONG_0_7 && tag <= TAG_LONG_0_7 + 7) {
+                    break;
+                case TAG_LONG_NEGATIVE:
+                case TAG_LONG_FIXED:
                     typeId = TYPE_LONG;
-                } else if (tag >= TAG_BYTE_ARRAY_0_15
-                        && tag <= TAG_BYTE_ARRAY_0_15 + 15) {
-                    typeId = TYPE_ARRAY;
-                } else {
-                    throw DataUtils.newMVStoreException(
-                            DataUtils.ERROR_FILE_CORRUPT, "Unknown tag {0}",
-                            tag);
-                }
+                    break;
+                case TAG_BIG_INTEGER_0:
+                case TAG_BIG_INTEGER_1:
+                case TAG_BIG_INTEGER_SMALL:
+                    typeId = TYPE_BIG_INTEGER;
+                    break;
+                case TAG_FLOAT_0:
+                case TAG_FLOAT_1:
+                case TAG_FLOAT_FIXED:
+                    typeId = TYPE_FLOAT;
+                    break;
+                case TAG_DOUBLE_0:
+                case TAG_DOUBLE_1:
+                case TAG_DOUBLE_FIXED:
+                    typeId = TYPE_DOUBLE;
+                    break;
+                case TAG_BIG_DECIMAL_0:
+                case TAG_BIG_DECIMAL_1:
+                case TAG_BIG_DECIMAL_SMALL:
+                case TAG_BIG_DECIMAL_SMALL_SCALED:
+                    typeId = TYPE_BIG_DECIMAL;
+                    break;
+                default:
+                    if (tag >= TAG_INTEGER_0_15 && tag <= TAG_INTEGER_0_15 + 15) {
+                        typeId = TYPE_INT;
+                    } else if (tag >= TAG_STRING_0_15
+                    && tag <= TAG_STRING_0_15 + 15) {
+                        typeId = TYPE_STRING;
+                    } else if (tag >= TAG_LONG_0_7 && tag <= TAG_LONG_0_7 + 7) {
+                        typeId = TYPE_LONG;
+                    } else if (tag >= TAG_BYTE_ARRAY_0_15
+                    && tag <= TAG_BYTE_ARRAY_0_15 + 15) {
+                        typeId = TYPE_ARRAY;
+                    } else {
+                        throw DataUtils.newMVStoreException(
+                        DataUtils.ERROR_FILE_CORRUPT, "Unknown tag {0}",
+                        tag);
+                    }
             }
         }
         AutoDetectDataType<Object> t = last;
@@ -360,7 +360,7 @@ public class ObjectDataType extends BasicDataType<Object> {
             return out.toByteArray();
         } catch (Throwable e) {
             throw DataUtils.newIllegalArgumentException(
-                    "Could not serialize {0}", obj, e);
+            "Could not serialize {0}", obj, e);
         }
     }
 
@@ -377,7 +377,7 @@ public class ObjectDataType extends BasicDataType<Object> {
             return is.readObject();
         } catch (Throwable e) {
             throw DataUtils.newIllegalArgumentException(
-                    "Could not deserialize {0}", Arrays.toString(data), e);
+            "Could not deserialize {0}", Arrays.toString(data), e);
         }
     }
 
@@ -748,12 +748,12 @@ public class ObjectDataType extends BasicDataType<Object> {
         @Override
         public Integer read(ByteBuffer buff, int tag) {
             switch (tag) {
-            case TYPE_INT:
-                return DataUtils.readVarInt(buff);
-            case TAG_INTEGER_NEGATIVE:
-                return -DataUtils.readVarInt(buff);
-            case TAG_INTEGER_FIXED:
-                return buff.getInt();
+                case TYPE_INT:
+                    return DataUtils.readVarInt(buff);
+                case TAG_INTEGER_NEGATIVE:
+                    return -DataUtils.readVarInt(buff);
+                case TAG_INTEGER_FIXED:
+                    return buff.getInt();
             }
             return tag - TAG_INTEGER_0_15;
         }
@@ -819,12 +819,12 @@ public class ObjectDataType extends BasicDataType<Object> {
         @Override
         public Long read(ByteBuffer buff, int tag) {
             switch (tag) {
-            case TYPE_LONG:
-                return DataUtils.readVarLong(buff);
-            case TAG_LONG_NEGATIVE:
-                return -DataUtils.readVarLong(buff);
-            case TAG_LONG_FIXED:
-                return buff.getLong();
+                case TYPE_LONG:
+                    return DataUtils.readVarLong(buff);
+                case TAG_LONG_NEGATIVE:
+                    return -DataUtils.readVarLong(buff);
+                case TAG_LONG_FIXED:
+                    return buff.getLong();
             }
             return (long) (tag - TAG_LONG_0_7);
         }
@@ -885,15 +885,15 @@ public class ObjectDataType extends BasicDataType<Object> {
         @Override
         public Float read(ByteBuffer buff, int tag) {
             switch (tag) {
-            case TAG_FLOAT_0:
-                return 0f;
-            case TAG_FLOAT_1:
-                return 1f;
-            case TAG_FLOAT_FIXED:
-                return buff.getFloat();
+                case TAG_FLOAT_0:
+                    return 0f;
+                case TAG_FLOAT_1:
+                    return 1f;
+                case TAG_FLOAT_FIXED:
+                    return buff.getFloat();
             }
             return Float.intBitsToFloat(Integer.reverse(DataUtils
-                    .readVarInt(buff)));
+            .readVarInt(buff)));
         }
 
     }
@@ -955,15 +955,15 @@ public class ObjectDataType extends BasicDataType<Object> {
         @Override
         public Double read(ByteBuffer buff, int tag) {
             switch (tag) {
-            case TAG_DOUBLE_0:
-                return 0d;
-            case TAG_DOUBLE_1:
-                return 1d;
-            case TAG_DOUBLE_FIXED:
-                return buff.getDouble();
+                case TAG_DOUBLE_0:
+                    return 0d;
+                case TAG_DOUBLE_1:
+                    return 1d;
+                case TAG_DOUBLE_FIXED:
+                    return buff.getDouble();
             }
             return Double.longBitsToDouble(Long.reverse(DataUtils
-                    .readVarLong(buff)));
+            .readVarLong(buff)));
         }
     }
 
@@ -1006,11 +1006,11 @@ public class ObjectDataType extends BasicDataType<Object> {
                 int bits = x.bitLength();
                 if (bits <= 63) {
                     buff.put((byte) TAG_BIG_INTEGER_SMALL).putVarLong(
-                            x.longValue());
+                    x.longValue());
                 } else {
                     byte[] bytes = x.toByteArray();
                     buff.put((byte) TYPE_BIG_INTEGER).putVarInt(bytes.length)
-                            .put(bytes);
+                    .put(bytes);
                 }
             }
         }
@@ -1023,12 +1023,12 @@ public class ObjectDataType extends BasicDataType<Object> {
         @Override
         public BigInteger read(ByteBuffer buff, int tag) {
             switch (tag) {
-            case TAG_BIG_INTEGER_0:
-                return BigInteger.ZERO;
-            case TAG_BIG_INTEGER_1:
-                return BigInteger.ONE;
-            case TAG_BIG_INTEGER_SMALL:
-                return BigInteger.valueOf(DataUtils.readVarLong(buff));
+                case TAG_BIG_INTEGER_0:
+                    return BigInteger.ZERO;
+                case TAG_BIG_INTEGER_1:
+                    return BigInteger.ONE;
+                case TAG_BIG_INTEGER_SMALL:
+                    return BigInteger.valueOf(DataUtils.readVarLong(buff));
             }
             int len = DataUtils.readVarInt(buff);
             byte[] bytes = Utils.newBytes(len);
@@ -1081,13 +1081,13 @@ public class ObjectDataType extends BasicDataType<Object> {
                         buff.put((byte) TAG_BIG_DECIMAL_SMALL);
                     } else {
                         buff.put((byte) TAG_BIG_DECIMAL_SMALL_SCALED)
-                                .putVarInt(scale);
+                        .putVarInt(scale);
                     }
                     buff.putVarLong(b.longValue());
                 } else {
                     byte[] bytes = b.toByteArray();
                     buff.put((byte) TYPE_BIG_DECIMAL).putVarInt(scale)
-                            .putVarInt(bytes.length).put(bytes);
+                    .putVarInt(bytes.length).put(bytes);
                 }
             }
         }
@@ -1100,15 +1100,15 @@ public class ObjectDataType extends BasicDataType<Object> {
         @Override
         public BigDecimal read(ByteBuffer buff, int tag) {
             switch (tag) {
-            case TAG_BIG_DECIMAL_0:
-                return BigDecimal.ZERO;
-            case TAG_BIG_DECIMAL_1:
-                return BigDecimal.ONE;
-            case TAG_BIG_DECIMAL_SMALL:
-                return BigDecimal.valueOf(DataUtils.readVarLong(buff));
-            case TAG_BIG_DECIMAL_SMALL_SCALED:
-                int scale = DataUtils.readVarInt(buff);
-                return BigDecimal.valueOf(DataUtils.readVarLong(buff), scale);
+                case TAG_BIG_DECIMAL_0:
+                    return BigDecimal.ZERO;
+                case TAG_BIG_DECIMAL_1:
+                    return BigDecimal.ONE;
+                case TAG_BIG_DECIMAL_SMALL:
+                    return BigDecimal.valueOf(DataUtils.readVarLong(buff));
+                case TAG_BIG_DECIMAL_SMALL_SCALED:
+                    int scale = DataUtils.readVarInt(buff);
+                    return BigDecimal.valueOf(DataUtils.readVarLong(buff), scale);
             }
             int scale = DataUtils.readVarInt(buff);
             int len = DataUtils.readVarInt(buff);
@@ -1356,7 +1356,7 @@ public class ObjectDataType extends BasicDataType<Object> {
                     int x;
                     if (type == boolean.class) {
                         x = Integer.signum((((boolean[]) aObj)[i] ? 1 : 0)
-                                - (((boolean[]) bObj)[i] ? 1 : 0));
+                        - (((boolean[]) bObj)[i] ? 1 : 0));
                     } else if (type == char.class) {
                         x = Integer.signum(((char[]) aObj)[i] - ((char[]) bObj)[i]);
                     } else if (type == short.class) {
@@ -1367,10 +1367,10 @@ public class ObjectDataType extends BasicDataType<Object> {
                         x = Integer.compare(a, b);
                     } else if (type == float.class) {
                         x = Float.compare(((float[]) aObj)[i],
-                                ((float[]) bObj)[i]);
+                        ((float[]) bObj)[i]);
                     } else if (type == double.class) {
                         x = Double.compare(((double[]) aObj)[i],
-                                ((double[]) bObj)[i]);
+                        ((double[]) bObj)[i]);
                     } else {
                         long a = ((long[]) aObj)[i];
                         long b = ((long[]) bObj)[i];
@@ -1410,15 +1410,15 @@ public class ObjectDataType extends BasicDataType<Object> {
                             buff.put((byte) (TAG_BYTE_ARRAY_0_15 + len));
                         } else {
                             buff.put((byte) TYPE_ARRAY)
-                                    .put((byte) classId.intValue())
-                                    .putVarInt(len);
+                            .put((byte) classId.intValue())
+                            .putVarInt(len);
                         }
                         buff.put(data);
                         return;
                     }
                     int len = Array.getLength(obj);
                     buff.put((byte) TYPE_ARRAY).put((byte) classId.intValue())
-                            .putVarInt(len);
+                    .putVarInt(len);
                     for (int i = 0; i < len; i++) {
                         if (type == boolean.class) {
                             buff.put((byte) (((boolean[]) obj)[i] ? 1 : 0));
@@ -1475,8 +1475,8 @@ public class ObjectDataType extends BasicDataType<Object> {
                     clazz = Class.forName(componentType);
                 } catch (Exception e) {
                     throw DataUtils.newMVStoreException(
-                            DataUtils.ERROR_SERIALIZATION,
-                            "Could not get class {0}", componentType, e);
+                    DataUtils.ERROR_SERIALIZATION,
+                    "Could not get class {0}", componentType, e);
                 }
             } else {
                 clazz = COMMON_CLASSES[ct];
@@ -1486,9 +1486,9 @@ public class ObjectDataType extends BasicDataType<Object> {
                 obj = Array.newInstance(clazz, len);
             } catch (Exception e) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_SERIALIZATION,
-                        "Could not create array of type {0} length {1}", clazz,
-                        len, e);
+                DataUtils.ERROR_SERIALIZATION,
+                "Could not create array of type {0} length {1}", clazz,
+                len, e);
             }
             if (clazz.isPrimitive()) {
                 for (int i = 0; i < len; i++) {
@@ -1592,7 +1592,7 @@ public class ObjectDataType extends BasicDataType<Object> {
             // using an exponential moving average
             averageSize = (int) ((size + 15L * averageSize) / 16);
             buff.put((byte) TYPE_SERIALIZED_OBJECT).putVarInt(data.length)
-                    .put(data);
+            .put(data);
         }
 
         @Override

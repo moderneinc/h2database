@@ -153,7 +153,7 @@ public abstract class FileStore<C extends Chunk<C>>
      * It is split in 16 segments. The stack move distance is 2% of the expected
      * number of entries.
      */
-    private final CacheLongKeyLIRS<Page<?,?>> cache;
+    private final CacheLongKeyLIRS<Page<?, ?>> cache;
 
     /**
      * Cache for chunks "Table of Content" used to translate page's
@@ -217,8 +217,6 @@ public abstract class FileStore<C extends Chunk<C>>
     public static final int PIPE_LENGTH = 3;
 
 
-
-
     protected FileStore(Map<String, Object> config) {
         recoveryMode = config.containsKey("recoveryMode");
         autoCompactFillRate = DataUtils.getConfigParam(config, "autoCompactFillRate", 90);
@@ -229,7 +227,7 @@ public abstract class FileStore<C extends Chunk<C>>
             cc.maxMemory = mb * 1024L * 1024L;
             Object o = config.get("cacheConcurrency");
             if (o != null) {
-                cc.segmentCount = (Integer)o;
+                cc.segmentCount = (Integer) o;
             }
         }
         cache = cc == null ? null : new CacheLongKeyLIRS<>(cc);
@@ -260,7 +258,7 @@ public abstract class FileStore<C extends Chunk<C>>
     }
 
     public final void bind(MVStore mvStore) {
-        if(this.mvStore != mvStore) {
+        if (this.mvStore != mvStore) {
             long pos = layout == null ? 0L : layout.getRootPage().getPos();
             layout = new MVMap<>(mvStore, 0, StringDataType.INSTANCE, StringDataType.INSTANCE);
             layout.setRootPos(pos, mvStore.getCurrentVersion());
@@ -315,7 +313,7 @@ public abstract class FileStore<C extends Chunk<C>>
     }
 
     @SuppressWarnings("ReferenceEquality")
-    public final boolean isRegularMap(MVMap<?,?> map) {
+    public final boolean isRegularMap(MVMap<?, ?> map) {
         return map != layout;
     }
 
@@ -517,7 +515,7 @@ public abstract class FileStore<C extends Chunk<C>>
         long now = System.currentTimeMillis();
         // calculate the year (doesn't have to be exact;
         // we assume 365.25 days per year, * 4 = 1461)
-        int year =  1970 + (int) (now / (1000L * 60 * 60 * 6 * 1461));
+        int year = 1970 + (int) (now / (1000L * 60 * 60 * 6 * 1461));
         if (year < 2014) {
             // if the year is before 2014,
             // we assume the system doesn't have a real-time clock,
@@ -534,31 +532,31 @@ public abstract class FileStore<C extends Chunk<C>>
         int blockSize = DataUtils.readHexInt(storeHeader, FileStore.HDR_BLOCK_SIZE, FileStore.BLOCK_SIZE);
         if (blockSize != FileStore.BLOCK_SIZE) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_UNSUPPORTED_FORMAT,
-                    "Block size {0} is currently not supported",
-                    blockSize);
+            DataUtils.ERROR_UNSUPPORTED_FORMAT,
+            "Block size {0} is currently not supported",
+            blockSize);
         }
         long format = DataUtils.readHexLong(storeHeader, HDR_FORMAT, 1);
         if (!isReadOnly()) {
             if (format > FORMAT_WRITE_MAX) {
                 throw getUnsupportedWriteFormatException(format, FORMAT_WRITE_MAX,
-                        "The write format {0} is larger than the supported format {1}");
+                "The write format {0} is larger than the supported format {1}");
             } else if (format < FORMAT_WRITE_MIN) {
                 throw getUnsupportedWriteFormatException(format, FORMAT_WRITE_MIN,
-                        "The write format {0} is smaller than the supported format {1}");
+                "The write format {0} is smaller than the supported format {1}");
             }
         }
         format = DataUtils.readHexLong(storeHeader, HDR_FORMAT_READ, format);
         if (format > FORMAT_READ_MAX) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_UNSUPPORTED_FORMAT,
-                    "The read format {0} is larger than the supported format {1}",
-                    format, FORMAT_READ_MAX);
+            DataUtils.ERROR_UNSUPPORTED_FORMAT,
+            "The read format {0} is larger than the supported format {1}",
+            format, FORMAT_READ_MAX);
         } else if (format < FORMAT_READ_MIN) {
             throw DataUtils.newMVStoreException(
-                    DataUtils.ERROR_UNSUPPORTED_FORMAT,
-                    "The read format {0} is smaller than the supported format {1}",
-                    format, FORMAT_READ_MIN);
+            DataUtils.ERROR_UNSUPPORTED_FORMAT,
+            "The read format {0} is smaller than the supported format {1}",
+            format, FORMAT_READ_MIN);
         }
     }
 
@@ -588,7 +586,7 @@ public abstract class FileStore<C extends Chunk<C>>
         Set<String> keysToRemove = new HashSet<>();
 
         // split meta map off layout map
-        for (String prefix : new String[]{ DataUtils.META_NAME, DataUtils.META_MAP }) {
+        for (String prefix : new String[] { DataUtils.META_NAME, DataUtils.META_MAP }) {
             for (Iterator<String> it = layout.keyIterator(prefix); it.hasNext(); ) {
                 String key = it.next();
                 if (!key.startsWith(prefix)) {
@@ -601,13 +599,13 @@ public abstract class FileStore<C extends Chunk<C>>
         }
 
         // remove roots of non-existent maps (leftover after unfinished map removal)
-        for (Iterator<String> it = layout.keyIterator(DataUtils.META_ROOT); it.hasNext();) {
+        for (Iterator<String> it = layout.keyIterator(DataUtils.META_ROOT); it.hasNext(); ) {
             String key = it.next();
             if (!key.startsWith(DataUtils.META_ROOT)) {
                 break;
             }
             String mapIdStr = key.substring(key.lastIndexOf('.') + 1);
-            if(!meta.containsKey(DataUtils.META_MAP + mapIdStr) && DataUtils.parseHexInt(mapIdStr) != meta.getId()) {
+            if (!meta.containsKey(DataUtils.META_MAP + mapIdStr) && DataUtils.parseHexInt(mapIdStr) != meta.getId()) {
                 keysToRemove.add(key);
             }
         }
@@ -649,10 +647,10 @@ public abstract class FileStore<C extends Chunk<C>>
             List<C> toBeFreed = new ArrayList<>();
             C chunk;
             while ((chunk = deadChunks.poll()) != null &&
-                    (isSeasonedChunk(chunk, time) && canOverwriteChunk(chunk, oldestVersionToKeep) ||
-                            // if chunk is not ready yet, put it back and exit
-                            // since this deque is unbounded, offerFirst() always return true
-                            !deadChunks.offerFirst(chunk))) {
+            (isSeasonedChunk(chunk, time) && canOverwriteChunk(chunk, oldestVersionToKeep) ||
+            // if chunk is not ready yet, put it back and exit
+            // since this deque is unbounded, offerFirst() always return true
+            !deadChunks.offerFirst(chunk))) {
 
                 if (chunks.remove(chunk.id) != null) {
                     // purge dead pages from cache
@@ -794,8 +792,8 @@ public abstract class FileStore<C extends Chunk<C>>
             }
             if (!old.isSaved()) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_INTERNAL,
-                        "Last block {0} not stored, possibly due to out-of-memory", old);
+                DataUtils.ERROR_INTERNAL,
+                "Last block {0} not stored, possibly due to out-of-memory", old);
             }
         }
         return newChunkId;
@@ -900,10 +898,9 @@ public abstract class FileStore<C extends Chunk<C>>
      * @param mvStore that owns this FileStore
      */
     protected abstract void compactStore(int thresholdFillRate, long maxCompactTime, int maxWriteSize, //
-            MVStore mvStore);
+    MVStore mvStore);
 
     protected abstract void doHousekeeping(MVStore mvStore) throws InterruptedException;
-
 
 
     public MVMap<String, String> start() {
@@ -984,7 +981,7 @@ public abstract class FileStore<C extends Chunk<C>>
     }
 
     protected final boolean findLastChunkWithCompleteValidChunkSet(Comparator<C> chunkComparator,
-            Map<Long, C> validChunksByLocation, boolean afterFullScan) {
+    Map<Long, C> validChunksByLocation, boolean afterFullScan) {
         // this collection will hold potential candidates for lastChunk to fall back to,
         // in order from the most to the least likely
         C[] array = createChunksArray(validChunksByLocation.size());
@@ -1023,7 +1020,7 @@ public abstract class FileStore<C extends Chunk<C>>
                         }
                     }
                     if (!c.isLive() && validChunksById.get(c.id) == null &&
-                            (afterFullScan || readChunkHeaderAndFooter(c.block, c.id) == null)) {
+                    (afterFullScan || readChunkHeaderAndFooter(c.block, c.id) == null)) {
                         // chunk reference is invalid but chunk is not live anymore:
                         // we can just remove entry from meta, referencing to this chunk,
                         // but store maybe R/O, and it's not properly started yet,
@@ -1039,7 +1036,7 @@ public abstract class FileStore<C extends Chunk<C>>
                         }
                     }
                 }
-            } catch(Exception ignored) {
+            } catch (Exception ignored) {
                 verified = false;
             }
             if (verified) {
@@ -1056,7 +1053,7 @@ public abstract class FileStore<C extends Chunk<C>>
 
     private C readChunkHeader(long block) {
         long p = block * FileStore.BLOCK_SIZE;
-        ByteBuffer buff = readFully((C)null, p, Chunk.MAX_HEADER_LENGTH);
+        ByteBuffer buff = readFully((C) null, p, Chunk.MAX_HEADER_LENGTH);
         Throwable exception = null;
         try {
             C chunk = createChunk(Chunk.readChunkHeader(buff));
@@ -1073,8 +1070,8 @@ public abstract class FileStore<C extends Chunk<C>>
             exception = e;
         }
         throw DataUtils.newMVStoreException(
-                DataUtils.ERROR_FILE_CORRUPT,
-                "File corrupt reading chunk at position {0}", p, exception);
+        DataUtils.ERROR_FILE_CORRUPT,
+        "File corrupt reading chunk at position {0}", p, exception);
     }
 
     protected Iterable<C> getChunksFromLayoutMap() {
@@ -1088,7 +1085,7 @@ public abstract class FileStore<C extends Chunk<C>>
 
             @Override
             public boolean hasNext() {
-                if(nextChunk == null && cursor.hasNext()) {
+                if (nextChunk == null && cursor.hasNext()) {
                     if (cursor.next().startsWith(DataUtils.META_CHUNK)) {
                         nextChunk = createChunk(cursor.getValue());
                         // might be there already, due to layout traversal
@@ -1170,10 +1167,10 @@ public abstract class FileStore<C extends Chunk<C>>
         try {
             // read the chunk footer of the last block of the file
             long pos = block * FileStore.BLOCK_SIZE - Chunk.FOOTER_LENGTH;
-            if(pos < 0) {
+            if (pos < 0) {
                 return null;
             }
-            ByteBuffer lastBlock = readFully((C)null, pos, Chunk.FOOTER_LENGTH);
+            ByteBuffer lastBlock = readFully((C) null, pos, Chunk.FOOTER_LENGTH);
             byte[] buff = new byte[Chunk.FOOTER_LENGTH];
             lastBlock.get(buff);
             HashMap<String, String> m = DataUtils.parseChecksummedMap(buff);
@@ -1231,7 +1228,8 @@ public abstract class FileStore<C extends Chunk<C>>
     }
 
 
-    public void sync() {}
+    public void sync() {
+    }
 
     public abstract int getFillRate();
 
@@ -1372,15 +1370,15 @@ public abstract class FileStore<C extends Chunk<C>>
     private int serializationExecutorHWM;
 
 
-    final void storeIt(ArrayList<Page<?,?>> changed, long version, boolean syncWrite) throws ExecutionException {
+    final void storeIt(ArrayList<Page<?, ?>> changed, long version, boolean syncWrite) throws ExecutionException {
         lastCommitTime = getTimeSinceCreation();
         serializationExecutorHWM = submitOrRun(serializationExecutor,
-                () -> serializeAndStore(syncWrite, changed, lastCommitTime, version),
-                syncWrite, PIPE_LENGTH, serializationExecutorHWM);
+        () -> serializeAndStore(syncWrite, changed, lastCommitTime, version),
+        syncWrite, PIPE_LENGTH, serializationExecutorHWM);
     }
 
     private static int submitOrRun(ThreadPoolExecutor executor, Runnable action,
-                                    boolean syncRun, int threshold, int hwm) throws ExecutionException {
+    boolean syncRun, int threshold, int hwm) throws ExecutionException {
         if (executor != null) {
             try {
                 Future<?> future = executor.submit(action);
@@ -1392,7 +1390,8 @@ public abstract class FileStore<C extends Chunk<C>>
                 if (syncRun || size > threshold) {
                     try {
                         future.get();
-                    } catch (InterruptedException ignore) {/**/}
+                    } catch (InterruptedException ignore) {/**/
+                    }
                 }
                 return hwm;
             } catch (RejectedExecutionException ex) {
@@ -1407,7 +1406,7 @@ public abstract class FileStore<C extends Chunk<C>>
 
     private int bufferSaveExecutorHWM;
 
-    private void serializeAndStore(boolean syncRun, ArrayList<Page<?,?>> changed, long time, long version) {
+    private void serializeAndStore(boolean syncRun, ArrayList<Page<?, ?>> changed, long time, long version) {
         serializationLock.lock();
         try {
             C lastChunk = null;
@@ -1415,7 +1414,7 @@ public abstract class FileStore<C extends Chunk<C>>
             if (chunkId != 0) {
                 chunkId &= Chunk.MAX_ID;
                 lastChunk = chunks.get(chunkId);
-                assert lastChunk != null : lastChunkId + " ("+chunkId+") " + chunks;
+                assert lastChunk != null : lastChunkId + " (" + chunkId + ") " + chunks;
                 // never go backward in time
                 time = Math.max(lastChunk.time, time);
             }
@@ -1432,7 +1431,7 @@ public abstract class FileStore<C extends Chunk<C>>
             }
 
             bufferSaveExecutorHWM = submitOrRun(bufferSaveExecutor, () -> storeBuffer(c, buff),
-                    syncRun, 5, bufferSaveExecutorHWM);
+            syncRun, 5, bufferSaveExecutorHWM);
 
             for (Page<?, ?> p : changed) {
                 p.releaseSavedPages();
@@ -1454,7 +1453,7 @@ public abstract class FileStore<C extends Chunk<C>>
 
         long version = c.version;
         PageSerializationManager pageSerializationManager = new PageSerializationManager(c, buff);
-        for (Page<?,?> p : changed) {
+        for (Page<?, ?> p : changed) {
             String key = MVMap.getMapRootKey(p.getMapId());
             if (p.getTotalCount() == 0) {
                 layout.remove(key);
@@ -1477,7 +1476,7 @@ public abstract class FileStore<C extends Chunk<C>>
             }
         }
 
-        RootReference<String,String> layoutRootReference = layout.setWriteVersion(version);
+        RootReference<String, String> layoutRootReference = layout.setWriteVersion(version);
         assert layoutRootReference != null;
         assert layoutRootReference.version == version : layoutRootReference.version + " != " + version;
 
@@ -1485,7 +1484,7 @@ public abstract class FileStore<C extends Chunk<C>>
 
         mvStore.onVersionChange(version);
 
-        Page<String,String> layoutRoot = layoutRootReference.root;
+        Page<String, String> layoutRoot = layoutRootReference.root;
         layoutRoot.writeUnsavedRecursive(pageSerializationManager);
         c.layoutRootPos = layoutRoot.getPos();
         changed.add(layoutRoot);
@@ -1513,7 +1512,7 @@ public abstract class FileStore<C extends Chunk<C>>
                 throw DataUtils.newMVStoreException(DataUtils.ERROR_WRITING_FAILED, "This fileStore is closed");
             }
 
-            int headerLength = (int)c.next;
+            int headerLength = (int) c.next;
 
             allocateChunkSpace(c, buff);
 
@@ -1558,7 +1557,7 @@ public abstract class FileStore<C extends Chunk<C>>
                     if (chunk != null) {
                         modifiedChunks.add(chunk);
                         if (chunk.accountForRemovedPage(rpi.getPageNo(), rpi.getPageLength(),
-                                rpi.isPinned(), time, rpi.version)) {
+                        rpi.isPinned(), time, rpi.version)) {
                             registerDeadChunk(chunk);
                         }
                     }
@@ -1645,7 +1644,7 @@ public abstract class FileStore<C extends Chunk<C>>
      * Put the page in the cache.
      * @param page the page
      */
-    void cachePage(Page<?,?> page) {
+    void cachePage(Page<?, ?> page) {
         if (cache != null) {
             cache.put(page.getPos(), page, page.getMemory());
         }
@@ -1784,13 +1783,13 @@ public abstract class FileStore<C extends Chunk<C>>
         // queue will be ordered in descending order of collectionPriority values,
         // so most desirable chunks will stay at the tail
         PriorityQueue<C> queue = new PriorityQueue<>(this.chunks.size() / 4 + 1,
-                (o1, o2) -> {
-                    int comp = Integer.compare(o2.collectPriority, o1.collectPriority);
-                    if (comp == 0) {
-                        comp = Long.compare(o2.maxLenLive, o1.maxLenLive);
-                    }
-                    return comp;
-                });
+        (o1, o2) -> {
+            int comp = Integer.compare(o2.collectPriority, o1.collectPriority);
+            if (comp == 0) {
+                comp = Long.compare(o2.maxLenLive, o1.maxLenLive);
+            }
+            return comp;
+        });
 
         long totalSize = 0;
         long latestVersion = lastChunkVersion() + 1;
@@ -1915,7 +1914,7 @@ public abstract class FileStore<C extends Chunk<C>>
                         int mapId = DataUtils.getPageMapId(tocElement);
                         MVMap<String, String> metaMap = mvStore.getMetaMap();
                         MVMap<?, ?> map = mapId == layout.getId() ? layout
-                                : mapId == metaMap.getId() ? metaMap : mvStore.getMap(mapId);
+                        : mapId == metaMap.getId() ? metaMap : mvStore.getMap(mapId);
                         if (map != null && !map.isClosed()) {
                             assert !map.isSingleWriter();
                             if (secondPass || DataUtils.isLeafPosition(tocElement)) {
@@ -1948,17 +1947,17 @@ public abstract class FileStore<C extends Chunk<C>>
      * @param pos the page position
      * @return the page
      */
-    <K,V> Page<K,V> readPage(MVMap<K,V> map, long pos) {
+    <K, V> Page<K, V> readPage(MVMap<K, V> map, long pos) {
         try {
             if (!DataUtils.isPageSaved(pos)) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_FILE_CORRUPT, "Position 0");
+                DataUtils.ERROR_FILE_CORRUPT, "Position 0");
             }
-            Page<K,V> page = readPageFromCache(pos);
+            Page<K, V> page = readPageFromCache(pos);
             if (page == null) {
                 C chunk = getChunk(pos);
                 int pageOffset = DataUtils.getPageOffset(pos);
-                while(true) {
+                while (true) {
                     MVStoreException exception = null;
                     ByteBuffer buff = chunk.buffer;
                     boolean alreadySaved = buff == null;
@@ -1976,8 +1975,8 @@ public abstract class FileStore<C extends Chunk<C>>
                         exception = e;
                     } catch (Exception e) {
                         exception = DataUtils.newMVStoreException(DataUtils.ERROR_FILE_CORRUPT,
-                                "Unable to read the page at position 0x{0}, chunk {1}, offset 0x{3}",
-                                Long.toHexString(pos), chunk, Long.toHexString(pageOffset), e);
+                        "Unable to read the page at position 0x{0}, chunk {1}, offset 0x{3}",
+                        Long.toHexString(pos), chunk, Long.toHexString(pageOffset), e);
                     }
                     if (alreadySaved) {
                         if (exception == null) {
@@ -2010,14 +2009,14 @@ public abstract class FileStore<C extends Chunk<C>>
             String s = layout.get(Chunk.getMetaKey(chunkId));
             if (s == null) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_CHUNK_NOT_FOUND,
-                        "Chunk {0} not found", chunkId);
+                DataUtils.ERROR_CHUNK_NOT_FOUND,
+                "Chunk {0} not found", chunkId);
             }
             c = createChunk(s);
             if (!c.isSaved()) {
                 throw DataUtils.newMVStoreException(
-                        DataUtils.ERROR_FILE_CORRUPT,
-                        "Chunk {0} is invalid", chunkId);
+                DataUtils.ERROR_FILE_CORRUPT,
+                "Chunk {0} is invalid", chunkId);
             }
             chunks.put(c.id, c);
         }
@@ -2074,7 +2073,7 @@ public abstract class FileStore<C extends Chunk<C>>
 
     @SuppressWarnings("unchecked")
     private <K, V> Page<K, V> readPageFromCache(long pos) {
-        return cache == null ? null : (Page<K,V>)cache.get(pos);
+        return cache == null ? null : (Page<K, V>) cache.get(pos);
     }
 
     /**
@@ -2092,7 +2091,6 @@ public abstract class FileStore<C extends Chunk<C>>
         RemovedPageInfo rpi = new RemovedPageInfo(pos, pinned, version, pageNo);
         removedPages.add(rpi);
     }
-
 
 
     public final class PageSerializationManager
@@ -2124,14 +2122,14 @@ public abstract class FileStore<C extends Chunk<C>>
             long pagePos = DataUtils.composePagePos(chunk.id, tocElement);
             int chunkId = getChunkId();
             int check = DataUtils.getCheckValue(chunkId)
-                    ^ DataUtils.getCheckValue(offset)
-                    ^ DataUtils.getCheckValue(pageLength);
+            ^ DataUtils.getCheckValue(offset)
+            ^ DataUtils.getCheckValue(pageLength);
             buff.putInt(offset, pageLength).
-                putShort(offset + 4, (short) check);
+            putShort(offset + 4, (short) check);
             return pagePos;
         }
 
-        public void onPageSerialized(Page<?,?> page, boolean isDeleted, int diskSpaceUsed, boolean isPinned) {
+        public void onPageSerialized(Page<?, ?> page, boolean isDeleted, int diskSpaceUsed, boolean isPinned) {
             cachePage(page);
             if (!page.isLeaf()) {
                 // cache again - this will make sure nodes stays in the cache
@@ -2204,7 +2202,7 @@ public abstract class FileStore<C extends Chunk<C>>
             assert pageNo >= 0;
             assert pageNo >> 26 == 0;
 
-            long result = (pagePos & ~((0xFFFFFFFFL << 6) | 1)) | ((long)pageNo << 6);
+            long result = (pagePos & ~((0xFFFFFFFFL << 6) | 1)) | ((long) pageNo << 6);
             if (isPinned) {
                 result |= 1;
             }
@@ -2214,12 +2212,12 @@ public abstract class FileStore<C extends Chunk<C>>
         @Override
         public String toString() {
             return "RemovedPageInfo{" +
-                    "version=" + version +
-                    ", chunk=" + getPageChunkId() +
-                    ", pageNo=" + getPageNo() +
-                    ", len=" + getPageLength() +
-                    (isPinned() ? ", pinned" : "") +
-                    '}';
+            "version=" + version +
+            ", chunk=" + getPageChunkId() +
+            ", pageNo=" + getPageNo() +
+            ", len=" + getPageLength() +
+            (isPinned() ? ", pinned" : "") +
+            '}';
         }
     }
 
@@ -2246,7 +2244,8 @@ public abstract class FileStore<C extends Chunk<C>>
                 synchronized (sync) {
                     try {
                         sync.wait(sleep);
-                    } catch (InterruptedException ignore) {/**/}
+                    } catch (InterruptedException ignore) {/**/
+                    }
                 }
                 if (!store.isBackgroundThread()) {
                     break;

@@ -252,52 +252,52 @@ public class SetTypes {
 
     static {
         TYPES = List.of( //
-                "IGNORECASE", //
-                "MAX_LOG_SIZE", //
-                "MODE", //
-                "READONLY", //
-                "LOCK_TIMEOUT", //
-                "DEFAULT_LOCK_TIMEOUT", //
-                "DEFAULT_TABLE_TYPE", //
-                "CACHE_SIZE", //
-                "TRACE_LEVEL_SYSTEM_OUT", //
-                "TRACE_LEVEL_FILE", //
-                "TRACE_MAX_FILE_SIZE", //
-                "COLLATION", //
-                "CLUSTER", //
-                "WRITE_DELAY", //
-                "DATABASE_EVENT_LISTENER", //
-                "MAX_MEMORY_ROWS", //
-                "LOCK_MODE", //
-                "DB_CLOSE_DELAY", //
-                "THROTTLE", //
-                "MAX_MEMORY_UNDO", //
-                "MAX_LENGTH_INPLACE_LOB", //
-                "ALLOW_LITERALS", //
-                "SCHEMA", //
-                "OPTIMIZE_REUSE_RESULTS", //
-                "SCHEMA_SEARCH_PATH", //
-                "REFERENTIAL_INTEGRITY", //
-                "MAX_OPERATION_MEMORY", //
-                "EXCLUSIVE", //
-                "CREATE_BUILD", //
-                "@", //
-                "QUERY_TIMEOUT", //
-                "REDO_LOG_BINARY", //
-                "JAVA_OBJECT_SERIALIZER", //
-                "RETENTION_TIME", //
-                "QUERY_STATISTICS", //
-                "QUERY_STATISTICS_MAX_ENTRIES", //
-                "LAZY_QUERY_EXECUTION", //
-                "BUILTIN_ALIAS_OVERRIDE", //
-                "AUTHENTICATOR", //
-                "IGNORE_CATALOGS", //
-                "CATALOG", //
-                "NON_KEYWORDS", //
-                "TIME ZONE", //
-                "VARIABLE_BINARY", //
-                "DEFAULT_NULL_ORDERING", //
-                "TRUNCATE_LARGE_LENGTH");
+        "IGNORECASE", //
+        "MAX_LOG_SIZE", //
+        "MODE", //
+        "READONLY", //
+        "LOCK_TIMEOUT", //
+        "DEFAULT_LOCK_TIMEOUT", //
+        "DEFAULT_TABLE_TYPE", //
+        "CACHE_SIZE", //
+        "TRACE_LEVEL_SYSTEM_OUT", //
+        "TRACE_LEVEL_FILE", //
+        "TRACE_MAX_FILE_SIZE", //
+        "COLLATION", //
+        "CLUSTER", //
+        "WRITE_DELAY", //
+        "DATABASE_EVENT_LISTENER", //
+        "MAX_MEMORY_ROWS", //
+        "LOCK_MODE", //
+        "DB_CLOSE_DELAY", //
+        "THROTTLE", //
+        "MAX_MEMORY_UNDO", //
+        "MAX_LENGTH_INPLACE_LOB", //
+        "ALLOW_LITERALS", //
+        "SCHEMA", //
+        "OPTIMIZE_REUSE_RESULTS", //
+        "SCHEMA_SEARCH_PATH", //
+        "REFERENTIAL_INTEGRITY", //
+        "MAX_OPERATION_MEMORY", //
+        "EXCLUSIVE", //
+        "CREATE_BUILD", //
+        "@", //
+        "QUERY_TIMEOUT", //
+        "REDO_LOG_BINARY", //
+        "JAVA_OBJECT_SERIALIZER", //
+        "RETENTION_TIME", //
+        "QUERY_STATISTICS", //
+        "QUERY_STATISTICS_MAX_ENTRIES", //
+        "LAZY_QUERY_EXECUTION", //
+        "BUILTIN_ALIAS_OVERRIDE", //
+        "AUTHENTICATOR", //
+        "IGNORE_CATALOGS", //
+        "CATALOG", //
+        "NON_KEYWORDS", //
+        "TIME ZONE", //
+        "VARIABLE_BINARY", //
+        "DEFAULT_NULL_ORDERING", //
+        "TRUNCATE_LARGE_LENGTH");
         assert TYPES.size() == COUNT;
     }
 

@@ -49,7 +49,7 @@ public final class Window {
      *            is missing
      */
     public static void appendOrderBy(StringBuilder builder, ArrayList<QueryOrderBy> orderBy, int sqlFlags,
-            boolean forceOrderBy) {
+    boolean forceOrderBy) {
         if (orderBy != null && !orderBy.isEmpty()) {
             appendOrderByStart(builder);
             for (int i = 0; i < orderBy.size(); i++) {
@@ -86,7 +86,7 @@ public final class Window {
      *            window frame clause, or null
      */
     public Window(String parent, ArrayList<Expression> partitionBy, ArrayList<QueryOrderBy> orderBy,
-            WindowFrame frame) {
+    WindowFrame frame) {
         this.parent = parent;
         this.partitionBy = partitionBy;
         this.orderBy = orderBy;
@@ -151,7 +151,7 @@ public final class Window {
      */
     public void optimize(SessionLocal session) {
         if (partitionBy != null) {
-            for (ListIterator<Expression> i = partitionBy.listIterator(); i.hasNext();) {
+            for (ListIterator<Expression> i = partitionBy.listIterator(); i.hasNext(); ) {
                 Expression e = i.next().optimize(session);
                 if (e.isConstant()) {
                     i.remove();
@@ -164,7 +164,7 @@ public final class Window {
             }
         }
         if (orderBy != null) {
-            for (Iterator<QueryOrderBy> i = orderBy.iterator(); i.hasNext();) {
+            for (Iterator<QueryOrderBy> i = orderBy.iterator(); i.hasNext(); ) {
                 QueryOrderBy o = i.next();
                 Expression e = o.expression.optimize(session);
                 if (e.isConstant()) {

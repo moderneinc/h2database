@@ -75,7 +75,7 @@ public class TestStatement extends TestDb {
         conn.setTypeMap(map);
         map.put("x", Object.class);
         assertThrows(ErrorCode.FEATURE_NOT_SUPPORTED_1, conn).
-            setTypeMap(map);
+        setTypeMap(map);
     }
 
     private void testTraceError() throws Exception {
@@ -131,7 +131,7 @@ public class TestStatement extends TestDb {
         Savepoint savepoint1 = conn.setSavepoint();
         int id1 = savepoint1.getSavepointId();
         assertThrows(ErrorCode.SAVEPOINT_IS_UNNAMED, savepoint1).
-                getSavepointName();
+        getSavepointName();
         stat.execute("DELETE FROM TEST");
         conn.rollback(savepoint1);
         stat.execute("UPDATE TEST SET NAME='Hello'");
@@ -139,7 +139,7 @@ public class TestStatement extends TestDb {
         Savepoint savepoint2 = conn.setSavepoint();
         conn.releaseSavepoint(savepoint2a);
         assertThrows(ErrorCode.SAVEPOINT_IS_INVALID_1, savepoint2a).
-                getSavepointId();
+        getSavepointId();
         int id2 = savepoint2.getSavepointId();
         assertTrue(id1 != id2);
         stat.execute("UPDATE TEST SET NAME='Hallo' WHERE NAME='Hello'");
@@ -148,7 +148,7 @@ public class TestStatement extends TestDb {
         stat.execute("DELETE FROM TEST");
         assertEquals(savepointTest.getSavepointName(), "Joe's");
         assertThrows(ErrorCode.SAVEPOINT_IS_NAMED, savepointTest).
-                getSavepointId();
+        getSavepointId();
         conn.rollback(savepointTest);
         conn.commit();
         ResultSet rs = stat.executeQuery("SELECT NAME FROM TEST");
@@ -157,7 +157,7 @@ public class TestStatement extends TestDb {
         assertEquals(name, "Hallo");
         assertFalse(rs.next());
         assertThrows(ErrorCode.SAVEPOINT_IS_INVALID_1, conn).
-                rollback(savepoint2);
+        rollback(savepoint2);
         stat.execute("DROP TABLE TEST");
         conn.setAutoCommit(true);
     }
@@ -167,10 +167,10 @@ public class TestStatement extends TestDb {
         Statement stat = conn.createStatement();
 
         assertEquals(ResultSet.HOLD_CURSORS_OVER_COMMIT,
-                conn.getHoldability());
+        conn.getHoldability());
         conn.setHoldability(ResultSet.CLOSE_CURSORS_AT_COMMIT);
         assertEquals(ResultSet.CLOSE_CURSORS_AT_COMMIT,
-                conn.getHoldability());
+        conn.getHoldability());
 
         assertFalse(stat.isPoolable());
         stat.setPoolable(true);
@@ -186,24 +186,24 @@ public class TestStatement extends TestDb {
         stat.setMaxFieldSize(100);
 
         assertEquals(SysProperties.SERVER_RESULT_SET_FETCH_SIZE,
-                stat.getFetchSize());
+        stat.getFetchSize());
         stat.setFetchSize(10);
         assertEquals(10, stat.getFetchSize());
         stat.setFetchSize(0);
         assertEquals(SysProperties.SERVER_RESULT_SET_FETCH_SIZE,
-                stat.getFetchSize());
+        stat.getFetchSize());
         assertEquals(ResultSet.TYPE_FORWARD_ONLY,
-                stat.getResultSetType());
+        stat.getResultSetType());
         Statement stat2 = conn.createStatement(
-                ResultSet.TYPE_SCROLL_SENSITIVE,
-                ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT);
+        ResultSet.TYPE_SCROLL_SENSITIVE,
+        ResultSet.CONCUR_READ_ONLY,
+        ResultSet.HOLD_CURSORS_OVER_COMMIT);
         assertEquals(ResultSet.TYPE_SCROLL_SENSITIVE,
-                stat2.getResultSetType());
+        stat2.getResultSetType());
         assertEquals(ResultSet.HOLD_CURSORS_OVER_COMMIT,
-                stat2.getResultSetHoldability());
+        stat2.getResultSetHoldability());
         assertEquals(ResultSet.CONCUR_READ_ONLY,
-                stat2.getResultSetConcurrency());
+        stat2.getResultSetConcurrency());
         assertEquals(0, stat.getMaxFieldSize());
         assertFalse(stat2.isClosed());
         stat2.close();
@@ -225,9 +225,9 @@ public class TestStatement extends TestDb {
         // calls are ignored
 
         assertEquals(ResultSet.HOLD_CURSORS_OVER_COMMIT,
-                stat.getResultSetHoldability());
+        stat.getResultSetHoldability());
         assertEquals(ResultSet.CONCUR_READ_ONLY,
-                stat.getResultSetConcurrency());
+        stat.getResultSetConcurrency());
 
         stat.cancel();
         stat.setQueryTimeout(10);
@@ -238,22 +238,22 @@ public class TestStatement extends TestDb {
         assertTrue(stat.getQueryTimeout() == 0);
         trace("executeUpdate");
         count = stat.executeUpdate(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
         assertEquals(0, count);
         count = stat.executeUpdate(
-                "INSERT INTO TEST VALUES(1,'Hello')");
+        "INSERT INTO TEST VALUES(1,'Hello')");
         assertEquals(1, count);
         count = stat.executeUpdate(
-                "INSERT INTO TEST(V,ID) VALUES('JDBC',2)");
+        "INSERT INTO TEST(V,ID) VALUES('JDBC',2)");
         assertEquals(1, count);
         count = stat.executeUpdate(
-                "UPDATE TEST SET V='LDBC' WHERE ID=2 OR ID=1");
+        "UPDATE TEST SET V='LDBC' WHERE ID=2 OR ID=1");
         assertEquals(2, count);
         count = stat.executeUpdate(
-                "UPDATE TEST SET V='\\LDBC\\' WHERE V LIKE 'LDBC' ");
+        "UPDATE TEST SET V='\\LDBC\\' WHERE V LIKE 'LDBC' ");
         assertEquals(2, count);
         count = stat.executeUpdate(
-                "UPDATE TEST SET V='LDBC' WHERE V LIKE '\\\\LDBC\\\\'");
+        "UPDATE TEST SET V='LDBC' WHERE V LIKE '\\\\LDBC\\\\'");
         trace("count:" + count);
         assertEquals(2, count);
         count = stat.executeUpdate("DELETE FROM TEST WHERE ID=-1");
@@ -271,14 +271,14 @@ public class TestStatement extends TestDb {
         assertEquals(1, stat.getLargeUpdateCount());
 
         assertThrows(ErrorCode.METHOD_NOT_ALLOWED_FOR_QUERY, stat).
-                executeUpdate("SELECT * FROM TEST");
+        executeUpdate("SELECT * FROM TEST");
 
         count = stat.executeUpdate("DROP TABLE TEST");
         assertTrue(count == 0);
 
         trace("execute");
         result = stat.execute(
-                "CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
+        "CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
         assertFalse(result);
         result = stat.execute("INSERT INTO TEST VALUES(1,'Hello')");
         assertFalse(result);
@@ -294,23 +294,23 @@ public class TestStatement extends TestDb {
         assertFalse(result);
 
         assertThrows(ErrorCode.METHOD_ONLY_ALLOWED_FOR_QUERY, stat).
-                executeQuery("CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
+        executeQuery("CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
 
         stat.execute("CREATE TABLE TEST(ID INT PRIMARY KEY,V VARCHAR(255))");
 
         assertThrows(ErrorCode.METHOD_ONLY_ALLOWED_FOR_QUERY, stat).
-                executeQuery("INSERT INTO TEST VALUES(1,'Hello')");
+        executeQuery("INSERT INTO TEST VALUES(1,'Hello')");
 
         assertThrows(ErrorCode.METHOD_ONLY_ALLOWED_FOR_QUERY, stat).
-                executeQuery("UPDATE TEST SET V='LDBC' WHERE ID=2");
+        executeQuery("UPDATE TEST SET V='LDBC' WHERE ID=2");
 
         assertThrows(ErrorCode.METHOD_ONLY_ALLOWED_FOR_QUERY, stat).
-                executeQuery("DELETE FROM TEST WHERE ID=3");
+        executeQuery("DELETE FROM TEST WHERE ID=3");
 
         stat.executeQuery("SELECT * FROM TEST");
 
         assertThrows(ErrorCode.METHOD_ONLY_ALLOWED_FOR_QUERY, stat).
-                executeQuery("DROP TABLE TEST");
+        executeQuery("DROP TABLE TEST");
 
         // getMoreResults
         rs = stat.executeQuery("SELECT * FROM TEST");
@@ -363,33 +363,33 @@ public class TestStatement extends TestDb {
         stat.execute("drop table if exists test2");
         stat.execute("create table test2(id identity, x int)");
         stat.execute("merge into test1(x) key(x) values(5)",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         ResultSet keys;
         keys = stat.getGeneratedKeys();
         keys.next();
         assertEquals(1, keys.getInt(1));
         stat.execute("insert into test2(x) values(10), (11), (12)");
         stat.execute("merge into test1(x) key(x) values(5)",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         keys = stat.getGeneratedKeys();
         keys.next();
         assertEquals(1, keys.getInt(1));
         assertFalse(keys.next());
         stat.execute("merge into test1(x) key(x) values(6)",
-                Statement.RETURN_GENERATED_KEYS);
+        Statement.RETURN_GENERATED_KEYS);
         keys = stat.getGeneratedKeys();
         keys.next();
         assertEquals(2, keys.getInt(1));
         stat.execute("drop table test1, test2");
     }
 
-    private void testPreparedStatement() throws SQLException{
+    private void testPreparedStatement() throws SQLException {
         Statement stat = conn.createStatement();
         stat.execute("create table test(id int primary key, name varchar(255))");
         stat.execute("insert into test values(1, 'Hello')");
         stat.execute("insert into test values(2, 'World')");
         PreparedStatement ps = conn.prepareStatement(
-                "select name from test where id in (select id from test where name REGEXP ?)");
+        "select name from test where id in (select id from test where name REGEXP ?)");
         ps.setString(1, "Hello");
         ResultSet rs = ps.executeQuery();
         assertTrue(rs.next());
@@ -420,14 +420,14 @@ public class TestStatement extends TestDb {
         ps.setInt(1, 4);
         ps.setString(2, "v4");
         ps.addBatch();
-        assertTrue(Arrays.equals(new int[] {1, 1}, ps.executeBatch()));
+        assertTrue(Arrays.equals(new int[] { 1, 1 }, ps.executeBatch()));
         ps.setInt(1, 5);
         ps.setString(2, "v5");
         ps.addBatch();
         ps.setInt(1, 6);
         ps.setString(2, "v6");
         ps.addBatch();
-        assertTrue(Arrays.equals(new long[] {1, 1}, ps.executeLargeBatch()));
+        assertTrue(Arrays.equals(new long[] { 1, 1 }, ps.executeLargeBatch()));
         ps.setInt(1, 7);
         ps.setString(2, "v7");
         assertEquals(1, ps.executeUpdate());
