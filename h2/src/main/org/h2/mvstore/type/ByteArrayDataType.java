@@ -18,8 +18,7 @@ public final class ByteArrayDataType extends BasicDataType<byte[]>
 {
     public static final ByteArrayDataType INSTANCE = new ByteArrayDataType();
 
-    private ByteArrayDataType() {
-    }
+    private ByteArrayDataType() {}
 
     @Override
     public int getMemory(byte[] data) {

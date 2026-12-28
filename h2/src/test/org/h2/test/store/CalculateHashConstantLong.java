@@ -27,17 +27,15 @@ public class CalculateHashConstantLong implements Runnable {
     private static long[] randomValues;
     private static AtomicInteger high = new AtomicInteger(0x20);
     private static Set<Long> candidates =
-    Collections.synchronizedSet(new HashSet<Long>());
+            Collections.synchronizedSet(new HashSet<Long>());
 
     private long constant;
     private int[] fromTo = new int[64 * 64];
 
     private final AES aes = new AES();
-
     {
         aes.setKey("Hello World Hallo Welt".getBytes());
     }
-
     private final byte[] data = new byte[16];
 
     /**
@@ -61,7 +59,6 @@ public class CalculateHashConstantLong implements Runnable {
             public long hash(long x) {
                 return secureHash(x);
             }
-
             @Override
             public String toString() {
                 return "AES";
@@ -80,7 +77,6 @@ public class CalculateHashConstantLong implements Runnable {
                 x = (x ^ (x >>> 27)) * 0x94d049bb133111ebL;
                 return x ^ (x >>> 31);
             }
-
             @Override
             public String toString() {
                 return "Test";
@@ -208,7 +204,7 @@ public class CalculateHashConstantLong implements Runnable {
                 continue;
             }
             System.out.println(Long.toHexString(i) +
-            " hit " + i);
+                    " hit " + i);
             candidates.add(i);
         }
     }
@@ -293,7 +289,7 @@ public class CalculateHashConstantLong implements Runnable {
                 b = x;
             }
         }
-        return new int[] { a, b };
+        return new int[] {a, b};
     }
 
     /**
@@ -387,7 +383,7 @@ public class CalculateHashConstantLong implements Runnable {
                 b = x;
             }
         }
-        return new int[] { a, b };
+        return new int[] {a, b};
     }
 
     /**
@@ -433,7 +429,7 @@ public class CalculateHashConstantLong implements Runnable {
 
     private static int readInt(byte[] buff, int pos) {
         return (buff[pos++] << 24) + ((buff[pos++] & 0xff) << 16) +
-        ((buff[pos++] & 0xff) << 8) + (buff[pos] & 0xff);
+                ((buff[pos++] & 0xff) << 8) + (buff[pos] & 0xff);
     }
 
 }

@@ -106,21 +106,21 @@ public final class ForUpdate implements HasSQL {
     public StringBuilder getSQL(StringBuilder builder, int sqlFlags) {
         builder.append(" FOR UPDATE");
         switch (type) {
-            case WAIT: {
-                builder.append(" WAIT ").append(timeoutMillis / 1_000);
-                int millis = timeoutMillis % 1_000;
-                if (millis > 0) {
-                    StringUtils.appendZeroPadded(builder.append('.'), 3, millis);
-                }
-                break;
+        case WAIT: {
+            builder.append(" WAIT ").append(timeoutMillis / 1_000);
+            int millis = timeoutMillis % 1_000;
+            if (millis > 0) {
+                StringUtils.appendZeroPadded(builder.append('.'), 3, millis);
             }
-            case NOWAIT:
-                builder.append(" NOWAIT");
-                break;
-            case SKIP_LOCKED:
-                builder.append(" SKIP LOCKED");
-                break;
-            default:
+            break;
+        }
+        case NOWAIT:
+            builder.append(" NOWAIT");
+            break;
+        case SKIP_LOCKED:
+            builder.append(" SKIP LOCKED");
+            break;
+        default:
         }
         return builder;
     }
